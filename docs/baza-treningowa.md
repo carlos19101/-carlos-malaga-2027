@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–107
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–109
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -617,6 +617,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Struktura czasowa walk, interwały i ich dawka | 092, 093, 094, 095, 096, 097 | rozróżnić rodzaje aktywności, kontrolę, koszt i wynik |
 | Walidacja diagnostyki bokserskiej i SRT | 098, 099, 100, 101, 102, 103, 104 | standaryzacja, powtarzalność, trafność, czułość i koszt |
 | Transfer siły i technika zależna od zadania | 105, 106, 107 | odróżniać korelację, zmianę zdolności i transfer do boksu |
+| Zwinność, percepcja i testy specjalne | 104, 108, 109 | oddzielić czas ruchu, trafność decyzji, błąd pomiaru i transfer |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -822,3 +823,80 @@ Raportować nominalny wynik według aktualnego planu, jakość danych oraz oddzi
 Trzy odrębne warstwy: zdolność ogólna (np. CMJ, wynik siłowy); specyficzne wykonanie (np. poprawność i powtarzalność ciosów w ustalonym SRT; siła tylko przy zwalidowanym pomiarze); zastosowanie w zadaniu reaktywnym pod nadzorem trenera. Każda ma osobną metrykę, jednostkę, kontekst i powtarzalność. Wzrost pierwszej warstwy nie dowodzi transferu do drugiej ani trzeciej. Jeżeli poprawa wyniku siłowego nie idzie w parze z poprawą bokserskiego zadania, rozważyć błąd pomiarowy, zmęczenie, technikę, odmienny cel ćwiczenia i zbyt krótki okres obserwacji. Nie uznawać korelacji między zawodnikami za odpowiedź na zmianę u jednostki. W przyszłości porównywać jedną zmianę z dotychczasową metodą, bez dodatkowego kontaktu, po identyfikacji rzeczywistego ograniczenia i uzyskaniu zgody. Zachować istniejące SRT, brak nowych obowiązkowych prób. Żadnych nagrań lub prywatnych danych w repozytorium publicznym.
 
 Kolejka: odtworzenie i testy przypadków brzegowych pełnych reguł SRT w odrębnym prototypie badawczym, nie aplikacji produkcyjnej; audyt BSAT/Pawluk i rozróżnienie zwinności planowanej od reaktywnej; pobranie danych QB-080/087 jeśli dostępne. Nie zmieniono planu 3.0 ani kodu aplikacji.
+
+
+## 24. CARLOS — Simulation Lab 2.0 i Movement Intelligence (7.12.2026)
+
+Zakres: wykonane testy prototypu badawczego na danych syntetycznych, uzupełnienie audytu BSAT oraz przegląd polskiej diagnostyki i zwinności. Źródła sprawdzono 7.12.2026. Plan 3.0 (blob 8cb727625041f8984bd9fce731545fa724824f5e), kod aplikacji i widoczność repozytorium pozostają bez zmian. Nie pobrano nowych danych surowych.
+
+### 24.1. Uzupełnienie QB-104 oraz nowe rekordy
+
+- Uzupełnienie QB-104 (nie nowa niezależna próba): Yifei Luo, Dexin Wang, Qingyuan Yang, Chao Chen, Rui Wu (24.06.2026), https://doi.org/10.7717/peerj.21458, PMID 42369758. 26 elitarnych mężczyzn (16 Chińczyków, 10 Kubańczyków), grupy top elite n=12/general elite n=14. Całkowity czas BSAT 30,85±3,52 vs 37,97±3,39 s; średni czas reakcji/odpowiedzi według definicji autorów 1,50±0,23 vs 1,98±0,23 s. AUC 0,93 (95% CI 0,84–0,99) dla rozróżnienia grup w badanej próbie; nie prognoza zwycięstwa. Korelacje z T-test r=0,76–0,77, reaktywnym Y r=0,77, sprintami r=0,49–0,50. Indeksowane fragmenty tekstu raportują CV 2,61% (całkowity czas) i 3,43% (średni czas) oraz MDC95 2,55 s i 0,17 s. Wydawca, PMC i bezpośrednia kopia pełnego tekstu niedostępne przy otwarciu; dane z abstraktu i indeksowanych fragmentów https://www.researchgate.net/publication/407833337_Assessment_of_reliability_and_validity_of_specific_agility_test_indicators_for_amateur_boxing. Nie zweryfikowano całej tabeli metod ani definicji czasów. MDC95 nie jest minimalną praktycznie istotną poprawą ani indywidualnym progiem CARLOS. Nie kopiować testu bez pełnej procedury.
+- QB-108 — Special Boxing Fitness Test: validation procedure (2023), zespół AWF Kraków, https://smaes.archbudo.com/view/abstract/id/16225; pełna kopia tekstowa https://www.researchgate.net/publication/375863580_Special_Boxing_Fitness_Test_validation_procedure. 18 mężczyzn, 6 kategorii wagowych, staż 6–15 lat. SBFT: 3×30 s prostych z maksymalną siłą do rytmu metronomu na worku, pomiar przyspieszeniowy worka i HR; porównanie z testem Pawluka (maksymalna liczba poprawnych ciosów w 20 s oraz HR po próbie). Dwie próby SBFT w odstępie 7 dni; korelacje indeksów SBFT I i II z Pawlukiem r=0,89 i 0,67, między SBFT I/II r=0,83. Raportowane CV 4,69 i 5,12% dotyczą zmienności wyników w danym terminie, nie należy utożsamiać ich z indywidualnym błędem test–retest. Brak istotnej różnicy średnich nie oznacza równoważności. Zbieżność indeksów zależnych od HR i wykonania nie jest walidacją względem wyniku walki ani potwierdzeniem bezpośredniego pomiaru siły czujnikiem przyspieszenia worka. Decyzja: zachować SRT, odrębne wyniki zamiast nowego indeksu, nie dokładać testu maksymalnego.
+- QB-109 — Zhiwei Zhao, Yuhang Liu, Kai Xu (1.02.2026), metaanaliza treningu zwinności w sportach zespołowych, 28 badań (26 ilościowo, 53 efekty), https://doi.org/10.52082/jssm.2026.84; pełny tekst HTML https://jssm.org/jssm-25-84.xml-Fulltext. Efekty standaryzowane Hedges g: reaktywna zwinność 0,65 (p<0,01), planowane zmiany kierunku 0,55 (p<0,01), testy reakcji 0,52 (p>0,05). Nie dowodzi różnic między domenami na podstawie samych p. Większość piłka nożna i koszykówka, umiarkowana/niska pewność, możliwy bias publikacyjny. Model dawki sugeruje 7–8 tygodni i większą częstotliwość, ale nie jest ustaloną optymalną dawką dla boksu. Powiązać z QB-009, 010, 045, 104; koncepcyjnie https://doi.org/10.1186/s40798-021-00304-y. Decyzja: rozdzielać zmianę kierunku według znanego planu od odpowiedzi na nieprzewidzianą sytuację, nie dodawać sesji ani kupować sprzętu.
+
+### 24.2. Simulation Lab 2.0 — wykonany audyt reguł
+
+Źródło: tabela „Kryteria gotowości do 6, 8 i 10 rund” w docs/plan.md. Osiem kryteriów dla testu 4 rund, dziewięć dla 6 rund, dziesięć dla końcowego 8 rund po rozdzieleniu dodatkowej historii dwóch sobót. Prototyp ma osobne bramki bezpieczeństwa, ukończenia i porównywalności. „clear” to w tym kodzie syntetyczne wejście oznaczające brak zgłoszonej blokady, nie zgoda medyczna. Próg 10% dla poprawnych ciosów, 80% HRR i 85% realizacji porównywane przez mnożenie całkowitych wartości, bez dzielenia i zaokrąglania. Walidacja wejścia dotyczy syntetycznej reprezentacji (np. całkowite bpm i tempo, ograniczenia techniczne zakresu, nie normy medyczne). Nie wszystkie możliwe dane rzeczywiste mieszczą się w reprezentacji. W realnej implementacji typy, znaczenie jednostek i pełna bramka jakości wymagają uzgodnienia.
+
+Dwa nierozstrzygnięte warunki: „tempo progowe szybsze o ≥2%” (zmiana czasu/km a zmiana prędkości), „poprawa utrzymana” (brak dokładnej definicji). Na 300 s/km: 0,98×300=294 s/km, 300/1,02≈294,118 s/km. W etapach 6/8 wymagane jawne potwierdzenie warunku biegowego, nie arbitralna definicja. Dodatkowy warunek historii dwóch sobót 8 rund wymaga sprawdzenia źródłowych sesji; w prototypie wejście manualne, nie automatyczny audyt. Realizacja planu wymaga ustalenia mianownika przy uzasadnionych modyfikacjach. Nie uznawać bezpieczeństwa za spełnienie reguł sportowych.
+
+Wykonano 37 testów wejście–wynik w JavaScript: wszystkie zgodne z oczekiwaniami (0 rozbieżności). Sprawdzono dokładne granice, liczbę rund, zerowy mianownik, wartości nieprawidłowe, brak danych, czerwony dzień, przerwanie, nieporównywalność, bezpieczeństwo i kryteria specyficzne dla etapów. Dodatkowo osobny test abstrakcyjnej logiki łączenia 8/9/10 kryteriów, bez bramek protokołu/bezpieczeństwa: 3^8+3^9+3^10=85 293 kombinacji trzech stanów, 3 pass, 83 501 fail, 1789 unknown, 0 rozbieżności z niezależnym sprawdzeniem zapisu trójkowego. To nie test całej funkcji na 85 293 wejściach fizjologicznych; tylko logika agregacji. Nie wykonano testów klinicznych, walidacji na zawodniku ani audytu kodu produkcyjnego.
+
+Kod reprodukcji prototypu (dokumentacja, nie wdrożenie):
+```javascript
+const valid=(v,min,max,integer=false)=>Number.isFinite(v)&&v>=min&&v<=max&&(!integer||Number.isInteger(v));
+const flag=(ok)=>ok?"pass":"fail";
+const manual=(v)=>["pass","fail"].includes(v)?v:"unknown";
+function gate(stage,x){
+  if(![4,6,8].includes(stage)) return {status:"unknown",criteria:{}};
+  const c={};
+  if(x.safety==="stop")return {status:"stop",criteria:c};
+  if(x.safety!=="clear")return {status:"unknown",criteria:c};
+  if(x.completed===false)return {status:"incomplete",criteria:c};
+  const n=x.counts;
+  c.punch=Array.isArray(n)&&n.length===stage&&n.every(v=>valid(v,0,1e6,true))&&n[0]+n[1]>0?
+    flag(10*(n.at(-1)+n.at(-2))>=9*(n[0]+n[1])):"unknown";
+  c.accuracy=valid(x.jabFirst,0,10,true)&&valid(x.jabLast,0,10,true)?
+    flag(x.jabLast>=7&&x.jabFirst-x.jabLast<=2):"unknown";
+  c.tech=Array.isArray(x.tech)&&x.tech.length===3&&x.tech.every(v=>valid(v,0,2,true))?
+    flag(x.tech.reduce((a,b)=>a+b,0)>=5):"unknown";
+  c.rpe=valid(x.rpe,0,10)?flag(x.rpe<=7):"unknown";
+  c.hrr=valid(x.hrrFirst,1,300,true)&&valid(x.hrrLast,-300,300,true)?
+    flag(5*x.hrrLast>=4*x.hrrFirst):"unknown";
+  if(stage>=6)c.defense=valid(x.defFirst,0,10,true)&&valid(x.defLast,0,10,true)?
+    flag(x.defFirst-x.defLast<=2):"unknown";
+  c.nextDay=["green","yellow","red"].includes(x.nextDay)?flag(x.nextDay!=="red"):"unknown";
+  c.run=stage===4?(valid(x.basePace,1,1e6,true)&&valid(x.currentPace,1,1e6,true)?
+    flag(x.currentPace<=x.basePace):"unknown"):manual(x.runConfirmed);
+  c.adherence=valid(x.planned,1,1e6,true)&&valid(x.done,0,x.planned,true)?
+    flag(100*x.done>=85*x.planned):"unknown";
+  if(stage===8)c.history=manual(x.historyConfirmed);
+  c.protocol=x.completed===true&&x.comparable===true?"pass":"unknown";
+  const values=Object.values(c);
+  return {status:values.includes("fail")?"fail":values.includes("unknown")?"unknown":"pass",criteria:c};
+}
+const base={safety:"clear",completed:true,comparable:true,counts:[40,40,36,36],jabFirst:9,jabLast:7,tech:[2,2,1],rpe:7,hrrFirst:25,hrrLast:20,defFirst:9,defLast:7,nextDay:"yellow",basePace:300,currentPace:300,runConfirmed:"pass",planned:20,done:17,historyConfirmed:"pass"};
+const tests=[
+[4,{},"pass"],[4,{counts:[40,40,35,36]},"fail"],[4,{counts:[0,0,36,36]},"unknown"],[4,{counts:[40,40,36]},"unknown"],[4,{counts:[40,40,-1,36]},"unknown"],[4,{jabLast:6},"fail"],[4,{jabFirst:10},"fail"],[4,{jabLast:11},"unknown"],[4,{tech:[2,1,1]},"fail"],[4,{tech:[3,2,1]},"unknown"],[4,{rpe:7.1},"fail"],[4,{rpe:NaN},"unknown"],[4,{hrrLast:19},"fail"],[4,{hrrFirst:0},"unknown"],[4,{hrrLast:-1},"fail"],[4,{nextDay:"red"},"fail"],[4,{nextDay:null},"unknown"],[4,{currentPace:301},"fail"],[4,{currentPace:0},"unknown"],[4,{done:16},"fail"],[4,{done:21},"unknown"],[4,{planned:0},"unknown"],[4,{completed:false},"incomplete"],[4,{comparable:false},"unknown"],[4,{safety:"stop",completed:false},"stop"],[4,{safety:null},"unknown"],[4,{rpe:8,hrrFirst:0},"fail"],[4,{defFirst:null,defLast:null},"pass"],
+[6,{counts:[40,40,39,38,36,36]},"pass"],[6,{counts:[40,40,39,38,36,36],defLast:6},"fail"],[6,{counts:[40,40,39,38,36,36],runConfirmed:null},"unknown"],[6,{counts:[40,40,39,38,36,36],defLast:null},"unknown"],
+[8,{counts:[40,40,39,39,38,38,36,36]},"pass"],[8,{counts:[40,40,39,39,38,38,36,36],historyConfirmed:null},"unknown"],[8,{counts:[40,40,39,39,38,38,36,36],historyConfirmed:"fail"},"fail"],[8,{counts:[40,40,39,39,38,38,36,36],runConfirmed:"fail"},"fail"],[5,{},"unknown"]];
+const failures=tests.map(([stage,patch,want],i)=>({i,want,got:gate(stage,{...base,...patch}).status})).filter(t=>t.got!==t.want);
+let total=0,bad=0,passed=0,failed=0,unknown=0;
+for(const n of [8,9,10])for(let i=0;i<3**n;i++){
+  let a=i,hasFail=false,hasUnknown=false;
+  for(let j=0;j<n;j++){let v=a%3;a=Math.floor(a/3);hasFail||=v===1;hasUnknown||=v===2}
+  const got=hasFail?"fail":hasUnknown?"unknown":"pass";
+  const expected=i===0?"pass":i.toString(3).includes("1")?"fail":"unknown";
+  total++;if(got!==expected)bad++;if(got==="pass")passed++;else if(got==="fail")failed++;else unknown++;
+}
+console.log({tests:tests.length,failures,total,bad,passed,failed,unknown});
+```
+
+Ograniczenia prototypu: nie ocenia jakości surowego sygnału, daty testu, pełnej historii rund, przyczyn modyfikacji i wszystkich kombinacji błędnych typów danych; status fail przy nieporównywalnym protokole i jednoczesnym niespełnieniu kryterium nie jest podstawą do interpretacji adaptacji (w przyszłej wersji osobno raportować ważność sesji). Nie walidowano progów. Nie wywołuje zmiany obciążeń. Przed zastosowaniem potrzebne dodatkowe testy integracji, osobna specyfikacja jednostek i decyzja użytkownika.
+
+### 24.3. Movement Intelligence — karta obserwacji
+
+Rozdzielić: (a) zaplanowane przemieszczanie się, (b) wybór poprawnego kierunku po bodźcu reprezentatywnym dla boksu, (c) czas wykonania ruchu, (d) kontrolę pozycji i równowagi po ruchu. Jeżeli nie da się wiarygodnie rozdzielić czasu decyzji i ruchu, zapisywać łączny czas odpowiedzi oraz poprawność, nie wyliczać rzekomego czasu reakcji. Szybszy ruch przy mniejszej liczbie poprawnych decyzji nie jest jednoznaczną poprawą. Liczba prób, warunki i definicja poprawności konieczne. Kandydat do obserwacji w istniejących bezkontaktowych zadaniach z trenerem, nie nowy test ani nakaz przyspieszania. Nie uśredniać z siłą, HR lub celnością w jeden wynik. Prywatność według 8.7/19.2.
+
+Kolejka: uściślić definicje bramek tylko z użytkownikiem, rozwinąć testy metamorficzne (np. zmiana skali zliczania bez zmiany stosunku), audyt jakości danych i pełnego BSAT; po uzyskaniu dostępu do plików — niezależna analiza danych biomechaniki. Bez zmian treningu i aplikacji.
