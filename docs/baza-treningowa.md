@@ -292,19 +292,31 @@ Przykład roboczy: spadek jakości w końcowych rundach SRT może wynikać z tem
 
 Zakup sprzętu i automatyzacja nie są celem. Bez zdefiniowanego pytania, wiarygodności pomiaru i decyzji zależnej od wyniku narzędzie pozostaje w kolejce badawczej.
 
-### 8.6. Etapy i terminy kontrolne (proponowana mapa projektu, nie automatyczny harmonogram prac)
+### 8.6. Wspólna mapa rozwoju badań i aplikacji CARLOS — terminy i kryteria odbioru
 
-| Okres | Rezultat docelowy | Warunek przejścia |
-| --- | --- | --- |
-| 7–20.12.2026 | Uporządkowany profil pomiarów, definicje SRT/sRPE, rejestr ograniczeń i luk; przegląd prywatności repozytorium | Bez przyspieszania testów po przerwie; nie wymaga nowych testów maksymalnych |
-| 21.12.2026–31.01.2027 | Karty ograniczeń z dostępnymi metodami, źródła bokserskie, jakość pomiarów i analiza istniejących rund | Hipotezy oparte na porównywalnych danych, nie na pojedynczym wyniku |
-| 1–21.02.2027 | Audyt przygotowania do startu, Runna i kolizji obciążeń; sprawdzenie propozycji taperingu | Osobna akceptacja zmian planu; aktualny harmonogram Runny potrzebny do oceny |
-| 22.02–7.03.2027 | Priorytet świeżości i startu; bez nowych eksperymentów obciążających | Obowiązujący plan i indywidualna gotowość |
-| 8–14.03.2027 | Regeneracja i podsumowanie półmaratonu, bez wymuszania intensywnego powrotu | Samopoczucie, brak objawów alarmowych, tolerancja lekkiego ruchu |
-| 15.03–30.04.2027 | Wybór jednego rzeczywistego ograniczenia bokserskiego, ewentualny dodatkowy pomiar i porównanie 2–3 metod | Stabilny stan, powtarzalność, osobna zgoda na test |
-| Maj–czerwiec 2027 | Jeśli dane pozwolą, pilotaż jednej metody i ponowny pomiar; porządkowanie strukturalnej bazy | Z góry ustalone kryteria, przerwanie przy problemach, ocena efektu i kosztu |
+Mapa jest harmonogramem docelowym, nie potwierdzeniem implementacji funkcji. Zawodnik i jakość jego danych mają pierwszeństwo. Zbieranie oraz interpretowanie istniejących danych bokserskich zaczyna się w grudniu, natomiast nowe obciążające metody pozostają odłożone do okresu po półmaratonie.
 
-Terminy to kamienie milowe do oceny, nie obietnica osiągnięcia wyniku sportowego ani wykonania przyszłych prac w tle. Zmiana dat testów lub dawek w planie 3.0 nie następuje przez ten dokument.
+| Okres | Badania i trening | Funkcje aplikacji — cel etapu | Warunek przejścia / odbiór |
+| --- | --- | --- | --- |
+| 7–20.12.2026 | Uporządkowanie pomiarów, SRT/sRPE, rejestru ograniczeń i luk; analiza dostępnych wyników rund już od grudnia | Poranny zapis HRV i tętna spoczynkowego, próby ortostatycznej, snu i samopoczucia; reguła dnia zgodna z planem 3.0; ręczny zapis sesji i eksport danych | Testy reguły dnia dla 0–1, 2 i 3 słabszych sygnałów oraz objawów alarmowych; brakujące dane nie oznaczają zielonego dnia. Bez przyspieszania testów po przerwie |
+| 21–31.12.2026 | Interpretacja pierwszego bezpiecznie wykonanego SRT, również z ręcznego dziennika | Stabilizacja porannego pomiaru, przygotowanie modelu danych rund | Zapisy są kompletne i dostępne do porównania; nie wymaga dodatkowego testu maksymalnego |
+| 1–31.01.2027 | Ocena trendu w rundach, ekonomii jabu/prawego prostego i obrony; karty hipotez oraz metod | Dziennik rund i sesji, SRT: liczba poprawnych ciosów, celność, technika, RPE, tętno i HRR60; obliczanie spadku między pierwszymi i ostatnimi dwiema rundami zgodnie z planem; sRPE = minuty × RPE sesji; historia decyzji | Sprawdzone obliczenia, porównanie pierwszych czterech rund między testami, brak automatycznych diagnoz. Planowane testy 19.12 i 9.01 traktować jako proponowane punkty oceny, zależne od zatwierdzonego planu i gotowości |
+| 1–21.02.2027 | Audyt przygotowania startowego, Runna i kolizji obciążeń; ocena propozycji taperingu | Karta analizy wideo: zadanie, kryteria jabu/prawego prostego, gardy i obrony, uwagi trenera; przegląd trendów SRT i obciążeń | Przed obsługą identyfikowalnych nagrań wymagana bramka prywatności z 8.7; do tego czasu tylko ręczne oceny lokalnie, bez przesyłania nagrań. Zmiany treningu wymagają akceptacji |
+| 22.02–7.03.2027 | Świeżość i start, zero nowych obciążających eksperymentów | Stabilna wersja aplikacji; poprawki błędów, bez nowych wymagających pomiarów | Obowiązujący plan, indywidualna gotowość, bez podwójnego ograniczania Runny |
+| 8–14.03.2027 | Regeneracja i podsumowanie półmaratonu | Podsumowanie etapu i porównanie danych, rejestr wniosków | Samopoczucie, brak objawów alarmowych, tolerancja lekkiego ruchu |
+| 15.03–30.04.2027 | Na podstawie danych zebranych od grudnia wybór jednego rzeczywistego ograniczenia; ewentualny dodatkowy pomiar, porównanie 2–3 metod | Karta ograniczenia, powiązane źródła, hipotezy i warunki eksperymentu | Stabilny stan, powtarzalność, osobna zgoda na test; nie wymuszać dodatkowego pomiaru |
+| Maj–czerwiec 2027 | Warunkowy pilotaż jednej metody, ponowny pomiar, ocena efektu i kosztu | Rejestr eksperymentów, wyników pozytywnych i negatywnych, wersji decyzji; ewentualna strukturalna baza | Z góry ustalone kryteria, przerwanie przy problemach, ocena zmiany względem błędu pomiaru |
+
+#### Mierniki skuteczności projektu — przegląd na koniec każdego etapu i miesiąca
+
+| Miernik | Definicja i cel |
+| --- | --- |
+| Regularność porannych pomiarów | Liczba dni z kompletnym zapisem / liczba dni objętych monitorowaniem × 100%; cel ≥80%. W grudniu liczyć od uruchomienia monitorowania, dni bez danych oznaczać jako brak |
+| Realizacja testów | Liczba wykonanych testów / liczba testów zaplanowanych w obowiązującej wersji planu; oddzielnie: terminowe, przełożone z uzasadnieniem, odwołane z uzasadnieniem, opuszczone. Nie wykonywać testu kosztem zdrowia ani nie karać uzasadnionego przesunięcia |
+| Decyzje oparte na danych | Liczba decyzji z zapisanym pomiarem, hipotezą, uzasadnieniem i działaniem (również decyzja o utrzymaniu planu). Raportować też udział takich decyzji w ogólnej liczbie zarejestrowanych decyzji; nie narzucać minimalnej liczby zmian |
+| Gotowość funkcji | Status: planowana / wdrożona / przetestowana / zablokowana; odbiór według warunków w tabeli, nie samego istnienia ekranu |
+
+Raport etapu: okres, kompletność danych, testy i powody odstępstw, decyzje wraz z podstawą, stan funkcji aplikacji, problemy i kolejny krok. Nie mylić regularności monitorowania z poprawą sportową. Wskaźniki nie są diagnozą medyczną. Terminy są kamieniami milowymi do oceny, nie obietnicą wykonania prac w tle. Zmiana dat testów lub dawek w planie 3.0 nie następuje przez ten dokument.
 
 ### 8.7. Prywatność i bezpieczeństwo danych — bramka wdrożeniowa
 
