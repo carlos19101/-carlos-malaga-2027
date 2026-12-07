@@ -461,7 +461,7 @@ Cel: utrzymanie dostępności do treningu i jakości techniki bez zwiększania r
 
 ### 13.1. Karta dostępności do treningu — koncepcja modułu Longevity
 
-Cel: wiedzieć, czy problem zmienia wykonanie istniejącego planu. Osobno mierzyć liczbę sesji zaplanowanych, wykonanych w pełni, zmodyfikowanych, opuszczonych (z przyczyną) oraz dni ograniczenia przez problem zdrowotny. Wskaźnik pełnej dostępności = sesje wykonane bez ograniczeń zdrowotnych / sesje zaplanowane według obowiązującego planu × 100%; nie wymuszać realizacji dla wyniku. Zaplanowany odpoczynek nie jest opuszczonym treningiem. Nie nakładać kwoty docelowej ani nie karać uzasadnionych modyfikacji. Dla każdej dolegliwości dobrowolnie odnotować lokalizację, początek, zmianę objawów, wpływ na funkcję i podjęte działanie; brak zapisu = nieznane, nie brak objawów. Przegląd co 7 dni tylko w prywatnym magazynie. Nie zastępuje konsultacji medycznej. Ból dłoni po uderzeniu, narastający obrzęk, zaburzenie funkcji lub czucia wymagają przerwania obciążania i odpowiedniej oceny; nie testować urazu kolejnymi mocnymi ciosami. Podejrzenie wstrząśnienia ma odrębną bramkę bezpieczeństwa 12.2.
+Cel: wiedzieć, czy problem zmienia wykonanie istniejącego planu. Osobno mierzyć liczbę sesji zaplanowanych, wykonanych w pełni, zmodyfikowanych, opuszczonych (z przyczyną) oraz dni ograniczenia przez problem zdrowotny. Korekta 7.12.2026 (30.1): wykonanie sesji i dostępność zdrowotną liczyć oddzielnie. Pierwotny iloraz sesji wykonanych bez ograniczeń zdrowotnych do zaplanowanych mieszał przyczyny zdrowotne i pozazdrowotne. Nowe definicje, zakres przy brakach i przykłady w 30.1; nie wymuszać realizacji dla wyniku. Zaplanowany odpoczynek nie jest opuszczonym treningiem. Nie nakładać kwoty docelowej ani nie karać uzasadnionych modyfikacji. Dla każdej dolegliwości dobrowolnie odnotować lokalizację, początek, zmianę objawów, wpływ na funkcję i podjęte działanie; brak zapisu = nieznane, nie brak objawów. Przegląd co 7 dni tylko w prywatnym magazynie. Nie zastępuje konsultacji medycznej. Ból dłoni po uderzeniu, narastający obrzęk, zaburzenie funkcji lub czucia wymagają przerwania obciążania i odpowiedniej oceny; nie testować urazu kolejnymi mocnymi ciosami. Podejrzenie wstrząśnienia ma odrębną bramkę bezpieczeństwa 12.2.
 
 ### 13.2. Kolejka decyzji
 
@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–133
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–136
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -623,6 +623,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Uczenie ruchowe, retencja, feedback i koordynacja | 116, 117, 118, 119, 120, 121 | odróżnić chwilowe wykonanie od retencji i transferu, zachować kontrolę i bezpieczeństwo |
 | Komunikacja trenera, częstotliwość feedbacku i zmęczenie | 122, 123, 124, 125, 126 | rozdzielić kontekst, efekt doraźny, uczenie i wiarygodność pomiaru |
 | Indywidualna odpowiedź, zmienność i interpretacja zmęczenia | 127, 128, 129, 130, 131, 132, 133 | rozdzielić obserwację, błąd, adaptację, powtarzalność i koszt |
+| Obciążenie wewnętrzne, zewnętrzne i monitorowanie | 134, 135, 136 | zapisać rodzaj zadania, czas i odpowiedź; nie utożsamiać jednostek |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1117,3 +1118,71 @@ Dla realnego problemu zapisać osobno: wynik obserwowany i jednostkę; kontekst,
 Punktem odniesienia jest utrzymanie aktualnej metody. Inne możliwości: poprawa jakości pomiaru/wykonania; zmiana organizacji bez zwiększenia obciążenia; po starcie i osobnej zgodzie zastąpienie elementu planu innym adekwatnym bodźcem. Porównywać wpływ na wcześniej określony wynik bokserski, koszt regeneracji, obciążenie i wykonalność, pewność i transfer dowodów, ryzyko oraz zgodność z priorytetami. Nie przeliczać różnych jednostek na arbitralny score. Odrzucić opcje naruszające bezpieczeństwo lub ograniczenia planu; gdy dowody nie rozstrzygają, zachować dotychczasowe postępowanie. Brak danych nie jest podstawą do zwiększenia intensywności. Przy pogorszeniu najpierw odróżnić subiektywne odczucia od wykonania, porównać kontekst i szukać alternatywnych wyjaśnień; nie rozpoznawać centralnego/lokalnego zmęczenia z prostego dziennika. Zgodnie z QB-078, 065, 068: bez przyczynowych twierdzeń z prostego przed-po; prognoza tylko po walidacji względem prostej metody.
 
 Kolejka: synteza 133 rekordów do krótkich kart wyboru metod bez dublowania publikacji, audyt definicji dostępności treningowej z 13.1 (oddzielić ograniczenia zdrowotne, wykonanie sesji i przyczyny pozazdrowotne), surowe dane do replikacji, badania jakości monitorowania obciążenia w boksie. Nie zmieniono planu 3.0 ani kodu aplikacji; nie opublikowano danych osobistych, nie wykonano eksperymentu na zawodniku.
+
+
+## 30. CARLOS — Knowledge Consolidation, Master Evidence Matrix i Longevity (7.12.2026)
+
+Zakres: synteza nawigacyjna i decyzyjna istniejących 133 rekordów (nie niezależny ponowny audyt wszystkich publikacji), trzy nowe rekordy monitorowania obciążenia, korekta definicji 13.1 oraz wykonana kontrola arytmetyczna na danych syntetycznych. Nie jest to formalna ocena GRADE ani przegląd systematyczny. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-134 — Marco C. Uchida i wsp. (2014), 8 mężczyzn z jednej drużyny boksu olimpijskiego, zapoznanych z CR10, randomizowany schemat crossover w parach, standaryzowane sesje 45 min łatwe/umiarkowane/ciężkie, intensywność zmieniana kadencją. Brak istotnej różnicy sRPE i sRPE-load między warunkami 10 i 30 min po sesji o tej samej intensywności; różnice między trzema intensywnościami p<0,001 dla obciążenia sRPE. Pełny HTML https://www.jssm.org/jssm-13-59.xml-Fulltext ; PMID 24570606. Mała próba i osobne sesje; brak formalnego dowodu równoważności, brak walidacji wszystkich rodzajów sparingu i treningu siłowego. Decyzja: utrzymać istniejący sposób zapisu, jawnie notować czas pomiaru, nie utożsamiać RPE ostatniej rundy z RPE całej sesji.
+- QB-135 — Dáithí McCabe, Damian Martin, Gerard McMahon (16.11.2023), obserwacja 12 elitarnych bokserów (8 mężczyzn, 4 kobiety) w 12-tygodniowym przygotowaniu do Commonwealth Games 2018. Pomiary dzienne agregowano tygodniowo; sRPE 10–30 min po sesji według indeksowanych metod. Obciążenie i zmiana CK różniły się w czasie (p<0,001), spośród składników wellness istotna zmiana stanu mięśni; małe–umiarkowane związki obciążenia, CK i wellness. Abstrakt uczelni https://pure.ulster.ac.uk/en/publications/training-load-is-correlated-with-changes-in-creatine-kinase-and-w/ ; DOI https://doi.org/10.3390/physiologia3040043; pełna strona wydawcy niedostępna przy otwarciu, korzystano z abstraktu i indeksowanych fragmentów. Jeden obóz, brak kontroli, zależność powtarzanych pomiarów, CK niespecyficzne (możliwy wpływ kontaktu), brak walidacji progu gotowości lub predykcji urazów. Decyzja: nie kopiować obciążeń kadry i nie wprowadzać rutynowego CK do CARLOS.
+- QB-136 — Christopher Kirk, Carl Langan-Evans, David Clark, James Morton (2021), 14 MMA, 8 tygodni obserwacji, 7 przygotowujących się do walki i 7 pozostałych; zakres tygodniowych średnich 3,9–5,3 h i sRPE-load 1287–1791 AU; ograniczona zmienność planowania, nie wykazano przyczynowej przewagi innego rozkładu. Pełny HTML https://doi.org/10.1371/journal.pone.0251266; deklarowane otwarte dane https://doi.org/10.17605/OSF.IO/P9SWU nie pobrane. Powiązana praca (online 2023, tom 2024) 20 MMA, 2 tygodnie, Catapult Optimeye S5 PlayerLoad i sRPE/segRPE; R² modeli 0,50–0,77 dla większości kategorii, wyjątki rozgrzewka 0,17, BJJ drills 0,27, BJJ sparring 0,49 i cała sesja 0,13; średni sRPE-load sesji 448,6±191,1 AU. Abstrakt https://shura.shu.ac.uk/32610/ ; PMID 38134900. Pełnego tekstu tej drugiej pracy nie audytowano. R² nie jest niezależnie zwalidowaną trafnością prognozy; PlayerLoad i sRPE nie mierzą tego samego. Możliwe nakładanie próby niezweryfikowane. Decyzja: zachować typ sesji i rzeczywisty czas, nie traktować tych samych AU z różnych zadań jako równoważnego obciążenia mechanicznego lub ryzyka kontaktu. Nie kupować urządzenia ani kopiować dawek.
+
+### 30.1. Longevity — korekta definicji i kontrola matematyczna
+
+IOC 2020 https://doi.org/10.1136/bjsports-2019-101969 oraz pełny HTML równoległej publikacji https://doi.org/10.1177/2325967120902908 definiuje dostępność w oparciu o możliwości uczestnictwa pomniejszone o absencje zdrowotne i oddziela czas stracony, objawy, ograniczenia i ekspozycję. Powiązanie z istniejącym QB-046, nie nowa niezależna próba. CARLOS proponuje własną, szerszą miarę pełnej dostępności (uwzględnia ograniczenia częściowe); nie jest to oficjalny wskaźnik IOC ani OSTRC.
+
+Zamrozić listę możliwości treningu z wersją planu przed oceną, zachować historię uzasadnionych zmian i oddzielny plan aktualny; nie usuwać retroaktywnie opuszczonych sesji z mianownika. Planowany odpoczynek poza mianownikiem. Dla każdej możliwości dwie osie: wykonanie pełne / zmodyfikowane / opuszczone / nieznane oraz możliwość wykonania bez ograniczeń zdrowotnych: potwierdzona / ograniczona / nieznana. Przyczyny mogą współwystępować; nie wnioskować o zdrowiu wyłącznie z uczestnictwa ani absencji. Jeżeli nieobecny z przyczyny organizacyjnej, stan zdrowotny może pozostać nieznany. Potwierdzenie oznacza udokumentowaną obserwację lub samoopis, nie medyczne dopuszczenie.
+
+N = wszystkie zaplanowane możliwości, F = potwierdzona pełna dostępność zdrowotna, L = ograniczenie zdrowotne (również częściowe), U = nieznane, N=F+L+U. Dostępność w znanych przypadkach F/(F+L), kompletność (F+L)/N, zakres przy brakach [F/N, (F+U)/N]. Nie jest to CI; nie zakłada mechanizmu braków. Realizacja pełna = liczba pełnych sesji / N przy kompletnym zapisie wykonania; przy brakach podać zakres analogicznie. Oddzielnie raportować zmodyfikowane, opuszczone i dni ograniczone zdrowotnie. Jeżeli mianownik 0, wynik nieobliczalny. Nie zastępuje kryterium realizacji planu 3.0 ≥85%, którego definicja pozostaje do uzgodnienia z użytkownikiem. Nie ustanawiać celu dostępności ani zachęty do treningu mimo objawów.
+
+Przykład syntetyczny: 10 planowanych sesji, 6 pełnych, 1 zmodyfikowana zdrowotnie, 1 opuszczona zdrowotnie, 1 opuszczona organizacyjnie przy potwierdzonym braku ograniczenia zdrowotnego, 1 opuszczona z nieznanym stanem zdrowia. Realizacja pełna 6/10=60%, dostępność w znanych przypadkach 7/9=77,8%, kompletność 9/10=90%, zakres pełnej dostępności 70–80%. Różne pytania, nie sprzeczność. Jeżeli brak danych w całym tygodniu, zakres 0–100%, nie 0% dostępności.
+
+Wykonano 455 kontroli arytmetycznych dla wszystkich kombinacji F,L,U przy N=0–12, bez rozbieżności; sprawdzono granice, nieobliczalność i przynależność ilorazu znanych przypadków do zakresu. Kod reprodukcji, tylko dane syntetyczne:
+```javascript
+function availability(rows){
+  const n=rows.length;
+  const known=rows.filter(r=>["free","limited"].includes(r.health)).length;
+  const free=rows.filter(r=>r.health==="free").length;
+  const full=rows.filter(r=>r.execution==="full").length;
+  const ek=rows.filter(r=>["full","modified","missed"].includes(r.execution)).length;
+  return {n,known,free,full,ek,healthKnown:known?free/known:null,healthBounds:n?[free/n,(free+n-known)/n]:null,healthCoverage:n?known/n:null,executionBounds:n?[full/n,(full+n-ek)/n]:null,executionCoverage:n?ek/n:null};
+}
+const example=[
+ ...Array.from({length:6},()=>({execution:"full",health:"free"})),
+ {execution:"missed",health:"free"},
+ {execution:"modified",health:"limited"},
+ {execution:"missed",health:"limited"},
+ {execution:"missed",health:"unknown"}
+];
+const checks=[];
+for(let n=0;n<=12;n++)for(let f=0;f<=n;f++)for(let l=0;l<=n-f;l++){
+ const rows=[...Array.from({length:f},()=>({health:"free"})),...Array.from({length:l},()=>({health:"limited"})),...Array.from({length:n-f-l},()=>({health:"unknown"}))];
+ const a=availability(rows);
+ checks.push(n===0?a.healthBounds===null:a.healthBounds[0]===f/n&&a.healthBounds[1]===(n-l)/n&&a.healthBounds[0]<=a.healthBounds[1]&&(f+l===0?a.healthKnown===null:a.healthKnown>=a.healthBounds[0]&&a.healthKnown<=a.healthBounds[1]));
+}
+console.log({example:availability(example),checks:checks.length,errors:checks.filter(v=>!v).length});
+```
+Nie testowano poprawności wejść spoza zdefiniowanych kategorii ani prawdziwości obserwacji. Nie wdrożono aplikacji. Dane zdrowotne prywatne, bez publikacji.
+
+### 30.2. Master Evidence Matrix — karty wyboru metod
+
+Macierz to synteza praktyczna istniejących rekordów, nie formalny ranking i nie automatyczna diagnoza. Wszystkie karty mają wspólne bramki: realny problem, wiarygodny pomiar, bezpieczeństwo, porównanie z utrzymaniem planu, pojedyncza zmiana zamiast dodawania, osobna zgoda przed modyfikacją. Koszt oznacza hipotezę do sprawdzenia, nie wyliczony czas regeneracji.
+
+| Problem do potwierdzenia | Kandydaci (oprócz utrzymania planu) | Dowody i ograniczenia | Miernik i decyzja |
+| --- | --- | --- | --- |
+| Spadek jakości końcowych rund | RS10/20, 3/10 Kamandulis/Tian, organizacja tempa | 005,016,019,054,055,094,096; małe próby, brak bezpośredniego porównania | poprawne ciosy, celność, technika, RPE; nie dodawać HIIT |
+| Niedostateczny transfer siły | obecna siła, VBT, kontrast | 007,017,029,032,035,105,106; wyniki zależne od pomiaru, dawki i populacji | wynik ogólny i specyficzny osobno; po starcie, jeśli ograniczenie potwierdzone |
+| Zmęczenie nóg i konflikt treningów | rozkład sesji, minimalna dawka podtrzymania | 011,020,024–026,029–031; dowody pośrednie i krótkotrwałe | wykonanie boksu i biegu, koszt następnego dnia; nie zwiększać pracy |
+| Niska trafność decyzji | dotychczasowe zadanie trenera, temporal occlusion, zmienny kontekst | 004,009,010,045,104,109,118; transfer niepewny | trafność, czas, retencja; bez dodatkowego kontaktu |
+| Technika nie utrzymuje się | jedna wskazówka, zmiana rozkładu praktyki lub feedbacku | 003,051,107,116–125; brak uniwersalnej przewagi metody | B/A/R/T z 27.1; nie mylić chwilowego wykonania z uczeniem |
+| Koszt i powtarzalność wykonania | standard zadania, audyt tempa i warunków | 001,018,056,057,061–064,099–102,126,133; brak bezpośredniego kosztu pracy nóg | jakość przy porównywalnym zadaniu, HR i RPE osobno |
+| Pogorszenie regeneracji | audyt rozkładu, snu i żywienia, istniejąca reguła dnia | 047–050,058,063,066–075,127–136; brak pewnego predyktora indywidualnego | trzy grupy sygnałów i wykonanie; nie dodawać czwartego głosu |
+| Ograniczenia zdrowotne | przerwanie obciążania wg zasad bezpieczeństwa, ocena odpowiedniego specjalisty | 038–046,067; brak bezpiecznego progu uderzeń głowy | dostępność, objawy, podjęte działanie; nie optymalizować kosztem zdrowia |
+| Niewiarygodne dane | sprawdzenie źródeł, ręczne odniesienie, standaryzacja | 012–015,076–079,087–091,098–104,108,115; brak pełnej walidacji | nie podejmować decyzji z niepełnych danych; nie kupować sprzętu dla samej technologii |
+
+### 30.3. Training Cost Model — profil zamiast jednego score
+
+Wspólna oś opisowa sRPE-load (RPE całej sesji × rzeczywisty czas w min, AU) dla podsumowania odczuwanego obciążenia, ale nie fizyczna równoważność różnych zadań. Przykład 60 min × 5 = 300 AU dla biegu lub boksu; różne obciążenia mechaniczne i kontaktowe. RPE ostatniej rundy nie jest sRPE. Zachować rozdzielnie: bieg (min/km/intensywność zgodna z planem), siła (serie/powtórzenia/obciążenie i wysiłek), boks (rodzaj, rundy, czas i jakość), kontakt (12.2), odpowiedź kolejnego dnia i kontekst. Nie sumować km, kg, kontaktu i HR w sztuczny indeks; sRPE sumować tylko jako opisowy wskaźnik i zachować rozbicie kategorii oraz braki. Brak sRPE nie oznacza 0 AU. Nie tworzyć arbitralnego ACWR, progów CK ani przewidywania urazu. Koszt metody oceniać względem rzeczywistego wyniku i dostępności, z uwzględnieniem celu biegowego.
+
+Kolejka: synteza do jednokartkowej procedury decyzyjnej i audyt faktycznego wykorzystania modułów, weryfikacja otwartych danych Kirk (QB-136) i wcześniejszych depozytów, przegląd taperu oraz konfliktu obciążeń w kontekście planu bez jego modyfikowania. Nie wykonano replikacji surowych danych ani badań na zawodniku; plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
