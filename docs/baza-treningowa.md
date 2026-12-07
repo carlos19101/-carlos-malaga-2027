@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–157
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–161
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -627,6 +627,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Taper, szczyt formy i koszt resztkowy obciążenia | 137, 138, 139, 140, 141, 142, 143 | priorytet startu, objętość w każdej domenie, kontekst i brak nowych bodźców |
 | Kolejność bodźców, odstępy, RIR i VBT | 144, 145, 146, 147, 148, 149, 150 | priorytet celu, rzeczywiste odstępy, jakość serii i koszt kolejnego zadania |
 | Podtrzymanie adaptacji i przebieg regeneracji | 151, 152, 153, 154, 155, 156, 157 | rozdzielić zdolności, oceniać rzeczywiste wykonanie i kompletność danych |
+| Progresja dystansu i przeciążenia biegowe | 158, 159, 160, 161 | odróżniać pojedynczą sesję od tygodnia, kompletność historii i bezpieczeństwo |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1324,3 +1325,72 @@ Ograniczenia: nie testowano pochodzenia danych, dat kalendarzowych, zdublowanych
 Rozdzielić utrzymanie maksymalnej siły, mocy, wydolności tlenowej, trwałości wysiłku, techniki oraz transferu reaktywnego. Dla każdej zdolności: właściwy istniejący miernik, punkt odniesienia, niepewność, koszt i faza planu. Nie gwarantować zachowania wszystkich adaptacji na podstawie utrzymania jednego pomiaru; nie utożsamiać braku istotnej zmiany z równoważnością. Wykorzystać wcześniej zaplanowane odciążenie zamiast nowych interwencji. Recovery Kinetics: ocena jakości określonej funkcji w kolejnym istniejącym zadaniu, nie arbitralny zegar 24/48/72 h. Rozbieżne wskaźniki zachować osobno; brak obserwacji nie oznacza pełnej regeneracji. Zasady neurologiczne i zdrowotne mają pierwszeństwo, brak dopuszczenia kontaktu na podstawie skoku. Nie zbierać dodatkowych maksymalnych pomiarów, nie publikować prywatnych danych.
 
 Kolejka: nowy otwarty depozyt QB-155, weryfikacja licencji/plików, próba reprodukcji na danych efektów i kodzie R po uzyskaniu dostępu; zintegrowanie kontroli tygodnia z odstępami 32.1 i progresją dystansu tylko w prototypie; audyt definicji ciężkich dni i mianownika realizacji wraz z użytkownikiem przed wdrożeniem. Nie pobrano nowych danych surowych, nie wykonano prób na zawodniku. Plan i kod aplikacji pozostają bez zmian.
+
+
+## 34. CARLOS — Load Progression Intelligence i Research Replication (7.12.2026)
+
+Zakres: ukierunkowany przegląd badań progresji dystansu i urazów biegowych, kontrola statystyk zbiorczych, testy prototypu reguły 30 dni. Nie jest to przegląd systematyczny ani pełna replikacja. Źródła: abstrakty, indeksowane fragmenty publikacji i rekordy instytucjonalne; próby otwarcia pełnych stron BJSM i PMC/PubMed zablokowane. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-158 — Jesper Schuster Brandt Frandsen i wsp., 7.07.2025 online, BJSM 59:1203–1210, prospektywna kohorta 5205 dorosłych biegaczy, średnia wieku 45,8±10,4, 22% kobiet, 588071 sesji Garmin, do 18 mies. obserwacji, 1820 osób z urazem, w tym 1311 urazów przeciążeniowych wg raportu. Wielostanowy model Coxa, skorygowany względny hazard urazu przeciążeniowego dla dystansu sesji względem najdłuższej sesji z 30 dni poprzedzających bieżący dzień: >10–30% wzrostu HRR 1,64 (95% CI 1,31–2,05); >30–100% 1,52 (1,16–2,00); >100% 2,28 (1,50–3,48), odniesienie regresja/≤10%. Wyniki tygodniowych wskaźników i ACWR bez analogicznego wzorca (brak lub odwrotna zależność). Brak danych nie jest zerem: osobny stan, gdy nie można obliczyć mianownika. Nie ma ściśle monotonicznego wzrostu punktowych HRR między małym i średnim skokiem; CI się nakładają. Obserwacja, samoopis urazu, selekcja posiadaczy Garmin, ograniczone badanie modyfikatorów efektu; nie oszacowano ryzyka osobistego, nie wykazano przyczynowej skuteczności limitu ani bezpieczeństwa ≤10%. Autorzy ostrzegają również przed kumulacją kolejnych sesji +10%. https://doi.org/10.1136/bjsports-2024-109380; rekord https://pure.au.dk/portal/en/publications/how-much-running-is-too-much-identifying-high-risk-running-sessio/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110/. Decyzja: wsparcie istniejącego ograniczenia 30 dni, nie cel progresji.
+- QB-159 — Ida Buist i wsp., GRONORUN (2008), 532 randomizowanych początkujących biegaczy, program 13-tyg. stopniowany według tygodniowej reguły 10% vs standardowy 8-tyg., przygotowanie do biegu ok. 6,7 km. Urazy 20,8% vs 20,3%; liczebności 52/250 i 48/236 wg tabeli przeglądu QB-161 (486 z 532), nie pełna populacja randomizowana. Model skorygowany autorów raportował 0,8 (95% CI 0,6–1,3), brak istotnej przewagi. Nie utożsamiać tego modelu z surowym RR; nie odtworzono czasu ekspozycji ani danych brakujących. https://doi.org/10.1177/0363546507307505; PMID 17940147; https://research.rug.nl/en/publications/no-effect-of-a-graded-training-program-on-the-number-of-running-r/. Decyzja: reguła tygodniowa nie jest tą samą ekspozycją co QB-158; nie gwarantuje prewencji.
+- QB-160 — Rasmus Oestergaard Nielsen i wsp. (2014), kohorta początkujących biegaczy, 874 rekrutowanych; zwiększenie tygodniowego dystansu >30% vs <10% i urazy uznane za związane z dystansem: HR 1,59 (95% CI 0,96–2,66; p=0,07). Nieistotny statystycznie wynik o szerokim CI, nie dowód bezpieczeństwa ani potwierdzenie precyzyjnego progu. https://doi.org/10.2519/jospt.2014.5164; PMID 25155475. Decyzja: zachować rozdział tygodniowego obciążenia i pojedynczego biegu; nie uznawać progu 30% za bezpieczny.
+- QB-161 — przegląd Damsted i wsp. (2018), cztery badania zmian obciążenia biegowego, trzy wskazywały związki w wybranych wynikach, mała i heterogeniczna baza; https://pubmed.ncbi.nlm.nih.gov/30534459/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC6253751/. Późniejszy przegląd The Association Between Running Injuries and Training Parameters (2022, online wcześniej) https://pmc.ncbi.nlm.nih.gov/articles/PMC9528699/ również przedstawia niejednorodne wyniki. Tabela zawiera liczebności QB-159. Oba przeglądy obejmują wcześniejsze badania, nie traktować ich jako niezależnych replikacji QB-159/160. Nie zweryfikowano pełnej macierzy prób; nie jest to podstawa do ustalenia uniwersalnej dawki. Decyzja: limit planu jest regułą ostrożnościową, nie model ryzyka; uwzględnić wykonanie, rodzaj wysiłku, objawy i dostępność.
+
+### 34.1. Audyt statystyk zbiorczych — wykonano
+
+Dla QB-158 odtworzono geometryczny środek przedziału jako sqrt(L×U) i przybliżony SE na skali logarytmicznej jako log(U/L)/(2×1,959964). Środki 1,63875; 1,52315; 2,28473 są zgodne z 1,64; 1,52; 2,28 do zaokrąglenia. SE 0,11424; 0,13896; 0,21469. To wyłącznie kontrola spójności przedziałów, nie ponowny model Coxa. Nie odtwarzano skorygowanych p, nie znamy pełnej procedury testowania i korekt.
+
+Dla QB-159, na podstawie 52/250 i 48/236 z tabeli QB-161, obliczono surowe RR 1,02267, 95% CI Wald na skali log 0,72091–1,45074; różnica ryzyka +0,46102 p.p., nieskorygowany CI Wald −6,72828 do +7,65032 p.p. Nie jest to analiza ITT 532 osób ani reprodukcja modelu autorów, nie uwzględnia czasu obserwacji, cenzurowania ani brakujących uczestników. Brak wykazanej różnicy nie oznacza równoważności. Kod wykonany w JS:
+```javascript
+const a=52,n1=250,b=48,n0=236,rr=(a/n1)/(b/n0);
+const se=Math.sqrt(1/a-1/n1+1/b-1/n0),rd=a/n1-b/n0;
+const sed=Math.sqrt((a/n1)*(1-a/n1)/n1+(b/n0)*(1-b/n0)/n0);
+console.log({rr,rrCI:[-1,1].map(k=>Math.exp(Math.log(rr)+k*1.959964*se)),
+rdPP:rd*100,rdCI:[-1,1].map(k=>100*(rd+k*1.959964*sed)),
+hrAudit:[[1.64,1.31,2.05],[1.52,1.16,2],[2.28,1.50,3.48]].map(([hr,lo,hi])=>({hr,logCenter:Math.sqrt(lo*hi),se:Math.log(hi/lo)/3.919928}))});
+```
+Próby dostępu do Zenodo QB-155 https://zenodo.org/records/24657882 oraz API OSF QB-136 https://api.osf.io/v2/nodes/P9SWU/files/ zakończone brakiem dostępu w narzędziu web. Nie pobrano plików ani nie odtworzono modelu z surowych danych. Status: audyt zbiorczy wykonany, replikacja oczekuje na dostęp.
+
+### 34.2. Load Progression Engine — prototyp i testy
+
+Plan 3.0: dystans pojedynczego biegu nie większy niż 110% najdłuższego z ostatnich 30 dni; nie zmieniono tej reguły. Na potrzeby prototypu przyjęto 30 poprzednich dni kalendarzowych (D−30 do D−1), dystans w całkowitych metrach, tylko zakończone i zweryfikowane sesje, kompletna historia jawnie potwierdzona. Brak biegu w oknie = unknown (nie limit 0 ani nieograniczona progresja). Dane z bieżącego dnia lub przyszłości, powielony identyfikator, błędny dystans, brak historii = unknown. To konserwatywne decyzje specyfikacji, nie zatwierdzona zmiana planu. Dwa biegi tego samego dnia nie są jeszcze obsługiwane; nie łączyć automatycznie. Próg porównywany dokładnie 10×d≤11×max; wynik nie jest zgodą na wysiłek. Wykonano 16 przypadków i 636 kontroli granic, 0 rozbieżności.
+
+Kod reprodukcji (dokumentacja badawcza, nie aplikacja):
+```javascript
+function progression(day, distance, history, complete){
+ if(!Number.isInteger(day)||!Number.isSafeInteger(distance)||distance<=0||distance>1000000||!Array.isArray(history)||complete!==true)return {status:"unknown"};
+ const rows=Array.from(history);
+ if(rows.some(r=>!r||typeof r.id!=="string"||!r.id.trim()||!Number.isInteger(r.day)||r.day>=day||!Number.isSafeInteger(r.m)||r.m<=0||r.m>1000000)||new Set(rows.map(r=>r.id)).size!==rows.length)return {status:"unknown"};
+ const window=rows.filter(r=>r.day>=day-30);
+ if(!window.length)return {status:"unknown"};
+ const max=Math.max(...window.map(r=>r.m));
+ return {status:10*distance<=11*max?"pass":"fail",max,limit:Math.floor(11*max/10)};
+}
+const h=[{id:"a",day:70,m:10000},{id:"b",day:69,m:20000},{id:"c",day:95,m:8000}];
+const cases=[
+[100,11000,h,true,"pass"],[100,11001,h,true,"fail"],
+[100,10000,h,true,"pass"],[100,11000,h,false,"unknown"],
+[100,1000,[],true,"unknown"],[100,1000,[h[1]],true,"unknown"],
+[100,11000,[...h,{id:"d",day:100,m:50000}],true,"unknown"],
+[100,11000,[...h,{id:"d",day:101,m:50000}],true,"unknown"],
+[100,11000,[...h,h[0]],true,"unknown"],
+[100,11000,[...h,{id:"e",day:99,m:0}],true,"unknown"],
+[100,0,h,true,"unknown"],[100,11000.1,h,true,"unknown"],
+[100,11000,[...h,,],true,"unknown"],[100,11000,null,true,"unknown"],
+[100,8800,[h[1],h[2]],true,"pass"],[100,8801,[h[1],h[2]],true,"fail"]
+];
+const results=cases.map(([a,b,c,d,want])=>({want,got:progression(a,b,c,d).status}));
+let checks=0,errors=0;
+for(let m=1000;m<=30000;m+=137){
+ const limit=Math.floor(11*m/10);
+ for(const d of [limit-1,limit,limit+1]){
+ checks++;const r=progression(100,d,[{id:"x",day:70,m}],true);
+ if(r.status!==(d<=limit?"pass":"fail")||r.limit!==limit)errors++;
+ }
+}
+console.log({cases:cases.length,caseErrors:results.filter(x=>x.got!==x.want),checks,errors});
+```
+
+Ograniczenia: liczby dni są już znormalizowane; brak testu konwersji stref czasowych, zegarów i źródeł; deklaracja kompletności nie dowodzi prawdziwości historii. Nie sprawdzono wszystkich typów danych, zdublowanych aktywności z różnymi ID, ani błędu GPS. Testy granic sprawdzają implementację arytmetyczną, nie trafność biologiczną. Przykład 10→11→12,1→13,31 km to wzrost 33,1% w trzech kolejnych sesjach mimo spełnienia poszczególnych limitów; nie zalecenie. Nie zwiększać obciążenia wyłącznie dlatego, że limit pozwala. Oddzielny audyt tygodnia, zasady maks. dwóch jednocześnie rosnących elementów, odpoczynku, ciężkich dni i objawów nadal obowiązuje. Definicje i integracja z 33.1/32.1 wymagają osobnej walidacji.
+
+Kolejka: zintegrowane przypadki konfliktów reguł i powrotu po przerwie; wyjaśnienie definicji tygodniowego kilometrażu, sesji tego samego dnia oraz wyjątku startowego z użytkownikiem, bez automatycznego zwiększania dystansu; replikacja QB-155/136 po uzyskaniu danych. Bez nowych testów wysiłkowych, danych osobowych i zmian planu lub kodu produkcyjnego.
