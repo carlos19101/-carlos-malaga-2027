@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–104
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–107
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -616,6 +616,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Otwarte dane, biomechanika i odtwarzalność | 087, 088, 089, 090, 091 | zweryfikować jednostkę analizy, dostęp, pochodzenie i licencję |
 | Struktura czasowa walk, interwały i ich dawka | 092, 093, 094, 095, 096, 097 | rozróżnić rodzaje aktywności, kontrolę, koszt i wynik |
 | Walidacja diagnostyki bokserskiej i SRT | 098, 099, 100, 101, 102, 103, 104 | standaryzacja, powtarzalność, trafność, czułość i koszt |
+| Transfer siły i technika zależna od zadania | 105, 106, 107 | odróżniać korelację, zmianę zdolności i transfer do boksu |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -765,3 +766,59 @@ Nie używać zaokrąglonego wyniku do zaliczenia; wskaźnik spadku przy zerowym/
 A. Weryfikacja reguł obliczeniowych na syntetycznych danych: dokładna granica, wartości tuż poniżej/powyżej, brak i zero mianownika, przerwana sesja, różna liczba rund. B. Powtórne niezależne kodowanie wybranej istniejącej próbki, tylko za zgodą i w prywatnym środowisku; zachować surowe oceny, mierzyć ścisłą zgodność oraz wielkość rozbieżności. C. Obserwacja porównywalnych zaplanowanych testów; dopiero wystarczająca liczba stabilnych par umożliwi oszacowanie osobistej powtarzalności, z uwzględnieniem trendu uczenia i zmęczenia. D. Trafność: porównać wyniki z niezależną oceną trenera oraz jakością wykonania w innych bezkontaktowych zadaniach; brak dowodu transferu = ograniczony zakres interpretacji. E. Użyteczność: sprawdzić, czy pomiar poprawia decyzje, nie tylko liczbę zapisów; brak dowodu = zachowanie prostszego podejścia.
 
 Kolejka: pełny audyt BSAT, Pawluk Boxing Test i mobilnych testów progu; porównanie definicji z istniejącym SRT i kosztu pomiaru. W przyszłości testy jednostkowe reguł aplikacji na danych syntetycznych, bez dostępu do prywatnych danych i bez automatycznych zmian treningu. Plan 3.0, kod i widoczność pozostają bez zmian. Nie pobrano zbioru Chen ani nie uruchomiono jego analizy.
+
+
+## 23. CARLOS — Simulation Lab, Punch Signature i Training Transfer Engine (7.12.2026)
+
+Zakres: wykonane lokalnie obliczenia syntetyczne, ponowna ocena dowodów dotyczących transferu siły oraz techniki zależnej od kontekstu. Bez zmiany planu 3.0, kodu aplikacji i widoczności repozytorium. Nie pobrano surowych danych QB-080/087; nadal brak pełnej replikacji.
+
+- QB-105 — Irineu Loturco i wsp. (online 2015, tom 2016), 15 bokserów reprezentacji Brazylii (9 mężczyzn, 6 kobiet); po trzy jaby i tylne proste z pozycji standaryzowanej i samodzielnie dobranej; pionowa platforma siłowa z osłoną. Badano m.in. skoki, moc przysiadu z wyskokiem, wyciskania i rzutu sztangą oraz siłę izometryczną. Raportowane korelacje wybranych wskaźników z parametrami uderzeń r=0,67–0,85. Jab miał większą siłę przy samodzielnie dobranym dystansie; różnice płci mogą zwiększać heterogeniczność próby i korelacje. Abstrakt https://pubmed.ncbi.nlm.nih.gov/26110348/; DOI https://doi.org/10.1519/JSC.0000000000001075. Badanie przekrojowe, nie interwencja. Decyzja: źródło hipotez, nie dowód, że poprawa wyniku ćwiczenia powoduje określoną poprawę ciosu.
+- QB-106 — Emily C. Dunn, Clare E. Humberstone, Emerson Franchini, K. Fiona Iredale, Anthony J. Blazevich (online 2020, tom 2022), 28 wysoko wytrenowanych amatorów płci męskiej, 16–24 lata. Trzyminutowy maksymalny test uderzeń na urządzeniu pomiarowym, skok CMJ, izometryczne ciągnięcie do połowy uda (IMTP), rzut sztangą i izometryczne wypychanie. Siła nóg w CMJ i IMTP związana ze szczytową siłą uderzeń, brak znaczących związków z badanymi parametrami górnej części ciała i RFD nóg. Po normalizacji IMTP do masy ciała zanikał związek z bezwzględną siłą ciosu; związek względnej siły IMTP z względną siłą ciosu pozostawał. Pełny tekst HTML https://doi.org/10.1519/JSC.0000000000003585; PMID 32218063. Autorzy wskazują różnice populacji względem QB-105 i ograniczenia pomiaru RFD. Możliwe współdzielenie uczestników z QB-020 (28 mężczyzn, podobny zespół), nie zweryfikowano. Decyzja: nie usuwać treningu górnej części ciała ani nie traktować siły nóg jako jedynej przyczyny. Nie wnioskować o indywidualnym deficycie z korelacji między osobami.
+- QB-107 — Raph Britton i wsp., Expert amateur Irish boxing coaches’ perceptions of the technical components of straight punches (online 24.03.2025, tom 2026), siedmiu doświadczonych irlandzkich trenerów, wywiady częściowo ustrukturyzowane, analiza tematyczna. Kategorie obejmują odmiany jabu, ruch z krokiem, rotację tylnego prostego, zakres ruchu, równowagę i udział całego ciała. Źródło opinii ekspertów, nie pomiar efektywności różnych technik ani test przyczynowy. Abstrakt i indeksowane fragmenty https://doi.org/10.1080/24748668.2025.2481693; rekord uczelni https://research.setu.ie/en/publications/expert-amateur-irish-boxing-coaches-perceptions-of-the-technical-/. Pełna strona wydawcy niedostępna przy otwarciu, nie odtwarzano pełnego kodowania wywiadów. Decyzja: rubrykę standaryzowanego SRT odróżnić od oceny techniki w zmiennym zadaniu; nie wymagać jednego wzorca dla każdego kontekstu.
+
+### 23.1. Simulation Lab — wykonana deterministyczna analiza wrażliwości
+
+Założenia demonstracyjne: cztery rundy, nominalne liczby poprawnych ciosów (40,40,38,38), (40,40,36,36), (40,40,34,34). Dla każdej wyliczono wszystkie 3^4 = 81 kombinacji błędów −1/0/+1 cios w rundzie. W Pythonie użyto itertools.product oraz fractions.Fraction; dokładna arytmetyka wymierna, bez zaokrąglania przed porównaniem. Wzór spadku = 100 × (1 − suma ostatnich dwóch / suma pierwszych dwóch). Próg planu ≤10%. Obliczenia wykonane, nie zaprojektowane jedynie na przyszłość.
+
+| Nominalny spadek | Min–max w scenariuszu | Liczba kombinacji spełniających próg |
+| --- | --- | --- |
+| 5% | 0–9,7561% | 81/81 |
+| 10% | 5,1282–14,6341% | 45/81 |
+| 15% | 10,2564–19,5122% | 0/81 |
+
+HRR60: nominalna pierwsza/ostatnia przerwa 25/23, 25/20, 25/17 bpm. Dla każdej pary wyliczono 3^2 = 9 kombinacji błędów ±1 bpm każdej już obliczonej wartości HRR (nie każdego surowego odczytu HR). Wzór = 100 × ostatni HRR/pierwszy HRR; próg ≥80%.
+
+| Nominalny stosunek | Min–max | Liczba kombinacji spełniających próg |
+| --- | --- | --- |
+| 92% | 84,6154–100% | 9/9 |
+| 80% | 73,0769–87,5% | 5/9 |
+| 68% | 61,5385–75% | 0/9 |
+
+Kod umożliwiający powtórzenie obliczeń (zapis w dokumentacji, nie zmiana kodu aplikacji):
+```python
+from itertools import product
+from fractions import Fraction as F
+def drop(c):
+    return 100 * (1 - F(sum(c[-2:]), sum(c[:2])))
+for c in [(40,40,38,38),(40,40,36,36),(40,40,34,34)]:
+    v = [drop([a+b for a,b in zip(c,e)])
+         for e in product([-1,0,1], repeat=4)]
+    print(float(drop(c)), float(min(v)), float(max(v)),
+          sum(x <= 10 for x in v), len(v))
+for a,b in [(25,23),(25,20),(25,17)]:
+    v = [100 * F(b+y,a+x) for x,y in product([-1,0,1],repeat=2)]
+    print(float(100*F(b,a)), float(min(v)), float(max(v)),
+          sum(x >= 80 for x in v), len(v))
+```
+
+Łącznie 270 kombinacji (243 dla liczby ciosów, 27 dla HRR). To przegląd skończonych scenariuszy, nie Monte Carlo, rozkład prawdopodobieństwa, CI ani empiryczny pomiar błędu. Założenia ±1 mają jedynie charakter ilustracyjny. Nie wiadomo, czy rzeczywiste błędy są niezależne, symetryczne lub ograniczone do tych wartości. Ułamki kombinacji nie są prawdopodobieństwem zaliczenia. Kod dotyczy tylko dwóch kryteriów i poprawnych syntetycznych mianowników; nie jest kompletnym silnikiem SRT i nie sprawdza jeszcze wszystkich przypadków brzegowych z 22.2.
+
+### 23.2. Specyfikacja odporności decyzji (propozycja)
+
+Raportować nominalny wynik według aktualnego planu, jakość danych oraz oddzielny status wrażliwości (odporny przy założonym zakresie / graniczny / nieoceniony). Zakres błędu dla rzeczywistych danych musi wynikać z walidacji, nie z arbitralnego ±1. Jeśli wynik graniczny, sprawdzić istniejący zapis, nie zmieniać progów ani nie wymuszać ponownej ciężkiej próby. Brak lub nieprawidłowy mianownik = brak wyniku, brak automatycznego odblokowania. Reguła medyczna nadrzędna. Progi pozostają propozycją trenerską, nie dowodem gotowości do walki.
+
+### 23.3. Punch Signature i Training Transfer Engine — specyfikacja
+
+Trzy odrębne warstwy: zdolność ogólna (np. CMJ, wynik siłowy); specyficzne wykonanie (np. poprawność i powtarzalność ciosów w ustalonym SRT; siła tylko przy zwalidowanym pomiarze); zastosowanie w zadaniu reaktywnym pod nadzorem trenera. Każda ma osobną metrykę, jednostkę, kontekst i powtarzalność. Wzrost pierwszej warstwy nie dowodzi transferu do drugiej ani trzeciej. Jeżeli poprawa wyniku siłowego nie idzie w parze z poprawą bokserskiego zadania, rozważyć błąd pomiarowy, zmęczenie, technikę, odmienny cel ćwiczenia i zbyt krótki okres obserwacji. Nie uznawać korelacji między zawodnikami za odpowiedź na zmianę u jednostki. W przyszłości porównywać jedną zmianę z dotychczasową metodą, bez dodatkowego kontaktu, po identyfikacji rzeczywistego ograniczenia i uzyskaniu zgody. Zachować istniejące SRT, brak nowych obowiązkowych prób. Żadnych nagrań lub prywatnych danych w repozytorium publicznym.
+
+Kolejka: odtworzenie i testy przypadków brzegowych pełnych reguł SRT w odrębnym prototypie badawczym, nie aplikacji produkcyjnej; audyt BSAT/Pawluk i rozróżnienie zwinności planowanej od reaktywnej; pobranie danych QB-080/087 jeśli dostępne. Nie zmieniono planu 3.0 ani kodu aplikacji.
