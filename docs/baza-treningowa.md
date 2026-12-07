@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–150
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–157
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -626,6 +626,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Obciążenie wewnętrzne, zewnętrzne i monitorowanie | 134, 135, 136 | zapisać rodzaj zadania, czas i odpowiedź; nie utożsamiać jednostek |
 | Taper, szczyt formy i koszt resztkowy obciążenia | 137, 138, 139, 140, 141, 142, 143 | priorytet startu, objętość w każdej domenie, kontekst i brak nowych bodźców |
 | Kolejność bodźców, odstępy, RIR i VBT | 144, 145, 146, 147, 148, 149, 150 | priorytet celu, rzeczywiste odstępy, jakość serii i koszt kolejnego zadania |
+| Podtrzymanie adaptacji i przebieg regeneracji | 151, 152, 153, 154, 155, 156, 157 | rozdzielić zdolności, oceniać rzeczywiste wykonanie i kompletność danych |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1254,3 +1255,72 @@ Nie testowano konwersji dat, zmian czasu, nocnych sesji i klasyfikacji intensywn
 Dla sesji siłowej zapisać istniejące ćwiczenia, serie/powtórzenia, ciężar, szacowany RIR, nowe lub nietypowe bodźce, opcjonalnie wiarygodny VL (nie z niezwalidowanego wideo). Dla kolejnego zadania: rzeczywisty odstęp koniec→początek, domena i porównywalność, wykonanie przy zaplanowanej intensywności, RPE i kontekst następnego dnia. VL = 100×(1−v_bieżąca/v_najszybsza) tylko przy dodatniej, porównywalnej prędkości w tej samej serii, z jawną definicją (średnia koncentryczna, propulsywna itp.). Nie mieszać definicji, nie wymieniać RIR na VL bez walidacji. Obserwacja pogorszenia po treningu nie ustala przyczynowości ani lokalizacji mechanizmu. Nie dodawać testów maksymalnych, nie liczyć pozornie precyzyjnego zegara regeneracji, nie zwiększać objętości. Przy głównym celu półmaratońskim ocena siły uwzględnia jakość kolejnego biegu, a nie wyłącznie wynik siłowni. W razie kolizji zachować bezpieczeństwo i zgłosić problem do jawnej decyzji; nie zmieniać harmonogramu samodzielnie.
 
 Kolejka: kontrola chronologii i rzeczywistej klasyfikacji ciężkich dni na danych, jeśli dostępne prywatnie; audyt pełnych tabel QB-148, odtworzenie danych publicznych; uzupełnienie macierzy 30.2 po potwierdzeniu realnego ograniczenia. Nie przeprowadzono badań na zawodniku, nie pobrano surowych danych. Plan 3.0, kod aplikacji i widoczność pozostają bez zmian.
+
+
+## 33. CARLOS — Adaptation Maintenance, Recovery Kinetics i Training Conflict Engine (7.12.2026)
+
+Zakres: ukierunkowany przegląd podtrzymywania adaptacji i dynamiki regeneracji, wykonane kontrole logiczne limitu ciężkich dni. Stan źródeł 7.12.2026. Abstrakty i indeksowane fragmenty HTML; pełne strony części prac niedostępne przy próbie otwarcia. Nie jest to przegląd systematyczny ani pełna ocena GRADE. Bez zmian planu 3.0, aplikacji i widoczności repozytorium.
+
+- QB-151 — Bent R. Rønnestad, Bernt S. Nymark, Truls Raastad (2011), 14 zawodowych piłkarzy; po 10 tyg. przygotowania po 7 zawodników w grupach jednej sesji siłowej tygodniowo i jednej co drugi tydzień przez 12 tyg. sezonu. Grupa tygodniowa utrzymała uzyskane wcześniej wyniki siły, sprintu i skoku; grupa co drugi tydzień pogorszyła siłę nóg i sprint, nie wykazano spadku skoku. Abstrakt i przegląd kontekstowy https://pubmed.ncbi.nlm.nih.gov/21873897/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5005570/. Pełnego tekstu nie audytowano. Mała próba; brak formalnego dowodu równoważności, brak transferu do boksu. Decyzja: kandydat do podtrzymywania siły przy konkurencyjnym priorytecie, nie automatyczna redukcja.
+- QB-152 — C. Scott Bickel, James M. Cross, Marcas M. Bamman (2011), 70 dorosłych, młodsi 20–35 i starsi 60–75 lat; 16 tyg. RT 3 dni/tydz., następnie randomizacja do 32 tyg. zaprzestania lub 1/3 bądź 1/9 pierwotnej dawki. Obie dawki zachowały hipertrofię u młodszych, nie starszych; siła w dużej mierze zachowana także w grupie detrainingu wg abstraktu, z niewielkim spadkiem pod koniec. Różna odpowiedź masy, siły i fenotypu włókien; populacja niebokserska. Abstrakt otwarty https://pubmed.ncbi.nlm.nih.gov/21131862/ ; https://doi.org/10.1249/MSS.0b013e318207c15d. Nie przenosić redukcji dawki na cały trening ani moc/technikę. Decyzja: oddzielne cele podtrzymania, nie gwarantować efektu przy jednej serii.
+- QB-153 — R.C. Hickson i wsp. (1981, 1982, 1985), seria małych eksperymentów ograniczonego treningu tlenowego po okresie rozwoju. Częstotliwość: 12 osób, 40 min 6 dni/tydz., następnie 15 tyg. mniejszej częstotliwości przy zachowaniu czasu sesji i intensywności https://pubmed.ncbi.nlm.nih.gov/7219129/. Czas: 13 osób, redukcja do 26 lub 13 min, zachowanie intensywności i częstotliwości przez 15 tyg.; VO2max i krótka wytrzymałość zachowane wg abstraktu, długa wytrzymałość pogorszyła się w grupie 13 min https://pubmed.ncbi.nlm.nih.gov/6214534/ ; https://doi.org/10.1152/jappl.1982.53.1.225. Intensywność: 12 osób, przy redukcji intensywności o 1/3 nie utrzymano VO2max na poprzednim poziomie https://doi.org/10.1152/jappl.1985.58.2.492. Nie weryfikowano tożsamości prób między publikacjami; źródła podstawowe powiązane z QB-030, nie niezależne potwierdzenie przeglądu. Decyzja: zachowany VO2max nie oznacza zachowanej długotrwałej wydolności czy ośmiu rund; nie zmieniać dawek.
+- QB-154 — Bent R. Rønnestad, Ernst Albin Hansen, Truls Raastad (2010), 12 wytrenowanych kolarzy, E+S n=6 i wytrzymałość n=6; 12 tyg. przygotowania (siła 2×/tydz.) następnie 13 tyg. sezonu (siła 1×/tydz.). Utrzymanie wcześniejszego wzrostu siły nóg i CSA uda w E+S oraz poprawy wybranych wyników kolarskich wg abstraktu; porównanie całego programu z samą wytrzymałością nie izoluje skutku fazy podtrzymania od przygotowania. https://pubmed.ncbi.nlm.nih.gov/20799042/. Powiązane odrębne badanie Rønnestad/Hansen (2016), 14 elitarnych kolarzy i 8 tyg. zaprzestania siły po 25 tyg. programu, https://pubmed.ncbi.nlm.nih.gov/26641569/ ; brak potwierdzenia tożsamości uczestników. Przegląd praktyczny 2026 https://doi.org/10.1111/sms.70377 jest niesystematyczny i cytuje badanie 2010. Abstrakty i indeksowane fragmenty, nie pełne tabele. Decyzja: podtrzymanie siły może współistnieć z wytrzymałością, bez kopiowania planu kolarskiego.
+- QB-155 — Time Course of Fatigue and Recovery Following High-Intensity Intermittent Exercise: A Systematic Review and Three-Level Meta-Analysis, Life 2026, 16(12), 2046, https://doi.org/10.3390/life16122046. Indeksowane fragmenty raportują istotny spadek CMJ w 24 i 48 h, MVC bezpośrednio po i do 72 h; brak istotności w innym punkcie nie dowodzi pełnej regeneracji, nie porównywać istotności jako testu różnicy trajektorii. Różne formy HIIE/SIE/RSE, pomiary grupowe. Pełna strona niedostępna przy otwarciu, nie zweryfikowano wszystkich efektów, CI i charakterystyki prób. Indeksowany opis depozytu 29.11.2026 https://doi.org/10.5281/zenodo.24657882: 24 badania i 193 efekty, cztery wyniki CK, DOMS, CMJ, MVC, momenty bezpośrednio/24/48/72 h, dane i kod R. Nie pobrano plików, otwarcie DOI nieudane; nie sprawdzono licencji, kodu ani wyników. Decyzja: kandydat do niezależnego audytu, nie nowy obowiązkowy czas regeneracji.
+- QB-156 — Using Force Plates to Monitor the Recovery of Vertical Jump Performance After Strenuous Exercise (18.06.2025), 22 badania, synteza trójpoziomowa, pomiary skoków przez kolejne dni bez dodatkowych metod regeneracji. https://pubmed.ncbi.nlm.nih.gov/40566480/ ; https://doi.org/10.3390/jfmk10020230 ; https://pmc.ncbi.nlm.nih.gov/articles/PMC12194014/. Abstrakt i indeksowane fragmenty HTML. Potencjalna przydatność skoku do monitorowania określonej funkcji, ale nie pełnej regeneracji ani gotowości do kontaktu. Powiązany scoping review 9.05.2025 https://doi.org/10.1371/journal.pone.0322820 opisuje zróżnicowanie procedur pomiarowych i wyboru zmiennych; nie potwierdza jednego optymalnego wskaźnika. Możliwe nakładanie badań z QB-143/155. Decyzja: zachować wyłącznie już przewidzianą obserwację CMJ, jeśli wiarygodna, nie dokładać maksymalnych prób ani kupować platformy.
+- QB-157 — Mitchell J. Finlay i wsp., ankieta praktyk przygotowania i regeneracji bokserów amatorskich (online 27.05.2021, późniejsze wydanie), https://doi.org/10.1080/00913847.2021.1931525 ; PMID 34003715. Odsetki deklarowanego stosowania: dążenie do ≥7 h snu 59%, masaż 46%, zanurzenie w zimnej wodzie 38%, mobilność 37%, suplementacja 37%, aktywna regeneracja 32%, monitoring obciążenia 23%. Nie sumować wielokrotnych odpowiedzi; nie zweryfikowano pełnej liczebności i rubryki z pełnego tekstu, korzystano z indeksowanych fragmentów HTML. Popularność nie jest dowodem skuteczności ani uzasadnieniem zakupu lub interwencji. Decyzja: najpierw ochrona snu i organizacja treningu, nie dodawać obowiązkowych zabiegów regeneracyjnych.
+
+### 33.1. Training Conflict Engine — wykonana kontrola logiki braków
+
+Dzień klasyfikowany jako ciężki przy co najmniej jednej potwierdzonej ciężkiej sesji; jako nieciężki wyłącznie gdy lista sesji kompletna i wszystkie sklasyfikowane jako nieciężkie (lub potwierdzony dzień wolny); w innym przypadku nieznany. Nieciężki obejmuje także średni i odpoczynek, nie oznacza braku kosztu fizjologicznego. Klasyfikacja wejściowa pozostaje według planu i oceny trenera; nie ustalano nowej definicji ciężkiej siły lub progu HR. Przy siedmiu dniach H potwierdzonych ciężkich i U nieznanych, liczba ciężkich dni w zakresie H–H+U. Limit 3: fail gdy H>3; pass gdy H+U≤3; w pozostałych przypadkach unknown. Pass dotyczy tylko tej reguły, nie całej gotowości i nie zezwolenia na trening. Nie sumować dni jako sesji; koszt kilku sesji zachować osobno. Okno tygodnia i kompletność muszą być jawne; osobno ocenić odstępy, odpoczynek, progresję i bezpieczeństwo. Brak danych nie jest lekkim dniem.
+
+Wykonano wszystkie 3^7=2187 konfiguracji; porównano wynik i granice z enumeracją wszystkich możliwych uzupełnień nieznanych dni jako ciężkie/nieciężkie. 379 pass, 379 fail, 1429 unknown, 0 rozbieżności. Dodatkowo 9/9 przypadków klasyfikacji dnia. Są to scenariusze logiczne, nie rzeczywista częstość tygodni ani szacunek ryzyka. Kod reprodukcji:
+
+```javascript
+function heavyDays(days,limit=3){
+ if(!Array.isArray(days)||days.length!==7||!Number.isInteger(limit)||limit<0||limit>7)return {status:"unknown"};
+ let lo=0,hi=0;
+ for(const d of Array.from(days)){
+  if(d==="heavy"){lo++;hi++;}
+  else if(d==="unknown")hi++;
+  else if(d!=="light")return {status:"unknown"};
+ }
+ return {lo,hi,status:lo>limit?"fail":hi<=limit?"pass":"unknown"};
+}
+function classifyDay(sessions,complete){
+ if(!Array.isArray(sessions))return "unknown";
+ if(sessions.includes("heavy"))return "heavy";
+ return complete===true&&Array.from(sessions).every(v=>v==="light")?"light":"unknown";
+}
+const cases=[
+ [["heavy","heavy","light"],true,"heavy"],
+ [["light","unknown"],true,"unknown"],
+ [["light"],false,"unknown"],
+ [[],false,"unknown"],
+ [[],true,"light"],
+ [["heavy"],false,"heavy"],
+ [["light",,"light"],true,"unknown"],
+ [["light","invalid"],true,"unknown"],
+ [["light","light"],true,"light"]
+];
+const dayResults=cases.map(([a,b,want])=>classifyDay(a,b)===want);
+let checked=0,errors=0,stats={pass:0,fail:0,unknown:0};
+for(let i=0;i<3**7;i++){
+ const ds=Array.from({length:7},(_,j)=>["light","heavy","unknown"][Math.floor(i/3**j)%3]);
+ const r=heavyDays(ds);
+ const u=ds.filter(x=>x==="unknown").length;
+ const completions=Array.from({length:2**u},(_,k)=>{
+ let j=0;return ds.map(x=>x==="unknown"?((k>>j++)&1?"heavy":"light"):x).filter(x=>x==="heavy").length;
+ });
+ const want=completions.every(x=>x<=3)?"pass":completions.every(x=>x>3)?"fail":"unknown";
+ checked++;stats[r.status]++;if(r.status!==want||r.lo!==Math.min(...completions)||r.hi!==Math.max(...completions))errors++;
+}
+console.log({checked,errors,stats,dayTests:dayResults.length,dayErrors:dayResults.filter(x=>!x).length});
+```
+
+Ograniczenia: nie testowano pochodzenia danych, dat kalendarzowych, zdublowanych sesji, klasyfikacji z HR/obciążeń lub wszystkich niepoprawnych typów, nie łączono z innymi regułami. To prototyp w dokumentacji, nie kod produkcyjny. Przykład: H=3,U=1 daje zakres 3–4 i status unknown; H=2,U=1 zakres 2–3 spełnia wyłącznie limit. Nie interpretować zapasowych dni jako zachęty do ciężkiego treningu.
+
+### 33.2. Adaptation Maintenance — karta celu i Recovery Kinetics
+
+Rozdzielić utrzymanie maksymalnej siły, mocy, wydolności tlenowej, trwałości wysiłku, techniki oraz transferu reaktywnego. Dla każdej zdolności: właściwy istniejący miernik, punkt odniesienia, niepewność, koszt i faza planu. Nie gwarantować zachowania wszystkich adaptacji na podstawie utrzymania jednego pomiaru; nie utożsamiać braku istotnej zmiany z równoważnością. Wykorzystać wcześniej zaplanowane odciążenie zamiast nowych interwencji. Recovery Kinetics: ocena jakości określonej funkcji w kolejnym istniejącym zadaniu, nie arbitralny zegar 24/48/72 h. Rozbieżne wskaźniki zachować osobno; brak obserwacji nie oznacza pełnej regeneracji. Zasady neurologiczne i zdrowotne mają pierwszeństwo, brak dopuszczenia kontaktu na podstawie skoku. Nie zbierać dodatkowych maksymalnych pomiarów, nie publikować prywatnych danych.
+
+Kolejka: nowy otwarty depozyt QB-155, weryfikacja licencji/plików, próba reprodukcji na danych efektów i kodzie R po uzyskaniu dostępu; zintegrowanie kontroli tygodnia z odstępami 32.1 i progresją dystansu tylko w prototypie; audyt definicji ciężkich dni i mianownika realizacji wraz z użytkownikiem przed wdrożeniem. Nie pobrano nowych danych surowych, nie wykonano prób na zawodniku. Plan i kod aplikacji pozostają bez zmian.
