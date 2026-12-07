@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–086
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–091
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -612,7 +612,8 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Wydolność submaksymalna i modelowanie | 002, 008, 060, 061, 062, 065 | obserwacja istniejących sesji; walidacja przed predykcją |
 | Oddychanie i żywienie | 021, 022, 066, 067, 073, 074, 075 | ocena kontekstu i tolerancji, bez dodatkowych zakupów |
 | Metodologia i interpretacja | 076, 077, 078 | ustalić pytanie, porównanie, wynik i ograniczenia |
-| Taktyka, celność, dystans i analiza walk | 080, 081, 082, 083, 084, 085, 086 | obserwować kontekst i skuteczność, oddzielić zadania od walki, walidować kodowanie |
+| Taktyka, celność, dystans i analiza walk | 080, 081, 082, 083, 084, 085, 086, 090, 091 | obserwować kontekst i skuteczność, oddzielić zadania od walki, walidować kodowanie |
+| Otwarte dane, biomechanika i odtwarzalność | 087, 088, 089, 090, 091 | zweryfikować jednostkę analizy, dostęp, pochodzenie i licencję |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -657,3 +658,45 @@ Najpierw ręczne adnotacje z jednoznacznym słownikiem, sprawdzenie zgodności o
 ### 19.3. Decyzja i następny krok
 
 Najpierw sprawdzić, czy istniejące SRT mierzą powtarzalność jakości; nie zmieniać ich struktury. Karta techniki i taktyki jest opcjonalną koncepcją lutową, po spełnieniu bramki prywatności, bez dodatkowego kontaktu. W przyszłości porównywać technikę, kontrolę przestrzeni i decyzje z oceną trenera, nie z idealnym stylem z danych grupowych. Kolejka: odtworzenie otwartego zbioru Chen i kodu R, audyt zgodności definicji i powtarzalności; przegląd badań o strukturze czasowej walk według kategorii wagowej, ocena retencji i transferu do zadań reaktywnych. Nie zmieniono planu 3.0, kodu ani widoczności repozytorium.
+
+
+## 20. CARLOS — Research Lab: odtwarzalność, otwarte dane i biomechanika (7.12.2026)
+
+Zakres: niezależne przeliczenie statystyk zbiorczych QB-080, identyfikacja otwartych zbiorów i polskich badań biomechaniki, specyfikacja kolejnego audytu. Nie wykonano replikacji na surowych danych. Dostęp sprawdzono 7.12.2026. Bez zmian planu 3.0, kodu aplikacji i widoczności repozytorium.
+
+- QB-087 — Dariusz Mosler, Jakub Kacprzak (4.09.2026), zbiór Zenodo https://doi.org/10.5281/zenodo.22299415: 1013 wierszy prób ciosów, 27 identyfikatorów zawodników w CSV; zapisy platformy AMTI i przyspieszenia pięści z IMU 2000 Hz, cztery rodzaje ciosów w obu ustawieniach, dane czasowe i procedury obróbki. Osobny depozyt z 23.09.2025 https://doi.org/10.5281/zenodo.17186871 opisuje 30 mężczyzn i analogiczny protokół; możliwe wspólne dane z QB-088–089. Nie liczyć jako niezależne próby. Strony metadanych dostępne; podgląd CSV bez treści, próba pobrania nieudana. Nie ustalono przyczyn różnicy 30 vs 27 ani zgodności obu wersji. Przed analizą sprawdzić licencję, README, identyfikatory, jednostki, braki i kryteria wykluczenia; platforma jest tarczą uderzaną, nie dowodem pomiaru reakcji podłoża pod stopami. Decyzja: baza do badania zmienności wewnątrz zawodnika, nie norma siły.
+- QB-088 — Jakub Kacprzak, Dariusz Mosler, Jacek Wąsik (2026), porównanie czterech ciosów w orthodox i southpaw, 30 praworęcznych bokserów przeważnie trenujących w orthodox; po 5 maksymalnych prób każdej techniki w obu pozycjach. Mediany siły (N) orthodox / southpaw: jab 1292,8 / 1387,8 (p=0,021 po BH), tylny prosty 1863,4 / 1589,7 (p<0,001), przedni sierp 2090,0 / 2060,2 (p=0,38), tylny sierp 2198,8 / 2007,5 (p<0,001). Nie wykazano istotnych różnic przyspieszenia pięści. Kolejność pozycji nielosowa; stacjonarny cel, nie walka; brak bezpośredniego pomiaru kinetyki nóg. Pełny tekst HTML https://doi.org/10.2478/bhk-2026-0003. Należy sprawdzić jednostkę analizy testów Wilcoxona na danych; nie traktować powtórzeń jako niezależnych osób. Decyzja: różnice zależą od techniki, nie dowód przewagi jednej pozycji ani zalecenie zmiany ustawienia.
+- QB-089 — Jakub Kacprzak, Dariusz Mosler, Anatolij Tsos, Jacek Wąsik (2025), 30 bokserów, platforma AMTI i IMU 2000 Hz, rękawice 16 oz. Autorzy definiują wskaźnik masy efektywnej jako F/a w momencie kontaktu; średnio tylny prosty 31,17 ± 16,20 kg, jab 30,39 ± 15,09 kg, przedni sierp 14,38 ± 12,05 kg, tylny sierp 12,56 ± 5,52 kg. Sierpy wykazywały wyższe wartości szczytowej siły. Pełny tekst HTML https://doi.org/10.3390/app15074008. To operacyjna estymata zależna od synchronizacji, definicji szczytów, kierunku i filtracji przyspieszenia oraz celu; nie bezpośredni pomiar części masy ciała i nie uniwersalna miara sprawności. Możliwe współdzielenie uczestników z QB-088 (podobne dane demograficzne, jednak różny opis ręczności); nie ustalono tożsamości prób. Sprawdzić analizę powtórzeń i jednostki impulsu (N·s = kg·m/s, nie kg/s). Decyzja: zachować rozdział siły, przyspieszenia, impulsu i modelowej masy efektywnej; nie obliczać masy efektywnej z telefonu ani nie ustalać celu w kg.
+- QB-090 — Rahul Kumar i wsp., BoxingVI, preprint 20.11.2025 https://arxiv.org/abs/2511.16524; repo https://github.com/Bikudebug/BoxingVI. 6915 klipów sześciu typów ciosów, 20 filmów YouTube, wg tekstu 18 sportowców, 5513 klipów treningowych i 1402 walidacyjnych; ręczne granice czasowe i automatyczne punkty pozy 2D. Opis fig. 1 mówi o 20 subjects, tekst o 18 osobach; sprawdzić unikalność zawodników w podziale. Niepotwierdzona niezależna walidacja modeli, brak podstaw do wnioskowania o trafieniach, sile lub taktyce. Tekst HTML dostępny; nie pobierano filmów ani nie uruchamiano modelu. Decyzja: potencjalny benchmark rozpoznawania ciosów, nie gotowy trener AI. Przed użyciem sprawdzić prawa do wideo, zgodę i licencję.
+- QB-091 — Shashikanta Sahoo, BoxMAC, preprint 24.12.2024 https://arxiv.org/abs/2412.18204. Abstrakt opisuje 15 zawodowych bokserów, ponad 60 tys. klatek i 13 etykiet akcji, możliwość przypisania kilku etykiet w jednym momencie. Nie weryfikowano pełnej metodologii, podziału danych, licencji ani wyników modeli. Decyzja: uzupełnienie BoxingVI dla jednoczesnych akcji obu zawodników, nie dowód jakości automatycznej oceny obrony.
+
+### 20.1. Audyt QB-080 na statystykach zbiorczych — wykonany
+
+Źródło: Chen i wsp., https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0359509 (wyniki i tabela 3). Autorzy podają 108 sparowanych walk. Z opublikowanej, zaokrąglonej różnicy średnich d i statystyki t odtworzono d_z=t/sqrt(108), SE=d/t oraz CI95=d±t_(0,975;107)*SE. Dwustronne p z rozkładu t o 107 stopniach swobody. Obliczenia wykonane lokalnie w Pythonie/SciPy. Nie są ponowną estymacją z danych indywidualnych.
+
+| Parametr | d (jednostka) | t | d_z obliczone | CI95 obliczone | CI95 publikacji |
+| --- | --- | --- | --- | --- | --- |
+| Celność | 3,57 p.p. | 4,81 | 0,4628 | 2,099–5,041 | 2,10–5,05 |
+| Obrona | 4,77 p.p. | 6,08 | 0,5850 | 3,215–6,325 | 3,22–6,33 |
+| Kontrola środka | 5,73 p.p. | 5,21 | 0,5013 | 3,550–7,910 | 3,55–7,91 |
+| Próby ciosów | 5,22 | 1,86 | 0,1790 | −0,343–10,783 | −0,35–10,79 |
+
+Zgodność w granicach zaokrągleń. Dla prób ciosów p=0,0656321 (publikacja 0,066). Nie odtwarzano Wilcoxona kontrataków ani regresji warunkowej. Różne jednostki i zależności między wskaźnikami uniemożliwiają traktowanie d_z jako rankingu przyczyn zwycięstwa. Współczynniki modelu wielozmiennowego i AUC opisują klasyfikację na podstawie przebiegu walki; nie prognozę przed walką. Obrona ma brak zachowanych macierzy powtórnego kodowania; nie nadawać jej pierwszeństwa tylko z większego d_z.
+
+### 20.2. Katalog otwartych zasobów — zweryfikowano strony, nie zawartość plików
+
+| Zasób | Powiązanie | Dostęp i status analizy |
+| --- | --- | --- |
+| Chen, 108 walk | QB-080 | CSV https://doi.org/10.1371/journal.pone.0359509.s001; kod R https://doi.org/10.1371/journal.pone.0359509.s002; słownik https://doi.org/10.1371/journal.pone.0359509.s003; indeks wideo https://doi.org/10.1371/journal.pone.0359509.s004. Strona potwierdza pliki; pobranie CSV/R nieudane. Audyt statystyk zbiorczych wykonany |
+| Dunn, 26 bokserów | QB-081 | https://doi.org/10.5061/dryad.jj34m, XLSX opublikowany 15.11.2018. Potwierdzono stronę i nazwę pliku; danych nie analizowano |
+| Usher i Babraj, NIRS | QB-001 | https://rke.abertay.ac.uk/en/datasets/study-data-for-thesis-an-exploration-of-muscle-oxygen-kinetics-in/ — strona zbioru danych do doktoratu. Nie potwierdzono zawartości ani dostępności plików surowych w tym audycie |
+| Mosler i Kacprzak | QB-087–089 | dwa depozyty Zenodo; pobranie CSV nieudane; nie łączyć automatycznie |
+| BoxingVI, BoxMAC | QB-090–091 | dostępne opisy/preprinty, nie przetwarzano wideo ani modeli |
+
+### 20.3. Procedura odtwarzania — kryteria odbioru Research Lab
+
+Najpierw zapisać źródło, wersję, licencję, datę, sumę kontrolną pobranego pliku i słownik. Dane oryginalne tylko do odczytu. W przypadku Chen: sprawdzić 108 unikalnych par, po jednym zwycięzcy i przegranym na walkę, zgodność jednostek i celności z liczbami prób/trafień, braki i duplikaty. Odtworzyć różnice sparowane z CI i d_z, następnie model warunkowy według walki i analizę wrażliwości; jeżeli są identyfikatory powtarzających się zawodników, uwzględnić zależność między walkami. Nie dopisywać brakujących identyfikatorów ani symulować rzeczywistych danych. Rozdzielić zgodność z publikacją od niezależnej walidacji na innym turnieju.
+
+Dla QB-087: jednostką pomiaru jest cios, jednostką biologiczną zawodnik. Porównania pozycji i technik na poziomie zawodnika lub model hierarchiczny; bez traktowania 1013 prób jako 1013 niezależnych osób. Najpierw raport liczebności na osobę/technikę/pozycję, braków, rozbieżności jednostek, sygnału i filtracji. Później analiza różnic z niepewnością, bez progów dla indywidualnego treningu. Wideo: podział wg całych nagrań i osób, osobne metryki klas, przypadki zasłonięcia i braku rozpoznania. Żadnych prywatnych danych w repozytorium publicznym.
+
+Status: sprawdzono statystyki zbiorcze i zarejestrowano źródła, nie odtworzono surowych analiz, nie utworzono ani nie wytrenowano modelu AI. Następny krok zależy od uzyskania plików źródłowych. Brak zmian planu 3.0 i kodu aplikacji. Nie przesłano nagrań ani danych zawodnika.
