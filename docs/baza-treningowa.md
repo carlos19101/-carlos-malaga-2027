@@ -232,13 +232,19 @@ Ruddock, James, French i wsp. (2021), przegląd praktyczny HIIT w sportach walki
 Priorytet po półmaratonie: porównać diagnostykę Handley/Langford z istniejącym SRT i Boxing Science; wybrać najwyżej jeden nowy test jeśli odpowiada na pytanie. Priorytet teraz: obserwować reakcję po przerwie, jakość techniki, rejestrować rodzaj sesji i istniejące wskaźniki. Brak zmian w treningu. Dalsza weryfikacja: niezależne potwierdzenie kwalifikacji i aktualnych sztabów, pełne płatne programy tylko jeśli zostaną legalnie udostępnione, badania transferu ćwiczeń technicznych. Nie ustalono pełnych indywidualnych planów wszystkich 10 trenerów.
 
 
-## 8. QUANTUM BOXING — program badawczy CARLOS (7.12.2026)
+## 8. CARLOS — program badawczy, architektura 2.0 (7.12.2026)
 
-Cel: budowa szerokiej, audytowalnej bazy wiedzy i przyszłego systemu wspomagania decyzji treningowych. „Quantum Boxing” jest roboczą metaforą, nie komputerem kwantowym ani deklaracją udowodnionej przewagi. Plan 3.0 pozostaje odrębny i niezmieniony. Najbliższy cel to półmaraton 7.03.2027, równolegle kontrolowany rozwój boksu. Nie wdrażać nowych obciążeń automatycznie.
+Nadrzędny cel: poprawić mierzalny wynik konkretnego zawodnika przy akceptowalnym ryzyku i koszcie regeneracji. Najpierw zawodnik, jego cele, ograniczenia i dane; następnie hipoteza diagnostyczna; dopiero potem wyszukiwanie rozwiązań w bazie. Baza wiedzy jest środkiem do decyzji, nie celem liczbowym. „Quantum Boxing” pozostaje ewentualnie wewnętrzną metaforą; nazwa projektu prezentowana na zewnątrz: CARLOS. Nie jest to komputer kwantowy, zwalidowany cyfrowy bliźniak ani gotowy algorytm.
 
-### 8.1. Taksonomia
+**Kryterium sukcesu:** dla każdego potwierdzonego ograniczenia, jeśli literatura na to pozwala, znaleźć 2–3 adekwatne metody, porównać jakość dowodów, transfer, dawkę, ryzyko, koszt i wykonalność. Gdy dowody nie wystarczają, oznaczyć lukę zamiast sztucznie zapełniać kwotę. Dopuszczalna decyzja: nic nie zmieniać. Nie ma celów typu 200 trenerów, 1000 publikacji czy 500 protokołów. Nowe źródło ma rozwiązywać pytanie, uzupełniać lukę albo weryfikować wcześniejsze twierdzenie (również negatywnie).
 
-Wydolność tlenowa; wysiłki beztlenowe i powtarzalność; siła; moc i szybkość; biomechanika; technika; taktyka i decyzje; uczenie ruchowe; odporność na zmęczenie; zdrowie i regeneracja; periodyzacja; diagnostyka; pomiary i technologia; badania naukowe; praktyka trenerów i mistrzów. W przyszłości osobne rejestry osób, źródeł, twierdzeń, protokołów, testów, hipotez, decyzji oraz wersji programu. Źródło przechowywać raz, wiązać z wieloma twierdzeniami przez stabilny identyfikator (np. DOI). Nie przechowywać prywatnych danych zawodnika ani surowych danych zdrowotnych w publicznej części bazy.
+Plan 3.0 pozostaje odrębny, obowiązujący i niezmieniony. Najbliższy cel: półmaraton 7.03.2027, równolegle kontrolowany rozwój boksu. Żadna hipoteza z bazy nie stanowi automatycznej zmiany planu.
+
+### 8.1. Taksonomia zorientowana na zawodnika i boks
+
+**Moduły specyficzne:** ekonomia ciosu (jakość i ilość przy porównywalnym zadaniu i wysiłku); jab (celność, rytm, kąt, dystans); prawy prosty (technika, przeniesienie siły, powrót do gardy); boks wysokiego zawodnika (zasięg, kontrola dystansu i przestrzeni); praca nóg i równowaga; kombinacje i powtarzalność; obrona i trafność decyzji pod zmęczeniem; taktyka, tempo i gospodarowanie energią; wydolność specjalna oraz utrzymanie jakości w późnych rundach; sparing (rodzaj, czas, sRPE, kontakt); bezpieczeństwo neurologiczne (ekspozycja na kontakt z głową i objawy alarmowe); koncentracja i napięcie pod presją.
+
+**Moduły wspierające:** wydolność tlenowa i beztlenowa; siła; moc i szybkość; biomechanika; uczenie ruchowe; odporność na zmęczenie; zdrowie, regeneracja, żywienie; periodyzacja; diagnostyka; pomiary i technologia; literatura naukowa; praktyka trenerów i mistrzów. W przyszłości osobne rejestry osób, źródeł, twierdzeń, protokołów, testów, hipotez, decyzji oraz wersji programu. Źródło przechowywać raz, wiązać z twierdzeniami przez stabilny identyfikator (np. DOI). Dane osobiste poza publiczną bazą.
 
 ### 8.2. Nowe, ponownie sprawdzone źródła i hipotezy
 
@@ -255,22 +261,59 @@ Wydolność tlenowa; wysiłki beztlenowe i powtarzalność; siła; moc i szybko�
 
 Identyfikator; autorzy; rok publikacji i data online; DOI/PMID/link; data weryfikacji; status (pełny tekst/abstrakt/źródło wtórne/niezweryfikowane); rodzaj badania; liczebność i populacja; interwencja i kontrola; rzeczywista dawka (FITT, przerwy, intensywność i jej definicja, progresja); wynik i jednostki; efekt między grupami wraz z niepewnością, jeśli dostępne; ograniczenia, konflikty interesów, korekty/retrakcje; transfer do boksu, biegu i celu zawodnika; koszt zmęczenia i ryzyko; podobieństwo do aktualnego planu; propozycja testu; decyzja i powód. Oddzielić poziom dokumentacji A/B/C (parametry/metoda/adaptacja) od rodzaju dowodów naukowych. Nie nadawać arbitralnej punktacji pozorującej pewność. Nie liczyć wielu publikacji z tej samej próby jako niezależnych replikacji.
 
-### 8.4. Silnik decyzji — projekt, nie gotowy algorytm
+### 8.4. Pętla decyzji — projekt, nie gotowy algorytm
 
-1. Cel i ograniczenia bezpieczeństwa (aktualny plan ma pierwszeństwo, objawy alarmowe wyłączają wysiłek intensywny).
-2. Ocena gotowości oraz obciążenia z kilku źródeł; brak danych nie jest równoznaczny z dobrym wynikiem.
-3. Hipoteza ograniczenia i alternatywne wyjaśnienia. Unikać diagnozy na podstawie pojedynczego HRV, tętna, wyniku SRT czy CMJ.
-4. Wybór metody o zgodnym mechanizmie, możliwym transferze i akceptowalnym koszcie regeneracyjnym. Najpierw zastąpienie istniejącej pracy.
-5. Przed testem zapisać hipotezę, miernik główny, warunki pomiaru, okres, próg istotnej praktycznie zmiany oparty o powtarzalność testu i reguły przerwania.
-6. Porównanie ze stanem wyjściowym (kilka powtarzalnych pomiarów, jeśli możliwe), uwzględnić naukę testu, zmienność dnia, inne zmiany obciążenia. Pojedynczy eksperyment własny nie ustanawia przyczynowości ani skuteczności ogólnej.
-7. Decyzja: zachować / zmodyfikować / odrzucić / nie rozstrzygnięto. Zachować negatywne wyniki i historię wersji.
-8. Dopiero po osobnej akceptacji zawodnika aktualizacja właściwego planu. Algorytm wspiera decyzję, nie zastępuje trenera/lekarza.
+1. **Zawodnik:** aktualny cel, historia, dostępność, ograniczenia i bezpieczeństwo. Obowiązujący plan ma pierwszeństwo, objawy alarmowe wyłączają wysiłek intensywny.
+2. **Pomiar:** istniejące testy, zapis treningu, gotowość, sRPE, tętno, technika. Brak danych nie jest dobrym wynikiem; sprawdzić porównywalność warunków i błąd pomiaru.
+3. **Hipoteza ograniczenia:** alternatywne wyjaśnienia, rozróżnienie między umiejętnością, wydolnością, siłą/mocą i regeneracją. Nie diagnozować z pojedynczego HRV, tętna, SRT lub CMJ. Gdy nie wiadomo, wstrzymać decyzję i dobrać najmniej obciążający pomiar, który może zmienić decyzję.
+4. **Wyszukiwanie w bazie:** 2–3 adekwatne opcje, jeśli istnieją; porównać dowody, populację, transfer, mechanizm, koszt zmęczenia i bezpieczeństwo. Uwzględnić utrzymanie obecnego programu jako opcję kontrolną.
+5. **Wybór i test:** jeden nowy bodziec naraz; w pierwszej kolejności zastąpić istniejący. Przed testem zapisać hipotezę, miernik główny, warunki, okres, próg istotnej praktycznie zmiany oparty o powtarzalność oraz kryteria przerwania.
+6. **Ponowny pomiar:** porównać z kilkoma pomiarami bazowymi, jeśli możliwe, uwzględnić naukę testu, zmienność dnia i inne obciążenia. Pojedynczy eksperyment własny nie ustanawia przyczynowości ani skuteczności ogólnej.
+7. **Decyzja:** zachować / zmodyfikować / odrzucić / nie rozstrzygnięto. Zachować też wyniki negatywne i historię. Aktualizacja właściwego planu dopiero po osobnej akceptacji zawodnika. System nie zastępuje trenera ani lekarza.
 
-### 8.5. Kolejka dalszych prac
+Przykład roboczy: spadek jakości w końcowych rundach SRT może wynikać z tempa, techniki, lokalnego zmęczenia, wydolności ogólnej lub regeneracji. Najpierw sprawdzić porównywalny zapis ciosów, celność, ocenę techniki, RPE, HRR60 i obciążenie poprzednich dni. Nie przypisywać wysokiego tętna automatycznie do deficytu tlenowego. Dopiero wtedy porównać np. zmianę rozkładu akcji, technikę rozluźnienia albo zastąpienie istniejącej rundy innym protokołem. Brak rozstrzygnięcia = dalsza obserwacja, nie większy trening.
 
-- Przenieść i zweryfikować wcześniejsze analizy Mujiki, Danielsa, Jamesa, Miarki, Kirka, Pinto, UFC PI, GB Boxing, Shanda i Galpina jako osobne rekordy źródeł (nie uznawać rozmowy za pełny audyt).
-- Zbudować indeks DOI/PMID i usunąć duplikaty; sprawdzać korekty, retrakcje i niezależność prób.
-- Uzupełnić literaturę o interwencje sportowo-specyficzne, dawkowanie i błędy pomiaru; rozwinąć protokoły SRT, testy mocy i diagnostykę wydolności bez mnożenia prób maksymalnych.
-- Szukać badań negatywnych i wyników sprzecznych, nie tylko efektownych nowych metod.
-- W przyszłości przenieść bazę do formatu strukturalnego (JSON/CSV lub baza relacyjna) i stworzyć wyszukiwanie po celu, sprzęcie, dawce, dowodach i kosztach. Na razie dokument Markdown jest rejestrem badawczym, nie zaimplementowanym silnikiem.
-- Żadnej zmiany planu 3.0 ani kodu aplikacji w tym kroku.
+### 8.5. Technologia tylko wtedy, gdy zmienia decyzję
+
+| Narzędzie | Pytanie / decyzja | Najwcześniejszy etap i warunek |
+| --- | --- | --- |
+| SRT, sRPE, HRR60 i log sesji | Czy progresja rund jest uzasadniona, czy ograniczyć obciążenie? | Przed 7.03; istniejące testy, porównywalne warunki, bez dodatkowych prób maksymalnych |
+| VDOT | Czy tempa biegowe pasują do aktualnej formy? | Przed 7.03; wiarygodny aktualny wynik, bez zastępowania Runny |
+| VBT, CMJ, rzuty | Czy zmienić dawkę siły/mocy, czy utrzymać? | Najpierw audyt istniejących danych, nowe testy tylko jeśli zmienią decyzję |
+| Analiza wideo / pose estimation | Czy korygować dystans, gardę, pracę nóg lub obronę? | Ręczna ocena na prywatnym urządzeniu; automatyzacja po zabezpieczeniu danych i sprawdzeniu zgodności z oceną trenera |
+| NIRS | Czy dalsze badanie lokalnego utlenowania może pomóc odróżnić hipotezy zmęczenia? | Po 7.03, tylko gdy prostsze pomiary nie rozstrzygają; NIRS sam nie diagnozuje deficytu |
+| ASR/APR | Czy inna indywidualna intensywność interwałów poprawia bodziec przy podobnym koszcie? | Po 7.03; dopiero po bezpiecznych, powtarzalnych pomiarach |
+| Critical Power / W′ | Czy zmienić moc odcinków lub przerwy na rowerze? | Po 7.03, wiarygodne dane mocy, kalibracja i ocena błędu; nie przenosić na ciosy |
+| Durability | Czy późne rundy/odcinki wymagają zmiany tempa lub bodźca? | Analiza istniejącego SRT teraz; szersze testy po 7.03 |
+| Ecological dynamics | Czy zmienić zadania techniczne, aby poprawić trafność decyzji? | Po ocenie aktualnej techniki, bez zwiększania kontaktu; nie utożsamiać koncepcji z technologią |
+| N-of-1 | Czy zachować, zmienić lub odrzucić konkretny bodziec? | Dopiero przy stabilnych pomiarach, po zatwierdzeniu protokołu; nie dowód przyczynowości dla wszystkich |
+| Graf wiedzy | Czy szybciej odnaleźć adekwatne metody, sprzeczności i duplikaty? | Gdy dokumenty utrudniają audyt, po ustaleniu schematu rekordów |
+| Cyfrowy model zawodnika | Czy przewidywanie odpowiedzi daje lepszą decyzję niż prosty system reguł? | Etap eksperymentalny po zebraniu odpowiednich danych; walidacja poza próbą, nie deklarować gotowego cyfrowego bliźniaka |
+
+Zakup sprzętu i automatyzacja nie są celem. Bez zdefiniowanego pytania, wiarygodności pomiaru i decyzji zależnej od wyniku narzędzie pozostaje w kolejce badawczej.
+
+### 8.6. Etapy i terminy kontrolne (proponowana mapa projektu, nie automatyczny harmonogram prac)
+
+| Okres | Rezultat docelowy | Warunek przejścia |
+| --- | --- | --- |
+| 7–20.12.2026 | Uporządkowany profil pomiarów, definicje SRT/sRPE, rejestr ograniczeń i luk; przegląd prywatności repozytorium | Bez przyspieszania testów po przerwie; nie wymaga nowych testów maksymalnych |
+| 21.12.2026–31.01.2027 | Karty ograniczeń z dostępnymi metodami, źródła bokserskie, jakość pomiarów i analiza istniejących rund | Hipotezy oparte na porównywalnych danych, nie na pojedynczym wyniku |
+| 1–21.02.2027 | Audyt przygotowania do startu, Runna i kolizji obciążeń; sprawdzenie propozycji taperingu | Osobna akceptacja zmian planu; aktualny harmonogram Runny potrzebny do oceny |
+| 22.02–7.03.2027 | Priorytet świeżości i startu; bez nowych eksperymentów obciążających | Obowiązujący plan i indywidualna gotowość |
+| 8–14.03.2027 | Regeneracja i podsumowanie półmaratonu, bez wymuszania intensywnego powrotu | Samopoczucie, brak objawów alarmowych, tolerancja lekkiego ruchu |
+| 15.03–30.04.2027 | Wybór jednego rzeczywistego ograniczenia bokserskiego, ewentualny dodatkowy pomiar i porównanie 2–3 metod | Stabilny stan, powtarzalność, osobna zgoda na test |
+| Maj–czerwiec 2027 | Jeśli dane pozwolą, pilotaż jednej metody i ponowny pomiar; porządkowanie strukturalnej bazy | Z góry ustalone kryteria, przerwanie przy problemach, ocena efektu i kosztu |
+
+Terminy to kamienie milowe do oceny, nie obietnica osiągnięcia wyniku sportowego ani wykonania przyszłych prac w tle. Zmiana dat testów lub dawek w planie 3.0 nie następuje przez ten dokument.
+
+### 8.7. Prywatność i bezpieczeństwo danych — bramka wdrożeniowa
+
+- Repozytorium pozostaje publiczne według dotychczasowego stanu. Nie dodawać nagrań, klatek, szkieletów pozy, surowych danych z czujników, danych zdrowotnych, identyfikatorów ani prywatnych profili zawodników do publicznego GitHuba. Dotyczy też logów, załączników, issues, commitów i artefaktów CI.
+- Przed jakimkolwiek przesyłaniem identyfikowalnego wideo lub danych zawodnika ustawić odpowiedni magazyn jako prywatny, zweryfikować uprawnienia, minimalizację, retencję i usuwanie; uzyskać zgodę osób widocznych na nagraniu. Sama prywatność repozytorium nie jest wystarczającym zabezpieczeniem. Preferować lokalną analizę i eksport tylko potrzebnych, zanonimizowanych agregatów. Nie zakładać, że każdy film automatycznie jest daną biometryczną w sensie prawnym; traktować go jako potencjalnie identyfikujący i wrażliwy.
+- Zmiana widoczności nie usuwa wcześniejszych klonów, kopii ani publicznych forków. Właściciel powinien przejrzeć już opublikowane dane oraz historię i zdecydować o ograniczeniu dalszej ekspozycji. Publiczna baza metod może pozostać oddzielona od prywatnego profilu zawodnika.
+- Uderzenia w głowę: nie zwiększać kontaktu na potrzeby diagnostyki; licznik trafień nie wyznacza bezpiecznego progu. Podejrzenie wstrząśnienia mózgu = przerwanie treningu i ocena medyczna, nie algorytmiczna zgoda na powrót do kontaktu.
+- W tym kroku nie zmieniono widoczności repozytorium, nie przesłano nagrań, nie zmieniono planu ani aplikacji.
+
+### 8.8. Kolejka badań sterowana problemami
+
+Przenieść i zweryfikować wcześniejsze analizy Mujiki, Danielsa, Jamesa, Miarki, Kirka, Pinto, UFC PI, GB Boxing, Shanda i Galpina jako rekordy źródeł. Indeks DOI/PMID, duplikaty, korekty, retrakcje i niezależność prób. Pierwszeństwo: jakość pomiaru SRT, ekonomia jabu i prawego prostego, obrona w zmęczeniu, praca wysokiego zawodnika, dawkowanie boksu przy półmaratonie, ekspozycja na kontakt. Szukać również negatywnych i sprzecznych wyników. Gdy baza nie daje 2–3 dobrze uzasadnionych metod na problem, zapisać lukę zamiast obniżać standard. Format Markdown na razie wystarcza jako rejestr; graf wiedzy, JSON/CSV i automatyzację wdrażać po ustaleniu potrzeby. Nie zmieniono treningu 3.0.
