@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–112
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–115
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -619,6 +619,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Transfer siły i technika zależna od zadania | 105, 106, 107 | odróżniać korelację, zmianę zdolności i transfer do boksu |
 | Zwinność, percepcja i testy specjalne | 104, 108, 109 | oddzielić czas ruchu, trafność decyzji, błąd pomiaru i transfer |
 | Biomechanika i koordynacja zależna od zadania | 110, 111, 112 | rozdzielić pomiar bezpośredni, estymację modelową i skuteczność zadania |
+| Trening nerwowo-mięśniowy i czujniki | 113, 114, 115 | ocenić metodę pomiaru, dawkę, porównanie i koszt |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -964,3 +965,69 @@ Wynik wykonania: 14/14 zgodnych oczekiwanych statusów gate3; 7/14 rozbieżnośc
 Rozdzielić (a) obserwację ruchu: pozycja, czas, równowaga, (b) kinematykę: prędkość i przyspieszenie w określonym układzie odniesienia, (c) kinetykę bezpośrednio mierzoną: GRF i siła kontaktu w oddzielnych urządzeniach, (d) modelowe estymaty: masa efektywna, siły i momenty, ze wszystkimi założeniami, (e) skuteczność zadania i subiektywny koszt. Każda warstwa ma odrębne jednostki, źródło, warunki i ograniczenia. Nie szacować siły z samego obrazu, nie porównywać wartości N między niezgodnymi metodami, nie wyprowadzać indywidualnych norm symetrii z obserwacji grup. Większa aktywacja EMG nie dowodzi większej ekonomii energetycznej. Brak zmierzonego kosztu metabolicznego w danym zadaniu = nie wyciągać wniosku o ekonomii.
 
 Kolejka: pełny audyt badań 10.3390/s26092707 i 10.37190/abb/224853 (indeksowane fragmenty, pełne strony zablokowane; możliwe nakładanie próby drugiego badania z QB-028). Audyt danych QB-087/080 po uzyskaniu dostępu; niezależna weryfikacja jakości i pochodzenia danych SRT, testy wszystkich etapów, jednoznaczne warunki porównywalności i wersjonowanie definicji przed wdrożeniem. Plan pozostaje bez zmian; brak nowych testów wysiłkowych, danych osobistych, kontaktu i kodu produkcyjnego.
+
+
+## 26. CARLOS — Data Integrity Engine i koordynacja nerwowo-mięśniowa (7.12.2026)
+
+Zakres: rzeczywisty ponowny test prototypu 3.0, kontrola brakujących pól i demonstracyjna bramka pochodzenia danych; trzy rekordy po przeglądzie ukierunkowanym. Bez zmiany planu 3.0, aplikacji i widoczności. Nie pobrano surowych danych.
+
+- QB-113 — Lei Zhang, Hanyi Li, Qiang Wei, Youlin Xiao, Qin Gao (12.05.2026), 18 mężczyzn chińskiej kadry, 3 tygodnie INT, badanie jednej grupy przed–po, obóz wg metod w styczniu 2022. Sześć dni tygodniowo, sesje AM/PM z siłą, plyometrią, stabilizacją, treningiem funkcjonalnym, szybkością i koordynacją/zwinnością; niedziela wolna. Tabela 3: przysiad 116,39→136,11 kg, CMJ 40,17→43,28 cm, bieg 400 m 60,61→59,33 s, skoki w heksagonie przez minutę 61,83→75,28; 30 m i 3000 m bez istotnych zmian. Wskaźniki urządzenia dla powtarzanych ciosów wzrosły w próbach 10 s, 30 s i 3 min. Niespójność: abstrakt przypisuje cross p=0,001/ES=0,95 i jab p=0,009/ES=0,70, tabela 3 odwrotnie; dla double-under abstrakt ES=1,73, tabela i wyniki ES=0,93. Nie rozstrzygnięto, która wersja poprawna; nie stosować tych wartości do rankingu ciosów. Jednostki kumulowanej mocy i walidacja urządzenia wymagają sprawdzenia, nie interpretować jako bezpośrednio zmierzonej pracy lub mocy mechanicznej. Brak kontroli i rozdzielenia składowych, liczne testy, brak podstaw do przyczynowego przypisania zmian INT. Pełny HTML https://doi.org/10.3389/fphys.2026.1810393; PMID 42206273. Powiązane wcześniejsze badanie kobiet Niu i wsp. (2024), https://pmc.ncbi.nlm.nih.gov/articles/PMC11531254/, również bez kontroli; odrębna populacja, nie niezależne potwierdzenie przyczynowości. Decyzja: nie kopiować obozu; obecny plan już zawiera wybrane składowe INT, oceniać ich koszt i wynik.
+- QB-114 — Tiance Jiang, Muyan Zhang, Zilong Wang, Pengfei Wang (5.02.2026, wersja ostateczna 9.03.2026), metaanaliza 25 RCT, 10124 uczestników różnych sportów. RR urazów 0,73 (95% CI 0,58–0,91), skoki SMD 0,88 (0,58–1,17), sprint 0,75 (0,44–1,06), zmiana kierunku 0,97 (0,38–1,57), równowaga dynamiczna 0,91 (0,31–1,51). Znaczna heterogeniczność większości wyników, większość prób some concerns wg RoB2; liczba uczestników dotyczy całej syntezy, nie każdego wyniku. Nie przenosić względnej redukcji urazów na indywidualne ryzyko w boksie lub urazy głowy. Pełny HTML https://doi.org/10.1186/s13102-026-01549-4; zbiór autorów https://doi.org/10.17632/hddjvhvs9s.1 nie pobrany. Nie traktować podgrup dawki jako RCT porównującego dawki. Decyzja: przy wyborze pracy uzupełniającej ocenić konkretne ćwiczenie i koszt; brak uzasadnienia dodatkowych sesji.
+- QB-115 — Wearable Sensor-Based Analysis of Punch Acceleration and Plantar Pressure Distribution in Boxing (27.04.2026), 24 zawodników, 12 zawodowych i 12 amatorskich. Związki nacisku przodostopia z przyspieszeniem ciosu r=0,62–0,71 (p<0,01) wg abstraktu. Pomiar nacisku i przyspieszenia, nie bezpośredni pomiar siły kontaktu czy transferu przyczynowego; nacisk nie jest siłą bez informacji o powierzchni. Autorzy nie badali metodologicznej powtarzalności czujników. Raporty recenzentów sygnalizują różne skale przyspieszeń między tabelami; nie zweryfikowano pełnej odpowiedzi i jednostek, nie używać liczb jako norm. Abstrakt i indeksowane fragmenty https://doi.org/10.3390/s26092707; PMID 42122430; https://pmc.ncbi.nlm.nih.gov/articles/PMC13165593/ ; https://www.mdpi.com/1424-8220/26/9/2707/review_report. Pełne strony niedostępne przy otwarciu. Decyzja: źródło hipotezy o koordynacji, nie nakaz nacisku przodostopia ani zakup wkładek.
+
+### 26.1. Data Integrity Engine — testy wykonane
+
+Pobrano kod z 24.2 i 25.1, uruchomiono wszystkie 37 pierwotnych przypadków na gate3: 37/37, bez rozbieżności. Wykonano 57 prób usuwania pojedynczych pól na trzech etapach; 9 pól nieobowiązujących na danym etapie dawało nadal pass, 48 wymaganych pól blokowało pass. Zero rozbieżności względem jawnej listy. Osobna warstwa demonstracyjna sprawdza metadane pochodzenia: identyfikator kontekstu oceny, wersja schematu, deklaracja sprawdzenia, źródło oraz brak zgłoszonej sprzeczności. Nie zastępuje walidacji źródła: true/false są deklaracjami, nie dowodem prawdziwości. Wykonano 240 testów tej warstwy (dla każdego wymaganego pola usunięcie metadanych, puste źródło, brak potwierdzenia, konflikt, inna wersja, inny kontekst oraz prawidłowy przykład i STOP na każdym etapie); 0 rozbieżności. Wszystko na danych syntetycznych. Pole session jest identyfikatorem całego pakietu oceny, nie datą rzeczywistej sesji; źródła z różnych dni mogą należeć do jednego pakietu (np. bieg i następny dzień). Nie stosować przykładowego identyfikatora do realnych danych. Nie jest to pełna walidacja jednostek, chronologii, autentyczności ani danych historycznych. Brak automatycznej zmiany planu.
+
+Kod reprodukcji po definicjach gate, gate3, base i tests z 24–25:
+```javascript
+
+const required4=["counts","jabFirst","jabLast","tech","rpe","hrrFirst","hrrLast","nextDay","planned","done"];
+function requirements(stage){
+ return [...required4,...(stage===4?["basePace","currentPace"]:["defFirst","defLast","runConfirmed"]),...(stage===8?["historyConfirmed"]:[])];
+}
+function integrity(stage,x,meta){
+ const result=gate3(stage,x);
+ if(result.status==="stop"||result.validity!=="protocol_confirmed")return result;
+ if(!meta||typeof meta!=="object"||typeof meta.version!=="string"||!meta.version.trim()||typeof meta.session!=="string"||!meta.session.trim()||!meta.fields)return {...result,status:"unknown",dataStatus:"missing_metadata"};
+ const issues=[];
+ for(const k of requirements(stage)){
+  const e=meta.fields[k];
+  if(!Object.hasOwn(x,k)||!e||typeof e.source!=="string"||!e.source.trim()||e.verified!==true||e.conflict!==false||e.version!==meta.version||e.session!==meta.session)issues.push(k);
+ }
+ return {...result,status:issues.length?"unknown":result.status,dataStatus:issues.length?"needs_review":"metadata_confirmed",issues};
+}
+function exampleMeta(stage){
+ return {version:"demo-v1",session:"demo-session",fields:Object.fromEntries(requirements(stage).map(k=>[k,{source:"synthetic:"+k,verified:true,conflict:false,version:"demo-v1",session:"demo-session"}]))};
+}
+
+
+const regression=tests.map(([stage,patch,want],i)=>({i,want,got:gate3(stage,{...base,...patch}).status})).filter(t=>t.got!==t.want);
+let deletion=0,unexpected=0,optional=0;
+for(const stage of [4,6,8]){
+ const x={...base,counts:Array.from({length:stage},(_,i)=>i<2?40:36)};
+ for(const k of Object.keys(x)){
+  const y={...x};delete y[k];deletion++;
+  const need=requirements(stage).includes(k)||["safety","completed","comparable"].includes(k);
+  if(!need)optional++;
+  if((gate3(stage,y).status==="pass")===need)unexpected++;
+ }
+}
+let checks=0,errors=0;
+for(const stage of [4,6,8]){
+ const x={...base,counts:Array.from({length:stage},(_,i)=>i<2?40:36)};
+ const m=exampleMeta(stage);
+ checks++;if(integrity(stage,x,m).status!=="pass")errors++;
+ for(const k of requirements(stage))for(const patch of [null,{source:""},{verified:false},{conflict:true},{version:"other"},{session:"other"}]){
+  const n=exampleMeta(stage);if(patch===null)delete n.fields[k];else Object.assign(n.fields[k],patch);
+  checks++;if(integrity(stage,x,n).status!=="unknown")errors++;
+ }
+ checks++;if(integrity(stage,{...x,safety:"stop"},null).status!=="stop")errors++;
+}
+console.log({regression,n:tests.length,deletion,optional,unexpected,checks,errors});
+
+```
+
+### 26.2. Ekonomia ruchu i kolejność dalszych prac
+
+Nie odnaleziono w tym przeglądzie bezpośredniego badania porównującego koszt metaboliczny różnych wzorców pracy nóg w równoważnym zadaniu bokserskim. Dane o całym zadaniu bokserskim QB-100 i Arseneau i wsp. 2011 https://pubmed.ncbi.nlm.nih.gov/21217532/ (9 amatorów, estymacja VO2 prawdziwego sparingu z pomiaru powysiłkowego; abstrakt) nie izolują kosztu pracy nóg. Wniosek: nie nazywać konkretnego stylu ruchu bardziej ekonomicznym bez adekwatnego porównania. Zachować czas, liczbę poprawnych działań, celność, RPE i HR jako rozdzielne wskaźniki przy tym samym zadaniu; nie liczyć mechanicznej sprawności z HR. Utrzymać bieżące ćwiczenia i bramki. Przed kolejnym eksperymentem ustalić realny problem oraz dostęp do wiarygodnych danych. Następna kolejka: chronologia i jednostki źródeł, pełny tekst QB-115 i badania górnego podbródkowego 10.37190/abb/224853 (możliwa wspólna próba z QB-028; nie zweryfikowano), surowe dane do replikacji. Nie zmieniono planu ani kodu aplikacji, nie opublikowano danych osobistych.
