@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–109
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–112
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -618,6 +618,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Walidacja diagnostyki bokserskiej i SRT | 098, 099, 100, 101, 102, 103, 104 | standaryzacja, powtarzalność, trafność, czułość i koszt |
 | Transfer siły i technika zależna od zadania | 105, 106, 107 | odróżniać korelację, zmianę zdolności i transfer do boksu |
 | Zwinność, percepcja i testy specjalne | 104, 108, 109 | oddzielić czas ruchu, trafność decyzji, błąd pomiaru i transfer |
+| Biomechanika i koordynacja zależna od zadania | 110, 111, 112 | rozdzielić pomiar bezpośredni, estymację modelową i skuteczność zadania |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -900,3 +901,66 @@ Ograniczenia prototypu: nie ocenia jakości surowego sygnału, daty testu, pełn
 Rozdzielić: (a) zaplanowane przemieszczanie się, (b) wybór poprawnego kierunku po bodźcu reprezentatywnym dla boksu, (c) czas wykonania ruchu, (d) kontrolę pozycji i równowagi po ruchu. Jeżeli nie da się wiarygodnie rozdzielić czasu decyzji i ruchu, zapisywać łączny czas odpowiedzi oraz poprawność, nie wyliczać rzekomego czasu reakcji. Szybszy ruch przy mniejszej liczbie poprawnych decyzji nie jest jednoznaczną poprawą. Liczba prób, warunki i definicja poprawności konieczne. Kandydat do obserwacji w istniejących bezkontaktowych zadaniach z trenerem, nie nowy test ani nakaz przyspieszania. Nie uśredniać z siłą, HR lub celnością w jeden wynik. Prywatność według 8.7/19.2.
 
 Kolejka: uściślić definicje bramek tylko z użytkownikiem, rozwinąć testy metamorficzne (np. zmiana skali zliczania bez zmiany stosunku), audyt jakości danych i pełnego BSAT; po uzyskaniu dostępu do plików — niezależna analiza danych biomechaniki. Bez zmian treningu i aplikacji.
+
+
+## 25. CARLOS — Simulation Lab 3.0 i Biomechanical Intelligence
+
+Zakres: ponowny audyt prototypu z 24.2 i rzeczywiste wykonanie testów regresji oraz właściwości matematycznych; trzy nowe rekordy biomechaniczne. Nie zmieniono planu 3.0 ani kodu aplikacji. Prototyp pozostaje dokumentacją badawczą, nie narzędziem decyzji medycznych.
+
+- QB-110 — Daniel Dinu, Julien Louis (2020), 15 elitarnych i 8 młodszych wytrenowanych bokserów mężczyzn, analiza najlepszego uderzenia tylną ręką spośród trzech prób dla każdej techniki; 17 IMU Xsens 240 Hz. Siła uderzenia i rozkład GRF ESTYMOWANE modelem antropometrycznym, nie zmierzone na tarczy/oddzielnych platformach. Średnia prędkość tylnego prostego w kontakcie 8,1 m/s w obu grupach, podczas gdy estymaty siły różniły się (3158±1467 vs 1021±449 N). Autorzy raportują odmienny udział segmentów, w tym większy udział barku w grupie juniorów. Populacje różniły się wiekiem, masą, doświadczeniem; model zależy od założeń o GRF, a niektóre raportowane CI efektu r wykraczają poza [-1,1] — nie traktować ich jako poprawnych przedziałów dla współczynnika korelacji. Wybranie najlepszej próby ogranicza interpretację powtarzalności. Pełny HTML https://doi.org/10.3389/fspor.2020.598861 ; PMID 33345181. Możliwe współdzielenie próby z publikacją konferencyjną https://doi.org/10.3390/proceedings2020049061 (nie liczyć niezależnie). Decyzja: nie przenosić siły modelowej między urządzeniami; podobna prędkość nie gwarantuje podobnej siły; nie wyznaczać obowiązkowych proporcji pracy segmentów.
+- QB-111 — Edward Stanley, Edward Thomson, Grace Smith, Kevin Lamb (2018), 15 amatorów mężczyzn, sześć typów maksymalnych uderzeń w zawieszony worek; motion capture 3D i dwie platformy pod stopami do pomiaru GRF. https://doi.org/10.1080/24748668.2018.1525651. Dostęp: indeksowany abstrakt, strona pełnego tekstu niedostępna. Nie zweryfikowano pełnej tabeli wyników, pomiaru siły kontaktu ani definicji poszczególnych faz. Decyzja: kandydat do audytu różnic kinematycznych między typami ciosów; GRF nie jest siłą kontaktu pięści. Nie kopiować dawek ani przypisywać optymalnych wartości siły nóg.
+- QB-112 — Xianyu Wang, Georgiy Korobeynikov (2026), 28 bokserów (18 mężczyzn, 10 kobiet), poziom krajowy n=15 i międzynarodowy n=13; obserwacja w 2023 w chińskim ośrodku kadry. Zadania obronne w symulowanych warunkach, parametry czasowo-przestrzenne, kinematyka, kinetyka i EMG. Autorzy raportują dla poziomu międzynarodowego większą amplitudę i prędkość środka masy (+12,3%/+18,6%), mniejszą zmienność i różnice aktywacji mięśni. Pełny HTML https://doi.org/10.1186/s13102-026-01693-x. Przekrojowe, małe grupy, bez dowodu że zwiększanie amplitudy lub symetrii powoduje skuteczniejszą obronę, bez bezpośredniej walidacji względem kosztu energetycznego, wyniku walki lub wystąpienia urazu. Decyzja: oceniać równowagę, trafność wyboru, czas i kontrolę pozycji w zadaniu, nie stosować norm amplitudy i symetrii z tej próby; nie zwiększać kontaktu.
+
+### 25.1. Audyt prototypu 2.0 — wykonany
+
+Uruchomiono oryginalną funkcję gate z 24.2 i poniższą nakładkę gate3 na tych samych wejściach. Zidentyfikowano 7 rozbieżności względem nowej jawnej specyfikacji: dwa wyjątki dla null/undefined, maskowanie STOP przy błędnej liczbie rund, dwa przypadki oceny fail pomimo niepotwierdzonego protokołu, przepuszczenie rzadkiej tablicy z brakującą środkową rundą i nieprawidłowa ocena niepełnej rubryki techniki. JS Array.every pomija puste miejsca tablicy, więc wymagane jest ich jawne ujawnienie. Wersja 3.0 nie zmienia formuł ani progów. Nieporównywalny lub niepotwierdzony protokół nie daje sportowego pass/fail; surowe dane pozostają do odrębnej kontroli. Bezpieczeństwo ma pierwszeństwo, jeśli otrzymano jawny STOP. Etykieta protocol_confirmed oznacza tylko potwierdzenie deklaracji wejścia, nie walidację pomiaru ani zgodę medyczną.
+
+Kod reprodukcji: uruchomić po definicji gate i base z 24.2 (bez konieczności uruchamiania wcześniejszych testów).
+```javascript
+function gate3(stage,x){
+  if(x===null||typeof x!=="object"||Array.isArray(x))return {status:"unknown",criteria:{},validity:"invalid_input"};
+  if(x.safety==="stop")return {status:"stop",criteria:{},validity:"blocked"};
+  if(![4,6,8].includes(stage)||x.safety!=="clear")return {status:"unknown",criteria:{},validity:"unconfirmed"};
+  if(x.completed===false)return {status:"incomplete",criteria:{},validity:"incomplete"};
+  if(x.completed!==true||x.comparable!==true)return {status:"unknown",criteria:{},validity:"unconfirmed_protocol"};
+  const y={...x};
+  for(const k of ["counts","tech"])if(Array.isArray(y[k]))y[k]=Array.from(y[k]);
+  const r=gate(stage,y);
+  return {...r,validity:"protocol_confirmed"};
+}
+const cases3=[
+["null",4,null,"unknown"],["undefined",4,undefined,"unknown"],["array",4,[],"unknown"],
+["safety overrides bad stage",5,{...base,safety:"stop"},"stop"],
+["noncomparable plus fail",4,{...base,comparable:false,rpe:8},"unknown"],
+["unknown completion plus fail",4,{...base,completed:null,rpe:8},"unknown"],
+["sparse middle round",6,{...base,counts:[40,40,,38,36,36]},"unknown"],
+["sparse technique",4,{...base,tech:[2,,2]},"unknown"],
+["normal boundary",4,base,"pass"],
+["invalid bpm",4,{...base,hrrFirst:0},"unknown"],
+["legit failure",4,{...base,jabLast:6},"fail"],
+["missing protocol",4,{...base,comparable:undefined},"unknown"],
+["interrupted safety",4,{...base,completed:false,safety:"stop"},"stop"],
+["interrupted",4,{...base,completed:false},"incomplete"]
+];
+function call3(f,a,b){try{return f(a,b).status}catch(e){return "exception"}}
+const results3=cases3.map(([name,stage,x,expected])=>({name,expected,before:call3(gate,stage,x),after:call3(gate3,stage,x)}));
+let invariant3=0,errors3=0;
+for(const a of [10,20,40,60])for(let b=0;b<=80;b++)for(const k of [1,2,3,5]){
+ const x={...base,counts:[a,a,b,b]};
+ const y={...base,counts:x.counts.map(v=>v*k)};
+ invariant3++;if(gate3(4,x).criteria.punch!==gate3(4,y).criteria.punch)errors3++;
+}
+let monotonic3=0,monotonicErrors3=0;
+for(let a=1;a<=60;a++)for(let b=0;b<80;b++){
+ const x={...base,counts:[a,a,b,b]},y={...base,counts:[a,a,b,b+1]};
+ monotonic3++;if(gate3(4,x).criteria.punch==="pass"&&gate3(4,y).criteria.punch!=="pass")monotonicErrors3++;
+}
+console.log({results3,invariant3,errors3,monotonic3,monotonicErrors3});
+```
+Wynik wykonania: 14/14 zgodnych oczekiwanych statusów gate3; 7/14 rozbieżności gate. 1296 testów niezmienniczości proporcji liczby ciosów (w tym k=1) i 4800 testów monotoniczności tego kryterium (brak przejścia pass→inny przy wzroście końcowego licznika); 0 rozbieżności. Łącznie 6096 testów właściwości i 14 przypadków. Nie są to niezależne próby empiryczne ani pełny audyt wszystkich właściwości. Nie powtarzano 37 wcześniejszych testów z nową wersją; część oczekiwań 2.0 celowo zmieniono. Nie walidowano wszystkich typów wejściowych, integralności danych historycznych, sygnału i definicji manualnych kryteriów. Nie używać do automatycznego zwiększania treningu.
+
+### 25.2. Biomechanical Intelligence — mapa pomiaru, nie ranking techniki
+
+Rozdzielić (a) obserwację ruchu: pozycja, czas, równowaga, (b) kinematykę: prędkość i przyspieszenie w określonym układzie odniesienia, (c) kinetykę bezpośrednio mierzoną: GRF i siła kontaktu w oddzielnych urządzeniach, (d) modelowe estymaty: masa efektywna, siły i momenty, ze wszystkimi założeniami, (e) skuteczność zadania i subiektywny koszt. Każda warstwa ma odrębne jednostki, źródło, warunki i ograniczenia. Nie szacować siły z samego obrazu, nie porównywać wartości N między niezgodnymi metodami, nie wyprowadzać indywidualnych norm symetrii z obserwacji grup. Większa aktywacja EMG nie dowodzi większej ekonomii energetycznej. Brak zmierzonego kosztu metabolicznego w danym zadaniu = nie wyciągać wniosku o ekonomii.
+
+Kolejka: pełny audyt badań 10.3390/s26092707 i 10.37190/abb/224853 (indeksowane fragmenty, pełne strony zablokowane; możliwe nakładanie próby drugiego badania z QB-028). Audyt danych QB-087/080 po uzyskaniu dostępu; niezależna weryfikacja jakości i pochodzenia danych SRT, testy wszystkich etapów, jednoznaczne warunki porównywalności i wersjonowanie definicji przed wdrożeniem. Plan pozostaje bez zmian; brak nowych testów wysiłkowych, danych osobistych, kontaktu i kodu produkcyjnego.
