@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–178
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–181
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -632,6 +632,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Regeneracja fizyczna i koszt adaptacji | 167, 168, 169, 170 | odróżnić ulgę, wykonanie kolejnego zadania i adaptację długoterminową |
 | Różnicowanie ograniczeń bokserskich i pomiar siły | 171, 172, 173, 174 | odróżnić liczbę prób, poprawność, zmęczenie i błąd; nie wnioskować o mechanizmie z jednego wyniku |
 | Rozkład tempa i powtarzalność wskaźników spadku | 175, 176, 177, 178 | zachować profil rund, absolutny wynik i kontekst długości testu |
+| Zgodność ocen techniki i walidacja automatycznego kodowania | 179, 180, 181 | zachować oceny składowe, rozbieżności, widoczność i jednostkę analizy |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1620,3 +1621,46 @@ Zachować pełny wektor istniejących liczników rund, ich sumę, średnią, min
 Poziom obowiązkowy: istniejący plan i jego bramki; kompletność, protokół, sygnały bezpieczeństwa i aktualny kontekst. Poziom diagnostyczny, wyłącznie gdy istnieje problem: pełna sekwencja liczników (już wykorzystywana przez SRT), kontekst przewidywanej liczby rund, rozdział prób i poprawności zgodnie z 37.1, tylko przy wiarygodnym zapisie; nie wymaga dodatkowego kontaktu, testów ani zakupu. Poziom specjalistyczny: pomiar siły, EMG, NIRS lub analiza 3D tylko dla konkretnego pytania, z wiarygodnym urządzeniem, specjalistą, zgodą i odpowiednią prywatnością. Dla każdego nowego pola zapisać pytanie decyzyjne, czy wynik może zmienić decyzję, koszt czasu i obciążenia oraz możliwość zastąpienia go danymi istniejącymi. Brak wpływu na decyzję = nie dodawać obowiązkowej rejestracji. Nie usuwać danych wymaganych przez plan ani kryteriów bezpieczeństwa. SRT pozostaje bez zmian; propozycje opisowe nie tworzą nowych bramek. Bez prywatnych danych w repozytorium.
 
 Kolejka: kontrola wiarygodności kodowania tych samych rund przez obserwatorów, weryfikacja rzeczywistych źródeł i chronologii sesji, audyt pełnych tabel SRT i replikacja danych po uzyskaniu dostępu. W tym etapie nie pobrano surowych danych, nie przeprowadzono badań na zawodniku ani nie wdrożono aplikacji. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 39. CARLOS — Measurement Intelligence, zgodność oceny techniki i walidacja AI (8.12.2026)
+
+Zakres: trzy nowe rekordy źródłowe, audyt utraty informacji przez sumę punktów rubryki techniki SRT, propozycja minimalnej procedury niezależnej oceny. Nie jest to przegląd systematyczny ani pełna ocena GRADE. Weryfikacja 8.12.2026; plan 3.0 odczytano z blobu 8cb727625041f8984bd9fce731545fa724824f5e. Bez zmian planu, aplikacji i widoczności.
+
+- QB-179 — Wayne Poon (2024), Boxing performance analysis: The role of camera systems, match conditions, and automation, rozprawa doktorska Edith Cowan University. Study 1: trzech obserwatorów, symulowana walka, powtórna ocena jednej/wielu kamer. Kappa wewnątrz obserwatora 0,46–0,68 / 0,71–0,92; między obserwatorami 0,46–0,56 / 0,23–0,43; odsetek rozbieżności 15,13–34,05% / 3,78–14,59%. Wskaźniki nie muszą zmieniać się równolegle; bez macierzy klas i pełnej metodologii nie rozstrzygać przyczyn. Study 2: kappa między obserwatorami z kaskiem 0,27–0,54, bez 0,52–0,55; nie jest to podstawa do zdejmowania ochrony ani zwiększania kontaktu. Study 3: 1358 oznaczonych ciosów; YOLOv5l/x F1=0,56, mAP@0,5:0,95=0,19; z konsensusem ludzi wybrany model po postprocessingu kappa 0,57 i zgodność 81%, powtarzalność tego samego modelu 100% wg abstraktu. Nie utożsamiać miar z różnych etapów detekcji ani konsensusu z prawdą. Oficjalny abstrakt uczelni https://ro.ecu.edu.au/theses/2860/ ; DOI https://doi.org/10.25958/sawg-j364. Pełny tekst pod embargiem do 21.12.2028. Nie zweryfikowano pełnej macierzy danych i walidacji. Decyzja: nie kupować dodatkowej kamery na podstawie tych wyników, jawnie oznaczać zasłonięte elementy, nie wdrażać automatycznej bramki.
+- QB-180 — Saravanan Manoharan, John Warburton, Ravi Sadananda Hegde, Ranganathan Srinivasan, Babji Srinivasan (8.05.2025), An active machine learning framework for automatic boxing punch recognition and classification using upper limb kinematics, PLOS ONE. Osiem elitarnych bokserów wg metod (pięciu orthodox w głównej analizie, dodatkowe mieszane nagrania do testowania); IMU 200 Hz, wideo 60 fps. Active learning z 15% danych treningowych wg autorów: dokładność detekcji 91,41% tył/91,91% przód i klasyfikacji 92,33%/94,56%. Okno 180 próbek z nakładaniem 179; konieczne rozdzielenie danych po zawodniku/zadaniu przed okienkowaniem, by wykluczyć przeciek. Autorzy opisują test na nieznanym zawodniku, ale nie odtworzono pełnej procedury podziału, nie stwierdza się, że rzeczywiście wystąpił przeciek. Ograniczenia: segmentacja początku/końca, brak rozdzielania kombinacji z odstępem <=0,2 s. Opis 320 ciosów shadowboxingu i opis 40 powtórzeń trzech typów w pięciu osobach wymagają wyjaśnienia jednostki/liczebności z danymi. Nie jest to walidacja liczenia poprawnych ciosów z powrotem do gardy SRT, celności, siły lub wideo bez IMU. Pełny HTML https://doi.org/10.1371/journal.pone.0322490 ; PMID 40338954. Deklarowany depozyt IMU https://doi.org/10.5281/zenodo.14965635 ; nie pobrano plików i nie uruchomiono modelu. Decyzja: przy ewentualnej walidacji rozdzielić detekcję zdarzenia, jego typ, zgodność z rubryką i licznik rundy; oceniać szybkie kombinacje osobno.
+- QB-181 — Sophie Vanbelle, Christina Hernandez Engelhart, Ellen Blix (20.12.2024), przewodnik analizy zgodności i rzetelności ocen porządkowych wielu obserwatorów. Rozdziela bliskość ocen i zdolność różnicowania obiektów w danej populacji; zaleca ujawnienie rozkładu kategorii, miary bez skalowania (np. zgodność dokładna, średnia różnica bezwzględna), miary skalowanej lub rzetelności (ważona kappa) oraz CI i uzasadnienie liczebności. Pełny HTML https://doi.org/10.1186/s12874-024-02431-y ; kod R i aplikacja weightagree opisane w artykule. Uzupełnienie Terry K. Koo, Mae Y. Li (2016), https://doi.org/10.1016/j.jcm.2016.02.012 ; PMID 27330520; abstrakt i indeksowane fragmenty, wybór ICC według modelu, pojedynczej/średniej oceny, zgodności bezwzględnej vs spójności. To metodologia, nie dowód trafności rubryki SRT. Decyzja: dla kategorii 0–2 macierz 3x3 i rozbieżności, ewentualnie ważona kappa z jawnie ustalonymi wagami i CI; dla liczników rozkład różnic i błąd bezwzględny, ICC tylko po określeniu projektu. Nie przenosić arbitralnych progów kappa/ICC na decyzję o progresji. W QB-081 raportowany Pearson r=0,97 dla oceny trzech walk przez drugiego analityka (https://doi.org/10.1371/journal.pone.0188675, indeksowany tekst) oznacza korelację, nie zgodność bezwzględną; doprecyzowanie interpretacji, nie nowa próba.
+
+### 39.1. Audyt rubryki SRT — wykonano
+
+Plan 3.0: trzy elementy techniki oceniane po 0–2 (powrót ręki do gardy; obrót tylnej stopy przy prawym prostym; broda schowana i głowa poza linią po kombinacji). Suma 0–6, wymóg >=5/6 w ostatniej rundzie. Dwie różne oceny [2,2,1] i [1,2,2] dają tę samą sumę 5, ale inne wskazanie do sprawdzenia. Oceny [2,2,1] i [2,1,1] różnią się o jeden punkt i zmieniają wynik bramki. Zachować składowe i źródło oceny, nie zastępować ich samą sumą.
+
+Enumeracja 27 możliwych wektorów i 729 uporządkowanych par: 141 par identycznej sumy, z czego 114 o różnych składowych; 184 par różnego wyniku bramki; spośród 108 par różniących się o dokładnie jeden punkt w jednym elemencie, 18 zmienia bramkę. To komplet kombinacji logicznych przy jednakowym uwzględnieniu każdej pary, nie prawdopodobieństwo błędu obserwatora. Druga symulacja, dwie macierze binarne po 100 obserwacji: [[45,5],[5,45]] zgodność 90%, kappa 0,8; [[90,5],[5,0]] zgodność 90%, kappa −0,05263, zgodność oczekiwana 90,5%. Ilustracja wpływu rozkładu klas na kappa, nie wyjaśnienie wyników Poon bez danych. Kod:
+```javascript
+const v=Array.from({length:27},(_,i)=>[i%3,Math.floor(i/3)%3,Math.floor(i/9)]);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+let sameSum=0,hidden=0,gateConflict=0,onePoint=0,onePointConflict=0;
+for(const a of v)for(const b of v){
+ const sa=sum(a),sb=sum(b);
+ if(sa===sb){sameSum++;if(a.some((x,i)=>x!==b[i]))hidden++;}
+ if((sa>=5)!==(sb>=5))gateConflict++;
+ if(a.reduce((n,x,i)=>n+Math.abs(x-b[i]),0)===1){
+  onePoint++;if((sa>=5)!==(sb>=5))onePointConflict++;
+ }
+}
+function kappa(m){
+ const n=m.flat().reduce((a,b)=>a+b,0);
+ const po=(m[0][0]+m[1][1])/n;
+ const pe=((m[0][0]+m[0][1])*(m[0][0]+m[1][0])+
+ (m[1][0]+m[1][1])*(m[0][1]+m[1][1]))/n**2;
+ return {po,pe,k:pe===1?null:(po-pe)/(1-pe)};
+}
+console.log({pairs:729,sameSum,hidden,gateConflict,onePoint,onePointConflict,
+ kappa:[kappa([[45,5],[5,45]]),kappa([[90,5],[5,0]])]});
+```
+
+### 39.2. Minimalna procedura kontroli oceny — propozycja badawcza
+
+Tylko istniejące nagrania bezkontaktowego zadania, jeśli dostępne lokalnie i dobrowolnie; nie dokładać rund ani wymagać nowych nagrań. Zgodnie z 19.2 prywatność. Zapisać wersję rubryki, odcinek zadania, obserwatora, oceny składowe i widoczność każdego elementu; nieznane nie jest 0. Zawczasu uzgodnić z trenerem przykłady kategorii 0/1/2, bez samodzielnego zmieniania kryteriów planu. W problematycznym przypadku niezależna powtórna ocena tego samego fragmentu, bez podglądu pierwszej oceny i poprzedniego wyniku (jeżeli możliwe); zachować obie oceny, nie wybierać korzystniejszej i nie usuwać rozbieżności po uzgodnieniu. Jeżeli różnice mogą zmienić bramkę lub dobór metody, wyjaśnić z trenerem; jeżeli nie można rozstrzygnąć, brak potwierdzenia, nie zaliczenie lub automatyczna porażka. Nie ustanawiać nowych progów, nie interpretować zgodności jako trafności. Oddzielić zgodność zdarzeń (czas, typ) od zgodności kategorii jakości i sumy. W potencjalnej walidacji AI używać rozłącznych jednostek nagranie/zawodnik/sesja; osobno ocena niewidocznych fragmentów, szybkie kombinacje, błędy względem ręcznego odniesienia i pokrycie. Nie szacować siły z samego obrazu, nie wydawać zgody na kontakt. 
+
+Kolejka: praktyczna karta Master Protocol łącząca 30.2, 36.2, 37.2, 38.2 i 39.2; niezależna replikacja na publicznych danych QB-180/155/136/080/087 po uzyskaniu dostępu; audyt rzeczywistych zastosowań i kosztu rejestracji przed tworzeniem kolejnych modułów. Brak danych zawodnika i niezależnej walidacji obserwatorów. Nie pobrano surowych danych, nie wykonano eksperymentu na zawodniku. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
