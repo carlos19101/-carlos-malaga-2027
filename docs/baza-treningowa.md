@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–174
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–178
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -631,6 +631,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Integracja reguł, powrót i walidacja predykcji urazów | 162, 163, 164, 165, 166 | oddzielić konflikt reguł od ryzyka, kompletność i ocenę medyczną |
 | Regeneracja fizyczna i koszt adaptacji | 167, 168, 169, 170 | odróżnić ulgę, wykonanie kolejnego zadania i adaptację długoterminową |
 | Różnicowanie ograniczeń bokserskich i pomiar siły | 171, 172, 173, 174 | odróżnić liczbę prób, poprawność, zmęczenie i błąd; nie wnioskować o mechanizmie z jednego wyniku |
+| Rozkład tempa i powtarzalność wskaźników spadku | 175, 176, 177, 178 | zachować profil rund, absolutny wynik i kontekst długości testu |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1569,3 +1570,53 @@ console.log({results,checks,errors,invalid:invalid.length,invalidErrors});
 Wzorce mogą współwystępować; nawet utrzymany odsetek poprawnych nie dowodzi zachowanej całej techniki. Nie są to rozpoznania ani formalny klasyfikator. Nie wnioskować o VO2max, niedotlenieniu lokalnym, RFD, aktywności EMG czy centralnym zmęczeniu z HR i liczby ciosów. Zastosowanie tylko w istniejących bezkontaktowych zadaniach i przy wiarygodnym zapisie; bez obowiązku dodatkowego kodowania, nagrywania czy zmiany SRT. Prywatność 19.2. W razie alarmu nadrzędne bezpieczeństwo. Po potwierdzeniu ograniczenia porównanie utrzymania planu i kandydatów 30.2, bez automatycznego zwiększania dawki.
 
 Kolejka: pełny rozdział Study 5 Dunn, źródłowa tabela 3MPT i niezależna weryfikacja powtarzalności, testy chronologii sesji oraz minimalny zestaw danych rzeczywiście potrzebny do decyzji. Nie pobrano surowych danych, nie wykonano eksperymentu na zawodniku. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 38. CARLOS — Pacing Intelligence i Minimum Data Model (8.12.2026)
+
+Zakres: ukierunkowany przegląd wpływu przewidywanego końca zadania, powtarzalności wskaźników spadku oraz kosztu powtarzanych sprintów; wykonany audyt utraty informacji w obecnym liczniku SRT. Nie jest to przegląd systematyczny ani pełna ocena GRADE. Nie zmieniono planu 3.0, kodu aplikacji ani widoczności. 
+
+- QB-175 — François Billaut, David Bishop, Simon Schaerz, Timothy Noakes (2011), Influence of knowledge of sprint number on pacing during repeated-sprint exercise, https://doi.org/10.1249/MSS.0b013e3181f6ee3b; PMID 20798658; rekord uczelni https://vuir.vu.edu.au/9105/. Zależność wykonania i aktywacji EMG od oczekiwanej liczby sprintów, w tym w zadaniach z instrukcją maksymalnego wykonania. Abstrakt i indeksowane fragmenty; nie zweryfikowano pełnej dawki i wszystkich wyników. Nie przenosić wielkości efektu na SRT. Decyzja: jawnie zapisywać przewidywaną długość zadania; nie stosować oszustwa ani ukrywać liczby rund.
+- QB-176 — François Billaut, Marie R. Demers, Andrew Hibbert (2023), 12 mężczyzn, randomizowana kolejność czterech warunków: 1, 2, 4 lub 6 serii po pięć 5-sekundowych sprintów rowerowych. W warunku 30 vs 5 sprintów praca mechaniczna pierwszego sprintu mniejsza o 7,8%, pierwszych pięciu o 5,1% (p<0,05); w warunku 30 vs 10 pierwszych pięciu mniejsza o 6,8% wg fragmentu pełnego tekstu. Nie odtworzono istotnej różnicy pierwszej serii pomiędzy 5 a 10 sprintami z QB-175. Spadek potencjowanego skurczu mięśnia czworogłowego 33,1–41,9%, bez istotnych różnic między warunkami (p=0,46); nie oznacza identycznej fizjologicznej odpowiedzi. Abstrakt wydawcy https://intjexersci.com/ijes/vol16/iss1/9/ ; DOI https://doi.org/10.70252/RLSM7428; PMID 37649870; https://pmc.ncbi.nlm.nih.gov/articles/PMC10464754/ (indeksowane fragmenty, otwarcie PMC zablokowane). Hipoteza mechanizmu nie jest diagnozą boksera. Decyzja: pierwsze cztery rundy SRT przy różnych planowanych długościach zachować w raporcie zgodnie z planem, ale odnotować różnicę kontekstu; nie uznać zmiany za czystą adaptację.
+- QB-177 — Sebastian Altmann, Steffen Ringhof, Rainer Neumann, Alexander Woll, Michael C. Rumpf (14.08.2019), przegląd testów szybkości w piłce nożnej. Powtarzane sprinty: międzydniowe ICC wyniku całkowitego 0,91–0,99, CV 0,8–5,0%; procentowy spadek ICC 0,11–0,14, CV 16,8–46,0%. Dla testów łączonych odsetek spadku ICC 0,17–0,49, CV 29,8–51%. Pełny HTML https://doi.org/10.1371/journal.pone.0220982. Uzupełnienie: przegląd elitarnych piłkarzy 2025, 131 badań łącznie, tylko 5 raportowało powtarzalność RSA; w teście 6×40 m z nawrotem ICC spadku 0,17 (90% CI −0,18–0,49), CV 30,2%; zalecenie autorów preferowania wyniku średniego i całkowitego, https://doi.org/10.1007/s40279-025-02188-4 (pełny HTML). Mark Glaister 2008 wskazywał procentowy spadek jako względnie najkorzystniejszą z porównywanych formuł zmęczenia https://pubmed.ncbi.nlm.nih.gov/18714226/; Jon Oliver 2009 podkreślał jego ograniczoną powtarzalność https://pubmed.ncbi.nlm.nih.gov/18078786/ (abstrakty). Brak sprzeczności: najlepszy z indeksów spadku nie musi być wystarczająco powtarzalny. Możliwe nakładanie badań; brak walidacji progu 10% SRT i brak przenoszenia CV na boks. Decyzja: zachować aktualną bramkę, do interpretacji wykorzystać istniejące bezwzględne liczniki rund.
+- QB-178 — Metaanaliza doraźnych wymagań treningu powtarzanych sprintów w sportach zespołowych (2023), 908 zbiorów obserwacji z 176 badań. Średnie zbiorcze: HR 163±9 bpm, szczyt 182±3 bpm, sRPE 6,5±0,5, spadek sprintu 5,0±0,3% (90% granice ufności, nie SD między zawodnikami). W metaregresji względem 6×30 m z 20 s pasywnej przerwy: 10 s dłuższa przerwa związana z mniejszym mleczanem o 1,1±0,5 mmol/l i mniejszym spadkiem sprintu o 1,4±0,4 p.p., przy małej różnicy szczytowego HR i sRPE. Pełny HTML https://doi.org/10.1007/s40279-023-01853-w; PMID 37222864. Metaregresja różnych badań nie jest eksperymentem bezpośrednio porównującym wszystkie dawki; nie przenosić wartości na ciosy ani odpoczynek SRT. Decyzja: tętno i subiektywny wysiłek nie opisują całej mechanicznej odpowiedzi, nie skracać ani wydłużać przerw SRT na podstawie tych danych.
+
+### 38.1. Audyt licznika SRT — wykonano
+
+W planie licznik porównuje średnie poprawnych ciosów z dwóch pierwszych i dwóch ostatnich rund; środkowe rundy przy 6/8 nie wpływają na tę konkretną bramkę. Nie jest to błąd obliczeń, lecz ograniczenie interpretacji. Przykłady syntetyczne: [40,40,40,40,40,40,36,36] oraz [40,40,20,20,20,20,36,36] dają ten sam spadek 10% i pass dla tej bramki, lecz sumy 312 i 232. Trzeci przykład [20,20,20,20,20,20,18,18] ma także 10% przy sumie 156. Czwarty [40,40,40,40,40,40,35,35] ma spadek 12,5%, suma 310; piąty [35,35,40,40,40,40,35,35] ma spadek 0%, suma 300, mimo identycznego końcowego wyniku jak czwarty. Nie wolno świadomie zaniżać początku, zmieniać instrukcji lub rozkładać wysiłku dla zaliczenia testu; przykład pokazuje efekt mianownika, a nie zalecenie. Licznik nie mierzy samodzielnie siły, mocy, mechanizmu zmęczenia ani całościowej gotowości. Pozostałe bramki planu obowiązują niezależnie.
+
+Wykonano 6561 kombinacji środkowych rund przy stałych pierwszych i ostatnich (9^4) oraz 6 przypadków błędnych wejść; zero rozbieżności względem oczekiwanej sumy, minimum i bramki. To enumeracja arytmetyczna, nie częstość rzeczywistych profili. Kod:
+```javascript
+function roundProfile(xs){
+ if(!Array.isArray(xs)||![4,6,8].includes(xs.length)||!Array.from(xs).every(x=>Number.isSafeInteger(x)&&x>=0&&x<=1000000))return null;
+ const n=xs.length,first=xs[0]+xs[1],last=xs[n-2]+xs[n-1];
+ if(first===0)return null;
+ return {first:first/2,last:last/2,drop:100*(first-last)/first,
+ gate:10*last>=9*first?"pass":"fail",
+ total:xs.reduce((a,b)=>a+b,0),min:Math.min(...xs),rounds:[...xs]};
+}
+const examples38=[
+ [40,40,40,40,40,40,36,36],
+ [40,40,20,20,20,20,36,36],
+ [20,20,20,20,20,20,18,18],
+ [40,40,40,40,40,40,35,35],
+ [35,35,40,40,40,40,35,35]
+];
+const profiles38=examples38.map(roundProfile);
+let checks38=0,errors38=0;
+for(let a=0;a<=40;a+=5)for(let b=0;b<=40;b+=5)for(let c=0;c<=40;c+=5)for(let d=0;d<=40;d+=5){
+ const r=roundProfile([40,40,a,b,c,d,36,36]);
+ checks38++;
+ if(r.gate!=="pass"||r.drop!==10||r.total!==152+a+b+c+d||r.min!==Math.min(36,a,b,c,d))errors38++;
+}
+const malformed38=[[0,0,2,2],[40,40,36],[40,40,36,-1],[40,40,,36],[40,40,36,NaN],null];
+const invalidErrors38=malformed38.filter(x=>roundProfile(x)!==null).length;
+console.log({profiles38,checks38,errors38,invalid:malformed38.length,invalidErrors38});
+```
+Zachować pełny wektor istniejących liczników rund, ich sumę, średnią, minimum (opisowe, bez nowych progów), spadek wg planu, oraz licznik pierwszych czterech rund przy porównaniu różnych długości. Suma porównywalna bezpośrednio tylko dla tej samej ekspozycji. Wysoka zmienność środka wymaga sprawdzenia warunków/oceny, nie automatycznego zakwalifikowania jako zmęczenie. Brak rundy = niepełny profil. Nie wykonywać kolejnego testu wyłącznie w celu uzupełnienia wykresu.
+
+### 38.2. Minimum Data Model — zasada wartości informacji
+
+Poziom obowiązkowy: istniejący plan i jego bramki; kompletność, protokół, sygnały bezpieczeństwa i aktualny kontekst. Poziom diagnostyczny, wyłącznie gdy istnieje problem: pełna sekwencja liczników (już wykorzystywana przez SRT), kontekst przewidywanej liczby rund, rozdział prób i poprawności zgodnie z 37.1, tylko przy wiarygodnym zapisie; nie wymaga dodatkowego kontaktu, testów ani zakupu. Poziom specjalistyczny: pomiar siły, EMG, NIRS lub analiza 3D tylko dla konkretnego pytania, z wiarygodnym urządzeniem, specjalistą, zgodą i odpowiednią prywatnością. Dla każdego nowego pola zapisać pytanie decyzyjne, czy wynik może zmienić decyzję, koszt czasu i obciążenia oraz możliwość zastąpienia go danymi istniejącymi. Brak wpływu na decyzję = nie dodawać obowiązkowej rejestracji. Nie usuwać danych wymaganych przez plan ani kryteriów bezpieczeństwa. SRT pozostaje bez zmian; propozycje opisowe nie tworzą nowych bramek. Bez prywatnych danych w repozytorium.
+
+Kolejka: kontrola wiarygodności kodowania tych samych rund przez obserwatorów, weryfikacja rzeczywistych źródeł i chronologii sesji, audyt pełnych tabel SRT i replikacja danych po uzyskaniu dostępu. W tym etapie nie pobrano surowych danych, nie przeprowadzono badań na zawodniku ani nie wdrożono aplikacji. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
