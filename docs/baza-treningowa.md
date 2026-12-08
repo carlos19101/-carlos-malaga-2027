@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–170
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–174
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -630,6 +630,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Progresja dystansu i przeciążenia biegowe | 158, 159, 160, 161 | odróżniać pojedynczą sesję od tygodnia, kompletność historii i bezpieczeństwo |
 | Integracja reguł, powrót i walidacja predykcji urazów | 162, 163, 164, 165, 166 | oddzielić konflikt reguł od ryzyka, kompletność i ocenę medyczną |
 | Regeneracja fizyczna i koszt adaptacji | 167, 168, 169, 170 | odróżnić ulgę, wykonanie kolejnego zadania i adaptację długoterminową |
+| Różnicowanie ograniczeń bokserskich i pomiar siły | 171, 172, 173, 174 | odróżnić liczbę prób, poprawność, zmęczenie i błąd; nie wnioskować o mechanizmie z jednego wyniku |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1512,3 +1513,59 @@ console.log({rows36,checks36,errors36,oldLost36,signalRange:[m36.lo,m36.hi]});
 Wynik: 42 kontrole scenariuszy, zero rozbieżności nowej wersji, dodatkowo zweryfikowany zakres sygnałów [2,3]. Dane syntetyczne. Nie powtarzano 331776 testów 35.2, nie przeprowadzono kontroli rzeczywistych sesji, dat, pochodzenia i kompletności list ani klinicznej walidacji. Prototyp nie jest produkcyjny. Status na wciąż wymaga jawnego uzasadnienia poza kodem. Nie ukrywać wcześniejszych konfliktów w raporcie; nie zmieniać planu automatycznie.
 
 Kolejka: doprecyzowanie i walidacja pochodzenia oraz dat, agregacja wszystkich par sesji zamiast pojedynczej, audyt braków tygodniowego kilometrażu i reguły odpoczynku, zwięzła procedura decyzyjna dla użytkownika. Nie pobrano surowych danych naukowych ani indywidualnych. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 37. CARLOS — Performance Limiter Detection i Boxing Endurance Intelligence (8.12.2026)
+
+Zakres: ukierunkowany przegląd diagnostyki zmęczenia i ograniczeń pomiaru uderzeń; wykonana symulacja niejednoznaczności licznika SRT. Nie jest to przegląd systematyczny, replikacja empiryczna ani diagnoza zawodnika. Plan 3.0 odczytano z blobu 8cb727625041f8984bd9fce731545fa724824f5e. Bez zmian planu, aplikacji i widoczności.
+
+- QB-171 — Emily C. Dunn (2019), rozprawa doktorska Edith Cowan University, The manifestations of fatigue in amateur boxing performance, https://ro.ecu.edu.au/theses/2195/ (otwarty abstrakt instytucjonalny). Pięć badań; rozdziały obejmują prace zapisane jako QB-081, QB-106 i QB-020, nie liczyć rozprawy jako niezależnej replikacji. Nowy w bazie Study 5: porównanie wysiłku wioślarskiego, odpoczynku 75 min i walki 3×3 min u wysoko wytrenowanych amatorów; spadek siły przedniego sierpowego i jabu po wiosłowaniu, brak istotnych zmian w pozostałych warunkach, RFD bez istotnych zmian we wszystkich. Nie potwierdzono liczebności, kolejności, wyników interakcji i CI; pełnego rozdziału nie audytowano. Różnice istotności wewnątrz warunków nie dowodzą istotności różnic między warunkami. Hipoteza autorów o pacingu i różnicach lokalizacji zmęczenia nie jest bezpośrednio wykazanym mechanizmem. Study 2, A damaging punch, https://doi.org/10.1002/tsm2.71, mechaniczna powtarzalność urządzenia CV<0,1%, wewnątrzdniowy CV testu 3MPT 3,1–13,8% dnia 1 i 2,3–5,1% dnia 2; możliwe uczenie testu. Późniejsze źródło QB-173 cytuje międzydniowy CV 3,9–17,2% dla impulsu i siły szczytowej; pełnej tabeli pierwotnej nie zweryfikowano. Nie stosować błędu aparatury jako błędu zawodnika, ani CV 3MPT jako CV SRT. Decyzja: różnicować zadania i warunki, zachować familiarizację i powtarzalność; bez dodatkowych walk czy wysiłków maksymalnych.
+- QB-172 — Nicos Haralabidis, David John Saxby, Claudio Pizzolato, Laurie Needham, Dario Cazzola, Clare Minahan (10.10.2020), 6 elitarnych mężczyzn, bokserski protokół zmęczenia, synchronizowana akcelerometria i jednoplane wideo, estymacja pozy i model optymalnego sterowania. Zmniejszenie przyspieszenia pięści w miarę trwania zadania; dopasowanie modelu do składowych przyspieszeń nadgarstka (AP/ML/CC) z błędem 1,5/0,8/0,6% zakresu sygnału eksperymentalnego wg fragmentu. Jest to błąd dopasowania, nie walidacja trafności na niezależnych zawodnikach ani pomiar siły kontaktu czy aktywności mięśni. Autorzy wskazują potrzebę symulacji mięśniowej i EMG do badania mechanizmów. https://doi.org/10.3390/s20205749; PMID 33050436; https://pmc.ncbi.nlm.nih.gov/articles/PMC7601017/. Abstrakt i indeksowane fragmenty; otwarcie pełnej strony wydawcy nieudane. Nie zweryfikowano pełnej dawki i nie odtworzono modeli. Decyzja: nie przenosić błędu dopasowania na dokładność telefonu, nie wnioskować o zmęczeniu centralnym z kinematyki.
+- QB-173 — Validity and reliability of a novel impulse-based method to analyse human striking performance (15.03.2025 online), eksperyment walidacji na spadających masach oraz 10 zdrowych dorosłych wykonujących uderzenia otwartą dłonią w dwóch dniach. Urządzenie Impulse Block z czujnikiem siły, blokiem absorbującym i fotokomórkami. Dla impulsu, pędu, prędkości, masy efektywnej, energii i mocy: wewnątrzdniowy CV 4,95–10,2%, międzydniowy 6,15–12,1%, ICC odpowiednio 0,72–0,99 oraz 0,92–0,99. Wysokie ICC może współwystępować z istotnym błędem bezwzględnym; nie utożsamiać zgodności rang z czułością na zmianę osobniczą. Walidacja kryterialna na masach i powtarzalność u ludzi nie oznacza walidacji powtarzanych uderzeń pięścią, sierpowych lub walki. Wpływ sztywności/osłony celu na szczytową siłę. https://doi.org/10.1080/02640414.2025.2477855; PMID 40089841; abstrakt i indeksowane fragmenty HTML. Nie pobrano tabel CSV. Decyzja: zachować rozdzielenie jednostek, urządzenia, rodzaju ciosu i powtarzalności; brak uzasadnienia zakupów.
+- QB-174 — Blood flow restriction of sport-specific repeated-sprint training enhances acute physiological responses in elite female boxers: a randomized, crossover trial (2026), 16 elitarnych bokserek, cztery warunki (bez BFR i trzy poziomy ograniczenia przepływu), jednakowy protokół powtarzanych krótkich wysiłków bokserskich. Wg abstraktu BFR zwiększało wybrane odpowiedzi EMG, oksygenacji i hormonalne, ale także bolesność oraz pogarszało wykonanie ciosów; autorzy opisują typową regenerację do 48 h. To efekt doraźny, nie dowód lepszej adaptacji, transferu do walki ani indywidualnie bezpiecznego czasu regeneracji. Nie zweryfikowano pełnych wyników, zdarzeń niepożądanych, kryteriów kwalifikacji i procedury nadzoru. https://doi.org/10.1038/s41598-026-62195-x; abstrakt i indeksowane fragmenty, pełna strona zablokowana. Decyzja: nie wprowadzać BFR ani samodzielnych prób ograniczania przepływu; większa odpowiedź fizjologiczna nie jest dowodem lepszej metody.
+
+### 37.1. Symulacja niejednoznaczności licznika SRT — wykonano
+
+W obowiązującym planie SRT liczy tylko ciosy z pełnym powrotem do gardy w trzech szybkich seriach ostatniej minuty. Zapisany spadek eksplozji jest procentowym spadkiem liczby poprawnych ciosów, a nie bezpośrednim pomiarem mocy, szybkości pojedynczego uderzenia ani celności jabu (osobne zadanie pierwszej minuty). Nie zmieniać nazwy kryterium w planie, ale jawnie rozróżniać konstrukty.
+
+Jeżeli z istniejącego nagrania da się wiarygodnie policzyć wszystkie próby A i poprawne ciosy C w tej samej ekspozycji, C=A×(C/A). Przy dodatnim C0 oraz dodatnich mianownikach A0 i A1, C1/C0=(A1/A0)×[(C1/A1)/(C0/A0)]. Jest to tożsamość arytmetyczna, nie model przyczynowy. Nie mnożyć przez odsetek jabu z innego zadania. Przy agregacji dwóch rund sumować C i A w identycznych odcinkach, nie uśredniać bez ważenia proporcji; jeśli zmienia się czas obserwacji, nie interpretować jako efektu tempa. Brak licznika prób lub niewidoczna garda = brak rozkładu, nie odgadywanie.
+
+Przykłady syntetyczne: bazowo 50 prób, 40 poprawnych (80%); końcowo 45/36 (80%), 50/36 (72%), 60/36 (60%), 40/36 (90%). Każdy daje identyczny spadek poprawnych ciosów 10%, lecz różną liczbę prób i poprawność. Wykonano 525 kontroli wszystkich par liczników prób z zakresów 40–60 i 36–60, przy C0=40, C1=36; zero rozbieżności tożsamości. Dodatkowo 5 przypadków błędnych lub zerowych mianowników, zero rozbieżności. Nie są to dane zawodników, nie szacują częstości mechanizmów. Kod wykonany:
+```javascript
+function observed(a,c){
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(c)||a<=0||c<0||c>a)return null;
+ return {attempts:a,correct:c,validFraction:c/a};
+}
+function decompose(a0,c0,a1,c1){
+ const x=observed(a0,c0),y=observed(a1,c1);
+ if(!x||!y||!c0)return null;
+ const volume=y.attempts/x.attempts;
+ const quality=y.validFraction/x.validFraction;
+ return {correctRatio:c1/c0,volume,quality};
+}
+const examples=[[50,40,45,36],[50,40,50,36],[50,40,60,36],[50,40,40,36]];
+const results=examples.map(x=>decompose(...x));
+let checks=0,errors=0;
+for(let a0=40;a0<=60;a0++)for(let a1=36;a1<=60;a1++){
+ const r=decompose(a0,40,a1,36);checks++;
+ if(Math.abs(r.volume*r.quality-r.correctRatio)>1e-12||Math.abs(r.correctRatio-.9)>1e-12)errors++;
+}
+const invalid=[[0,0,50,36],[50,0,50,36],[50,40,35,36],[50,40,50,-1],[50,40,null,36]];
+const invalidErrors=invalid.filter(x=>decompose(...x)!==null).length;
+console.log({results,checks,errors,invalid:invalid.length,invalidErrors});
+```
+
+### 37.2. Karta różnicowania ograniczeń — hipotezy przed wyborem metody
+
+| Wzorzec obserwacji | Hipotezy konkurencyjne | Następna czynność diagnostyczna |
+| --- | --- | --- |
+| Mniej prób, podobny odsetek poprawnych | pacing, lokalny koszt, trudność zadania | sprawdzić porównywalność, zapis tempa, RPE i kontekst obciążeń |
+| Podobna liczba prób, mniej poprawnych | kontrola gardy, koordynacja, błąd kodowania | zweryfikować rubrykę i nagranie lokalnie z trenerem |
+| Więcej prób, mniej poprawnych | kompromis szybkość–jakość, pacing, obserwator | porównać jakość przy tym samym zadaniu, nie nagradzać samej liczby |
+| Stabilny licznik, wyższy RPE | większy koszt, upał, regeneracja, subiektywna zmienność | kontekst i powtarzalność, bez rozpoznania mechanizmu |
+| Gorsze parametry po pracy nóg | koszt resztkowy, inne bodźce, nieporównywalne warunki | sprawdzić istniejącą chronologię, nie dokładać testu zmęczeniowego |
+| Rozbieżne lub niepełne dane | błąd pomiaru, zmiana protokołu, realna różnica | kontrola pochodzenia i kompletności, brak rozstrzygnięcia adaptacji |
+
+Wzorce mogą współwystępować; nawet utrzymany odsetek poprawnych nie dowodzi zachowanej całej techniki. Nie są to rozpoznania ani formalny klasyfikator. Nie wnioskować o VO2max, niedotlenieniu lokalnym, RFD, aktywności EMG czy centralnym zmęczeniu z HR i liczby ciosów. Zastosowanie tylko w istniejących bezkontaktowych zadaniach i przy wiarygodnym zapisie; bez obowiązku dodatkowego kodowania, nagrywania czy zmiany SRT. Prywatność 19.2. W razie alarmu nadrzędne bezpieczeństwo. Po potwierdzeniu ograniczenia porównanie utrzymania planu i kandydatów 30.2, bez automatycznego zwiększania dawki.
+
+Kolejka: pełny rozdział Study 5 Dunn, źródłowa tabela 3MPT i niezależna weryfikacja powtarzalności, testy chronologii sesji oraz minimalny zestaw danych rzeczywiście potrzebny do decyzji. Nie pobrano surowych danych, nie wykonano eksperymentu na zawodniku. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
