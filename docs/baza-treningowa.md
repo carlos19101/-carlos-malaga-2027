@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–166
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–170
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -629,6 +629,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Podtrzymanie adaptacji i przebieg regeneracji | 151, 152, 153, 154, 155, 156, 157 | rozdzielić zdolności, oceniać rzeczywiste wykonanie i kompletność danych |
 | Progresja dystansu i przeciążenia biegowe | 158, 159, 160, 161 | odróżniać pojedynczą sesję od tygodnia, kompletność historii i bezpieczeństwo |
 | Integracja reguł, powrót i walidacja predykcji urazów | 162, 163, 164, 165, 166 | oddzielić konflikt reguł od ryzyka, kompletność i ocenę medyczną |
+| Regeneracja fizyczna i koszt adaptacji | 167, 168, 169, 170 | odróżnić ulgę, wykonanie kolejnego zadania i adaptację długoterminową |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1447,3 +1448,67 @@ Wyniki są testem logiki, nie skuteczności treningowej, medycznej ani prawdopod
 Przy zwykłej przerwie bez urazu: nie nadrabiać sesji, ustalić ostatnie faktycznie tolerowane obciążenie i kompletność historii, ocenić istniejącą regułę dnia, a ewentualne zmiany uzgodnić z zawodnikiem. Dla przerwy chorobowej/urazowej: odrębna ocena stanu i w razie potrzeby decyzja specjalisty, zwłaszcza neurologiczna; nie stosować uniwersalnego kalendarza 24/48/72 h. Rozróżnienie etapów wg QB-163 nie jest zgodą na kontakt. Brak aktualnych indywidualnych danych o wykonaniu i zdrowiu, więc żadnego rozpoznania ani konkretnej rekomendacji powrotu.
 
 Kolejka: doprecyzowanie klasyfikacji ciężkich dni i warunków planu; rzeczywista integracja testów dat i obliczeń z 32–34 na danych syntetycznych, w tym konflikty wielu sesji oraz granice tygodnia. Niezależny audyt źródeł i replikacja QB-155/136/080/087 po uzyskaniu danych. W tym etapie nie ponawiano pobierania danych surowych. Nie zmieniono planu 3.0, kodu produkcyjnego, widoczności ani danych prywatnych.
+
+
+## 36. CARLOS — Recovery Intelligence i Integrated Decision Audit 2.0 (8.12.2026)
+
+Zakres: ukierunkowany przegląd metod regeneracji po wysiłku, kontrola błędu normalizacji danych z 35.2 i rzeczywiste połączenie funkcji z 32.1, 33.1 i 34.2 w ograniczonym prototypie. W tym etapie nie wykonano pełnej replikacji ani przeglądu systematycznego. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-167 — Jin Yu, Dandan Pan, Mengying Li, Dinghuang Zhu, Jian Wen (2026), metaanaliza sieciowa 16 RCT, 273 sportowców wytrzymałościowych, 14 badań w co najmniej jednej sieci. 47 porównań z biernym odpoczynkiem: 31 o bardzo niskiej, 15 o niskiej i 1 o umiarkowanej pewności według CINeMA. Trzy istotne porównania nie były odporne na ograniczenia sieci. Dla specyficznego wykonania sportowego 11 badań, brak wykazanej przewagi; odzież uciskowa SMD 0,04 (95% CI −0,37–0,45), umiarkowana pewność według autorów przy przyjętej granicy istotności praktycznej 0,5 SMD. Nie dowodzi to braku wszystkich mniejszych efektów ani skuteczności w boksie. 35 z 55 węzłów z pojedynczych prób; heterogeniczność DOMS I²90,2%, możliwość efektu oczekiwań i nieporównywalność miar. Dostęp: abstrakt wydawcy https://doi.org/10.3389/fspor.2026.1876924 ; PMID 42683395; pełna strona przekierowała na abstrakt. Nie oceniano ponownie sieci ani danych. Decyzja: nie kupować sprzętu ani dokładać obowiązkowej regeneracji.
+- QB-168 — Erfan Berjisian, Hossein Miraftabi, Mohammed Ihsan, Kai Alexander Homer, Kristina Kendall, Llion Roberts, Chris Abbiss (30.09.2026), umbrella review 15 metaanaliz z lat 2011–2025, 161 unikalnych badań. AMSTAR2 niska do krytycznie niskiej jakość, GRADE niska do bardzo niskiej pewność; CCA nakładania 10,4%. CWI: możliwe korzyści dla mocy i skoków w wybranych okresach po wysiłku, bolesności, odczuwanej regeneracji; brak spójnego efektu dla doraźnej siły, potencjalne osłabienie rozwoju siły i hipertrofii przy regularnym CWI po treningu oporowym. Brak spójnej korzyści długoterminowej wytrzymałości. Krótkotrwałe pogorszenie skoków tuż po chłodzeniu. Dostęp: abstrakt i opisy figur https://doi.org/10.1186/s40798-026-01116-8 ; PMID 42816732. Nie odtwarzano pełnych ocen GRADE, protokołów ani macierzy prób. Decyzja: odróżnić krótkotrwałe samopoczucie od adaptacji, nie wprowadzać rutynowego chłodzenia.
+- QB-169 — Emma Moore, Joel Fuller, Jonathan Buckley, Siena Saunders, Shona Halson, James Broatch, Clint Bellenger (2022), 52 badania CWI vs odpoczynek, po wysiłku intensywnym lub ekscentrycznym. Po 24 h od wysokiej intensywności: moc SMD 0,22 (95% CI 0,004–0,43), odczuwana regeneracja 0,66 (0,29–1,03), bolesność −0,89 (−1,48 do −0,29), CK −0,85 (−1,61 do −0,08); po ekscentrycznym moc 0,34 (0,06–0,62). Nie wykazano istotnego efektu na regenerację siły. Dostęp: abstrakt https://doi.org/10.1007/s40279-022-01644-9 ; PMID 35157264. Wcześniejsza synteza objęta zakresem QB-168; nie traktować jej jako niezależnego potwierdzenia bez weryfikacji listy. Nie przekładać SMD na procent siły ciosu, nie uznawać efektu odczuwanego za mechanizm fizjologiczny, nie optymalizować temperatury na podstawie metaregresji. Decyzja: różne wyniki wymagają osobnych miar.
+- QB-170 — Davis, Alabed, Chico (2020), przegląd i metaanaliza masażu sportowego; brak przekonujących dowodów poprawy siły, sprintu i wytrzymałości, możliwy niewielki wpływ na bolesność i elastyczność. https://doi.org/10.1136/bmjsem-2019-000614 ; PMID 32426160; korekta https://doi.org/10.1136/bmjsem-2019-000614corr1. Dostęp: indeksowany tekst, strony PMC/PubMed zablokowane przy otwarciu; nie audytowano korekty ani pełnych tabel. Powiązanie z QB-167, 157 i przeglądem wytrzymałościowym 2024 PMID 38753045; możliwe wspólne próby. Decyzja: opcjonalny komfort, nie obowiązkowa metoda poprawy wykonania.
+
+### 36.1. Recovery Intelligence — trzy niezależne wyniki
+
+Rozdzielić samopoczucie/bolesność, wykonanie kolejnego porównywalnego zadania oraz długoterminową adaptację. Nie wnioskować o przyspieszonej regeneracji wszystkich funkcji z niższego CK, wyższego HRV lub zmniejszenia odczuwania bólu; nie traktować ulgi jako zgody na obciążanie urazu. Punktem odniesienia pozostają odpowiedni odpoczynek, sen, żywienie, nawodnienie i organizacja sesji. Dodatkowe metody tylko przy realnym problemie, określonym celu, akceptowalnym koszcie i bezpieczeństwie; brak obowiązku zabiegów, suplementów lub zakupów. Nie zastępować odpoczynku dodatkowymi ćwiczeniami i nie zwiększać kontaktu. Nie przedstawiać protokołu kąpieli lodowych jako indywidualnego zalecenia.
+
+### 36.2. Integrated Decision Audit 2.0 — wykonana poprawka i testy
+
+Błąd 35.2: pojedyncze niedozwolone pole w tablicy o poprawnej długości powodowało utratę wszystkich poprawnych wyników tej tablicy. W szczególności znane fail znikało po błędzie innego pola. Poprawka normalizuje tylko niepoprawne pola do unknown; przy błędnej długości nadal nie zakłada zgodności pozycji. Dwa znane słabe sygnały i trzeci błędny dają zakres 2–3 zamiast 0–3. Bez zmiany priorytetów 35.2. Wykonano 30 testów par pozycji konflikt/błąd: stary prototyp tracił konflikt w 30/30, nowy zachował w 30/30. Dodatkowo 12/12 scenariuszy integracji z rzeczywistymi funkcjami gap, heavyDays i progression pobranymi z dokumentacji. Pary odstępów i pojedynczy bieg są celowo ograniczonym przykładem, nie pełnym audytem wszystkich sesji. Dwa ostatnie kryteria nadal manualne, nie ustalono definicji tygodniowego kilometrażu, klasyfikacji ciężkich nóg, dat i wyjątku startowego. Nie ma automatycznej zgody na trening. Kod reprodukcji po definicjach gap (32.1), heavyDays (33.1), progression (34.2) oraz auditDecision (35.2); uruchomić bez wcześniejszych demonstracyjnych zmiennych i testów:
+```javascript
+function auditDecision2(safety,signals,rules){
+ const normalize=(a,n,allowed)=>Array.from({length:n},(_,i)=>
+  Array.isArray(a)&&a.length===n&&allowed.includes(a[i])?a[i]:"unknown");
+ return auditDecision(safety,normalize(signals,3,["good","weak","unknown"]),
+  normalize(rules,6,["pass","fail","unknown","na"]));
+}
+function exampleAudit(x){
+ const r=[heavyDays(x.week).status,
+  Array.isArray(x.gap6)&&x.gap6.length===2?gap(...x.gap6,6):"unknown",
+  Array.isArray(x.gap48)&&x.gap48.length===2?gap(...x.gap48,48):"unknown",
+  x.run?progression(x.run.day,x.run.m,x.run.history,x.run.complete).status:"unknown",
+  x.rising,x.rest];
+ return {...auditDecision2(x.safety,x.signals,r),rules:r};
+}
+const base36={safety:"clear",signals:["good","good","good"],week:["light","light","heavy","light","light","heavy","heavy"],
+ gap6:[8,14],gap48:[20,68],run:{day:100,m:11000,history:[{id:"a",day:70,m:10000}],complete:true},rising:"pass",rest:"pass"};
+const fixtures36=[
+ ["all met",{},"no_detected_conflict"],
+ ["four heavy",{week:["heavy","light","heavy","light","light","heavy","heavy"]},"conflict"],
+ ["unknown week",{week:["unknown","light","heavy","light","light","heavy","heavy"]},"review_missing"],
+ ["short gap",{gap6:[8,13]},"conflict"],
+ ["short leg gap",{gap48:[20,55]},"conflict"],
+ ["one meter over",{run:{...base36.run,m:11001}},"conflict"],
+ ["missing run history",{run:{...base36.run,complete:false}},"review_missing"],
+ ["known conflict and invalid rest",{gap6:[8,13],rest:null},"conflict"],
+ ["red with conflict",{signals:["weak","weak","weak"],gap6:[8,13]},"hold_red"],
+ ["alarm",{safety:"alarm",run:null},"stop_safety"],
+ ["yellow",{signals:["weak","weak","good"]},"review_reduce"],
+ ["two weak and invalid",{signals:["weak","weak",null]},"review_missing"]
+];
+const rows36=fixtures36.map(([name,p,want])=>({name,want,got:exampleAudit({...base36,...p}).status}));
+let checks36=0,errors36=0,oldLost36=0;
+for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(i!==j){
+ const r=Array(6).fill("pass");r[i]="fail";r[j]=null;
+ const a=auditDecision2("clear",["good","good","good"],r);
+ const b=auditDecision("clear",["good","good","good"],r);
+ checks36++;if(a.status!=="conflict"||!a.fails.includes(i)||!a.unknown.includes(j))errors36++;
+ if(!b.fails.includes(i))oldLost36++;
+}
+const m36=auditDecision2("clear",["weak","weak",null],Array(6).fill("pass"));
+console.log({rows36,checks36,errors36,oldLost36,signalRange:[m36.lo,m36.hi]});
+```
+Wynik: 42 kontrole scenariuszy, zero rozbieżności nowej wersji, dodatkowo zweryfikowany zakres sygnałów [2,3]. Dane syntetyczne. Nie powtarzano 331776 testów 35.2, nie przeprowadzono kontroli rzeczywistych sesji, dat, pochodzenia i kompletności list ani klinicznej walidacji. Prototyp nie jest produkcyjny. Status na wciąż wymaga jawnego uzasadnienia poza kodem. Nie ukrywać wcześniejszych konfliktów w raporcie; nie zmieniać planu automatycznie.
+
+Kolejka: doprecyzowanie i walidacja pochodzenia oraz dat, agregacja wszystkich par sesji zamiast pojedynczej, audyt braków tygodniowego kilometrażu i reguły odpoczynku, zwięzła procedura decyzyjna dla użytkownika. Nie pobrano surowych danych naukowych ani indywidualnych. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
