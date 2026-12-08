@@ -1,6 +1,6 @@
 # Baza treningowa — trenerzy, zawodnicy i protokoły
 
-Stan: 4.12.2026. Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
+Stan: 8.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
 
 ## Standard dokumentowania
 
@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–181
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–186
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -633,6 +633,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Różnicowanie ograniczeń bokserskich i pomiar siły | 171, 172, 173, 174 | odróżnić liczbę prób, poprawność, zmęczenie i błąd; nie wnioskować o mechanizmie z jednego wyniku |
 | Rozkład tempa i powtarzalność wskaźników spadku | 175, 176, 177, 178 | zachować profil rund, absolutny wynik i kontekst długości testu |
 | Zgodność ocen techniki i walidacja automatycznego kodowania | 179, 180, 181 | zachować oceny składowe, rozbieżności, widoczność i jednostkę analizy |
+| Master Protocol, minimalizacja monitoringu i użyteczność decyzji | 182, 183, 184, 185, 186 | oddzielić jakość pomiaru, wpływ na decyzję, wykonanie i wynik |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1664,3 +1665,64 @@ console.log({pairs:729,sameSum,hidden,gateConflict,onePoint,onePointConflict,
 Tylko istniejące nagrania bezkontaktowego zadania, jeśli dostępne lokalnie i dobrowolnie; nie dokładać rund ani wymagać nowych nagrań. Zgodnie z 19.2 prywatność. Zapisać wersję rubryki, odcinek zadania, obserwatora, oceny składowe i widoczność każdego elementu; nieznane nie jest 0. Zawczasu uzgodnić z trenerem przykłady kategorii 0/1/2, bez samodzielnego zmieniania kryteriów planu. W problematycznym przypadku niezależna powtórna ocena tego samego fragmentu, bez podglądu pierwszej oceny i poprzedniego wyniku (jeżeli możliwe); zachować obie oceny, nie wybierać korzystniejszej i nie usuwać rozbieżności po uzgodnieniu. Jeżeli różnice mogą zmienić bramkę lub dobór metody, wyjaśnić z trenerem; jeżeli nie można rozstrzygnąć, brak potwierdzenia, nie zaliczenie lub automatyczna porażka. Nie ustanawiać nowych progów, nie interpretować zgodności jako trafności. Oddzielić zgodność zdarzeń (czas, typ) od zgodności kategorii jakości i sumy. W potencjalnej walidacji AI używać rozłącznych jednostek nagranie/zawodnik/sesja; osobno ocena niewidocznych fragmentów, szybkie kombinacje, błędy względem ręcznego odniesienia i pokrycie. Nie szacować siły z samego obrazu, nie wydawać zgody na kontakt. 
 
 Kolejka: praktyczna karta Master Protocol łącząca 30.2, 36.2, 37.2, 38.2 i 39.2; niezależna replikacja na publicznych danych QB-180/155/136/080/087 po uzyskaniu dostępu; audyt rzeczywistych zastosowań i kosztu rejestracji przed tworzeniem kolejnych modułów. Brak danych zawodnika i niezależnej walidacji obserwatorów. Nie pobrano surowych danych, nie wykonano eksperymentu na zawodniku. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 40. CARLOS — Quantum Boxing Master Protocol i Decision Utility (8.12.2026)
+
+Zakres: synteza operacyjna dotychczasowych 181 rekordów i pięć nowych rekordów dotyczących podstaw monitorowania. Nie jest to ponowna ocena wszystkich źródeł, pełny przegląd systematyczny ani kliniczna walidacja systemu. Weryfikacja 8.12.2026. Plan 3.0 odczytano z blobu 8cb727625041f8984bd9fce731545fa724824f5e. Zasady poniżej są propozycją organizacji badań i interpretacji, nie nowym planem.
+
+- QB-182 — André Rebelo, Chris Bishop, Robin T. Thorpe, Anthony N. Turner, Tim J. Gabbett (13.03.2026 online), Monitoring Training Effects in Athletes: A Multidimensional Framework for Decision-Making, Sports Medicine 56:1603–1624. Pełny HTML https://doi.org/10.1007/s40279-026-02417-4; PMID 41824225. Przegląd narracyjny: rozdziela dawkę, aktualny stan i odpowiedź treningową; MAA, osobnicze punkty odniesienia, odróżnienie wykrywalności od praktycznej istotności, kontekst krótkiej i długiej skali oraz koszty błędów decyzji. Nie potwierdza skuteczności konkretnej reguły gotowości. Autorzy dopuszczają małą liczbę powtórzeń przy ograniczeniach praktycznych; dwa pomiary nie dają precyzyjnego oszacowania zmienności osobniczej. Nie przenosić arbitralnie pasm SD, progów biochemicznych ani prawdopodobieństw bez weryfikacji założeń i kontekstu. Decyzja: wzmocnienie zasad 14.1, 16.2, 29.2, 38.2; bez dodatkowych testów maksymalnych i nowych progów.
+- QB-183 — Cyril Besson i wsp. (2026), From monitoring metrics to decision evidence: validating actionability in applied sport science, Perspective, https://doi.org/10.3389/fspor.2026.1983979; PMID 42871857; https://pmc.ncbi.nlm.nih.gov/articles/PMC13661024/. Rozdziela wpływ informacji na podjętą decyzję od dowodu, że decyzja poprawiła lub chroniła istotny dla zawodnika wynik. Autorzy proponują m.in. porównanie decyzji w scenariuszach z dodatkową informacją i bez niej oraz pragmatyczną ocenę rezultatów. To perspektywa metodologiczna, nie eksperymentalna walidacja systemu. Dostęp: indeksowany abstrakt i fragmenty HTML wydawcy/PMC, bez pełnego tekstu (próby otwarcia nieudane). Decyzja: mierzyć oddzielnie użyteczność informacji i wynik działania; nie utożsamiać zmiany decyzji z sukcesem, nie ukrywać informacji bezpieczeństwa.
+- QB-184 — Jad Adrian Washif, David B. Pyne (online 2024, tom 2025), Optimal Support for Elite Sprinters Using a Minimal, Adequate, and Accurate Approach, https://doi.org/10.1123/ijspp.2024-0227; PMID 39265975. MAA: ograniczyć obciążenie rejestracją, zachować wystarczający zakres i jakość pomiaru. Powiązana praca 2026 https://doi.org/10.1123/ijspp.2025-0487; PMID 41765000 rozróżnia bezpośrednie determinanty wykonania oraz czynniki warunkujące ich wykorzystanie. Abstrakty i rekordy instytucjonalne, bez pełnego audytu. Ramy praktyczno-koncepcyjne, nie RCT u bokserów; cytowane przez QB-182, nie niezależne potwierdzenie skuteczności. Decyzja: rozdzielić cel sportowy, miernik zastępczy i czynnik kontekstowy, nie dodawać danych tylko dlatego, że można je zmierzyć.
+- QB-185 — Emma C. Neupert, Tim Holder, Luke Gupta, Simon A. Jobson (2024), More than metrics: The role of socio-environmental factors in determining the success of athlete monitoring, https://doi.org/10.1080/02640414.2024.2330178; PMID 38493350. Ankieta 30 spośród 75 zaproszonych pracowników wsparcia sportowców olimpijskich/paralimpijskich (40% odpowiedzi). Deklarowana podstawa naukowa a feedback rS=0,487, p=0,014; feedback a przestrzeganie monitoringu rS=0,675, p<0,001 wg abstraktu. Nie badano wpływu interwencji na wynik sportowy; przekrojowy samoopis, mała próba, selekcja odpowiedzi i możliwe czynniki zakłócające. Dostęp: abstrakt oraz rekord uczelni https://researchportal.port.ac.uk/en/publications/more-than-metrics-the-role-of-socio-environmental-factors-in-dete/; nie odtworzono pełnych danych. Decyzja: wyjaśniać zawodnikowi powód pomiaru i decyzji, nie karać braków ani narzucać dodatkowych zapisów bez celu.
+- QB-186 — Annie C. Jeffries, Samuele M. Marcora, Aaron J. Coutts, Lee Wallace, Alan McCall, Franco M. Impellizzeri (online 2021, tom 2022), Development of a Revised Conceptual Framework of Physical Training for Use in Research and Practice, https://doi.org/10.1007/s40279-021-01551-5; PMID 34519982. Model koncepcyjny rozróżnia dodatnie i ujemne efekty w krótkiej/długiej skali oraz ich pomiar od wyniku sportowego, z rolą czynników indywidualnych i kontekstowych. Podstawa powiązanych prac QB-182 i QB-183. Uzupełnienie: Impellizzeri, Marcora, Coutts 2019, obciążenie zewnętrzne i wewnętrzne, PMID 30614348; Bourdon i wsp. konsensus 2017, PMID 28463642; Gabbett i wsp. cykl monitoringu 2017, https://doi.org/10.1136/bjsports-2016-097298; Leduc i Weaving 2025, minimalizowanie obciążenia monitoringiem w naturalnych zadaniach, PMID 39855186. Dostęp: abstrakty i indeksowane fragmenty HTML, nie pełne teksty wszystkich prac. Ramy i konsensus, nie dowód przyczynowy skuteczności CARLOS. Decyzja: zachować pętlę od zadania do decyzji i ponownej obserwacji, nie przypisywać stałych stanów fitness/fatigue niewalidowanemu modelowi.
+
+### 40.1. Master Protocol — jednokartkowa procedura badawcza
+
+Poniższa procedura porządkuje istniejące rozdziały, nie zastępuje planu ani jego bramek. Do 7.03.2027 nadrzędny cel biegowy zgodnie z planem 3.0; cele bokserskie i podtrzymanie siły pozostają w ich ustalonych ramach. Przed startem bez nowego eksperymentu wysiłkowego, szczególnie w okresie 22.02–7.03, zgodnie z wcześniejszą roadmapą. Nie modyfikować harmonogramu ani kryteriów SRT bez osobnej zgody.
+
+| Krok | Pytanie i minimalne działanie | Odsyłacz |
+| --- | --- | --- |
+| 0. Bezpieczeństwo | Czy jest sygnał wymagający przerwania wysiłku lub oceny specjalisty? Alarm ma pierwszeństwo, brak danych nie jest zgodą. | 12.2, 13.1, 35.2 |
+| 1. Cel | Co w tej fazie jest priorytetem, co tylko podtrzymujemy? | 30.2, 31.1, 33.2 |
+| 2. Dane | Czy istniejące zadanie, protokół, czas i pomiar są kompletne i porównywalne? | 18.2, 26.1, 38.2, 39.2 |
+| 3. Ograniczenie | Co rzeczywiście pogorszyło wykonanie? Zachować co najmniej konkurencyjne wyjaśnienia, jeżeli istnieją. | 37.2, 38.1 |
+| 4. Opcje | Porównać utrzymanie obecnej metody z poprawą wykonania/pomiaru i jedną adekwatną alternatywą, jeśli są podstawy. | 30.2, 29.3 |
+| 5. Koszt | Uwzględnić obciążenie każdej domeny, odpoczynek, priorytet startu, reguły dnia i konflikty. | 30.3, 31–36 |
+| 6. Weryfikacja | Przed ewentualną zaakceptowaną próbą ustalić wynik główny, odniesienie, niepewność, praktyczną zmianę, okno oceny, kryterium przerwania i koszt. | 9.2, 27.1, 29.2 |
+| 7. Decyzja | Zachować, odrzucić, zmodyfikować (po akceptacji) lub pozostawić nierozstrzygnięte. Zapisać również utrzymanie planu. | 8, 29.3, 40.2 |
+
+Praktyczne przykłady źródeł trenerów: diagnostyka Hand leya, indywidualizacja interwałów Langforda, modyfikacje sesji Skały, technika Yankello, rytm i praca nóg Robinsona, uzupełnianie deficytu Chiu (rozdz. 7). To udokumentowane fragmenty praktyki lub hipotezy, nie dowód przewagi całego programu; nie kopiować komercyjnych dawek, progu HR spoczynkowego 60 bpm, testów do wyczerpania ani dodatkowego kontaktu. Trener techniczny i specjalista medyczny zachowują własne kompetencje. Nie publikować indywidualnych danych.
+
+### 40.2. Decision Utility — ocena wartości informacji, nie celu liczby zmian
+
+Przy rzeczywistym pytaniu decyzyjnym, w trybie obserwacyjnym (shadow mode) zapisać przed poznaniem opcjonalnego, niewymaganego bezpieczeństwem wyniku: pytanie, wersję planu, dostępne dane, wstępny wybór, powód i zastrzeżenia. Po ujawnieniu wiarygodnej dodatkowej informacji zapisać drugi wybór i powód różnicy. Nie ukrywać danych bezpieczeństwa ani obowiązkowych bramek w żadnym etapie; jeżeli pojawia się sygnał alarmowy, przerwać porównanie i podjąć odpowiednie działanie. Ocena może być wykonana na historycznych zanonimizowanych/syntetycznych przypadkach z rozdzieleniem informacji w czasie; nie zastępuje badania wyników sportowych. Żadna rekomendacja w shadow mode nie zmienia planu.
+
+Karta: identyfikator pytania (prywatny), wersja protokołu, wstępna decyzja, dodatkowa informacja i jej wiarygodność, decyzja po informacji, co dokładnie się zmieniło, czy użytkownik/trener zaakceptował i co faktycznie wykonano, wynik w określonym wcześniej oknie, koszt oraz inne możliwe przyczyny. Kategorie robocze: maintain, reduce_review, hold_review, clarify, candidate_review. Porównanie kategorii jest uproszczone: ta sama kategoria może ukryć zmianę dawki, czasu lub uzasadnienia; opisać je oddzielnie. Wpływ informacji = liczba różniących się decyzji w parach z dwoma znanymi wyborami / liczba takich par; obok podać pokrycie wszystkich kwalifikowanych przypadków, nieznane, czas rejestracji, powody wyłączeń. Nie ustanawiać docelowego odsetka zmian: uzasadnione utrzymanie jest równie wartościowe. Nie liczyć hipotetycznych decyzji jako faktycznie wdrożonych. Ocena skutków wymaga porównywalnych wyników i projektu ograniczającego czynniki zakłócające; obserwacja przed–po nie dowodzi przyczynowości ani uniknięcia urazu. N-of-1 tylko wtedy, gdy odpowiedni do natury interwencji (QB-078). 
+
+Prototyp klasyfikacji wpływu na kategorię decyzji, 8/8 syntetycznych przypadków zgodnych, w tym brak wyboru i niedozwolona automatyczna zgoda. Nie ocenia jakości, bezpieczeństwa ani przyczynowej skuteczności decyzji; wejścia są już ustalonymi kategoriami, nie danymi fizjologicznymi:
+```javascript
+function decisionImpact(a,b){
+ const valid=["maintain","reduce_review","hold_review","clarify","candidate_review"];
+ if(!valid.includes(a)||!valid.includes(b))return "unknown";
+ return a===b?"same":"changed";
+}
+const cases40=[
+ ["maintain","maintain","same"],
+ ["maintain","reduce_review","changed"],
+ ["clarify","clarify","same"],
+ ["clarify","candidate_review","changed"],
+ ["hold_review","hold_review","same"],
+ ["maintain",null,"unknown"],
+ [null,"maintain","unknown"],
+ ["maintain","automatic_clearance","unknown"]
+];
+const got40=cases40.map(([a,b,want])=>({want,got:decisionImpact(a,b)}));
+console.log({cases:cases40.length,errors:got40.filter(x=>x.got!==x.want).length});
+```
+
+### 40.3. Minimalny rytm przeglądu — bez nowych obowiązków wysiłkowych
+
+Przed istniejącą sesją: obowiązująca reguła dnia, sygnały bezpieczeństwa, weryfikacja ewentualnego konfliktu. Po sesji: tylko dostępne już dane o wykonaniu i koszcie, oddzielnie dla domen. W przeglądzie tygodniowym: faktyczny przebieg, nie planowane obciążenie jako zastępnik wykonania; istniejące limity, niepełne dane, odpoczynek i zidentyfikowane pytanie do rozstrzygnięcia. Po istniejącym teście: pełny profil rund i składowych, wynik każdej bramki, porównywalność, niepewność i interpretacja. Gdy nie ma problemu do rozwiązania, nie dokładać analizy ani pomiarów. Najpierw wykorzystać dowody w istniejącej bazie; nowe źródło dopiero przy luce, sprzeczności albo potrzebie weryfikacji. Nie narzucać procentu kompletności jako presji na ujawnianie danych osobistych. Nie przypisywać sobie wyniku medycznego ani gotowości do kontaktu.
+
+Status: propozycja Master Protocol, nie zwalidowany system. Nie uzyskano nowych indywidualnych danych ani surowych danych naukowych. Nie wykonano replikacji empirycznej i nie podjęto rzeczywistej decyzji o treningu. Wcześniejszy materiał o trenerach jest kontekstem, nie nowym źródłem niezależnym; nie importowano jego danych osobistych. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian. Kolejka: ocena jakości obecnej bazy (wybór źródeł według rzeczywistej decyzji, nie liczby), audyt najbardziej istotnych protokołów w pełnych tekstach i ewentualna replikacja na publicznych danych.
