@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–203
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–208
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -638,6 +638,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Transfer biomechaniczny i ekonomia wykonania | 190, 191, 192, 193 | odróżnić kinematykę, wynik ciosu, koszt zadania i skuteczność w rundach |
 | Minimalna skuteczna dawka i ekonomia treningu siłowego | 194, 195, 196, 197 | odróżnić rozwój od podtrzymania, jawne jednostki i koszt kolejnego zadania |
 | Struktura serii, koszt odpoczynku i trening balistyczny | 198, 199, 200, 201, 202, 203 | oddzielić jakość doraźną, całkowity odpoczynek, adaptację i transfer |
+| Koordynacja nerwowo-mięśniowa i ekonomia ruchu | 204, 205, 206, 207, 208 | rozdzielić aktywację, stabilność, wykonanie i koszt; nie premiować spadku jakości |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1873,3 +1874,60 @@ console.log({results,invalidOK,invalidTotal:invalid.length});
 Dawka: ćwiczenie, obciążenie, liczba powtórzeń, struktura serii, przerwy łączne, wysiłek, rzeczywisty czas sesji. Wynik doraźny: jakość ruchu/prędkość jeśli wiarygodnie mierzona oraz odczuwany koszt. Wynik następnego zadania: porównywalne wykonanie boksu lub biegu, nie sam CK, RPE lub prędkość sztangi. Adaptacja: właściwy wynik w określonym oknie i ocena niepewności. Nie tworzyć arbitralnego wspólnego wskaźnika bodziec/zmęczenie ani wyciągać wniosku o przyczynowości ze współwystąpienia. W planie CARLOS 3.0 limit ok. 60 min i rotacja dodatków pozostają obowiązujące; nie skracać przerw tylko dla zmieszczenia większej liczby ćwiczeń. Cluster, superserie i trening złożony to kandydaci do rozważenia w odpowiedniej fazie, a nie nakaz. Bez nowych testów, BFR i zmian treningu przed półmaratonem. 
 
 Status: sześć rekordów, audyt arytmetyczny, bez pełnej replikacji, bez indywidualnych danych i walidacji na zawodniku. Część pełnych tekstów niedostępna; QB-201 oparta na abstrakcie wersji zaakceptowanej. Kolejka: finalna wersja QB-201, pełne tabele i ocena kosztu protokołów, weryfikacja długofalowego transferu i audyt już istniejących danych. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 45. CARLOS — Neuromuscular Coordination i Punch Economy 2.0 (9.12.2026)
+
+Zakres: pięć nowych rekordów dotyczących uczenia ruchowego i współaktywacji mięśni, w tym dwa bezpośrednio bokserskie, kontrola interpretacji kosztu oraz syntetyczny prototyp porównania jakości i kosztu. Weryfikacja 9.12.2026. Abstrakty i indeksowane fragmenty HTML; próby otwarcia pełnych stron części prac zablokowane. Nie jest to przegląd systematyczny, formalny GRADE ani replikacja na danych uczestników. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-204 — Helen J. Huang, Rodger Kram, Alaa A. Ahmed (8.02.2012), Reduction of Metabolic Cost during Motor Learning of Arm Reaching Dynamics, J Neurosci 32:2182–2190. 15 uczestników wg indeksowanego tekstu, zadanie sięgania z robotem w polu siłowym, pomiar gazów oddechowych i EMG. Średnia netto moc metaboliczna w początkowej fazie nauki 0,54±0,06 W/kg i końcowej 0,43±0,05 W/kg (p=0,0183); własne przeliczenie z zaokrąglonych średnich −20,37%. W szybkiej fazie uczenia zmiany błędu ruchu i współaktywacji istotne, zmiana mocy metabolicznej ok. 0,04 W/kg nieistotna (p=0,1822); dalszy spadek kosztu przy późniejszym uczeniu. Nie odtworzono testów parowanych ani indywidualnych korelacji; nie porównywać istotności jako dowodu różnicy faz. https://doi.org/10.1523/JNEUROSCI.4003-11.2012; PMID 22323730; https://pmc.ncbi.nlm.nih.gov/articles/PMC3865509/ (indeksowany tekst, otwarcie pełnej strony zablokowane). Laboratoryjne zadanie kończyny górnej, nie uderzenia ani walka. Decyzja: ekonomia może zależeć od uczenia, nie przypisywać bokserowi 20% oszczędności.
+- QB-205 — Helen J. Huang, Alaa A. Ahmed (1.11.2014), Reductions in muscle coactivation and metabolic cost during visuomotor adaptation, https://doi.org/10.1152/jn.00014.2014; PMID 25098963. W zadaniu adaptacji wzrokowo-ruchowej autorzy raportują istotny spadek kosztu netto na ruch we wczesnym etapie adaptacji, równolegle ze zmianami aktywacji i współaktywacji. Dla mocy metabolicznej spadek 36% do 0,36±0,02 W/kg nieistotny w tym porównaniu (p=0,0739). Kontrola bez istotnego spadku mocy (p=0,3761) ani kosztu na ruch (p=0,4018); nie dowodzi istotnej różnicy zmian względem adaptacji. Nie utożsamiać mocy z energią na ruch, nie wyciągać wniosku o przyczynowym pośrednictwie EMG. Abstrakt i indeksowane fragmenty; nie zweryfikowano pełnej liczebności i tabel. Powiązanie QB-204 (ten sam zespół i obszar, odmienne zadanie). Decyzja: miernik kosztu musi uwzględniać ekspozycję i wynik, HR/RPE nie zastępują kalorymetrii.
+- QB-206 — Mark L. Latash (2018), Muscle coactivation: definitions, mechanisms, and functions, przegląd narracyjny https://doi.org/10.1152/jn.00084.2018; PMID 29589812. Współaktywacja agonistów i antagonistów może mieć koszt energetyczny, ale zmienia sztywność, tłumienie, stabilność oraz szybkość ruchu zależnie od zadania. Uzupełnienie eksperymentalnej pracy Gribble i wsp. (2003), Role of Cocontraction in Arm Movement Accuracy, https://doi.org/10.1152/jn.01020.2002: możliwa rola współskurczu w dokładności ruchów. Abstrakty i indeksowane fragmenty, nie przeliczono danych ani nie zweryfikowano wszystkich warunków. Nie jest to dowód uniwersalnej optymalnej aktywacji w boksie. Powiązanie QB-120 (McGill, dwa szczyty EMG w wybranych uderzeniach MMA). Decyzja: nie utożsamiać współaktywacji ze zbędnym napięciem, nie wymuszać stałego rozluźnienia ani sztywności.
+- QB-207 — Sandeep Kumar, Punam Pradhan, Tadang Minu, Premraj Saini, Tim S. Babu, Amritashish Bagchi, Rohit K. Thapa (2025), Activation of upper- and lower-limb muscles during hook punch using lead- and rear-arm, Journal of Human Sport and Exercise 20(3):989–999. 12 elitarnych bokserów mężczyzn (8 southpaw, 4 orthodox), cztery warianty sierpowych, siedem mięśni, pomiary szczytu i średniej wyprostowanego sygnału EMG. Zróżnicowanie aktywacji pomiędzy technikami. Pomiędzy postawami brak istotnych różnic w raportowanych porównaniach poza jednym wynikiem aktywacji rectus femoris (p=0,038); przy małej próbie i wielu porównaniach nie dowodzi przewagi ani równoważności postaw. Nie zweryfikowano korekty wielokrotności, normowania, pełnych danych i miar mechanicznych. https://doi.org/10.55860/1ha8tf90; oficjalny indeksowany abstrakt https://www.jhse.es/index.php/jhse/article/view/muscle-activation-hook-punch, pełna strona niedostępna. Decyzja: zachować specyfikę typu ciosu i strony, nie zmieniać proporcji treningu na podstawie EMG.
+- QB-208 — Sandeep Kumar, Rodrigo Ramirez-Campillo, Joseph Singh, Sanjeev Kumar, Hemantajit Gogoi (23.12.2022), Effect of Different Jab Techniques on Peak Activation of Upper-Body Muscles in Youth Boxers, 7 juniorów kadrowych płci męskiej, cztery warianty jabu z dwóch dystansów i na dwóch wysokościach celu; szczyt EMG pięciu mięśni. Dłuższy dystans i wysoki cel dawały większe wybrane wskazania przedniej części naramiennego; autorzy raportują stosunkowo małe różnice innych mięśni. https://doi.org/10.17309/tmfv.2022.4.18; indeksowany abstrakt i fragmenty HTML, pełne otwarcie wydawcy nieudane. Nie ustalono związku przyczynowego z ekonomią, mocą lub celnością; szczyt EMG nie jest miarą całkowitej aktywacji ani kosztu energetycznego. Mała próba juniorów; możliwe wspólne autorstwo QB-207, nie ustalono tożsamości prób. Decyzja: porównywać tylko zgodne warunki zadania i nie wyciągać wniosków o napięciu z samych zewnętrznych obserwacji.
+
+### 45.1. Punch Economy 2.0 — porównanie bez sztucznego indeksu
+
+Ekonomia metaboliczna wymaga odpowiedniej metody pomiaru kosztu i porównywalnego wykonania. W CARLOS można co najwyżej ocenić opisowe sygnały kosztu (RPE, HR oddzielnie), przy tym samym czasie, zadaniu, instrukcji, warunkach i jakości. Nie obliczać ciosy/RPE, ciosy/HR ani interpretować niższego tętna jako oszczędności energii; nie utożsamiać niższego RPE z poprawą fizjologii. Rozróżnić liczbę poprawnych ciosów i rubrykę techniki (jakość), RPE i HR (kontekst kosztu) oraz zachować osobno inne obowiązkowe bramki, w tym jab, obronę, HRR i bezpieczeństwo. Prototyp przyjmuje już ocenione kierunki zmian w dwóch wymiarach jakości i dwóch kosztu: better/same/worse/unknown; 'same' oznacza niezależnie uzasadniony brak praktycznie istotnego pogorszenia, nie sam brak istotności statystycznej. Nie ustala nowych progów ani nie nadaje etykiet na podstawie pojedynczych wartości. Przy znanym pogorszeniu choć jednego wymiaru nie klasyfikować wzorca jako jednoznacznie korzystnego; brakująca informacja nie kasuje jawnego pogorszenia. Przy wszystkich znanych, niepogorszonych wymiarach i co najmniej jednym niższym koszcie jedynie korzystna obserwacja, nie diagnoza adaptacji. Nieporównywalne zadania nierozstrzygnięte. Bez wspólnej skali, rankingu, automatycznej zmiany planu i dopuszczenia kontaktu.
+
+Przykłady syntetyczne: 40 poprawnych ciosów przy tej samej rubryce, RPE 6→5, HR porównywalne, to kandydat na sygnał mniejszego odczuwanego kosztu; 40→35 i RPE 6→5, przy innych warunkach bez zmian, pokazuje kompromis jakości/ilości z kosztem. Sama obserwacja tych liczb nie ustala kategorii same/worse bez uwzględnienia niepewności. Mniejszy koszt przy pogorszeniu gardy nie jest sukcesem. Nie nakładać obowiązkowej dodatkowej rejestracji, korzystać z istniejących danych, jeśli wystarczają.
+
+### 45.2. Wykonane testy
+
+Enumeracja 256 kombinacji czterech ocen (4^4) i 6 dodatkowych przypadków nieporównywalności, braków i sprzeczności. Zero rozbieżności względem specyfikacji. Rozkład: {"favorable_observation":12,"not_unambiguously_favorable":175,"unresolved":65,"no_lower_cost_shown":4}. To liczebność kombinacji logicznych, nie częstość rzeczywistych zdarzeń ani predykcja fizjologiczna. Kod:
+```javascript
+function economyPattern(comparable,quality,cost){
+ const allowed=["better","same","worse","unknown"];
+ if(comparable!==true||!Array.isArray(quality)||quality.length!==2||!Array.isArray(cost)||cost.length!==2)
+  return {status:"unresolved",qualityLoss:null,costIncrease:null};
+ const norm=a=>Array.from(a,x=>allowed.includes(x)?x:"unknown");
+ const q=norm(quality),c=norm(cost);
+ const qualityLoss=q.includes("worse"),costIncrease=c.includes("worse");
+ const unknown=[...q,...c].includes("unknown");
+ const status=qualityLoss||costIncrease?"not_unambiguously_favorable":
+  unknown?"unresolved":c.includes("better")?"favorable_observation":"no_lower_cost_shown";
+ return {status,qualityLoss,costIncrease,unknown};
+}
+const states=["better","same","worse","unknown"];
+let checks=0,errors=0,counts={};
+for(const a of states)for(const b of states)for(const c of states)for(const d of states){
+ const all=[a,b,c,d],r=economyPattern(true,[a,b],[c,d]);
+ const loss=all.includes("worse"),missing=all.includes("unknown");
+ const expected=loss?"not_unambiguously_favorable":missing?"unresolved":(c==="better"||d==="better")?"favorable_observation":"no_lower_cost_shown";
+ checks++;counts[r.status]=(counts[r.status]||0)+1;
+ if(r.status!==expected||r.qualityLoss!==(a==="worse"||b==="worse")||r.costIncrease!==(c==="worse"||d==="worse"))errors++;
+}
+const cases=[
+ [false,["same","same"],["better","same"],"unresolved"],
+ [true,["worse",null],["better","same"],"not_unambiguously_favorable"],
+ [true,["same",,"same"],["better","same"],"unresolved"],
+ [true,["same",undefined],["better","same"],"unresolved"],
+ [true,["same","same"],["better","worse"],"not_unambiguously_favorable"],
+ [true,["same","same"],["better","same"],"favorable_observation"]
+];
+const caseErrors=cases.filter(([v,q,c,w])=>economyPattern(v,q,c).status!==w).length;
+console.log({checks,errors,counts,caseCount:cases.length,caseErrors,labRelativeChange:100*(.43/.54-1)});
+```
+Prototyp nie waliduje pochodzenia ocen, indywidualnej zmienności, bezpieczeństwa ani trafności kierunków; nie zastępuje Master Protocol 40.1 ani SRT. Nie wprowadzono interwencji rozluźniających, nowych testów, EMG, większej dawki, zmian postawy i techniki bez trenera. 
+
+Status: pięć nowych rekordów i 262 kontroli logicznych; pełne teksty części źródeł niedostępne, brak surowych danych i indywidualnej walidacji. Kolejka: kontrola rzeczywistej wartości informacji na danych historycznych, audyt powtarzalności podmaksymalnych zadań bokserskich, badania cyklu rozciągnięcie–skurcz z oddzielną oceną transferu. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
