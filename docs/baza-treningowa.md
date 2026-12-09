@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–218
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–222
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -641,6 +641,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Koordynacja nerwowo-mięśniowa i ekonomia ruchu | 204, 205, 206, 207, 208 | rozdzielić aktywację, stabilność, wykonanie i koszt; nie premiować spadku jakości |
 | Siła reaktywna, SSC i specyficzność pracy nóg | 209, 210, 211, 212, 213 | zachować składowe RSI, kontekst zadania i granice transferu |
 | Zwinność reaktywna, hamowanie i trening wzrokowy | 214, 215, 216, 217, 218 | rozdzielić percepcję, decyzję, ruch, retencję i bezpieczeństwo |
+| Antycypacja, sprzężenie percepcja–działanie i jakość decyzji | 219, 220, 221, 222 | rozdzielić trafność, czas, rozkład klas i transfer na nowe zadania |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -1994,3 +1995,45 @@ console.log({rows,mdc,changes});
 ### 47.2. Reactive Agility — mapa diagnostyczna
 
 Rozdzielić wykrycie sygnału, wybór reakcji, inicjację, wykonanie ruchu i kontrolę pozycji po ruchu; w praktyce procesy nakładają się, nie odejmować czasu różnych testów jako czystego czasu decyzji. Przy istniejących bezkontaktowych zadaniach zachować trafność decyzji, czas (jeśli wiarygodny), jakość i warunki, osobno sygnał przewidywalny i nieprzewidywalny. Szybszy wynik przy większej liczbie błędów nie jest jednoznaczną poprawą; identyczny wynik całkowity nie rozstrzyga ograniczenia. Nie wnioskować o mechanizmie z drabinki, RSI ani reakcji na światło. Przy problemie wybrać adekwatne pytanie według 37.2, 39.2 i 40.1, bez dodatkowych sesji, testów maksymalnych, stroboskopu, zwiększania kontaktu i zmiany planu. Status: pięć nowych rekordów i audyt statystyk, bez danych indywidualnych, pełnej replikacji, formalnego GRADE i walidacji zawodnika. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 48. CARLOS — Perception–Action Intelligence i Decision Accuracy (9.12.2026)
+
+Zakres: cztery nowe rekordy, pogłębienie zakresu QB-009 i QB-045, audyt wskaźników trafności na syntetycznych macierzach. Ukierunkowane wyszukiwanie, nie przegląd systematyczny ani pełna ocena GRADE. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-219 — The role of action anticipation in specific sport performance: A three-level meta-analysis and systematic review in temporal occlusion paradigm (14.03.2025 online), 100 badań i 127 efektów w metaanalizie, 12 badań w części jakościowej dotyczącej treningu i relacji z wykonaniem. Przewaga ekspertów w antycypacji g=1,15 (95% CI 0,97–1,33; p<0,001). Jest to porównanie poziomów umiejętności, nie efekt treningu; nie utożsamiać transferu przewagi eksperckiej między dyscyplinami z transferem nabytej adaptacji po interwencji. https://doi.org/10.1016/j.psychsport.2025.102839; PMID 40090558; indeksowany abstrakt i fragmenty, pełne otwarcie PubMed/ScienceDirect nieudane. Nie zweryfikowano wszystkich wyników moderatorów, nakładania badań z QB-009/010 ani danych źródłowych. Decyzja: oddzielać naukę zadania, retencję i transfer, nie przewidywać indywidualnej korzyści z g.
+- QB-220 — Kim Huesmann, Florian Loffing (23.07.2024), Perception-action coupling in anticipation research: a classification and its application to racket sports, 91 artykułów, 115 badań przekrojowych z lat 1978–2023. Najczęściej filmy i odpowiedź przyciskiem, rzadziej pełne ruchy lub zadania in situ. Klasyfikacja uwzględnia prezentację bodźca i formę odpowiedzi; jest narzędziem opisu projektu, nie rankingiem skuteczności treningów. https://doi.org/10.3389/fpsyg.2024.1396873; PMID 39108427; pełny HTML, sekcje 3.2–3.3. Nie jest to przegląd interwencji ani boksu, nie odtworzono klasyfikacji suplementu. Decyzja: dokumentować zarówno bodziec, jak i odpowiedź; oddzielić zadania ekranowe od bezkontaktowego wykonania ruchowego.
+- QB-221 — Giovanni Ottoboni, Gabriele Russo, Alessia Tessari (online 2014, tom 2015), What boxing-related stimuli reveal about response behaviour, eksperci, początkujący i osoby bez doświadczenia bokserskiego; zadanie typu Simon, odpowiedź przyciskiem na kolor rękawicy na zdjęciu. Autorzy opisują odmienne wzorce zgodności bodziec–odpowiedź zależne od doświadczenia. To laboratoryjny efekt kompatybilności, nie pomiar rzeczywistej obrony, trafności taktycznej ani skuteczności interwencji. https://doi.org/10.1080/02640414.2014.977939; PMID 25385452; abstrakt wydawcy i indeksowane fragmenty, nie potwierdzono liczebności i pełnych tabel. Możliwe włączenie do wcześniejszych przeglądów, nie liczyć niezależnie bez macierzy prób. Decyzja: nie utożsamiać szybszego naciskania przycisku z poprawą decyzji bokserskiej.
+- QB-222 — Richard P. Heitz (11.06.2014), The speed-accuracy tradeoff: history, physiology, methodology, and behavior, przegląd mechanizmów kompromisu szybkość–trafność w zadaniach wyboru, https://doi.org/10.3389/fnins.2014.00150; PMID 24966810; indeksowany tekst. Dotyczy decyzji, nie bezpośrednio kompromisu szybkości i precyzji ruchu. Instrukcja i sposób podejmowania decyzji mogą zmienić czas i odsetek błędów; nie rozpoznawać mechanizmu neuronalnego z samych dwóch wyników. Decyzja: utrzymywać stałe instrukcje, raportować trafność i rozkład czasów osobno, nie budować arbitralnego wspólnego wskaźnika.
+
+### 48.1. Uzupełnienie wcześniejszych dowodów
+
+QB-009 Müller i wsp. (2024), pełny HTML https://doi.org/10.1007/s40279-024-02073-6, sekcje 2.2 i 4–5: 248 uczestników, 107 wysokiego poziomu, 12 badań/25 efektów; w wyliczonych dyscyplinach nie ma boksu. Nie wykazano istotnej różnicy wielkości efektu transferu wideo vs teren, co nie dowodzi równoważności. Niejednoznaczne analizy biasu publikacyjnego. Transfer obejmuje odmienne bodźce, przeciwników lub zadanie terenowe, nie automatycznie walkę. Nie jest to nowy rekord. QB-045 Limballe i wsp., pełny HTML https://doi.org/10.3389/fspor.2024.1430719: 11 elitarnych bokserów, doraźne warunki VR; czas spojrzeń poza awatarem przy rozmyciu obwodowym 20,29% wobec 8,63% w kontroli i 9,20% w rozmyciu centralnym. Zmiana wzorca spojrzeń bez istotnego wpływu warunku widzenia na wynik nie dowodzi równoważności ani poprawy wskutek treningu. Dane deklarowane jako dostępne u autorów, brak pobranych danych. Nie zalecać rozmywania obrazu, stroboskopu, zakupu VR ani kontaktu z ograniczoną widocznością.
+
+### 48.2. Decision Accuracy — audyt rozkładu sygnałów
+
+Przykład syntetyczny zadania rozpoznawania dwóch klas A/B: 90 sygnałów A i 10 B. Klasyfikator zawsze wybierający A ma 90% trafności ogólnej, czułość klasy A 100%, trafność klasy B 0%, średnią trafność obu klas 50% (balanced accuracy). Klasyfikator poprawnie identyfikujący 81 A i 9 B też ma 90% trafności ogólnej, ale 90% dla obu klas. Nie utożsamiać częstości klas z częstością zdarzeń w walce. Średnia nieważona trafności klas jest opisem diagnostycznym, nie oceną kosztu błędów i nie nową bramką. W sytuacji braku którejkolwiek klasy wskaźnik nierozstrzygnięty, nie imputować zera. Osobno raportować brak odpowiedzi, błędne odpowiedzi, czas poprawnych i błędnych odpowiedzi, instrukcję i czas ekspozycji; nie usuwać błędów dla poprawy średniego RT. Porównywać przy zgodnym składzie zadań, zachować liczebności. Testy: 1001 macierzy przy stałym rozkładzie klas i 6 błędnych wejść, zero rozbieżności. Dane syntetyczne, bez norm i progów dla zawodnika.
+```javascript
+function scores(tp,fn,fp,tn){
+ const a=[tp,fn,fp,tn];
+ if(!a.every(x=>Number.isSafeInteger(x)&&x>=0)||!Number.isSafeInteger(tp+fn+fp+tn)||tp+fn===0||fp+tn===0)return null;
+ const sensitivity=tp/(tp+fn),specificity=tn/(tn+fp);
+ return {accuracy:(tp+tn)/(tp+fn+fp+tn),sensitivity,specificity,balanced:(sensitivity+specificity)/2};
+}
+const examples=[[90,0,10,0],[81,9,1,9],[90,0,0,10],[80,10,0,10]];
+let checks=0,errors=0;
+for(let tp=0;tp<=90;tp++)for(let tn=0;tn<=10;tn++){
+ const r=scores(tp,90-tp,10-tn,tn);
+ const swap=scores(tn,10-tn,90-tp,tp);
+ checks++;
+ if(Math.abs(r.balanced-swap.balanced)>1e-12||Math.abs(r.accuracy-(tp+tn)/100)>1e-12||Math.abs(r.balanced-(tp/90+tn/10)/2)>1e-12)errors++;
+}
+const invalid=[[0,0,0,10],[10,0,0,0],[-1,1,0,10],[1.5,2,3,4],[null,1,2,3],[NaN,1,2,3]];
+console.log({checks,errors,invalid:invalid.length,invalidErrors:invalid.filter(x=>scores(...x)!==null).length,examples:examples.map(x=>scores(...x))});
+```
+
+### 48.3. Anticipation Training — projekt badawczy bez wdrożenia
+
+Jeśli w przyszłości rzeczywisty problem uzasadni próbę i użytkownik zaakceptuje, rozdzielić materiały nauki, test nowych klipów i ocenę retencji, tak aby powtarzane fragmenty tej samej sekwencji nie przenikały między zbiorami. W bezkontaktowym zadaniu ruchowym pod nadzorem trenera odrębnie sprawdzić transfer; odpowiedź ekranowa i wykonanie ruchowe nie są identycznymi miarami. Nie ustanawiać optymalnej dawki, nie dodawać obowiązkowej rejestracji, nie używać materiałów bez zgody/licencji i nie publikować indywidualnych nagrań. Brak danych nie jest porażką zawodnika. Nie testować przez celowe zmęczenie, ograniczanie widzenia lub zwiększanie kontaktu. Nie zmieniać SRT. Ocena wzorca wg 40.1, 45.1, 47.2; nie tworzyć jednolitej punktacji percepcji i motoryki.
+
+Status: cztery nowe rekordy, uzupełnienie dwóch wcześniejszych, 1007 kontroli arytmetycznych. Pełne teksty części źródeł niedostępne; brak replikacji empirycznej i walidacji na zawodniku. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
