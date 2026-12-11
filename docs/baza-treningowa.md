@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–233
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–237
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -645,6 +645,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Zmęczenie poznawcze, uczenie i retencja | 223, 224, 225, 226, 227 | oddzielić stan bieżący, trwałą adaptację, transfer i koszt dodatkowego zadania |
 | Jakość syntez, nakładanie dowodów i Master Protocol 2.0 | 228, 229, 230 | oddzielić publikację, próbę, wynik, pewność i decyzję |
 | Walidacja prognoz i chronologia danych | 231, 232, 233 | porównywać z prostym odniesieniem, unikać przecieku, rozdzielać prognozę i decyzję |
+| Wnioskowanie przyczynowe i wielokryterialna optymalizacja | 234, 235, 236, 237 | rozdzielić prognozę od skutku zmiany, zachować ograniczenia i niepewność |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2205,3 +2206,75 @@ Ograniczenia: funkcja przyjmuje zaufane indeksy i etykiety, nie waliduje pochodz
 ### 51.3. Digital Twin — warunki dalszego rozwoju
 
 Najpierw rzeczywiste pytanie, pomiar i proste odniesienie; później walidacja czasowa z oddzielnym wyborem hiperparametrów, kontrolą preprocessing tylko na danych treningowych i sprawdzeniem błędów w poszczególnych fazach. Przy modelu wieloosobowym rozdzielić prognozę nowej obserwacji znanej osoby od generalizacji na nieznaną osobę. Raportować MAE, RMSE, błąd kierunkowy, pokrycie i niepewność, bez sztucznych uniwersalnych progów. W modelu decyzji odróżnić przewidywanie wyniku przy zaobserwowanym treningu od oszacowania skutku alternatywnej interwencji; dobry forecast nie uzasadnia automatycznego zwiększania dawki ani nie jest dowodem przyczynowym. Shadow mode, porównanie z dotychczasowym planem i decyzją trenera, bez ukrywania informacji bezpieczeństwa. Plan 3.0, kryteria SRT, kod produkcyjny i widoczność pozostają bez zmian. Nie pobrano danych surowych, nie wykonano walidacji zawodnika. Następny priorytet: pozyskanie publicznych danych, a następnie odtwarzalne, wersjonowane porównanie modeli z prognozą odniesienia.
+
+
+## 52. CARLOS — Causal Intelligence i Multi-Objective Optimization (11.12.2026)
+
+Zakres: cztery nowe rekordy metodologiczne, audyt symulacyjnej optymalizacji, syntetyczny przykład odwrócenia zależności po stratyfikacji i prototyp odpornego porównania wielokryterialnego. Nie jest to przegląd systematyczny, formalny GRADE, replikacja na danych uczestników ani walidacja zawodnika. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-234 — Miguel A. Hernán, James M. Robins (2016), Using Big Data to Emulate a Target Trial When a Randomized Trial Is Not Available, https://doi.org/10.1093/aje/kwv254; https://pmc.ncbi.nlm.nih.gov/articles/PMC4832051/. Uzupełnienie: TARGET Statement (3.09.2025), https://doi.org/10.1136/bmj-2025-087179; PMID 40903028; oraz https://doi.org/10.1136/bmjebm-2025-114080 (2026). Określić warunki kwalifikacji, moment zero, strategie porównawcze, przypisanie, obserwację, wynik, kontrast przyczynowy, założenia i analizę. Raportowanie TARGET nie usuwa niezmierzonych czynników zakłócających, nie stanowi gwarancji trafności. Przy zmiennych w czasie obciążeniach stan wpływa na następną dawkę i sam może zależeć od poprzedniej dawki; proste dopasowanie regresji nie musi identyfikować efektu strategii. Abstrakty i indeksowane fragmenty HTML, pełne otwarcie PMC/BMJ nieudane. Metodologia epidemiologiczna, nie walidacja treningu. Decyzja: prognoza wyniku w danych obserwacyjnych nie uzasadnia automatycznego wyboru alternatywnej dawki; nie emulować próby bez adekwatnych danych.
+- QB-235 — Yi Yang, Che-Yu Lin (30.06.2025), Feasibility of Using Optimal Control Theory and Training-Performance Model to Design Optimal Training Programs for Athletes, https://doi.org/10.32604/cmes.2025.064459. Pełny HTML https://www.techscience.com/CMES/v143n3/62812/html, sekcje 2–4. Koncepcyjne rozszerzenie modelu Banistera, optymalizacja wyniku w dniu startu i kosztu z użyciem forward-backward sweep. Symulowane zwiększenie wskaźnika wykonania w porównaniu z harmonogramem bez optymalnego sterowania 44,82% dla jednego zestawu parametrów oraz 3,38% dla innego. To różne symulacje, nie zmiany wyników zawodników, nie prognozy czasu biegu, nie dowód zapobiegania urazom. Autorzy przyjmują stałe parametry i uproszczony model, sami wskazują konieczność eksperymentów. Współczynnik kary za obciążenie i ograniczenia zmieniają rozwiązanie. Suplementu nie pobrano, nie odtworzono równań optymalizacji. Powiązać QB-065 i QB-231 (identyfikowalność i trafność predykcji). Decyzja: nie implementować sterowania dawką na podstawie niewalidowanych stanów fitness/fatigue; analizować wrażliwość założeń.
+- QB-236 — Dan Cristian Mănescu, Cristina Filip, Cristina Ionela Nae, Rela Valentina Ciomag (23.06.2026), Optimizing Athletic Performance: A Systems Framework for Adaptive Training, Load Management, and Decision-Making, https://doi.org/10.3390/jfmk11030245; PMID 42496384. Ustrukturyzowany przegląd narracyjny proponuje LOAD-R: obciążenie, odpowiedź organizmu, stan adaptacyjny, decyzja i ponowna ocena. Interpretacja zależna od celu zadania i jakości sygnałów; to ramy, nie nowe dane ani empiryczna walidacja. Abstrakt i indeksowane fragmenty wydawcy i PMC, pełne otwarcie zablokowane. Powiązanie QB-182–186 i Master Protocol 40/50; nie liczyć jako niezależnego eksperymentu potwierdzającego system. Decyzja: zachować pętlę i priorytet celu, bez nowych wskaźników i automatycznych zmian.
+- QB-237 — Isaac Gibbs, Emmanuel J. Candès (2024), Conformal Inference for Online Prediction with Arbitrary Distribution Shifts, JMLR 25(162):1–36, https://www.jmlr.org/beta/papers/v25/22-1218.html. Rozwijają adaptacyjne zbiory predykcyjne w zmieniającym się czasie rozkładzie, ocena lokalnych przedziałów czasowych; przykłady empiryczne zmienności rynkowej i liczby przypadków COVID-19, nie treningu sportowego. Abstrakt, bez audytu twierdzeń matematycznych i uruchamiania kodu. Powiązane 2021 https://arxiv.org/abs/2106.00170. Długookresowe pokrycie nie gwarantuje prawidłowości każdego indywidualnego przedziału, nie jest dowodem przyczynowym. Decyzja: jeśli kiedyś dostępne będą dane, oceniać pokrycie i szerokość przedziałów w chronologicznej walidacji oraz osobno po zmianie fazy; brak kalibracji oznacza brak podstaw do przedstawiania liczbowego prawdopodobieństwa. Nie wdrożono conformal prediction.
+
+### 52.1. Causal Intelligence — syntetyczne odwrócenie zależności
+
+Hipotetyczne niezależne obserwacje z wynikiem 0–100, bez znaczenia klinicznego i bez danych zawodnika:
+| Stan przed sesją | Większa dawka: n, średnia | Zmniejszona dawka: n, średnia |
+| --- | --- | --- |
+| Wypoczęty | 9, 78 | 1, 80 |
+| Zmęczony | 1, 58 | 9, 60 |
+
+Łącznie większa dawka 76, zmniejszona 62: różnica +14. W obu stanach różnica −2; standaryzacja do hipotetycznego składu 50/50 daje −2. To przykład paradoksu Simpsona i możliwego zakłócenia przez stan przed sesją; sama stratyfikacja nie dowodzi identyfikacji skutku w rzeczywistych danych. Nie jest to zalecenie redukcji dawki. Zapisać przed decyzją stan, cel, kryteria, przypisanie i faktyczne wykonanie, o ile istnieją i są niezbędne; nie wymagać dodatkowych pomiarów. Brak danych, overlap/positivity, zmienność stanu, carryover i selekcja mogą uniemożliwić identyfikację efektu; nie nazywać porównania obserwacyjnego eksperymentem.
+
+### 52.2. Multi-Objective Optimization — prototyp porównania przedziałów
+
+Dla jednego z góry określonego horyzontu i porównywalnych mierników, po niezależnej kontroli obowiązujących ograniczeń, porównać wektor wyników bez arbitralnych wag. Warunkowa odporna dominacja A nad B: dla każdego celu maksymalizowanego dolna granica A >= górna B; dla minimalizowanego górna A <= dolna B, z co najmniej jedną ścisłą nierównością. Jest to wystarczający konserwatywny warunek dla zadanych prostokątnych zbiorów wartości, nie test statystyczny, nie gwarancja jednoczesnego pokrycia marginalnych CI i nie optymalizacja biologiczna. Nie zakładać niezależności celów ani traktować różnicy punktowej jako pewnej przewagi. Brak dominacji nie oznacza równoważności. Konflikt lub brak danych o ograniczeniach blokuje porównanie; etykieta no_known_conflict nie jest zgodą na wysiłek, funkcja nie sprawdza realnych reguł ani bezpieczeństwa.
+
+Przykład syntetyczny (trzy arbitralne skale, nie prognozy ani dawki):
+| Opcja | Wynik biegowy (więcej lepiej) | Wynik bokserski (więcej lepiej) | Koszt (mniej lepiej) |
+| --- | --- | --- | --- |
+| A | [0,2] | [0,2] | [4,6] |
+| B | [1,3] | [2,4] | [3,5] |
+| C | [−2,−1] | [−2,−1] | [7,9] |
+
+Środki przedziałów B lepsze od A w trzech domenach, lecz brak odpornej dominacji; A dominuje C warunkowo względem zadanych przedziałów. Nie wybierać B ani A na podstawie tego przykładu. Zachować priorytet celu biegowego, siłę i boks jako oddzielne cele, bezpieczeństwo jako ograniczenie, nie jako koszt możliwy do zrównoważenia zyskiem. Obecny plan jest odniesieniem, nie kandydatem do automatycznego zastąpienia. Wykonano 1296 porównań dwóch celów i 10 przypadków dodatkowych, porównując z niezależnym sprawdzeniem wszystkich wierzchołków przedziałów; zero rozbieżności. Testy arytmetyczne, nie empiryczne. Kod:
+```javascript
+function robustDominance(a,b,directions){
+ if(!a||!b||a.constraints!=="no_known_conflict"||b.constraints!=="no_known_conflict"||!Array.isArray(directions)||!directions.length||!Array.from(directions).every(d=>d===1||d===-1))return null;
+ const valid=x=>Array.isArray(x.bounds)&&x.bounds.length===directions.length&&Array.from(x.bounds).every(t=>Array.isArray(t)&&t.length===2&&Array.from(t).every(Number.isFinite)&&t[0]<=t[1]);
+ if(!valid(a)||!valid(b))return null;
+ const margins=directions.map((d,i)=>d===1?a.bounds[i][0]-b.bounds[i][1]:b.bounds[i][0]-a.bounds[i][1]);
+ if(!margins.every(Number.isFinite))return null;
+ return margins.every(x=>x>=0)&&margins.some(x=>x>0);
+}
+const wrap=bounds=>({constraints:"no_known_conflict",bounds});
+const intervals=[];for(let l=0;l<=2;l++)for(let h=l;h<=2;h++)intervals.push([l,h]);
+const profiles=intervals.flatMap(x=>intervals.map(y=>wrap([x,y])));
+const vertices=x=>x.bounds[0].flatMap(a=>x.bounds[1].map(b=>[a,b]));
+let checks=0,errors=0;
+for(const a of profiles)for(const b of profiles){
+ const expected=vertices(a).every(x=>vertices(b).every(y=>x[0]>=y[0]&&x[1]<=y[1]&&(x[0]>y[0]||x[1]<y[1])));
+ checks++;if(robustDominance(a,b,[1,-1])!==expected)errors++;
+}
+const A=wrap([[0,2],[0,2],[4,6]]),B=wrap([[1,3],[2,4],[3,5]]),C=wrap([[-2,-1],[-2,-1],[7,9]]);
+const cases=[
+ [robustDominance(A,B,[1,1,-1]),false],
+ [robustDominance(B,A,[1,1,-1]),false],
+ [robustDominance(A,C,[1,1,-1]),true],
+ [robustDominance(C,A,[1,1,-1]),false],
+ [robustDominance(A,{...B,constraints:"unknown"},[1,1,-1]),null],
+ [robustDominance(A,{...B,constraints:"conflict"},[1,1,-1]),null],
+ [robustDominance(A,wrap([[1,0],[2,4],[3,5]]),[1,1,-1]),null],
+ [robustDominance(A,wrap([[1,3],,[3,5]]),[1,1,-1]),null],
+ [robustDominance(A,B,[1,, -1]),null],
+ [robustDominance(A,B,[1,1]),null]
+];
+const caseErrors=cases.filter(([got,want])=>got!==want).length;
+const heavy=(9*78+58)/10,reduced=(80+9*60)/10;
+console.log({checks,errors,caseCount:cases.length,caseErrors,heavy,reduced,crude:heavy-reduced,standardized:((78-80)+(58-60))/2});
+```
+
+### 52.3. Decyzja i niepewność — warunki rozwoju
+
+W przyszłej ocenie prognoz odróżniać błąd punktowy od pokrycia i szerokości przedziałów; przy brakach wyniku raportować liczbę wszystkich kwalifikowanych prognoz, ocenialnych i pominiętych. Ustalić z góry horyzont, cel, punkt odniesienia i podział chronologiczny, nie dobierać modelu na zbiorze końcowym. Nie używać prognoz do oszacowania skutku alternatywnej metody bez projektu identyfikacji przyczynowej. Niepewność źródeł, parametrów i zmiany warunków nie jest tym samym co zmienność pojedynczego pomiaru. Przedziały w 52.2 są wyłącznie hipotetyczne, bez kalibracji. Bez nowych testów, obciążeń, eksperymentów i zmian SRT. Nie pobrano danych surowych ani nie wykonano replikacji empirycznej. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
