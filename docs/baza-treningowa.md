@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–237
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–241
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -646,6 +646,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Jakość syntez, nakładanie dowodów i Master Protocol 2.0 | 228, 229, 230 | oddzielić publikację, próbę, wynik, pewność i decyzję |
 | Walidacja prognoz i chronologia danych | 231, 232, 233 | porównywać z prostym odniesieniem, unikać przecieku, rozdzielać prognozę i decyzję |
 | Wnioskowanie przyczynowe i wielokryterialna optymalizacja | 234, 235, 236, 237 | rozdzielić prognozę od skutku zmiany, zachować ograniczenia i niepewność |
+| Regeneracja, kalibracja i niepewność prognoz | 238, 239, 240, 241 | oceniać błąd, szerokość, pokrycie, braki i zmianę fazy oddzielnie |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2278,3 +2279,59 @@ console.log({checks,errors,caseCount:cases.length,caseErrors,heavy,reduced,crude
 ### 52.3. Decyzja i niepewność — warunki rozwoju
 
 W przyszłej ocenie prognoz odróżniać błąd punktowy od pokrycia i szerokości przedziałów; przy brakach wyniku raportować liczbę wszystkich kwalifikowanych prognoz, ocenialnych i pominiętych. Ustalić z góry horyzont, cel, punkt odniesienia i podział chronologiczny, nie dobierać modelu na zbiorze końcowym. Nie używać prognoz do oszacowania skutku alternatywnej metody bez projektu identyfikacji przyczynowej. Niepewność źródeł, parametrów i zmiany warunków nie jest tym samym co zmienność pojedynczego pomiaru. Przedziały w 52.2 są wyłącznie hipotetyczne, bez kalibracji. Bez nowych testów, obciążeń, eksperymentów i zmian SRT. Nie pobrano danych surowych ani nie wykonano replikacji empirycznej. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 53. CARLOS — Uncertainty Engine i Individual Recovery Model (11.12.2026)
+
+Zakres: cztery rekordy dotyczące prognoz regeneracji i metod oceny przedziałów; audyt metodologiczny, statystyki zbiorcze i prototyp oceny przedziałów. Nie jest to przegląd systematyczny, formalny GRADE, replikacja na danych uczestników ani walidacja zawodnika. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-238 — Jeffrey A. Rothschild, Tom Stewart, Andrew E. Kilding, Daniel J. Plews (2024), Predicting daily recovery during long-term endurance training using machine learning analysis, https://doi.org/10.1007/s00421-024-05530-2; PMID 38900201; pełny HTML, metody i wyniki. 43 sportowców wytrzymałościowych, 12 tygodni, 3572 osobodni, średnio 83,1 dni na osobę. Grupowe RMSE MAIN vs intercept-only dla centrowanej oceny AM PRS 11,8 vs 14,1 i zmiany HRV 0,22 vs 0,29; indywidualne zakresy RMSE 5,5–23,6 i 0,05–0,44. Własne ilorazy zaokrąglonych błędów: redukcja 16,31% i 24,14%, nie indywidualna korzyść ani efekt interwencji. Grupowo leave-one-subject-out; indywidualnie powtarzana 10-fold CV i 500 bootstrapów. Nie wykazano osobno ścisłej chronologicznej walidacji przyszłych dni danej osoby. W metodach imputacja, centrowanie względem średniej osoby, usunięcie skorelowanych cech i do 7 opóźnień; nie ustalono, czy każdą transformację uczono wyłącznie w odpowiednim zbiorze treningowym. Samo dodanie lagów nie gwarantuje niezależności obserwacji i nie usuwa ryzyka przecieku; nie stwierdza się, że rzeczywiście wystąpił. Modelowanie PRS/HRV nie jest pomiarem całości regeneracji, gotowości do kontaktu ani skutku zmiany dawki. Mniejsza trafność na krańcach skali; różne urządzenia i pomiary poranne/nocne. Nie pobrano surowych danych. Decyzja: nie zbierać dodatkowych zmiennych ani nie tworzyć punktacji gotowości, sprawdzać prostsze odniesienia, skrajne przypadki i chronologię.
+- QB-239 — Laura Engler, Colin Trotter, Patrick Eggenberger (17.02.2026), Development of a recovery monitoring prediction model for female and male elite athletes: a longitudinal study, https://doi.org/10.36950/2026.2ciss027. Abstrakt konferencyjny (nie pełny raport), 73 młodych elitarnych sportowców, 51 kobiet, 16 tygodni, 663 punkty pomiarowe, 40 potencjalnych predyktorów; modele klasyfikacji subiektywnych ocen SRSS. AUC 0,819 kobiety, 0,797 mężczyźni; odpowiednio czułość 79,8%/74,3% i swoistość 72,9%/71,4%. Nie ustalono momentu dostępności predyktorów względem wyniku, rozłączności osób i czasów w walidacji, CI, kalibracji, niezależnej próby ani porównania z prostym odniesieniem. AUC nie jest dokładnością ani dowodem rozpoznania przetrenowania lub przyszłej regeneracji. Nie wyprowadzać indywidualnych progów, różnic płci ani zalecenia nowych pomiarów. Decyzja: status wstępny; odróżniać estymację bieżącej oceny od prognozy.
+- QB-240 — Tilmann Gneiting, Adrian E. Raftery (2007), Strictly Proper Scoring Rules, Prediction, and Estimation, https://doi.org/10.1198/016214506000001437; rekord bibliograficzny i abstrakt. Johannes Bracher, Evan L. Ray, Tilmann Gneiting, Nicholas G. Reich (2021), https://doi.org/10.1371/journal.pcbi.1008618, pełny HTML; korekta 5.10.2022 https://doi.org/10.1371/journal.pcbi.1010592 (pełny HTML), poprawia dwie wartości WIS 105,3 i 88,9 zamiast 103,9 i 87,8 oraz wykresy, podaje repozytorium kodu. Interval score dla centralnego przedziału 1−alpha: szerokość + kara 2/alpha razy odległość obserwacji poza przedziałem. WIS agreguje takie wyniki przy wielu poziomach i medianie; nie utożsamiać pojedynczego IS z WIS. Metodologia prognoz, nie walidacja sportowa. Nie uruchomiono kodu autorów. Decyzja: oceniać pokrycie i szerokość oraz IS na wspólnych zadaniach przy tym samym poziomie nominalnym; nie maksymalizować wyłącznie pokrycia.
+- QB-241 — Chen Xu, Yao Xie (2021), Conformal prediction interval for dynamic time-series, ICML, https://proceedings.mlr.press/v139/xu21h.html; rozszerzenie Conformal Prediction for Time Series, PMID 37819805 (2023 online). Abstrakty. EnbPI nie wymaga wymienności, lecz własności pokrycia są przybliżone i zależą od warunków dotyczących błędów i estymatorów; nie gwarantuje pokrycia każdego przypadku. Nie audytowano pełnych dowodów, kodu ani danych. Powiązać QB-237. Decyzja: ewentualny kandydat do walidacji na odpowiedniej serii; nie obliczać pozornych 90% przedziałów dla CARLOS bez danych.
+
+### 53.1. Audyt przedziałów — wykonano
+
+IS_alpha(l,u,y)=(u−l)+(2/alpha)max(l−y,0)+(2/alpha)max(y−u,0), mniej lepiej. Porównanie ma sens dla tego samego wyniku, jednostki, poziomu nominalnego, horyzontu i wspólnego zbioru obserwacji. Przykład syntetyczny 10 wyników: 38,39,40,41,42,38,39,40,37,43. Dwa nominalne 80% przedziały: [25,55] pokrycie 100%, średnia szerokość i IS 30; [38,42] pokrycie 80%, szerokość 4, średni IS 6. To retrospektywna ilustracja oceny, nie kalibracja prognozy. Inny przykład 20 wyników: pierwsze 18 równe 40, ostatnie 2 równe 50, stały nominalny 90% przedział [38,42]. Ogólne pokrycie 90%, w pierwszej fazie 100%, w drugiej 0%; mała liczba wyników nie pozwala oszacować precyzyjnie przyszłego pokrycia. Nie ustanawiać tych poziomów jako progów gotowości.
+
+Oddzielić liczbę kwalifikowanych przypadków, wydanych prognoz, dostępnych wyników i ocenionych par. W przykładzie 4 przypadków, 3 prognozy, 3 dostępne wyniki, 2 ocenione, jeden trafiony: pokrycie ocenialnych 50%, granice z uwzględnieniem brakującego wyniku wśród wydanych prognoz 1/3–2/3 (nie CI ani prawdopodobieństwo). Niewydana prognoza nie jest błędem trafienia ani trafieniem, ale zmniejsza udział wydanych prognoz. Porównanie modeli tylko na wspólnych ocenialnych przypadkach obok pokrycia wydawania i braków; nie ukrywać abstencji. Nie zakładać losowego braku danych. Nie dodawać obowiązkowej rejestracji.
+
+Wykonano 924 kontroli arytmetycznych IS względem dwóch strat kwantylowych, odbicia i skalowania oraz 10 testów nieprawidłowych danych. Zero rozbieżności; sprawdzono też trzy scenariusze agregacji powyżej. Kod:
+```javascript
+function intervalScore(l,u,y,alpha){
+ if(![l,u,y,alpha].every(Number.isFinite)||l>u||alpha<=0||alpha>=1)return null;
+ const width=u-l,below=2/alpha*Math.max(l-y,0),above=2/alpha*Math.max(y-u,0),score=width+below+above;
+ if(![width,below,above,score].every(Number.isFinite))return null;
+ return {covered:l<=y&&y<=u,width,below,above,score};
+}
+function audit(rows,alpha){
+ if(!Array.isArray(rows)||!rows.length||!Number.isFinite(alpha)||alpha<=0||alpha>=1)return null;
+ const a=Array.from(rows),valid=x=>x===null||(Array.isArray(x)&&x.length===2&&Array.from(x).every(Number.isFinite)&&x[0]<=x[1]&&Number.isFinite(x[1]-x[0]));
+ if(a.some(r=>!r||typeof r.id!=="string"||!r.id.trim()||!(r.y===null||Number.isFinite(r.y))||!valid(r.pi))||new Set(a.map(r=>r.id)).size!==a.length)return null;
+ const issued=a.filter(r=>r.pi!==null),observed=a.filter(r=>r.y!==null),scored=issued.filter(r=>r.y!==null).map(r=>intervalScore(...r.pi,r.y,alpha));
+ if(scored.includes(null))return null;
+ const hits=scored.filter(r=>r.covered).length,missing=issued.length-scored.length;
+ return {eligible:a.length,issued:issued.length,observed:observed.length,scored:scored.length,hits,coverage:scored.length?hits/scored.length:null,coverageBounds:issued.length?[hits/issued.length,(hits+missing)/issued.length]:null,meanWidth:scored.length?scored.reduce((s,r)=>s+r.width,0)/scored.length:null,meanScore:scored.length?scored.reduce((s,r)=>s+r.score,0)/scored.length:null};
+}
+const ys=[38,39,40,41,42,38,39,40,37,43];
+const run=pi=>audit(ys.map((y,i)=>({id:String(i),y,pi})),.2);
+const examples=[run([25,55]),run([38,42])];
+const drift=Array.from({length:20},(_,i)=>({id:String(i),y:i<18?40:50,pi:[38,42]}));
+const driftResults=[audit(drift,.1),audit(drift.slice(0,18),.1),audit(drift.slice(18),.1)];
+const incomplete=audit([{id:"a",y:40,pi:[38,42]},{id:"b",y:45,pi:[38,42]},{id:"c",y:null,pi:[38,42]},{id:"d",y:40,pi:null}],.2);
+let checks=0,errors=0;
+for(let l=-3;l<=3;l++)for(let u=l;u<=3;u++)for(let y=-5;y<=5;y++)for(const alpha of [.1,.2,.5]){
+ const r=intervalScore(l,u,y,alpha),q=intervalScore(-u,-l,-y,alpha),v=intervalScore(2*l+7,2*u+7,2*y+7,alpha);
+ const pin=(z,tau)=>z>=0?tau*z:(tau-1)*z;
+ const ref=2/alpha*(pin(y-l,alpha/2)+pin(y-u,1-alpha/2));
+ checks++;if(Math.abs(r.score-ref)>1e-9||Math.abs(r.score-q.score)>1e-9||Math.abs(2*r.score-v.score)>1e-9||r.covered!==(y>=l&&y<=u))errors++;
+}
+const invalid=[[2,1,1,.2],[0,2,1,0],[0,2,1,1],[0,2,null,.2],[0,Infinity,1,.2],[-1e308,1e308,0,.2]];
+const cases=[audit([], .2),audit([{id:"a",y:1,pi:[2,1]}],.2),audit([{id:"a",y:1,pi:[0,2]},{id:"a",y:1,pi:[0,2]}],.2),audit([,],.2)];
+console.log({checks,errors,invalid:invalid.length+cases.length,invalidErrors:invalid.filter(x=>intervalScore(...x)!==null).length+cases.filter(x=>x!==null).length,examples,driftResults,incomplete,rmseReduction:[100*(1-11.8/14.1),100*(1-.22/.29)]});
+```
+Prototyp nie wytwarza przedziałów ani nie sprawdza ich pochodzenia i chronologii. Wymaga ustalonego zbioru kwalifikowanych zadań, wspólnego alpha i porównywalnego wyniku. Nie waliduje rozkładu ani znaczenia błędów, nie obsługuje korelacji wyników, nie implementuje porównania sparowanego dwóch modeli ani CI. Testy syntetyczne, bez danych zawodnika.
+
+### 53.2. Abstention / Individual Recovery — warunki użycia
+
+Przyszły moduł ma odróżniać status braku prognozy z powodu danych, nieporównywalnego protokołu, nieznanej fazy lub braku kalibracji od prognozy obarczonej błędem. W shadow mode oceniać chronologię i wydawanie prognoz, błąd, pokrycie, szerokość, koszt informacji, sprawdzać osobno poszczególne fazy i nietypowe stany. Nie uznawać przewidywanej wartości HRV/PRS za faktyczny pomiar. Nie zastępować sygnałów alarmowych prognozą; model nie może dać zgody na trening. Nie tworzyć uniwersalnego progu abstencji ani progu regeneracji. Gdy dowody nie rozstrzygają, zachować obowiązujące reguły i wyjaśnić niepewność, bez automatycznej zmiany obciążeń. Plan 3.0, SRT, kod produkcyjny i widoczność pozostają bez zmian. Brak danych surowych i walidacji empirycznej. Kolejka: fizyczne migawki danych przy decyzji (51.2), ocena sparowana z prognozą odniesienia i wrażliwość na brak wyników.
