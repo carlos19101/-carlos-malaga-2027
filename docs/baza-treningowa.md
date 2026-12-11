@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–241
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–245
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -647,6 +647,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Walidacja prognoz i chronologia danych | 231, 232, 233 | porównywać z prostym odniesieniem, unikać przecieku, rozdzielać prognozę i decyzję |
 | Wnioskowanie przyczynowe i wielokryterialna optymalizacja | 234, 235, 236, 237 | rozdzielić prognozę od skutku zmiany, zachować ograniczenia i niepewność |
 | Regeneracja, kalibracja i niepewność prognoz | 238, 239, 240, 241 | oceniać błąd, szerokość, pokrycie, braki i zmianę fazy oddzielnie |
+| Integralność danych, brakujące obserwacje i porównanie prognoz | 242, 243, 244, 245 | rozróżnić zero od braku, zachować mianowniki i porównywać modele na wspólnych zadaniach |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2335,3 +2336,79 @@ Prototyp nie wytwarza przedziałów ani nie sprawdza ich pochodzenia i chronolog
 ### 53.2. Abstention / Individual Recovery — warunki użycia
 
 Przyszły moduł ma odróżniać status braku prognozy z powodu danych, nieporównywalnego protokołu, nieznanej fazy lub braku kalibracji od prognozy obarczonej błędem. W shadow mode oceniać chronologię i wydawanie prognoz, błąd, pokrycie, szerokość, koszt informacji, sprawdzać osobno poszczególne fazy i nietypowe stany. Nie uznawać przewidywanej wartości HRV/PRS za faktyczny pomiar. Nie zastępować sygnałów alarmowych prognozą; model nie może dać zgody na trening. Nie tworzyć uniwersalnego progu abstencji ani progu regeneracji. Gdy dowody nie rozstrzygają, zachować obowiązujące reguły i wyjaśnić niepewność, bez automatycznej zmiany obciążeń. Plan 3.0, SRT, kod produkcyjny i widoczność pozostają bez zmian. Brak danych surowych i walidacji empirycznej. Kolejka: fizyczne migawki danych przy decyzji (51.2), ocena sparowana z prognozą odniesienia i wrażliwość na brak wyników.
+
+
+## 54. CARLOS — Data Integrity Engine i Decision Validation (11.12.2026)
+
+Zakres: cztery rekordy metodologiczne, niezależny opisowy audyt dwóch rzeczywiście odczytanych CSV z publicznego repozytorium i syntetyczna kontrola porównania prognoz. Nie jest to przegląd systematyczny, formalny GRADE, replikacja wszystkich analiz publikacji ani walidacja zawodnika. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-242 — Lauren C. Benson, Carlyn Stilling, Oluwatoyosi B.A. Owoeye, Carolyn A. Emery (5.03.2021), Evaluating Methods for Imputing Missing Data from Longitudinal Monitoring of Athlete Workload. 93 młodych koszykarzy (45 kobiet, 48 mężczyzn), 10 metod uzupełniania danych. Dla wszystkich sesji RMSE modelu ML wykorzystującego kontekst drużyny 8,5 skoku/h i 1,1 RPE vs średnia zespołu 11,7 i 1,4. Własne ilorazy zaokrąglonych błędów: redukcje 27,35% i 21,43%, nie efekty indywidualne. Test Little'a odrzuca MCAR; nie rozróżnia jednoznacznie MAR i MNAR. W przykładowym zespole 16/54 sesji bez obu rodzajów pomiaru, co pokazuje znaczenie mianownika. https://doi.org/10.52082/jssm.2021.188; pełny HTML https://www.jssm.org/mobile/fulltextmobile.php?id=jssm-20-188.xml. Imputacja retrospektywna, nie walidacja prognozy w chwili decyzji, nie boks. Decyzja: nie zastępować braków zerem lub średnią jako faktem; szacowania tylko jawnie oznaczone, z uzasadnieniem i niepewnością.
+- QB-243 — Lena Kristin Bache-Mathiesen, Thor Einar Andersen, Benjamin Clarsen, Morten Wang Fagerland (17.11.2021 online, tom 2022), Handling and reporting missing data in training load and injury risk research. Przegląd raportowania i symulacje braków w danych futbolowych. Autorzy wskazują multiple imputation z predicted mean matching jako najlepiej działającą w analizowanych scenariuszach; nie uniwersalny przepis na indywidualne uzupełnianie danych, nie gwarancja prawidłowości dla MNAR. https://doi.org/10.1080/24733938.2021.1998587; PMID 36412175; abstrakt i indeksowane fragmenty. Publiczne repozytorium https://github.com/lenakba/missing-data-in-training-load; rzeczywiście odczytano dwa CSV i README, wykonano audyt opisowy 54.1. Nie uruchomiono symulacji autorów, nie potwierdzono licencji na redystrybucję; nie kopiowano wierszy do CARLOS. Decyzja: rejestrować mianownik i rozróżniać brak pomiaru, rzeczywiste zero, szacunek i nieznaną realizację.
+- QB-244 — Matthew S. Tenan (7.04.2023), Missing Data in Sport Science: A Didactic Example Using Wearables in American Football, https://doi.org/10.1007/s40279-023-01829-w; PMID 37027076. Przykład dydaktyczny pokazujący, że brak danych może być związany z warunkami pomiaru i prowadzić do obciążonych statystyk dashboardu. Abstrakt, nie audytowano pełnej metody ani danych. Nie traktować każdego braku jako MNAR i nie przyjmować, że imputacja automatycznie rozwiązuje selekcję. Decyzja: jawnie raportować brakujące wartości oraz badać ich rozkład według kontekstu.
+- QB-245 — Yonatan Geifman, Ran El-Yaniv (2017), Selective Classification for Deep Neural Networks, https://papers.nips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html; https://arxiv.org/abs/1705.08500. Kompromis między odsetkiem wydawanych predykcji i błędem w wybranej podpróbie. Abstrakt, nie odtworzono twierdzeń ani modeli; wyniki klasyfikacji obrazów nie są walidacją prognozy sportowej. Rozszerzenie metodologiczne 53.2: oceniać odsetek prognoz wydanych i dostępność wyników oddzielnie; porównywać model i odniesienie na tym samym zbiorze, a cały system z fallback tylko przy jawnej regule. Nie wyznaczono progu abstencji.
+
+### 54.1. Research Replication Lab — rzeczywiste dane, audyt opisowy wykonany
+
+Odczyt przez GitHub dwóch plików z repozytorium QB-243, gałąź main w dniu 11.12.2026. Plik norwegian_premier_league_football_rpe_anon.csv, blob 0fdef7a5f297b7fdfe1d1cfdad13e11355e87764, 5435 wierszy, 42 różne identyfikatory w pliku. Plik norwegian_premier_league_football_td_anon.csv, blob d89c8e4453abf6de5c3accc7812e86a2801b270f, 4871 wierszy, 42 różne identyfikatory w pliku. 10306 wierszy łącznie to nie 10306 niezależnych obserwacji ani 84 zawodników. Nie łączono plików, nie ustalano tożsamości prób i znaczenia kodów zerowych; powtarzane daty/osoby mogą być prawidłowe. Odczyt prostego formatu średnikowego, usunięcie BOM i końcowej pustej linii, zero wierszy o niezgodnej liczbie pól, w badanych kolumnach zero niefinitywnych wartości po wyłączeniu pustych pól/NA. To audyt plików w danej wersji, nie weryfikacja poprawności klinicznej ani wszystkich kolumn.
+
+| Plik/pole | Wiersze | Brak | Obserwowane zero | Średnia niebrakujących | Średnia po zastąpieniu braków zerem (kontrprzykład) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| RPE/rpe | 5435 | 653 | 406 | 4,6711 | 4,1098 |
+| RPE/duration | 5435 | 653 | 288 | 60,8553 | 53,5437 |
+| TD/srpe | 4871 | 650 | 306 | 359,3201 | 311,3714 |
+| TD/total_distance_daily | 4871 | 1793 | 220 | 4719,4875 | 2982,2588 |
+
+RPE: 12,0147% wierszy brakujących, oba pola brakują w tych samych 653 wierszach. TD: 13,3443% braków srpe i 36,8107% total_distance_daily, oba pola obserwowane w 2508/4871 (51,49%), oba brakują w 80/4871. Kontekst RPE: M (dzień meczu według etykiety) 153/707=21,64% braków, M-1 119/743=16,02%, Non-match week 108/1492=7,24%, M+1 i M+2 0/230 i 0/211. To rozkład opisowy, nie test istotności, nie dowód mechanizmu MNAR. Porównanie średnich po podstawieniu zer to matematyczna ilustracja skutku zmiany mianownika, nie oszacowanie prawdziwej średniej wszystkich sesji; braków nie uzupełniano w plikach. Nie przyjmować, że zero oznacza zawsze odpoczynek, bez dokumentacji protokołu. Nie sumować różnych jednostek. Nie publikowano identyfikatorów, wierszy ani danych osobowych zawodnika CARLOS. Kod odtwarzający audyt po odczycie wskazanych plików, fields=["rpe","duration"] albo ["srpe","total_distance_daily"]:
+```javascript
+// s = UTF-8 content of one of the pinned CSV blobs, fields = names below
+const lines=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/);
+const h=lines.shift().split(";"),rows=lines.map(l=>l.split(";"));
+const idx=fields.map(f=>h.indexOf(f));
+if(idx.some(i=>i<0)||rows.some(r=>r.length!==h.length))throw Error("schema");
+const missing=v=>v===""||v===undefined||/^NA$/i.test(v);
+const stats=idx.map((i,j)=>{
+ const a=rows.map(r=>r[i]),v=a.filter(x=>!missing(x)).map(Number);
+ if(v.some(x=>!Number.isFinite(x)))throw Error("numeric");
+ const sum=v.reduce((x,y)=>x+y,0);
+ return {field:fields[j],missing:a.filter(missing).length,observed:v.length,zero:v.filter(x=>x===0).length,mean:sum/v.length,zeroFilledMean:sum/rows.length};
+});
+const groups={};
+for(const r of rows){
+ const k=r[h.indexOf("mc_day")];
+ groups[k]??={n:0,miss:0};groups[k].n++;
+ if(missing(r[idx[0]]))groups[k].miss++;
+}
+console.log({n:rows.length,persons:new Set(rows.map(r=>r[0])).size,stats,bothMissing:rows.filter(r=>idx.every(i=>missing(r[i]))).length,bothObserved:rows.filter(r=>idx.every(i=>!missing(r[i]))).length,groups});
+```
+
+### 54.2. Decision Validation — sparowany audyt prognoz
+
+Syntetyczny przykład 10 kwalifikowanych zadań, wszystkie z wynikiem 40. Model A wydaje 8 prognoz po 42 (MAE 2, pokrycie wydawania 80%); odniesienie B wydaje 8 prognoz po 41 i 2 po 56 (MAE 4). Porównanie niesparowane 2 vs 4 sugeruje przewagę A, ale na ośmiu wspólnych zadaniach A=2, B=1. Hipotetyczny system A z fallback B dla dwóch pozostałych zadań ma MAE 4,8 vs B=4 na wszystkich dziesięciu. Fallback oznacza tu wyłącznie alternatywną prognozę, nie zgodę na trening, i nie jest rekomendacją wdrożenia. Nie uznawać abstencji za błąd równy zero. Raportować z góry ustalony mianownik, odsetek wydania prognoz, dostępność wyniku, liczebność sparowaną, błędy oraz osobno wynik całej strategii (tylko na wspólnych obserwacjach). Brak wyniku nie może służyć do wybierania korzystnej podpróby. Nie ustalono progu abstencji i nie wyceniano kosztów decyzji. Model nie jest algorytmem bezpieczeństwa. Testy: 512 kombinacji braków wyniku/prognoz dla trzech wierszy oraz 6 błędnych wejść; zero rozbieżności względem specyfikacji. Kod:
+```javascript
+function pairedAudit(rows){
+ if(!Array.isArray(rows)||!rows.length)return null;
+ const a=Array.from(rows),valid=x=>x===null||Number.isFinite(x);
+ if(a.some(r=>!r||typeof r.id!=="string"||!r.id.trim()||![r.y,r.a,r.b].every(valid))||new Set(a.map(r=>r.id)).size!==a.length)return null;
+ const observed=a.filter(r=>r.y!==null),issued=a.filter(r=>r.a!==null),paired=observed.filter(r=>r.a!==null&&r.b!==null),base=observed.filter(r=>r.b!==null),accepted=observed.filter(r=>r.a!==null),fallback=observed.filter(r=>r.a!==null||r.b!==null);
+ const mae=(rs,fn)=>rs.length?rs.reduce((z,r)=>z+Math.abs(r.y-fn(r)),0)/rs.length:null;
+ const result={eligible:a.length,observed:observed.length,issued:issued.length,accepted:accepted.length,paired:paired.length,baselineEvaluable:base.length,fallbackEvaluable:fallback.length,issueRate:issued.length/a.length,modelMAE:mae(accepted,r=>r.a),pairedModelMAE:mae(paired,r=>r.a),pairedBaselineMAE:mae(paired,r=>r.b),baselineMAE:mae(base,r=>r.b),fallbackMAE:mae(fallback,r=>r.a??r.b)};
+ return Object.values(result).some(x=>x!==null&&!Number.isFinite(x))?null:result;
+}
+const demo=Array.from({length:10},(_,i)=>({id:String(i),y:40,a:i<8?42:null,b:i<8?41:56}));
+const result=pairedAudit(demo);
+let checks=0,errors=0;
+for(let mask=0;mask<512;mask++){
+ const r=Array.from({length:3},(_,i)=>({id:String(i),y:(mask>>(3*i))&1?40:null,a:(mask>>(3*i+1))&1?42:null,b:(mask>>(3*i+2))&1?41:null}));
+ const v=pairedAudit(r);
+ const c=r.filter(x=>x.y!==null&&x.a!==null&&x.b!==null).length;
+ const accepted=r.filter(x=>x.y!==null&&x.a!==null).length;
+ const baseline=r.filter(x=>x.y!==null&&x.b!==null).length;
+ checks++;if(v.paired!==c||v.accepted!==accepted||v.baselineEvaluable!==baseline||v.fallbackEvaluable!==accepted+baseline-c||v.pairedModelMAE!==(c?2:null)||v.pairedBaselineMAE!==(c?1:null))errors++;
+}
+const invalid=[[],null,[,],[{id:"x",y:40,a:NaN,b:40}],[{id:"x",y:40,a:40,b:40},{id:"x",y:40,a:40,b:40}],[{id:"x",y:40,a:undefined,b:40}]];
+console.log({result,checks,errors,invalid:invalid.length,invalidErrors:invalid.filter(x=>pairedAudit(x)!==null).length});
+```
+
+Ograniczenia: funkcja przyjmuje zaufany zestaw kwalifikowanych zadań i porównywalne wyniki, nie kontroluje chronologii, wersji prognozy, korelacji, przyczynowości i niepewności. Model/fallback MAE przy różnej dostępności nie są bezpośrednio porównywalne; przykład ma kompletne wyniki i odniesienie. Do przyszłego użycia konieczne fizyczne migawki dostępnych danych, oddzielne zapisy faktycznych i szacowanych wartości, wersje protokołów, testy czasu, kalibracja oraz ochrona prywatności.
+
+Status: cztery nowe rekordy, audyt rzeczywistych publicznych danych, prototyp porównania błędów i 518 kontroli logicznych. Nie przeprowadzono pełnej replikacji symulacji autorów ani walidacji na zawodniku, nie sprawdzono licencji na redystrybucję, nie importowano surowych danych do repozytorium. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
