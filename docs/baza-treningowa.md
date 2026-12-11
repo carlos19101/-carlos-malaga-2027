@@ -1,6 +1,6 @@
 # Baza treningowa — trenerzy, zawodnicy i protokoły
 
-Stan: 8.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
+Stan: 11.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
 
 ## Standard dokumentowania
 
@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–227
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–230
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -643,6 +643,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Zwinność reaktywna, hamowanie i trening wzrokowy | 214, 215, 216, 217, 218 | rozdzielić percepcję, decyzję, ruch, retencję i bezpieczeństwo |
 | Antycypacja, sprzężenie percepcja–działanie i jakość decyzji | 219, 220, 221, 222 | rozdzielić trafność, czas, rozkład klas i transfer na nowe zadania |
 | Zmęczenie poznawcze, uczenie i retencja | 223, 224, 225, 226, 227 | oddzielić stan bieżący, trwałą adaptację, transfer i koszt dodatkowego zadania |
+| Jakość syntez, nakładanie dowodów i Master Protocol 2.0 | 228, 229, 230 | oddzielić publikację, próbę, wynik, pewność i decyzję |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2065,3 +2066,79 @@ W QB-226 odnotowano brak istotnego moderatora mimo różnej istotności dwóch a
 Oddzielić wynik bazowy, wykonanie podczas nauki, odroczony pomiar opanowania w porównywalnym stanie oraz transfer do nowego zadania. Słabsze wykonanie podczas zmęczenia nie jest automatycznie utratą umiejętności; poprawa pod koniec sesji nie dowodzi retencji. Przykład syntetyczny (skala 0–100, bez norm): A 60→80→70, B 60→72→72. A poprawa bezpośrednia 20 pkt i odroczona 10, B poprawa bezpośrednia i odroczona 12. A ma wyższy wynik bezpośredni, B odroczony. Nie interpretować jako efekt metod bez kontroli warunków i błędu. Iloraz zachowanego przyrostu jest niestabilny przy bliskiej zeru zmianie bezpośredniej i nie stanowi głównego wskaźnika. Dla testów w stanie zmęczenia dokumentować porównywalność zadania oraz bieżący koszt, nie obniżać jakości dla zaliczenia testu. Nie nakładać obowiązkowej dodatkowej rejestracji, sesji poznawczych ani testów; korzystać z istniejących danych, jeśli wystarczają. Nie wymuszać niedoboru snu, wyczerpania lub dodatkowego kontaktu. Sygnały bezpieczeństwa mają pierwszeństwo, nie interpretować ich jako zwykłego zmęczenia.
 
 Status: pięć rekordów, dwa odtworzone p, bez pełnej replikacji, formalnego GRADE i walidacji na zawodniku. Część pełnych tekstów niedostępna, nie pobrano danych surowych. Następny priorytet: audyt powiązanych prób i rzeczywistej wartości informacji, w tym kosztu metod uczenia oraz retencji w istniejących zadaniach. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 50. CARLOS — Quantum Boxing Master Protocol 2.0 i Evidence Quality Audit (11.12.2026)
+
+Zakres: audyt tekstowych identyfikatorów wszystkich 227 wcześniejszych rekordów, trzy nowe źródła metodologiczne, prototyp macierzy nakładania oraz synteza operacyjna. Nie jest to ponowna ocena wszystkich badań, formalny GRADE/AMSTAR 2 ani przegląd systematyczny. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-228 — Beverley J. Shea i wsp. (2017), AMSTAR 2, https://doi.org/10.1136/bmj.j4008; https://pmc.ncbi.nlm.nih.gov/articles/PMC5833365/. Narzędzie 16 domen do oceny przeglądów interwencji, uwzględnia m.in. protokół, wyszukiwanie, wykluczenia, ocenę ryzyka błędu i metody syntezy. Nie jest skalą punktową; krytyczny problem nie znika przez dużą liczbę poprawnych elementów. Ocena metod przeglądu nie jest pewnością każdego wyniku ani oceną pojedynczego RCT. Dostęp: indeksowany abstrakt i fragmenty, pełna strona BMJ niedostępna w tym audycie. Decyzja: zachować jawne ograniczenia zamiast automatycznej punktacji; nie deklarować wykonanej oceny AMSTAR 2.
+- QB-229 — Xiangji Ying, Konstantinos I. Bougioukas, Dawid Pieper, Evan Mayo-Wilson (24.04.2025), Weighted corrected covered area (wCCA): A measure of informational overlap among reviews, https://doi.org/10.1017/rsm.2025.19. Pełny HTML, sekcje 2–6. CCA opisuje współdzielenie prób między przeglądami, wCCA wykorzystuje pierwiastek z liczebności jako przybliżoną wagę informacji. Liczebność właściwa dla porównania/wyniku, nie zawsze całej próby; różnice liczebności i strukturalne braki wymagają osobnego wyjaśnienia. Ani CCA, ani wCCA nie mierzą ryzyka błędu czy skuteczności; mała wartość zbiorcza może ukryć silne nakładanie konkretnej pary. Uzupełnienie QB-076, Cochrane Handbook rozdz. V. Decyzja: macierze dopiero przy ustalonej tożsamości prób i pełnych listach, brak danych nie jest zerowym nakładaniem. Prototyp 50.2 nie obejmuje strukturalnych braków ani różnych liczebności dla tej samej próby.
+- QB-230 — Core GRADE 2 (29.04.2025), https://doi.org/10.1136/bmj-2024-081904; Core GRADE 7 (3.06.2025), https://doi.org/10.1136/bmj-2024-083867. Uzupełnienie QB-076: ustalenie celu oceny pewności i progów praktycznie istotnych przed analizą, nieprecyzyjność przedziałów względem tych progów; decyzja wymaga również bilansu korzyści i szkód, kontekstu, kosztu i preferencji. Indeksowane abstrakty i fragmenty, pełne otwarcie BMJ nieudane. Metodologia kliniczna, adaptacja organizacyjna do sportu, nie gotowe progi SRT i nie walidacja CARLOS. Decyzja: rozdzielić pewność efektu od zasadności wdrożenia; nie przyjmować arbitralnego SMD za uniwersalny próg i nie odczytywać p>0,05 jako równoważności.
+
+### 50.1. Audyt identyfikatorów — wykonano na wersji przed rozszerzeniem
+
+227 linii rekordów QB, 235 unikalnych znormalizowanych tekstowych DOI, 236 powiązań rekord–DOI (unikalny DOI w danym rekordzie liczony raz), 34 rekordy bez bezpośredniego URL DOI. Jedno jawne powtórzenie: 10.1371/journal.pone.0188675 w QB-081 i QB-181, drugie przywołanie metodologiczne, nie nowa próba. To wynik ekstrakcji tekstowej, nie weryfikacja poprawności identyfikatorów ani liczba publikacji; odnośniki mogą wskazywać suplementy, depozyty i materiały metodologiczne, inne publikacje mogą mieć tylko PMID/URL. Nie usunięto żadnej notatki. Nie wnioskować o niezależności z różnych DOI. Kod reprodukcji dla wersji 925bf28cf65262a64f515079a7a49d958eb95ef1 (s = treść pliku):
+```javascript
+const rec=s.split("\n").filter(l=>/^- QB-\d{3} —/.test(l));
+const map=new Map();
+for(const line of rec){
+ const id=line.match(/QB-\d{3}/)[0];
+ const dois=[...new Set([...line.matchAll(/https?:\/\/(?:dx\.)?doi\.org\/(10\.\d{4,9}\/[^\s;,"<>]+)/gi)].map(m=>m[1].replace(/[.)\]]+$/g,"").toLowerCase()))];
+ for(const d of dois){if(!map.has(d))map.set(d,[]);map.get(d).push(id);}
+}
+console.log({unique:map.size,occurrences:[...map.values()].reduce((a,b)=>a+b.length,0),multiple:[...map].filter(([d,ids])=>ids.length>1),recordsNoDoi:rec.filter(l=>!/https?:\/\/(?:dx\.)?doi\.org\/10\./i.test(l)).length});
+```
+
+### 50.2. Evidence Dependency — prototyp
+
+Przykład syntetyczny dwóch przeglądów: A+B i A+C, trzy unikalne próby, cztery wystąpienia. CCA=(4−3)/(3×(2−1))=33,33%. Gdy wspólna próba A ma n=400, pozostałe n=25, wCCA=66,67%; gdy A ma n=25, B/C po 400, wCCA=11,11%. Te same liczby prób, inne przybliżenie ilości wspólnej informacji. To nie rzeczywista macierz CARLOS i nie model korekty efektu. Wykonano 25 kontroli poprawnych macierzy dwóch przeglądów (porównanie z niezależnym obliczeniem przecięcia i symetrią), 8 testów nieprawidłowych danych, kontrolę niekompletnej macierzy i brakującej liczebności; zero rozbieżności. Funkcja wymaga jawnego potwierdzenia kompletności, nie weryfikuje prawdziwości ID, nie obsługuje strukturalnych braków, wag specyficznych dla różnych kolumn, zależnych prób czy rzeczywistej precyzji. Nie wyliczono CCA dla całej bazy.
+```javascript
+function overlap(rows,complete){
+ if(complete!==true||!Array.isArray(rows)||!rows.length)return null;
+ const a=Array.from(rows),c=a[0]?.included?.length;
+ if(!Number.isSafeInteger(c)||c<2||a.some(x=>!x||typeof x.id!=="string"||!x.id.trim()||!Array.isArray(x.included)||x.included.length!==c||!Array.from(x.included).every(y=>y===0||y===1)||!x.included.includes(1))||new Set(a.map(x=>x.id)).size!==a.length)return null;
+ if(Array.from({length:c},(_,i)=>a.some(x=>x.included[i]===1)).includes(false))return null;
+ const occ=a.map(x=>x.included.reduce((u,v)=>u+v,0));
+ const N=occ.reduce((u,v)=>u+v,0),r=a.length;
+ const cca=(N-r)/(r*(c-1));
+ let wcca=null;
+ if(a.every(x=>Number.isSafeInteger(x.n)&&x.n>0)){
+  const w=a.map(x=>Math.sqrt(x.n)),wr=w.reduce((u,v)=>u+v,0);
+  wcca=w.reduce((u,v,i)=>u+v*(occ[i]-1),0)/(wr*(c-1));
+ }
+ return {N,r,c,cca,wcca};
+}
+const example=(ns)=>[{id:"A",n:ns[0],included:[1,1]},{id:"B",n:ns[1],included:[1,0]},{id:"C",n:ns[2],included:[0,1]}];
+const examples=[overlap(example([400,25,25]),true),overlap(example([25,400,400]),true)];
+let checks=0,errors=0;
+for(let mask=0;mask<64;mask++){
+ const rows=Array.from({length:3},(_,i)=>({id:String(i),n:[25,100,400][i],included:[(mask>>(i*2))&1,(mask>>(i*2+1))&1]}));
+ if(rows.some(x=>!x.included.includes(1))||[0,1].some(j=>!rows.some(x=>x.included[j])))continue;
+ const left=rows.filter(x=>x.included[0]),right=rows.filter(x=>x.included[1]),both=left.filter(x=>right.includes(x));
+ const w=xs=>xs.reduce((u,x)=>u+Math.sqrt(x.n),0);
+ const got=overlap(rows,true),reverse=overlap(rows.map(x=>({...x,included:[...x.included].reverse()})),true);
+ checks++;if(Math.abs(got.cca-both.length/rows.length)>1e-12||Math.abs(got.wcca-w(both)/w(rows))>1e-12||JSON.stringify(got)!==JSON.stringify(reverse))errors++;
+}
+const invalid=[null,[],[{id:"A",included:[1]}],[{id:"A",included:[1,0]}],[{id:"A",included:[1,1]},{id:"A",included:[1,0]}],[{id:"A",included:[1,,1]}],[{id:"A",included:[1,2]}],[{id:"A",included:[1,1]},,{id:"B",included:[1,1]}]];
+const invalidErrors=invalid.filter(x=>overlap(x,true)!==null).length;
+const missing=overlap(example([null,25,25]),true);
+console.log({examples,checks,errors,invalid:invalid.length,invalidErrors,missingWeightOK:missing.cca===1/3&&missing.wcca===null,incompleteOK:overlap(example([400,25,25]),false)===null});
+```
+
+### 50.3. Master Protocol 2.0 — praktyczne uzupełnienie 40.1
+
+Nie zastępuje planu. Etap do półmaratonu: utrzymać priorytet i dotychczasowe warunki, bez dodatkowych prób wysiłkowych, kontaktu czy automatycznych zmian. Karta pojedynczej decyzji: (1) obowiązujący plan, bezpieczeństwo i konflikt, (2) konkretne ograniczenie potwierdzone pomiarem, (3) pytanie populacja–metoda–porównanie–wynik–czas, (4) źródło i tożsamość próby, (5) jakość projektu, pomiar, precyzja i pośredniość, (6) aktualna metoda vs kandydat z kosztem i alternatywami, (7) decyzja, faktyczne wykonanie i wynik w określonym oknie. Nie sumować tych wymiarów do punktacji. Jeśli istnieje konflikt z zasadami bezpieczeństwa, wstrzymanie i odpowiednia ocena ma pierwszeństwo; brak informacji nie jest zgodą na zwiększenie obciążenia. Zmiany tylko po osobnej akceptacji. Rozbieżność wyników najpierw sprawdzić pod kątem innych populacji, porównań, punktów końcowych, faz i zależności prób, potem błędu i niepewności. Nie wybierać wyniku na podstawie samego p, liczby publikacji, roku lub wielkości efektu.
+
+Przykładowe uporządkowanie istniejących zapisów (nie ponowna ekstrakcja z pełnych tekstów):
+| Pytanie | Dane bezpośrednie i uzupełniające | Status roboczy |
+| --- | --- | --- |
+| Progresja biegu | QB-158 kohorta, QB-159 RCT innej reguły | Zachować istniejący limit jako ostrożnościowy, nie gwarancja bezpieczeństwa |
+| Rotacja i cios | QB-187, 188, 189, 190–192; różne wyniki i pomiar | Kandydaci po potwierdzeniu deficytu, bez zwiększania dawki |
+| Struktura serii i koszt | QB-198–203; doraźna prędkość vs adaptacja | Kandydat po starcie, nie BFR |
+| Plyometria | QB-034/035 bezpośrednie małe próby; QB-210 RSI pośredni | Zachować aktualną dawkę, brak potwierdzenia optymalnej |
+| Antycypacja | QB-009 brak boksu w interwencjach, QB-045 doraźne VR, QB-217 ograniczenia | Ewentualna bezkontaktowa nauka przy potrzebie, bez stroboskopu |
+| Regeneracja | QB-167–170; różne punkty końcowe | Nie dodawać obowiązkowych zabiegów |
+| Zmęczenie poznawcze i retencja | QB-223–227, różne projekty i punkty końcowe | Nie dokładać BET, osobno mierzyć stan i uczenie |
+
+Kolejka jakości: priorytetem jest dostęp do pełnych protokołów najbardziej istotnych dla decyzji (QB-187/201, 217, 104), ustalenie tożsamości prób, a nie liczba nowych rekordów. Do niezależnej replikacji dane/kod deklarowane QB-194, 180, 155, 136, 223 po uzyskaniu dostępu; brak ich pobrania w tym etapie. Nie publikować indywidualnych danych. Nie przeprowadzono walidacji na zawodniku ani formalnego przeglądu wszystkich 230 rekordów. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
