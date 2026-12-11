@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–230
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–233
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -644,6 +644,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Antycypacja, sprzężenie percepcja–działanie i jakość decyzji | 219, 220, 221, 222 | rozdzielić trafność, czas, rozkład klas i transfer na nowe zadania |
 | Zmęczenie poznawcze, uczenie i retencja | 223, 224, 225, 226, 227 | oddzielić stan bieżący, trwałą adaptację, transfer i koszt dodatkowego zadania |
 | Jakość syntez, nakładanie dowodów i Master Protocol 2.0 | 228, 229, 230 | oddzielić publikację, próbę, wynik, pewność i decyzję |
+| Walidacja prognoz i chronologia danych | 231, 232, 233 | porównywać z prostym odniesieniem, unikać przecieku, rozdzielać prognozę i decyzję |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2142,3 +2143,65 @@ Przykładowe uporządkowanie istniejących zapisów (nie ponowna ekstrakcja z pe
 | Zmęczenie poznawcze i retencja | QB-223–227, różne projekty i punkty końcowe | Nie dokładać BET, osobno mierzyć stan i uczenie |
 
 Kolejka jakości: priorytetem jest dostęp do pełnych protokołów najbardziej istotnych dla decyzji (QB-187/201, 217, 104), ustalenie tożsamości prób, a nie liczba nowych rekordów. Do niezależnej replikacji dane/kod deklarowane QB-194, 180, 155, 136, 223 po uzyskaniu dostępu; brak ich pobrania w tym etapie. Nie publikować indywidualnych danych. Nie przeprowadzono walidacji na zawodniku ani formalnego przeglądu wszystkich 230 rekordów. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 51. CARLOS — Predictive Intelligence i Research Replication Lab (11.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczno-empiryczne, próby dostępu do deklarowanych zbiorów, audyt statystyk zbiorczych i prototyp prognozy odniesienia z chronologią dostępności. Nie jest to przegląd systematyczny, formalny GRADE, replikacja na danych uczestników ani walidacja modelu CARLOS. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-231 — Frank Imbach, Stephane Perrey, Romain Chailan, Thibaut Meline, Robin Candau (28.01.2022), Scientific Reports 12:1586, siedmiu elitarnych łyżwiarzy short track, około trzy miesiące obserwacji. Porównanie indywidualnego modelu dawka–odpowiedź DR z Elastic Net, regresją składowych głównych i lasem losowym dopasowywanymi indywidualnie/grupowo; czasowy podział danych i rolling-origin. Tabela 3: DR indywidualny R² 0,206±0,093, MAE 0,189±0,055, RMSE 0,225±0,053; grupowy ENET odpowiednio 0,179±0,063, 0,150±0,010, 0,176±0,012; grupowy PCR RMSE 0,259±0,062. Błąd jednego zawodnika był szczególnie duży. Dopasowanie liniowe i dokładność predykcji nie są tym samym; model grupowy nie jest automatycznie lepszy w każdej osobie. Nie odtworzono modeli, nie ustalono niezależności próby od QB-065 (wspólni autorzy i dyscyplina); bez nowych danych nie uznawać za niezależną replikację. https://doi.org/10.1038/s41598-022-05392-8; https://pmc.ncbi.nlm.nih.gov/articles/PMC8799698/; pełny HTML wydawcy oraz indeksowana tabela 3 PMC i kopia autorska. Kod pakietu DR wskazany przez autorów https://github.com/fimbach/sysmod, nie uruchomiono. Brak dowodu użyteczności predykcji w boksie lub przy równoczesnym przygotowaniu biegowym. Decyzja: porównywać każdą przyszłą prognozę z prostą bazą odniesienia i indywidualnymi błędami.
+- QB-232 — Zhiyu Guan, Zicheng Jin, Chuangui Mao, Weiguo Liu, Jie Ren (2026, październik), przegląd systematyczny modeli ML w elitarnych sportach zespołowych, 80 raportów, 77 badań, 87 jednostek analizy: 55 Core, 23 Comparator (po zdarzeniu lub wysokie ryzyko przecieku), 9 Boundary. Ocena DPV uwzględnia moment decyzji, dostępność predyktorów oraz typ walidacji; nie utożsamiać prognozy przyszłego stanu z estymacją bieżącego. Eksploracyjna analiza wrażliwości 9/55 jednostek Core spełniających próg DPV oraz dwa dodatkowe warunki walidacji i oceny wiarygodności predykcyjnej; nie jest to liczba modeli klinicznie zwalidowanych ani odsetek skutecznych systemów bokserskich. https://doi.org/10.3389/fphys.2026.1920214; PMID 42876445; abstrakt i indeksowane fragmenty, pełne otwarcie niedostępne, suplementu nie pobrano. Decyzja: testować zgodność momentu prognozy z dostępnością wejść, nie wdrażać modeli na podstawie samego R².
+- QB-233 — Š. Salaj, M. Hrubý, J. Cacek (2026, listopad), Trustworthy AI for multimodal load-response modelling in team sports, scoping review i audyt walidacji. Według abstraktu instytucjonalnego po aktualizacji silnie udokumentowaną poprawność czasową miało 28 badań (10,9%), niezależną walidację zewnętrzną jedno (0,4%) i częściowo jedno kolejne. W niezależnie podwójnie ocenianej podpróbie 45 spośród pierwotnych 223 badań zgodność ocen przed korektą 65,3%. To audyt raportowania, nie dowód, że pozostałe modele są błędne; możliwe nakładanie QB-232, nie sumować. https://doi.org/10.3389/fspor.2026.2001654; PMID 43094659; https://www.muni.cz/vyzkum/publikace/2597577. Abstrakty i indeksowane fragmenty, nie zweryfikowano pełnej macierzy, kodowania domen i aktualizacji. Decyzja: wymagać jawnej chronologii, kontroli przecieku, kalibracji adekwatnej do typu prognozy i jawnych ograniczeń; nie tworzyć predykcji urazu.
+
+### 51.1. Research Replication Lab — status dostępu i obliczeń
+
+Próby otwarcia Zenodo 14965635 (QB-180) oraz API OSF węzłów 6z3xu (QB-194), 5zbyu (QB-223), P9SWU (QB-136) zakończone brakiem dostępu w narzędziu web. Artykuły deklarują dostępność danych, lecz nie pobrano plików i nie sprawdzono ich licencji ani kompletności. Status: deklarowane, niepozyskane. Nie wnioskować, że dane nie istnieją.
+
+Z tabeli 3 QB-231 przeliczono opisową różnicę średnich błędów: RMSE grupowego ENET niższy o 21.78%, MAE o 20.63% względem DR indywidualnego. To iloraz zaokrąglonych raportowanych średnich, nie indywidualny efekt, przedział ufności ani replikacja modelu. R² DR wyższe mimo większych błędów predykcji; nie utożsamiać miar.
+
+### 51.2. Chronological Baseline — prototyp i testy
+
+Przyszła prognoza musi zawierać datę zadania docelowego, moment odcięcia informacji, wersję protokołu, datę obserwacji i datę jej dostępności. Przykład roboczy: całkowite indeksy czasowe, pojedynczy wynik danego protokołu na indeks; nie jest to pełny model kalendarza i sesji. Późno wpisany wynik nie jest dostępny retrospektywnie w chwili wcześniejszej decyzji. Dwie proste prognozy: ostatni dostępny porównywalny wynik i średnia do trzech ostatnich. Trzy to arbitralny parametr demonstracyjny, nie optymalne okno. Nie tworzyć nowych testów ani wymagać danych osobowych. Nie prognozować przy braku obserwacji, błędnej chronologii lub duplikacie dostępnego wyniku. Porównania modeli na tych samych z góry określonych zadaniach i horyzontach, raportować także pokrycie i wiek ostatniej obserwacji; nie wybierać tylko dni z dobrymi wynikami.
+
+Przykład syntetyczny ośmiu obserwacji 40,40,40,40,50,50,50,50. Na ostatnich czterech MAE stałej średniej pierwszych czterech =10, ostatniej wartości aktualizowanej chronologicznie =2,5, średniej do trzech ostatnich =5,0. Niedozwolona średnia całej serii =45 daje MAE 5 zamiast 10 dla analogicznego stałego odniesienia, gdy używa informacji przyszłej. Porównanie wyłącznie ilustracyjne, żadna metoda nie jest zawsze najlepsza. Wykonano 28 kontroli niezmienności prognozy przy zmianie przyszłych wartości i 9 przypadków brzegowych, zero rozbieżności. Kod:
+```javascript
+function baseline(rows,cutoff,target,protocol){
+ if(!Array.isArray(rows)||!Number.isSafeInteger(cutoff)||!Number.isSafeInteger(target)||cutoff>=target||typeof protocol!=="string"||!protocol.trim())return null;
+ const a=Array.from(rows);
+ if(a.some(r=>!r||!Number.isSafeInteger(r.at)||!Number.isSafeInteger(r.available)||r.available<r.at||typeof r.protocol!=="string"||!r.protocol.trim()||!Number.isFinite(r.y)))return null;
+ const usable=a.filter(r=>r.at<=cutoff&&r.available<=cutoff&&r.protocol===protocol).sort((a,b)=>a.at-b.at);
+ if(!usable.length||new Set(usable.map(r=>r.at)).size!==usable.length)return null;
+ const recent=usable.slice(-3);
+ return {last:usable[usable.length-1].y,mean3:recent.reduce((a,b)=>a+b.y,0)/recent.length,n:recent.length};
+}
+const series=[40,40,40,40,50,50,50,50].map((y,i)=>({at:i+1,available:i+1,protocol:"A",y}));
+const evals=series.slice(4).map(r=>({actual:r.y,...baseline(series,r.at-1,r.at,"A")}));
+const mae=k=>evals.reduce((a,r)=>a+Math.abs(r.actual-r[k]),0)/evals.length;
+const examples={lastMAE:mae("last"),mean3MAE:mae("mean3"),fixedTrainMeanMAE:10,invalidFullSeriesMeanMAE:5};
+const late=[{at:1,available:1,protocol:"A",y:40},{at:2,available:5,protocol:"A",y:100},{at:3,available:3,protocol:"B",y:200}];
+const cases=[
+ [baseline(late,3,4,"A"),{last:40,mean3:40,n:1}],
+ [baseline(late,5,6,"A"),{last:100,mean3:70,n:2}],
+ [baseline(late,3,4,"C"),null],
+ [baseline(late,4,4,"A"),null],
+ [baseline([...late,{at:1,available:2,protocol:"A",y:41}],3,4,"A"),null],
+ [baseline([{at:2,available:1,protocol:"A",y:40}],3,4,"A"),null],
+ [baseline([,],3,4,"A"),null],
+ [baseline([{at:4,available:4,protocol:"A",y:40}],3,4,"A"),null],
+ [baseline([{at:1,available:1,protocol:"A",y:NaN}],3,4,"A"),null]
+];
+let checks=0,errors=0;
+for(let cutoff=1;cutoff<8;cutoff++){
+ for(const y of [-100,0,100,10000]){
+  const altered=series.map(r=>r.at>cutoff?{...r,y}:r);
+  checks++;if(JSON.stringify(baseline(series,cutoff,cutoff+1,"A"))!==JSON.stringify(baseline(altered,cutoff,cutoff+1,"A")))errors++;
+ }
+}
+console.log({examples,evals,checks,errors,caseCount:cases.length,caseErrors:cases.filter(([got,want])=>JSON.stringify(got)!==JSON.stringify(want)).length,rmseReduction:100*(1-.176/.225),maeReduction:100*(1-.150/.189)});
+```
+
+Ograniczenia: funkcja przyjmuje zaufane indeksy i etykiety, nie waliduje pochodzenia danych, korekt w czasie, kompletności ani poprawności protokołu. Walidacja strukturalna obejmuje wszystkie podane wiersze, także przyszłe; w realnej ocenie wejście powinno być fizycznie ograniczone do migawki dostępnej przy decyzji. Nie obsługuje wielu sesji z tym samym indeksem, zmiennych horyzontów, stref czasowych, niepewności, wyboru modeli i braków wyniku docelowego. Testy są syntetyczne. Nie wykazano trafności żadnej prognozy zawodnika.
+
+### 51.3. Digital Twin — warunki dalszego rozwoju
+
+Najpierw rzeczywiste pytanie, pomiar i proste odniesienie; później walidacja czasowa z oddzielnym wyborem hiperparametrów, kontrolą preprocessing tylko na danych treningowych i sprawdzeniem błędów w poszczególnych fazach. Przy modelu wieloosobowym rozdzielić prognozę nowej obserwacji znanej osoby od generalizacji na nieznaną osobę. Raportować MAE, RMSE, błąd kierunkowy, pokrycie i niepewność, bez sztucznych uniwersalnych progów. W modelu decyzji odróżnić przewidywanie wyniku przy zaobserwowanym treningu od oszacowania skutku alternatywnej interwencji; dobry forecast nie uzasadnia automatycznego zwiększania dawki ani nie jest dowodem przyczynowym. Shadow mode, porównanie z dotychczasowym planem i decyzją trenera, bez ukrywania informacji bezpieczeństwa. Plan 3.0, kryteria SRT, kod produkcyjny i widoczność pozostają bez zmian. Nie pobrano danych surowych, nie wykonano walidacji zawodnika. Następny priorytet: pozyskanie publicznych danych, a następnie odtwarzalne, wersjonowane porównanie modeli z prognozą odniesienia.
