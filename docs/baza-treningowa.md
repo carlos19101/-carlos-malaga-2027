@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–249
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–252
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -650,6 +650,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Integralność danych, brakujące obserwacje i porównanie prognoz | 242, 243, 244, 245 | rozróżnić zero od braku, zachować mianowniki i porównywać modele na wspólnych zadaniach |
 | Benchmark chronologiczny i jakość prognoz obciążenia | 246, 247 | porównywać proste modele na wspólnych dniach, badać opóźnienia i nie utożsamiać obciążenia z adaptacją |
 | Prognozy sezonowe, kombinacje i indywidualny dobór modelu | 248, 249 | oddzielać dobór od testu, porównywać błędy mikro i makro, nie utożsamiać personalizacji z poprawą |
+| Niezależny zbiór biegowy i integralność chronologii | 250, 251, 252 | sprawdzać orientację okien, deduplikować dni, rozdzielać obciążenie i samoopis regeneracji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2576,3 +2577,91 @@ console.log(run(s)); // s = UTF-8 treść pliku o wskazanym SHA
 ```
 
 Nie importowano danych osobowych lub surowych wierszy do CARLOS, nie potwierdzono licencji redystrybucji. Następny priorytet: niezależny zbiór, a nie dalsze strojenie na tym samym końcowym okresie. Możliwa oddzielna kalibracja przedziałów na innych danych z kontrolą pokrycia i zależności. Nie ustalono przydatności dla treningu boksera ani prognozy reakcji na bodziec. Plan 3.0, kryteria SRT, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 57. CARLOS — External Validation Lab i Temporal Data Intelligence (14.12.2026)
+
+Zakres: trzy rekordy związane z jednym zbiorem badawczym (nie trzy niezależne kohorty), rzeczywisty audyt 42 766 wierszy i eksploracyjny benchmark transferu heurystyki weekday na dystans i samoopis regeneracji. Bez zmian planu 3.0, aplikacji i widoczności. Nie formalny GRADE, replikacja modeli urazów ani walidacja zawodnika.
+
+- QB-250 — S. Sofie Lövdal, Ruud J. R. den Hartigh, George Azzopardi (2021), Injury Prediction in Competitive Runners With Machine Learning, https://doi.org/10.1123/ijspp.2020-0518, PMID 33931574; repozytorium danych https://doi.org/10.34894/UWU9PV, opis instytucjonalny https://research.rug.nl/en/datasets/replication-data-for-injury-prediction-in-competitive-runners-wit/. 74 holenderskich biegaczy wyczynowych (27 kobiet, 47 mężczyzn), lata 2012–2019, dystanse 800 m–maraton. Dane przygotowane do analizy etykiet zdarzeń, nie pełne dzienniki. Autorzy raportowali AUC 0,724 (day) i 0,678 (week). Nie odtwarzano modeli ani przewidywania urazów. Abstrakt, opis instytucjonalny; oryginalny DOI zbioru nie otworzył się. Odczytano publiczną kopię CSV i kopię dokumentacji v2 (57.1). Decyzja: audytować kolejność i nakładanie okien; nie liczyć wierszy jako niezależnych.
+- QB-251 — Explainable temporal deep learning for athlete-independent classification of injury-labeled days in competitive distance runners: a methodological benchmark using seven-day training-load histories (2026), https://doi.org/10.3389/fpubh.2026.1936365, PMID 42729094. Te same 74 osoby i 42 766 wierszy dziennych, 583 etykiety urazu; model DS-MTCN-IG w walidacji grupowej ROC-AUC 0,596, PR-AUC 0,0204, Brier 0,01343. Indeksowany abstrakt i fragment HTML. Tekst opisuje brak sufiksu jako dzień −1, .6 jako −7, odwrotnie od kopii poprawionej dokumentacji v2 i zgodności nakładających się wartości sprawdzonej w 57.1. Nie sprawdzono kodu ani wersji pliku użytego przez autorów, nie rozstrzygnięto czy jest to błąd opisu, analizy lub odmienna organizacja danych. Nie traktować wyników jako niezależnej próby od QB-250, nie wnioskować o predykcji urazów CARLOS.
+- QB-252 — Training load, strength training, and perceived recovery in relation to injury occurrence among competitive middle- and long-distance runners: a secondary analysis of publicly available longitudinal training logs (2026), https://doi.org/10.3389/fpubh.2026.1990002. Pełny HTML PMC, metody 2.2–2.3. Te same 74 osoby, tygodniowa wersja 42 798 wyselekcjonowanych wierszy zdarzeń. Włączenie zdrowych etykiet wymagało m.in. pełnej sprawności przez trzy tygodnie przed i po zdarzeniu, usuwano niekompletne/anomalne rekordy, inne warunki dla etykiet urazu. To silna selekcja wykorzystująca przyszłe informacje; analiza nie reprezentuje wszystkich dni ani prospektywnej zapadalności, nie określa skuteczności treningu siłowego. Wartość −0,01 w polach subiektywnych traktowana jako kod braku, nie wynik zero. Nie analizowano etykiet urazu, siły efektów ani GEE. Decyzja: nawet poprawnie chronologiczny benchmark na tym zbiorze ma ograniczoną trafność zewnętrzną.
+
+### 57.1. Audyt orientacji okien — wykonano
+
+Kopia danych: https://github.com/sfissel/modeling-injuries-in-runners-project/blob/main/data/day_approach_maskedID_timeseries.csv, blob ef0ce56364f201ab211ea8789847befab1e58423. Kopia README v2 z 19.04.2024: https://github.com/donutaskwhy787-cmyk/LovdalRecreation/blob/main/README.txt, blob a3d47d5c5498d1bb643dc0e87725a0b9019f3290. Dokumentacja wyjaśnia korektę kolejności: kolumny bez sufiksu to dzień zdarzenia minus 7, .6 to dzień minus 1. Nie zweryfikowano bitowej zgodności kopii CSV z oryginalnym Dataverse. 42 766 wierszy, 73 kolumny, unikalne klucze osoba–dzień zdarzenia. W zakresie dwóch pól (total km, perceived recovery) 299 362 wystąpienia par wartości (7 na wiersz), 49 162 unikalne klucze osoba–dzień historii i 250 200 kolejnych wystąpień. Przypisanie bez sufiksu do najnowszego dnia dało 219 050 sprzecznych powtórzeń względem pierwszej wartości dla klucza (190 845 dystans, 200 254 regeneracja; zbiory nakładają się). Poprawiona orientacja: zero sprzeczności dla obu badanych pól. Nie jest to odkrycie nowego błędu autorów pierwotnych, lecz niezależne potwierdzenie istniejącej korekty i wykrycie rozbieżności opisu w nowszym artykule. W zrekonstruowanych dniach 12860 kodów −0,01 regeneracji i 19683 zer dystansu. Nie uznawać brakującego dnia za odpoczynek ani zera dystansu za brak treningu innego typu. Nie kopiowano surowych wierszy i nie potwierdzono licencji redystrybucji kopii.
+
+### 57.2. Benchmark transferu bez strojenia — wykonano
+
+Oceniano dzień bezpośrednio przed każdym zapisanym zdarzeniem (kolumny .6); nie przewidywano etykiety zdarzenia. Indeksy względne dni, zakres celów -1…2672, test od 1603 (roboczy podział 60/40 zakresu czasu). Każdy unikalny dzień historyczny ma pomocniczą datę dostępności równą najwcześniejszemu indeksowi zdarzenia, w którego oknie występuje. Do prognozy dnia t dopuszczano tylko wcześniejsze dni z tym indeksem <=t; to konserwatywna rekonstrukcja dostępności w wyselekcjonowanym pliku, nie rzeczywiste czasy logowania ani dowód prospektywnej dostępności. Brak rzeczywistych dat kalendarzowych, użyto powtarzalności indeksu modulo 7 (nie nazw dni tygodnia). Trzy metody: last = ostatnia dostępna wartość w 28 dniach, mean28 = średnia dostępnych w 28 dniach, weekday = (suma z tego samego dnia cyklu 7-dniowego w ostatnich 56 dniach + 3*mean28)/(liczebność +3), parametry przejęte z etapu 56 dla dwóch ostatnich metod; last ma tu inne okno niż w etapie 55 (28 zamiast 7). Bramka wspólna: dostępna choć jedna obserwacja w 28 dniach. Regeneracja −0,01 wyłączona jako brak, nie imputowano wyników, dystans zero zachowano. Nie wybierano zwycięzcy na tym zbiorze do wdrożenia.
+
+Cel dystans (km): 15516 kwalifikowanych, 15516 z wynikiem, 15379 z prognozą, 15379 wspólnie ocenialnych, 38 osób.
+
+| Model | MAE | RMSE | Bias | Makro-MAE |
+| --- | ---: | ---: | ---: | ---: |
+| last | 6.448 | 8.651 | -0.013 | 6.645 |
+| mean28 | 4.701 | 6.002 | -0.104 | 4.848 |
+| weekday | 4.318 | 5.692 | -0.136 | 4.411 |
+
+weekday vs mean28 po osobach: 33 lepiej, 0 remis, 5 gorzej. Kontrole niedostępnych historycznych wartości: 2688, rozbieżności 0.
+
+Cel subiektywna regeneracja (skala znormalizowana 0–1): 15516 kwalifikowanych, 11880 z wynikiem, 15154 z prognozą, 11755 wspólnie ocenialnych, 38 osób.
+
+| Model | MAE | RMSE | Bias | Makro-MAE |
+| --- | ---: | ---: | ---: | ---: |
+| last | 0.103 | 0.155 | 0.000 | 0.103 |
+| mean28 | 0.089 | 0.127 | 0.000 | 0.089 |
+| weekday | 0.091 | 0.129 | -0.000 | 0.090 |
+
+weekday vs mean28 po osobach: 9 lepiej, 0 remis, 29 gorzej. Kontrole niedostępnych historycznych wartości: 2688, rozbieżności 0.
+
+Nie porównywać bezpośrednio wielkości MAE sRPE, km i znormalizowanej oceny regeneracji. Dane biegowe są niezależną kohortą względem futbolu z etapu 56, lecz nie tym samym punktem końcowym i nie pełnym zewnętrznym testem modelu sRPE. Warunki włączenia zdarzeń wykorzystują m.in. przyszły stan, a cele oceny wybrano retrospektywnie; benchmark opisuje tylko wyselekcjonowane dni. Brak niezależnej walidacji prospektywnej, przedziałów niepewności, kontroli zależności w obrębie osób i drużyny, brak dowodu przyczynowego. Nie porównywać poziomów regeneracji z gotowością do wysiłku. Testy zmiany pojedynczych niedostępnych historycznych wartości sprawdzają konkretną bramkę, nie eliminują wszystkich rodzajów przecieku.
+
+### 57.3. Kod reprodukcji
+
+```javascript
+function benchmark(s){
+ const lines=s.trimEnd().split(/\r?\n/),h=lines.shift().split(","),id=h.indexOf("Athlete ID"),date=h.indexOf("Date");
+ const km=Array.from({length:7},(_,i)=>h.indexOf("total km"+(i?"."+i:""))),rec=Array.from({length:7},(_,i)=>h.indexOf("perceived recovery"+(i?"."+i:"")));
+ if([id,date,...km,...rec].some(i=>i<0))throw Error("schema");
+ const groups=new Map(),eventKeys=new Set(),wrong=new Map();let repeats=0,bad=0,wrongBad=0;
+ for(const line of lines){
+  const r=line.split(","),d=Number(r[date]),a=r[id];if(r.length!==h.length||!a||!Number.isSafeInteger(d)||eventKeys.has(a+"|"+d))throw Error("row");eventKeys.add(a+"|"+d);
+  if(!groups.has(a))groups.set(a,{days:new Map(),targets:[]});const g=groups.get(a);
+  for(let i=0;i<7;i++){
+   const k=Number(r[km[i]]),v=Number(r[rec[i]]);
+   if(r[km[i]]===""||r[rec[i]]===""||!Number.isFinite(k)||k<0||!Number.isFinite(v)||(v<0&&v!==-.01)||v>1)throw Error("value");
+   const wk=a+"|"+(d-i-1),w=wrong.get(wk);if(w){if(w.k!==k||w.v!==v)wrongBad++;}else wrong.set(wk,{k,v});
+   const t=d-7+i,old=g.days.get(t);
+   if(old){repeats++;if(old.k!==k||old.v!==v)bad++;old.available=Math.min(old.available,d);}else g.days.set(t,{t,k,v,available:d});
+  }g.targets.push(d-1);
+ }
+ if(bad)throw Error("conflict");
+ const targets=[...groups.values()].flatMap(g=>g.targets),min=Math.min(...targets),max=Math.max(...targets),cut=min+Math.floor((max-min+1)*.6);
+ const all=[...groups.values()].flatMap(g=>[...g.days.values()]);const keys=["last","mean28","weekday"];const avg=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;
+ const results={};
+ for(const field of ["k","v"]){
+  const out=[];let checks=0,errors=0;
+  function predict(g,t){
+   const past=[];for(let j=t-56;j<t;j++){const r=g.days.get(j);if(r&&r.available<=t&&r[field]>=0)past.push(r);}
+   const w=past.filter(r=>r.t>=t-28);if(!w.length)return null;
+   const base=avg(w.map(r=>r[field])),same=past.filter(r=>(t-r.t)%7===0);
+   return {last:w.at(-1)[field],mean28:base,weekday:(same.reduce((a,r)=>a+r[field],0)+3*base)/(same.length+3)};
+  }
+  for(const [a,g] of groups){for(const t of g.targets){if(t<cut)continue;const y=g.days.get(t)[field],p=predict(g,t);
+    // Verify that no target-day or unavailable historical row enters the explicit window.
+    for(let j=t-56;j<t;j++){const x=g.days.get(j);if(x&&x.available>t){checks++;const saved=x[field];x[field]=999999;const q=predict(g,t);x[field]=saved;if(JSON.stringify(p)!==JSON.stringify(q))errors++;}}
+    out.push({a,t,y,p});
+  }}
+  const valid=out.filter(r=>r.y>=0&&r.p!==null),persons=[...new Set(valid.map(r=>r.a))];
+  const score=(r,k)=>{const e=r.map(x=>x.p[k]-x.y);return {mae:avg(e.map(Math.abs)),rmse:Math.sqrt(avg(e.map(x=>x*x))),bias:avg(e)};};
+  const metrics=Object.fromEntries(keys.map(k=>[k,{...score(valid,k),macroMAE:avg(persons.map(a=>score(valid.filter(r=>r.a===a),k).mae))}]));
+  const diff=persons.map(a=>{const z=valid.filter(r=>r.a===a);return score(z,"weekday").mae-score(z,"mean28").mae;});
+  results[field]={eligible:out.length,observed:out.filter(r=>r.y>=0).length,issued:out.filter(r=>r.p!==null).length,scored:valid.length,persons:persons.length,metrics,wins:diff.filter(x=>x< -1e-10).length,ties:diff.filter(x=>Math.abs(x)<=1e-10).length,losses:diff.filter(x=>x>1e-10).length,checks,errors};
+ }
+ return {rows:lines.length,people:groups.size,uniqueDays:all.length,repeats,bad,wrongBad,missingRecovery:all.filter(r=>r.v<0).length,zeroKm:all.filter(r=>r.k===0).length,min,max,cut,results};
+}
+console.log(benchmark(s)); // s = UTF-8 treść wskazanego pliku
+```
+
+Decyzja: zachować mean28 i weekday jako kandydatów do dalszej oceny, oddzielać prognozowanie dystansu i samoopisu od adaptacji. Nie stosować do ustalania dawki, gotowości lub urazów; nie modyfikować planu, SRT ani aplikacji. Priorytet: zbiór z pełnymi dziennikami i prawdziwymi czasami pomiaru, a następnie kalibracja przedziałów na osobnym okresie. Nie analizowano osobistych danych CARLOS, nie redystrybuowano danych źródłowych.
