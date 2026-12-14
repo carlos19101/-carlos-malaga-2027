@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–261
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–264
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -654,6 +654,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Kalibracja przedziałów, zależność czasowa i pokrycie indywidualne | 253, 254, 255 | oceniać IS, szerokość, pokrycie mikro i makro, nie obiecywać gwarancji indywidualnych |
 | Łączenie historii indywidualnej i grupowej, niepewność przewagi oraz adaptacja | 256, 257, 258 | porównywać mikro i makro, resampling blokowy, nie utożsamiać obciążenia z odpowiedzią |
 | Powtarzalność pomiarów bokserskich i wykrywalność zmiany | 259, 260, 261 | oddzielać ICC, SEM, LoA, MDC i SWC; kontrolować systematyczne przesunięcia i zależności prób |
+| Trafność detekcji wideo, zgodność klas i jednostka zdarzenia | 262, 263, 264 | rozdzielać klatkę, zdarzenie, ocenę techniki i transfer; raportować rzadkie klasy |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2873,3 +2874,67 @@ console.log(audit());
 ```
 
 Decyzja: dodać bramkę jakości pomiaru do architektury badawczej; brak indywidualnej kalibracji oznacza brak podstaw do jednoznacznego wnioskowania o małej zmianie. Nie modyfikować planu 3.0, SRT ani aplikacji. Następny priorytet: dane sparowane, analiza wariancji między dniami i obserwatorami, bezpieczna standaryzacja istniejących testów.
+
+## 61. CARLOS — Boxing Skill Intelligence i Technical Performance Validation (14.12.2026)
+
+Zakres: trzy nowe rekordy, audyt zagregowanych wyników detekcji ciosów z rzeczywistych nagrań, analiza wrażliwości na częstość klasy oraz dwa audyty syntetyczne. Nie trenowano modelu, nie pobrano surowego wideo i nie oceniano CARLOS. Plan 3.0, SRT i aplikacja bez zmian.
+
+- QB-262 — Piotr Stefański, Jan Kozak, Tomasz Jach (23.07.2024), Boxing Punch Detection with Single Static Camera, https://doi.org/10.3390/e26080617; PMID 39202087, https://pmc.ncbi.nlm.nih.gov/articles/PMC11353713/. Pełny HTML, metody i tabela 1. 312774 oznaczonych klatek, 11345 pozytywnych i 301429 negatywnych; materiał z zawodów młodzieżowych, klatki nie są niezależnymi ciosami. Autorzy opisują podział 80/20 próbek, nie potwierdzono rozdzielenia po walce/osobie/filmie; nie stwierdza się, że rzeczywiście wystąpił przeciek. Mediany dla usuwania tła: accuracy 0,9502, balanced accuracy 0,8257, precision ciosu 0,3899, recall ciosu 0,6935, F1 ciosu 0,4932. Mediany nie tworzą jednej macierzy pomyłek; tabela 2 ma niejasną orientację liczebności względem opisanych klas, nie rekonstruowano jej. Dane wideo dostępne wg autorów https://www.kaggle.com/datasets/piotrstefaskiue/olympic-boxing-punch-classification-video-dataset, ograniczenie do zastosowań niekomercyjnych/akademickich, nie pobierano i nie redystrybuowano. Decyzja: nie używać accuracy jako jedynego kryterium, oddzielić detekcję klatki od zdarzenia, trafienia i techniki.
+- QB-263 — Henrica C.W. de Vet, Lidwine B.M. Mokkink, Caroline B. Terwee, Otto S. Hoekstra, Dirk L. Knol (2013), Clinicians are right not to like Cohen's kappa, https://doi.org/10.1136/bmj.f2125; PMID 23585065. Abstrakt i rekord uczelni. Współczynnik kappa zależy od rozkładów marginalnych; dla binarnych ocen raportować zgodność swoistą dodatnią i ujemną, bez traktowania obserwatora jako prawdy. Powiązać QB-181. Decyzja: przy rzadkim błędzie techniki raportować zgodność w rozpoznawaniu błędu osobno od zgodności przy jego braku.
+- QB-264 — Jan Kottner, Laurent Audigé i wsp. (2011, online 2010), Guidelines for Reporting Reliability and Agreement Studies (GRRAS) were proposed, https://doi.org/10.1016/j.jclinepi.2010.03.002; PMID 21130355. Abstrakt; wytyczne 15 zagadnień, ośmiu ekspertów. Standard raportowania badań zgodności, nie skala jakości, nie certyfikat trafności rubryki. Decyzja: opisać dobór obiektów i obserwatorów, jednostkę, niezależność ocen, powtórzenia, metody i niepewność; nie deklarować pełnej zgodności GRRAS bez audytu.
+
+### 61.1. Audyt nierównowagi klas — wykonano
+
+W oryginalnym zbiorze QB-262 udział pozytywnych klatek = 3.6272%, klasyfikator stale negatywny miałby accuracy 96.3728% i recall dodatni 0 (F1=0 wg przyjętej konwencji, precision niezdefiniowane). Nie jest to sparowane porównanie z medianami autorów na tym samym teście. Tabela 1: mediany accuracy / F1 klasy punch, odpowiednio: surowy obraz 0,8033/0,0703; kolor 0,9240/0,3987; tło 0,9502/0,4932; hybryda 0,9449/0,4495. Nie rekonstruować jednej macierzy z osobnych median. Nie wnioskować o liczbie ciosów z klatek.
+
+Analiza hipotetyczna przy stałej czułości i swoistości równych raportowanym medianom dla trzech metod przetwarzania. Jest to scenariusz przeniesienia częstości klasy, nie empiryczna kalibracja ani odtworzenie wyników. PPV = p*sens / (p*sens+(1-p)*(1-spec)). R = (TP+FP)/p oznacza stosunek przewidywanej liczby pozytywnych klatek do rzeczywistej liczby pozytywnych klatek.
+
+| Metoda | Częstość % | PPV % | F1 | R |
+| --- | ---: | ---: | ---: | ---: |
+| colour | 1.000 | 9.76 | 0.172 | 7.559 |
+| colour | 3.627 | 28.72 | 0.413 | 2.568 |
+| colour | 10.000 | 54.33 | 0.626 | 1.358 |
+| colour | 25.000 | 78.11 | 0.759 | 0.944 |
+| background | 1.000 | 14.90 | 0.245 | 4.654 |
+| background | 3.627 | 39.49 | 0.503 | 1.756 |
+| background | 10.000 | 65.83 | 0.675 | 1.054 |
+| background | 25.000 | 85.25 | 0.765 | 0.814 |
+| hybrid | 1.000 | 13.03 | 0.216 | 4.804 |
+| hybrid | 3.627 | 35.83 | 0.456 | 1.747 |
+| hybrid | 10.000 | 62.24 | 0.624 | 1.006 |
+| hybrid | 25.000 | 83.18 | 0.714 | 0.753 |
+
+### 61.2. Zgodność oceniających — audyt syntetyczny
+
+Enumeracja 91 macierzy 2x2 po 100 ocen: obie niezgodności po 5, suma zgodności 90, liczba zgodnych dodatnich 0…90. Zawsze 90% ogólnej zgodności, dodatnia zgodność swoista 0…94.74%, kappa -0.0526…0.8000. Wzór dodatniej zgodności 2a/(2a+b+c), ujemnej 2d/(2d+b+c), kappa=(Po−Pe)/(1−Pe). Brak danych trenerskich CARLOS. Nie ustalać progu dopuszczenia z tych przykładów.
+
+### 61.3. Klatka a zdarzenie — audyt syntetyczny
+
+100 klatek, 10 rzeczywistych zdarzeń po 5 pozytywnych klatek, rozdzielonych 5 negatywnymi. Dwie predykcje o identycznych TP=25, FP=10, FN=25, TN=40 i F1=0.5882. W pierwszej poprawne klatki skupione w 5 zdarzeniach, w drugiej rozłożone w 10; przy bardzo liberalnym kryterium co najmniej jednej poprawnej klatki wykryto 5/10 vs 10/10 zdarzeń. Nie jest to pełna metryka detekcji zdarzeń (brak jednoznacznego dopasowania przewidywanych przedziałów). Przed przyszłym audytem ustalić tolerancję czasu, IoU, deduplikację i dopasowanie jeden do jednego; raportować precision/recall zdarzeń i błąd zliczania w rundzie. Nie liczyć każdej klatki jako osobnego ciosu.
+
+### 61.4. Technical Performance Validation — projekt
+
+Warstwy: (1) wykrycie ruchu; (2) rozpoznanie rodzaju zdarzenia; (3) ocena wykonania przez niezależnych obserwatorów z jawnym kodem i kategorią nieobserwowalne; (4) retencja w porównywalnych warunkach; (5) transfer do zadania reaktywnego, bez dodatkowego kontaktu. Nie uznawać wykrycia typu za poprawność, celność, moc lub skuteczność. Dla każdej kategorii raportować liczebność, macierz rozbieżności, zgodność swoistą i niepewność z uwzględnieniem grupowania po nagraniu/osobie. Nie wymuszać oceny materiału zasłoniętego, nie liczyć braków jako błędów; raportować pokrycie oceną. Konsensus to odniesienie robocze, nie obiektywna prawda. Protokół przyszły: podwójna ślepa ocena już istniejących, uprawnionych nagrań, ponowna ocena części materiału, oddzielenie osób/sesji przed podziałem danych, bez zmian SRT. Nie nagrywano użytkownika i nie pozyskano danych osób trzecich do CARLOS.
+
+### 61.5. Kod reprodukcji
+
+Powtórne obliczenia zwróciły identyczny wynik: true. Dane wejściowe z publikacji zagregowane; pozostałe przypadki syntetyczne.
+
+```javascript
+function audit(){
+ const p=11345/312774;
+ const methods=[["colour",.7377,.9311],["background",.6935,.9600],["hybrid",.6260,.9578]];
+ const scenario=methods.flatMap(([name,sens,spec])=>[.01,p,.1,.25].map(prevalence=>{const tp=prevalence*sens,fp=(1-prevalence)*(1-spec),fn=prevalence*(1-sens),tn=(1-prevalence)*spec;return {name,prevalence,ppv:tp/(tp+fp),f1:2*tp/(2*tp+fp+fn),ratio:(tp+fp)/prevalence,acc:tp+tn};}));
+ const agree=Array.from({length:91},(_,a)=>{const b=5,c=5,d=90-a,po=(a+d)/100,pe=((a+b)*(a+c)+(c+d)*(b+d))/10000;return {a,b,c,d,po,kappa:(po-pe)/(1-pe),pos:2*a/(2*a+b+c),neg:2*d/(2*d+b+c)};});
+ const actual=Array.from({length:10},(_,i)=>Array.from({length:5},(_,j)=>i*10+j));
+ const truth=new Set(actual.flat());
+ const eventTests=[{name:"concentrated",prediction:new Set([...actual.slice(0,5).flat(),...Array.from({length:10},(_,i)=>Math.floor(i/5)*10+5+i%5)])},{name:"distributed",prediction:new Set([...actual.flatMap((e,i)=>e.slice(0,i<5?3:2)),...Array.from({length:10},(_,i)=>i*10+5)])}].map(({name,prediction})=>{
+ let tp=0,fp=0,fn=0,tn=0;for(let i=0;i<100;i++){if(truth.has(i)){if(prediction.has(i))tp++;else fn++;}else if(prediction.has(i))fp++;else tn++;}
+ return {name,tp,fp,fn,tn,f1:2*tp/(2*tp+fp+fn),eventsHit:actual.filter(e=>e.some(x=>prediction.has(x))).length};
+ });
+ return {p,baseline:1-p,scenario,agreeRange:{pos:[Math.min(...agree.map(x=>x.pos)),Math.max(...agree.map(x=>x.pos))],kappa:[Math.min(...agree.map(x=>x.kappa)),Math.max(...agree.map(x=>x.kappa))]},examples:[agree[0],agree[5],agree[45]],eventTests};
+}
+console.log(audit());
+```
+
+Decyzja: zachować ręczną ocenę jako punkt odniesienia z kontrolą jej błędów, nie dopuszczać AI na podstawie samej accuracy lub F1 klatkowego. Priorytet: rzeczywiste sparowane oceny techniki, wiarygodność pomiaru retencji i transferu oraz niezależny test zdarzeniowy. Brak wdrożenia i zmian planu 3.0.
