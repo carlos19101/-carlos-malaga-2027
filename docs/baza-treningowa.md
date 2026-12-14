@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–245
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–247
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -648,6 +648,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Wnioskowanie przyczynowe i wielokryterialna optymalizacja | 234, 235, 236, 237 | rozdzielić prognozę od skutku zmiany, zachować ograniczenia i niepewność |
 | Regeneracja, kalibracja i niepewność prognoz | 238, 239, 240, 241 | oceniać błąd, szerokość, pokrycie, braki i zmianę fazy oddzielnie |
 | Integralność danych, brakujące obserwacje i porównanie prognoz | 242, 243, 244, 245 | rozróżnić zero od braku, zachować mianowniki i porównywać modele na wspólnych zadaniach |
+| Benchmark chronologiczny i jakość prognoz obciążenia | 246, 247 | porównywać proste modele na wspólnych dniach, badać opóźnienia i nie utożsamiać obciążenia z adaptacją |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2412,3 +2413,79 @@ console.log({result,checks,errors,invalid:invalid.length,invalidErrors:invalid.f
 Ograniczenia: funkcja przyjmuje zaufany zestaw kwalifikowanych zadań i porównywalne wyniki, nie kontroluje chronologii, wersji prognozy, korelacji, przyczynowości i niepewności. Model/fallback MAE przy różnej dostępności nie są bezpośrednio porównywalne; przykład ma kompletne wyniki i odniesienie. Do przyszłego użycia konieczne fizyczne migawki dostępnych danych, oddzielne zapisy faktycznych i szacowanych wartości, wersje protokołów, testy czasu, kalibracja oraz ochrona prywatności.
 
 Status: cztery nowe rekordy, audyt rzeczywistych publicznych danych, prototyp porównania błędów i 518 kontroli logicznych. Nie przeprowadzono pełnej replikacji symulacji autorów ani walidacji na zawodniku, nie sprawdzono licencji na redystrybucję, nie importowano surowych danych do repozytorium. Plan 3.0, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 55. CARLOS — Scientific Benchmark Lab i Longitudinal Intelligence (14.12.2026)
+
+Zakres: dwa źródła metodologiczne, niezależny retrospektywny benchmark czterech prostych prognoz sRPE na rzeczywistych danych QB-243, analiza wrażliwości na opóźnienie dostępności i kontrole przecieku. Nie jest to przegląd systematyczny, formalny GRADE, replikacja modeli autorów ani walidacja zawodnika. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-246 — Hansika Hewamalage, Klaus Ackermann, Christoph Bergmeir (online 2022, tom 2023), Forecast evaluation for data scientists: common pitfalls and best practices, Data Mining and Knowledge Discovery 37, https://doi.org/10.1007/s10618-022-00894-5; PMID 36504672. Pełny HTML, sekcje 3.5 i 4.1.2. Omawia chronologię prognoz, rolling-origin, rozróżnienie aktualizacji i ponownego dopasowania, przeciek przez preprocessing, niewłaściwy horyzont i transfer informacji pomiędzy szeregami. Metodologia ogólna, nie walidacja modelu sportowego. Uzupełnienie: Hyndman i Athanasopoulos, Forecasting: Principles and Practice, https://otexts.robjhyndman.com/fpp3/toolbox.html. Decyzja: benchmark ma zachowywać wspólną chronologię, porównywać z prostymi odniesieniami, nie optymalizować hiperparametrów na końcowym teście.
+- QB-247 — Rob J. Hyndman, Anne B. Koehler (2006), Another look at measures of forecast accuracy, International Journal of Forecasting 22:679–688, https://doi.org/10.1016/j.ijforecast.2006.03.001. Krytyka miar procentowych przy zerach i propozycja MASE do porównania szeregów o różnych skalach; abstrakt wydawcy i indeksowany opis autorski, pełna strona autora niedostępna. W etapie 55 nie obliczano MASE; skala dla naiwnej różnicy wymaga jednoznacznego odstępu i niezerowego mianownika z danych treningowych, a brakujące dni utrudniają porównanie. MAE/RMSE w jednostkach sRPE, nie błędy procentowe MAPE; mikro-średnia po wierszach i makro-średnia MAE po osobach oddzielnie. Decyzja: nie normalizować przez przyszłe dane i nie dzielić przez zero; wspólna skala wyniku nie oznacza wspólnego znaczenia fizjologicznego.
+
+### 55.1. Benchmark na rzeczywistych danych — wykonano
+
+Ponownie odczytano publiczny CSV https://github.com/lenakba/missing-data-in-training-load/blob/main/norwegian_premier_league_football_td_anon.csv, blob d89c8e4453abf6de5c3accc7812e86a2801b270f, 4871 wierszy, 42 identyfikatory (patrz 54.1). Cztery wiersze bez prawidłowej daty, wszystkie bez sRPE; wyłączono z analizy czasowej. Brak powtórzonych kluczy osoba–dzień w pozostałych danych. Zakres 2019-01-01–2019-12-03. Roboczy podział 60% kalendarzowego zakresu jako historia początkowa, od 2019-07-22 ewaluacja z aktualizacją historii po każdym dniu. To eksploracyjny benchmark, nie prerejestracja i nie niezależny test potwierdzający wybór zwycięzcy. Horyzont: prognoza wartości w dniu t na podstawie wartości z dat < t, przy założeniu dostępności następnego dnia. Zbiór kwalifikowany to retrospektywnie istniejące datowane wiersze w okresie ewaluacji, nie wszystkie dni kalendarzowe ani z góry znany harmonogram. Wyniki są warunkowe względem tej selekcji; rzeczywiste czasy zapisu, korekty i dostępność harmonogramu nieznane. Bez imputacji, zachowano zapisane zera bez nadawania znaczenia odpoczynku.
+
+Cztery metody: last = ostatni niebrakujący sRPE w dniach t−7…t−1; mean7 = średnia niebrakujących z tego samego okna; mean28 = średnia niebrakujących t−28…t−1; week = sRPE dokładnie t−7. Nie wprowadzano dodatkowych cech, nie używano RPE ani czasu z dnia docelowego. Okna 7/28 to robocze odniesienia, nie normy dawkowania. 1811 datowanych wierszy ewaluacyjnych, 1356 z obserwowanym wynikiem, 455 bez wyniku. Wspólne dla czterech modeli 873 obserwacji, 30 identyfikatorów; 64.38% obserwowanych wyników i 48.21% kwalifikowanych wierszy. MAE na różnych podpróbach nie służy do rankingu.
+
+| Model | Wydano prognoz | Ocenialne własne | MAE własne | MAE wspólne | RMSE wspólne | Średni błąd prognoza−wynik | Makro-MAE wspólne |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| last | 1575 | 1308 | 245.05 | 250.54 | 324.66 | 16.36 | 234.56 |
+| mean7 | 1575 | 1308 | 203.03 | 193.08 | 245.44 | 16.05 | 194.49 |
+| mean28 | 1739 | 1336 | 188.94 | 182.67 | 229.71 | 18.47 | 175.68 |
+| week | 994 | 873 | 210.96 | 210.96 | 285.51 | 18.79 | 222.46 |
+
+Wynik mean28 o 27.09% niższy od last pod względem MAE na wspólnym zbiorze, nie efekt interwencji. Dwie części okresu testowego rozdzielone 2019-09-27: [{"n":565,"MAE":{"last":250.76106194690266,"mean7":197.31470712178674,"mean28":189.4630575261923,"week":209.4070796460177}},{"n":308,"MAE":{"last":250.1461038961039,"mean7":185.29785095856522,"mean28":170.21647805637528,"week":213.7987012987013}}]. To wyłącznie kalendarzowe części ewaluacji, nie zidentyfikowane fazy sportowe. Obserwacje zależne w czasie i obrębie osób, nie obliczano naiwnych CI ani p. Nie przewidywano wyniku sportowego, ryzyka urazu, regeneracji ani skutku alternatywnej dawki.
+
+### 55.2. Wrażliwość na dodatkowe opóźnienie dostępności
+
+Dla lag2 dozwolone tylko daty <= t−2, dolne granice okien pozostają t−7/t−28. Porównanie obu scenariuszy na identycznych 873 wierszach, na których wszystkie metody wydają obie prognozy i istnieje wynik:
+
+| Model | MAE lag1 | MAE lag2 |
+| --- | ---: | ---: |
+| last | 250.54 | 264.13 |
+| mean7 | 193.08 | 194.74 |
+| mean28 | 182.67 | 183.12 |
+| week | 210.96 | 210.96 |
+
+To symulowane opóźnienie na prawdziwych danych, nie potwierdzenie rzeczywistej chronologii wprowadzania danych. Wykonano 3622 kontroli niezmienności prognoz przy zastąpieniu wszystkich wyników z dnia docelowego i dni późniejszych wartością 999999, zero rozbieżności. Nie dowodzi to braku przecieku przez selekcję dat, korekty historyczne lub brakujące metadane. Kod reprodukcji (s = treść wskazanego pliku):
+```javascript
+function benchmark(s){
+ const l=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/);const h=l.shift().split(";");const rows=l.map(x=>x.split(";"));
+ const id=h.indexOf("p_id"),date=h.indexOf("training_date"),value=h.indexOf("srpe");if([id,date,value].some(x=>x<0)||rows.some(x=>x.length!==h.length))throw Error("schema");
+ const day=x=>{const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(x);if(!m)return null;const t=Date.UTC(+m[3],+m[2]-1,+m[1]);const d=new Date(t);return d.getUTCFullYear()===+m[3]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[1]?t/86400000:null;};
+ const parsed=rows.map(r=>({id:r[id],t:day(r[date]),y:r[value]===""||/^NA$/i.test(r[value])?null:Number(r[value])}));
+ if(parsed.some(r=>!r.id||(r.y!==null&&(!Number.isFinite(r.y)||r.y<0))))throw Error("value");
+ const dated=parsed.filter(r=>r.t!==null);if(new Set(dated.map(r=>r.id+"|"+r.t)).size!==dated.length)throw Error("duplicate");
+ const min=Math.min(...dated.map(r=>r.t)),max=Math.max(...dated.map(r=>r.t)),cut=min+Math.floor((max-min+1)*.6);const groups=new Map();
+ for(const r of dated){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r);}
+ const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+ function predict(g,t,lag){
+  const past=g.filter(x=>x.t<=t-lag&&x.y!==null);
+  const recent=past.filter(x=>x.t>=t-7),long=past.filter(x=>x.t>=t-28);
+  return {last:recent.length?recent.at(-1).y:null,mean7:avg(recent.map(x=>x.y)),mean28:avg(long.map(x=>x.y)),week:past.find(x=>x.t===t-7)?.y??null};
+ }
+ const out=[];let checks=0,errors=0;
+ for(const [id,g] of groups){g.sort((a,b)=>a.t-b.t);for(const r of g){if(r.t<cut)continue;
+ const a=predict(g,r.t,1),b=predict(g,r.t,2);
+ // Replace target and future outcomes. No forecast may change.
+ const altered=g.map(x=>x.t>=r.t?{...x,y:999999}:x);
+ checks+=2;
+ if(JSON.stringify(a)!==JSON.stringify(predict(altered,r.t,1)))errors++;
+ if(JSON.stringify(b)!==JSON.stringify(predict(altered,r.t,2)))errors++;
+ out.push({id,t:r.t,y:r.y,...a,delayed:b});}}
+ const keys=["last","mean7","mean28","week"];const common=out.filter(r=>r.y!==null&&keys.every(k=>r[k]!==null));
+ const score=(a,k)=>({n:a.length,MAE:avg(a.map(r=>Math.abs(r[k]-r.y))),RMSE:a.length?Math.sqrt(avg(a.map(r=>(r[k]-r.y)**2))):null,bias:avg(a.map(r=>r[k]-r.y)),macroMAE:avg([...new Set(a.map(r=>r.id))].map(id=>avg(a.filter(r=>r.id===id).map(r=>Math.abs(r[k]-r.y)))))});
+ const byModel=Object.fromEntries(keys.map(k=>[k,{issued:out.filter(r=>r[k]!==null).length,own:score(out.filter(r=>r.y!==null&&r[k]!==null),k),common:score(common,k)}]));
+ const midpoint=cut+Math.floor((max-cut+1)/2);const segments=[common.filter(r=>r.t<midpoint),common.filter(r=>r.t>=midpoint)].map(a=>({n:a.length,MAE:Object.fromEntries(keys.map(k=>[k,score(a,k).MAE]))}));
+ const matched=common.filter(r=>keys.every(k=>r.delayed[k]!==null));
+ const delayedScores=Object.fromEntries(keys.map(k=>[k,{lag1:score(matched,k).MAE,lag2:score(matched.map(r=>({...r,...r.delayed})),k).MAE}]));
+ const fmt=t=>new Date(t*86400000).toISOString().slice(0,10);
+ return {rows:rows.length,undated:parsed.length-dated.length,undatedObserved:parsed.filter(r=>r.t===null&&r.y!==null).length,first:fmt(min),last:fmt(max),cut:fmt(cut),midpoint:fmt(midpoint),eligible:out.length,observed:out.filter(r=>r.y!==null).length,common:common.length,commonPersons:new Set(common.map(r=>r.id)).size,byModel,segments,delay:{n:matched.length,mae:delayedScores},checks,errors};}
+
+console.log(benchmark(s));
+```
+
+### 55.3. Decyzja dla CARLOS
+
+Zachować proste odniesienia jako kandydatów do późniejszej walidacji na odpowiednim wyniku i rzeczywiście dostępnych danych. Nie przenosić wyniku średniej 28-dniowej na plan biegania, boks, formę ani gotowość. Obciążenie zrealizowane jest innym celem predykcji niż odpowiedź na obciążenie i nie jest optymalną dawką. Przed rozwojem bardziej złożonych modeli: ustalić zamierzony moment prognozy, zamrozić harmonogram kwalifikowanych zadań, zachować migawki z czasem dostępności, osobno mierzyć adaptację, stosować walidację po wyborze modelu na nowych danych i raportować niepewność z uwzględnieniem zależności czasowych. Nie publikowano surowych wierszy ani identyfikatorów, brak sprawdzonej licencji redystrybucji. Nie analizowano danych osobistych CARLOS. Plan 3.0, SRT, kod produkcyjny i widoczność pozostają bez zmian.
