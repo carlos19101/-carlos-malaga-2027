@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–264
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–267
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -655,6 +655,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Łączenie historii indywidualnej i grupowej, niepewność przewagi oraz adaptacja | 256, 257, 258 | porównywać mikro i makro, resampling blokowy, nie utożsamiać obciążenia z odpowiedzią |
 | Powtarzalność pomiarów bokserskich i wykrywalność zmiany | 259, 260, 261 | oddzielać ICC, SEM, LoA, MDC i SWC; kontrolować systematyczne przesunięcia i zależności prób |
 | Trafność detekcji wideo, zgodność klas i jednostka zdarzenia | 262, 263, 264 | rozdzielać klatkę, zdarzenie, ocenę techniki i transfer; raportować rzadkie klasy |
+| Antycypacja specyficzna dla boksu, kompromis szybkość–trafność i rozkład czasu | 265, 266, 267 | rozdzielać pominięcia, trafność wszystkich prób i krzywe poprawnych odpowiedzi w czasie |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2938,3 +2939,68 @@ console.log(audit());
 ```
 
 Decyzja: zachować ręczną ocenę jako punkt odniesienia z kontrolą jej błędów, nie dopuszczać AI na podstawie samej accuracy lub F1 klatkowego. Priorytet: rzeczywiste sparowane oceny techniki, wiarygodność pomiaru retencji i transferu oraz niezależny test zdarzeniowy. Brak wdrożenia i zmian planu 3.0.
+
+## 62. CARLOS — Tactical Intelligence i Perception–Decision–Action Lab (14.12.2026)
+
+Zakres: trzy nowe rekordy, ponowny audyt tabel dwóch istniejących źródeł QB-010 i QB-070, obliczenia raportowanych wielkości efektu i syntetyczna analiza identyfikowalności kompromisu szybkość–trafność. Nie eksperyment na bokserach, nie model gotowości ani trafności taktyki walki. Plan 3.0, SRT i aplikacja bez zmian.
+
+- QB-265 — Gabriele Russo, Giovanni Ottoboni (2019), The perceptual – Cognitive skills of combat sports athletes: A systematic review, Psychology of Sport and Exercise 44:60–78, https://doi.org/10.1016/j.psychsport.2019.05.004. Abstrakt/indeksowane fragmenty wydawcy; pełna strona nie otworzyła się. Przegląd odróżnia bodźce naturalne, realistyczne i ogólne; opisuje przewagę ekspertów w zadaniach antycypacji, ale nie jest walidacją treningu bokserskiego. Możliwe nakładanie badań z QB-010/219, nie liczyć jako niezależnej kohorty. Decyzja: jawnie rejestrować poziom specyficzności bodźca i odpowiedzi, nie przenosić wyniku z przycisku na walkę.
+- QB-266 — André Vandierendonck (2018), Further Tests of the Utility of Integrated Speed-Accuracy Measures in Task Switching, https://doi.org/10.5334/joc.6; PMID 31517182, https://pmc.ncbi.nlm.nih.gov/articles/PMC6646946/. Pełny HTML, metody i dyskusja. Analizy 13 eksperymentów przełączania zadań; autor odradza rate correct score i ogranicza IES do niskich odsetków błędów (w dyskusji >0,10 jako warunek ostrożności); wyniki LISAS korzystniejsze w badanym paradygmacie. Nie przenosić progu 10% do boksu ani traktować LISAS jako zwalidowanego wskaźnika. Decyzja: zachować składowe czasu i trafności, odsetek pominięć i mianowniki zamiast jednej arbitralnej punktacji.
+- QB-267 — Tom Stafford, Angelo Pirrone, Mike Croucher, Anna Krystalli (2020), Quantifying the benefits of using decision models with response time and accuracy data, https://doi.org/10.3758/s13428-020-01372-w; PMID 32232739, https://pmc.ncbi.nlm.nih.gov/articles/PMC7575468/. Abstrakt i pełny HTML, sekcja metod modelowania. Symulacje DDM pokazują możliwość odróżniania parametrów dyskryminacji i ostrożności decyzji przy określonych założeniach; nie uniwersalne potwierdzenie przewagi modelu, brak danych sportowych. Decyzja: model akumulacji dowodów może być kandydatem badawczym dopiero przy danych prób, weryfikacji dopasowania i odzyskiwania parametrów. Nie estymować procesów neuronalnych z samego średniego RT i procentu poprawności.
+
+### 62.1. Audyt bezpośredniości dowodów — wykonano
+
+QB-010, https://doi.org/10.3389/fpsyg.2022.961960, pełny HTML, tabele 1–3. Abstrakt podaje SMD trafności 1,51 (1,15–1,87), RT −0,91 (−1,08 do −0,73); tabela 1 odpowiednio 1,24 (0,80–1,68) i −1,00 (−1,14 do −0,86), I² 92% i 77%. Nie rozstrzygnięto, dlaczego wyniki zbiorcze różnią się między abstraktem i tekstem; nie uśredniać ich. Tabela 2 dla boksu: trafność 0,52 (−0,17 do 1,21), p=0,14, I²=81%, liczba w kolumnie No. of studies 2; RT −0,51 (−1,04 do 0,03), p=0,07, I²=80%, liczba 5. Nie interpretować tych liczebności jako niezależnych osób; podgrupa ma niepewne wyniki, nie dowód braku efektu ani równoważności. Nie porównywać istotności podgrup jako testu interakcji. Obserwacyjne różnice ekspert–nowicjusz nie identyfikują efektu treningu. Uzupełnienie do QB-010, nie nowy rekord.
+
+QB-070, https://doi.org/10.3390/sports13050154, pełny HTML wydawcy i abstrakt. Własne sprawdzenie siedmiu raportowanych F z abstraktu, przy interpretacji eta jako partial eta squared: eta_p² = F*d1/(F*d1+d2).
+| F | df1 | df2 | Raportowane eta² | Obliczone eta_p² |
+| ---: | ---: | ---: | ---: | ---: |
+| 5.97 | 1 | 38 | 0.14 | 0.1358 |
+| 9.03 | 1 | 38 | 0.19 | 0.1920 |
+| 18.496 | 1 | 38 | 0.327 | 0.3274 |
+| 31.42 | 2 | 76 | 0.45 | 0.4526 |
+| 125.727 | 2 | 76 | 0.768 | 0.7679 |
+| 9.85 | 2 | 76 | 0.21 | 0.2059 |
+| 8.773 | 2 | 76 | 0.188 | 0.1876 |
+Wartości zgodne z zaokrągleniem partial eta squared; nie odtworzono ANOVA ani nie potwierdzono konwencji eta w kodzie autorów. Główny efekt grupy przy obustronnym zmęczeniu nie identyfikuje efektu indukcji zmęczenia. Brak danych prób i warunku bez zmęczenia w zadaniu antycypacji. Nie wyprowadzać indywidualnych progów czasu ani zaleceń treningowych.
+
+### 62.2. Temporal Decision Audit — wykonano na danych syntetycznych
+
+41 rozkładów, każdy po 100 prób, 80 poprawnych, 20 błędnych, bez pominięć. Czasy poprawnych odpowiedzi 250, 400, 550 ms; liczebności (k,80−2k,k), k=0…40. Każdy ma trafność 80%, średni czas poprawnych 400 ms i IES 500 ms, ale różne skumulowane udziały poprawnych odpowiedzi do czasu t (mianownik wszystkie próby). Nie jest to empiryczny rozkład boksera ani model przyczynowy; czasy i liczebności arbitralne.
+
+| Termin ms | Minimum poprawnych na czas % | Maksimum poprawnych na czas % |
+| ---: | ---: | ---: |
+| 250 | 0 | 40 |
+| 300 | 0 | 40 |
+| 350 | 0 | 40 |
+| 400 | 40 | 80 |
+| 450 | 40 | 80 |
+| 500 | 40 | 80 |
+| 550 | 80 | 80 |
+Przykład A: 80 poprawnych w 400 ms; B: 40 w 250 ms i 40 w 550 ms. Przy 300 ms A=0%, B=40%; przy 450 ms A=80%, B=40%. Te same średnie i IES, różny profil czasowy; nie wybierać terminu po zobaczeniu danych, nie ustalać progu bokserskiego na podstawie symulacji. Krzywa jest diagnostyczna, nie mierzy reakcji obronnej w walce.
+
+Audyt pominięć: A 90 poprawnych, 10 błędnych, 0 pominięć; B 45 poprawnych, 5 błędnych, 50 pominięć. Obie mają 90% trafności warunkowej i ten sam średni RT poprawnych (400 ms); trafność na wszystkich próbach 90% vs 45%. Pominięcia nie muszą oznaczać błędu, jeżeli zadanie wymaga świadomego wstrzymania reakcji; z góry zdefiniować poprawne niepodjęcie reakcji, brak odpowiedzi, timeout i brak danych. Nie usuwać pominięć po fakcie.
+
+### 62.3. Perception–Decision–Action Gate — projekt
+
+Przyszły minimalny protokół: jawna jednostka próby, typ zadania, materiał i wersja, źródło czasu (klatka/bodziec/odpowiedź), rozdzielczość i opóźnienie urządzenia, instrukcja, z góry ustalona reguła poprawności oraz termin lub krzywa czasowa. Rejestrować oddzielnie poprawne, błędne, pominięte i nieocenialne próby; rozkłady RT poprawnych i błędnych, liczebności i podział według rodzaju bodźca. W powtórzeniach rozdzielić materiał treningowy, nowe klipy, retencję oraz bezkontaktowy transfer ruchowy. Ocena pojedynczego bodźca nie dowodzi umiejętności walki. Nie dodawać obowiązkowych sesji, nie indukować zmęczenia, nie zwiększać kontaktu; materiały tylko za zgodą/licencją. Kryterium poprawy ustalić przed oceną, osobno z błędem pomiaru, bez jednego score. Nie zmieniać SRT.
+
+### 62.4. Kod reprodukcji
+
+Powtórne obliczenia identyczne: true. Dane F zagregowane z publikacji, rozkłady i próby syntetyczne. Nie przeprowadzono badania na człowieku ani pobrania surowych danych.
+```javascript
+function audit(){
+ const deadlines=[250,300,350,400,450,500,550];
+ const profiles=Array.from({length:41},(_,k)=>({counts:[k,80-2*k,k],times:[250,400,550],total:100}));
+ const score=(r)=>{const correct=r.counts.reduce((x,y)=>x+y,0);const rt=r.counts.reduce((v,n,i)=>v+n*r.times[i],0)/correct;return {accuracy:correct/r.total,rt,ies:rt/(correct/r.total),curve:deadlines.map(t=>r.counts.reduce((v,n,i)=>v+(r.times[i]<=t?n:0),0)/r.total)};};
+ const results=profiles.map(score);
+ const ranges=deadlines.map((t,i)=>({t,min:Math.min(...results.map(x=>x.curve[i])),max:Math.max(...results.map(x=>x.curve[i]))}));
+ const cases=[{name:"A",correct:90,wrong:10,omit:0,rt:400},{name:"B",correct:45,wrong:5,omit:50,rt:400}].map(x=>({...x,conditional:x.correct/(x.correct+x.wrong),all:x.correct/(x.correct+x.wrong+x.omit),iesConditional:x.rt/(x.correct/(x.correct+x.wrong))}));
+ const effects=[[5.97,1,38,.14],[9.03,1,38,.19],[18.496,1,38,.327],[31.42,2,76,.45],[125.727,2,76,.768],[9.85,2,76,.21],[8.773,2,76,.188]].map(([f,d1,d2,published])=>({f,d1,d2,published,recalculated:f*d1/(f*d1+d2)}));
+ const check=results.every(x=>x.accuracy===.8&&x.rt===400&&x.ies===500&&x.curve.every((v,i)=>!i||v>=x.curve[i-1]));
+ return {profiles:profiles.length,checks:check,deadlines,ranges,A:results[0],B:results[40],cases,effects};
+}
+console.log(audit());
+```
+
+Decyzja: nie używać średniego RT lub wspólnego wskaźnika jako samodzielnego miernika taktycznej poprawy; kontrolować bezpośredniość dowodów i mianowniki. Następny priorytet: retencja, transfer i wiarygodność pomiaru na bezpiecznych, istniejących zadaniach, bez zmian planu 3.0 i aplikacji.
