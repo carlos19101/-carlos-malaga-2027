@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–255
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–258
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -652,6 +652,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Prognozy sezonowe, kombinacje i indywidualny dobór modelu | 248, 249 | oddzielać dobór od testu, porównywać błędy mikro i makro, nie utożsamiać personalizacji z poprawą |
 | Niezależny zbiór biegowy i integralność chronologii | 250, 251, 252 | sprawdzać orientację okien, deduplikować dni, rozdzielać obciążenie i samoopis regeneracji |
 | Kalibracja przedziałów, zależność czasowa i pokrycie indywidualne | 253, 254, 255 | oceniać IS, szerokość, pokrycie mikro i makro, nie obiecywać gwarancji indywidualnych |
+| Łączenie historii indywidualnej i grupowej, niepewność przewagi oraz adaptacja | 256, 257, 258 | porównywać mikro i makro, resampling blokowy, nie utożsamiać obciążenia z odpowiedzią |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2714,3 +2715,91 @@ console.log(run(s)); // s = UTF-8 treść wskazanego CSV
 ```
 
 Decyzja badawcza: zachować fixed i rolling jako kandydatów; dla każdego celu osobna kalibracja. Raportować nominalny poziom, empiryczne pokrycie mikro i makro, szerokość, IS, liczebności, asymetrię przekroczeń, zmiany w czasie i abstencje. Brak kalibracji prospektywnej na danych bokserskich oznacza status eksperymentalny. Następny priorytet: niezależny pełny dziennik, analiza blokowa i hierarchiczna, bez zmiany planu 3.0.
+
+## 59. CARLOS — Hierarchical Intelligence i Individual Adaptation Lab (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, eksploracyjny benchmark częściowego łączenia danych i blokowa analiza wrażliwości różnicy MAE na tym samym zbiorze QB-243. Nie model efektu adaptacji, formalny model hierarchiczny Bayesa ani niezależna walidacja. Plan 3.0, SRT i aplikacja bez zmian.
+
+- QB-256 — Pablo Montero-Manso, Rob J. Hyndman (2021), Principles and algorithms for forecasting groups of time series: Locality and globality, https://doi.org/10.1016/j.ijforecast.2021.03.004; abstrakt wydawcy i rekord instytucjonalny. Wspólne modele mogą wykorzystywać informacje między szeregami; większa złożoność lokalnych modeli nie zapewnia przewagi. Wyniki teoretyczne nie oznaczają równoważności dowolnych dwóch konkretnych modeli. Decyzja: mierzyć koszt pełnego i częściowego łączenia danych w porównaniu z lokalnym modelem.
+- QB-257 — Dimitris N. Politis, Joseph P. Romano, A Circular Block-Resampling Procedure for Stationary Data (raport Stanford; rozdział 1992), https://statistics.stanford.edu/technical-reports/circular-block-resampling-procedure-stationary-data; powiązane The Stationary Bootstrap (1994), https://doi.org/10.1080/01621459.1994.10476870. Rekordy i abstrakt. Procedury blokowe zachowują lokalne zależności; wariant stacjonarny losuje długości bloków, w 59.2 zastosowano stałe długości i zawijanie, nie stationary bootstrap. Warunki stacjonarności/słabej zależności niepotwierdzone. Decyzja: raportować wrażliwość, nie uznawać przedziałów za dowód populacyjny.
+- QB-258 — Jacob T. Bonafiglia, Nicholas Preobrazenski, Brendon J. Gurd (2021), A Systematic Review Examining the Approaches Used to Estimate Interindividual Differences in Trainability and Classify Individual Responses to Exercise Training, https://doi.org/10.3389/fphys.2021.665044; PMID 34819869, PMC8606564. Abstrakt i fragmenty HTML. Spośród 149 włączonych badań tylko 9 oszacowało statystycznie różnice indywidualnej podatności na trening; wyniki mieszane, progi zerowe zawyżały odsetki responderów. Powiązać QB-127. Decyzja: nie klasyfikować boksera jako responder/non-responder na podstawie pojedynczej zmiany bez błędu pomiaru, istotności praktycznej i odpowiedniego projektu.
+
+### 59.1. Benchmark chronologiczny — wykonano
+
+Źródło: https://github.com/lenakba/missing-data-in-training-load/blob/main/norwegian_premier_league_football_td_anon.csv, blob d89c8e4453abf6de5c3accc7812e86a2801b270f. 4871 wierszy, 4 bez poprawnego formatu daty wyłączono. 810 ocenialnych obserwacji wyboru 22.07–26.09.2019; test 27.09–03.12.2019: 526 obserwacji, 23 osoby. Wspólna bramka historii osoby w ostatnich 28 dniach i dostępnych wcześniejszych danych innych osób, identyczne liczebności jak w 56. Nie wykorzystano pomiarów dnia t ani przyszłych, przy założeniu dostępności następnego dnia; rzeczywiste czasy logowania nieznane. Dane retrospektywne, wielokrotnie eksplorowane.
+
+b = indywidualna średnia 28 dni, n = liczba pomiarów tego dnia tygodnia w 56 dniach, S = ich suma, N = liczba pomiarów indywidualnych w 28 dniach. P = średnia b innych osób z równą wagą osoby; D = średnia (średnia tego dnia tygodnia − b) innych osób posiadających taki pomiar. Nie łączono danych z dnia docelowego. mean28=b; weekday=(S+3b)/(n+3); global=max(0,P+D). level_w=(S+3*(N*b+w*P)/(N+w))/(n+3); rhythm_w=max(0,(S+3b+w*(b+D))/(n+3+w)). Robocze w=1,3,7,14; 8 wariantów częściowego łączenia, wybór na wcześniejszym okresie według mikro-MAE: rhythm14. Wagi to heurystyki, nie estymowane hiperparametry modelu Bayesa.
+
+| Model | MAE wybór | MAE test | Makro-MAE test | MAE przy n<=3 | MAE przy n>3 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| mean28 | 192.52 | 183.44 | 182.14 | 198.86 | 177.06 |
+| weekday | 182.62 | 167.82 | 171.77 | 169.21 | 167.24 |
+| global | 178.09 | 168.36 | 199.49 | 184.47 | 161.69 |
+| level1 | 181.74 | 167.48 | 181.01 | 169.06 | 166.83 |
+| rhythm1 | 180.86 | 165.80 | 169.57 | 164.34 | 166.40 |
+| level3 | 181.27 | 167.35 | 186.47 | 169.81 | 166.33 |
+| rhythm3 | 178.94 | 164.55 | 168.97 | 161.31 | 165.89 |
+| level7 | 180.93 | 167.41 | 189.83 | 171.44 | 165.74 |
+| rhythm7 | 177.74 | 164.11 | 170.32 | 160.05 | 165.80 |
+| level14 | 180.78 | 167.53 | 191.77 | 173.21 | 165.18 |
+| rhythm14 | 177.38 | 164.46 | 171.94 | 160.15 | 166.25 |
+
+154 testowe obserwacje z n<=3, pozostałe 372. Wybrany rhythm14 obniża mikro-MAE o 2.00% względem weekday, ale makro-MAE wzrasta z 171,77 do 171,94. Nie wybierać rhythm7 na podstawie jego lepszego wyniku końcowego. Wyniki podgrup eksploracyjne, n oznacza liczbę obserwacji tego samego dnia cyklu, nie całkowity staż zawodnika. Wspólna metoda wykorzystująca indywidualną historię to nie to samo co pełne uśrednianie poziomów.
+
+### 59.2. Blokowa analiza niepewności różnicy MAE — wykonano
+
+Losowano z powtórzeniami całe dni kalendarzowe w ciągłych kołowych blokach o długościach 3, 7, 14 dni, 3000 replikacji dla każdej kombinacji; wszystkie obserwacje danego dnia i sparowane błędy obu modeli pozostają razem. Okres 68 dni, uwzględniono także dni bez obserwacji; suma różnic strat / suma liczebności, percentyle 2,5 i 97,5%. Generator LCG seed 590014. Długości wybrane roboczo; resampling warunkowy na już wyznaczonych prognozach, bez ponownego uczenia i selekcji modeli, nie uwzględnia całej niepewności treningu modelu, zależności długoterminowej i transferu do innej drużyny. Nie sprawdzono stacjonarności. Nie traktować udziału ujemnych losowań jako prawdopodobieństwa przewagi w populacji ani p-value.
+
+| Różnica MAE (pierwszy minus drugi) | Blok dni | Punkt | Percentyle 2,5–97,5 |
+| --- | ---: | ---: | --- |
+| weekday-mean28 | 3 | -15.62 | -31.69 do 0.91 |
+| weekday-mean28 | 7 | -15.62 | -30.61 do 0.08 |
+| weekday-mean28 | 14 | -15.62 | -29.55 do -3.84 |
+| rhythm14-weekday | 3 | -3.35 | -11.91 do 6.03 |
+| rhythm14-weekday | 7 | -3.35 | -10.67 do 4.64 |
+| rhythm14-weekday | 14 | -3.35 | -8.01 do 1.22 |
+
+Przewaga rhythm14 względem weekday nie jest rozstrzygnięta: każdy zakres obejmuje zero, a makro-MAE nie poprawia się. Dla weekday względem mean28 wniosek wrażliwy na długość bloku. Nie awansować złożonej metody do produkcji.
+
+### 59.3. Individual Adaptation Lab — projekt, nie walidacja
+
+Rozdzielić: obciążenie wykonane, wynik standaryzowanego testu umiejętności, koszt fizjologiczny, błąd pomiaru i faktyczny efekt treningu. Minimalny protokół przyszły: powtarzalne warunki bez dodatkowego kontaktu, kilka pomiarów bazowych do oceny powtarzalności, z góry ustalony próg praktycznej zmiany, rejestr dawki/zmęczenia/zakłóceń oraz ocena późniejsza. Liczba prób i próg wymagają danych, nie ustalać arbitralnego SWC. Zmiana wyniku nie dowodzi przyczynowości ani stabilnej indywidualnej odpowiedzi. Bez zmiany planu 3.0 i SRT.
+
+### 59.4. Kod reprodukcji
+
+Powtórne uruchomienie funkcji na tym samym pliku zwróciło identyczne wyniki: true. Nie importowano surowych danych. Nie jest to zewnętrzna replikacja.
+
+```javascript
+function run(s){
+ const ls=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/),h=ls.shift().split(";"),i=h.indexOf("p_id"),j=h.indexOf("training_date"),k=h.indexOf("srpe"),g=new Map(),seen=new Set();let invalid=0;
+ const day=(y,m,d)=>Date.UTC(y,m-1,d)/864e5,start=day(2019,7,22),cut=day(2019,9,27),end=day(2019,12,3);
+ const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ for(const l of ls){const v=l.split(";"),m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v[j]);if(!m){invalid++;continue;}const t=day(+m[3],+m[2],+m[1]),a=v[i],key=a+"|"+t;if(seen.has(key))throw Error("duplicate");seen.add(key);const y=v[k]===""||v[k]==="NA"?null:Number(v[k]);if(y!==null&&(!Number.isFinite(y)||y<0))throw Error("value");if(!g.has(a))g.set(a,new Map());g.get(a).set(t,y);}
+ const rows=[],grid=[1,3,7,14],keys=["mean28","weekday","global",...grid.flatMap(n=>["level"+n,"rhythm"+n])];
+ for(let t=start;t<=end;t++){
+  const hist=new Map();
+  for(const [a,mp] of g){let recent=[],same=[];for(let d=t-56;d<t;d++){const v=mp.get(d);if(v==null)continue;if(d>=t-28)recent.push(v);if((t-d)%7===0)same.push(v);}if(recent.length)hist.set(a,{n:recent.length,b:avg(recent),same});}
+  for(const [a,z] of hist){const y=g.get(a).get(t);if(y==null)continue;const others=[...hist].filter(([b])=>b!==a).map(([,v])=>v),withSame=others.filter(o=>o.same.length);
+   if(!others.length||!withSame.length)continue;
+   const pop=avg(others.map(o=>o.b)),delta=avg(withSame.map(o=>avg(o.same)-o.b)),sum=z.same.reduce((a,b)=>a+b,0),n=z.same.length;
+   const p={mean28:z.b,weekday:(sum+3*z.b)/(n+3),global:Math.max(0,pop+delta)};
+   for(const w of grid){p["level"+w]=(sum+3*(z.n*z.b+w*pop)/(z.n+w))/(n+3);p["rhythm"+w]=Math.max(0,(sum+3*z.b+w*(z.b+delta))/(n+3+w));}
+   rows.push({a,t,y,n,p});
+  }
+ }
+ const cal=rows.filter(x=>x.t<cut),test=rows.filter(x=>x.t>=cut),loss=(x,k)=>Math.abs(x.y-x.p[k]),mae=(a,k)=>avg(a.map(x=>loss(x,k))),persons=[...new Set(test.map(x=>x.a))],select=keys.slice(3).sort((a,b)=>mae(cal,a)-mae(cal,b))[0];
+ const metrics=Object.fromEntries(keys.map(k=>[k,{cal:mae(cal,k),test:mae(test,k),macro:avg(persons.map(a=>mae(test.filter(x=>x.a===a),k))),sparse:mae(test.filter(x=>x.n<=3),k),dense:mae(test.filter(x=>x.n>3),k)}]));
+ let seed=590014;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const boot={};const days=Array.from({length:end-cut+1},(_,i)=>cut+i);
+ for(const [a,b] of [["weekday","mean28"],[select,"weekday"]]){
+ const pairs=days.map(t=>{const v=test.filter(x=>x.t===t);return {n:v.length,d:v.reduce((s,x)=>s+loss(x,a)-loss(x,b),0)};});
+ const out={};
+ for(const L of [3,7,14]){const draws=[];for(let rep=0;rep<3000;rep++){let n=0,d=0;for(let pos=0;pos<days.length;){const start=Math.floor(rand()*days.length);for(let z=0;z<L&&pos<days.length;z++,pos++){const v=pairs[(start+z)%days.length];n+=v.n;d+=v.d;}}if(n)draws.push(d/n);}draws.sort((a,b)=>a-b);out[L]={lo:draws[Math.floor(.025*draws.length)],hi:draws[Math.floor(.975*draws.length)],below0:draws.filter(x=>x<0).length/draws.length};}
+ boot[a+"-"+b]={point:mae(test,a)-mae(test,b),out};
+ }
+ return {rows:ls.length,invalid,cal:cal.length,test:test.length,persons:persons.length,sparse:test.filter(x=>x.n<=3).length,days:days.length,select,metrics,boot};
+}
+console.log(run(s)); // s = UTF-8 treść wskazanego CSV
+```
+
+Decyzja: zachować weekday jako prosty punkt odniesienia, rhythm14 jako kandydat badawczy, nie zmieniać rekomendacji. Priorytet: nowy pełny dziennik, bezpośrednia obserwacja bokserska i wiarygodność pomiaru umiejętności, zamiast kolejnego strojenia tego samego testu.
