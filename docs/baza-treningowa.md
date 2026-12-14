@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–292
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–295
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -665,6 +665,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Pochodzenie, jednostki, kalibracja i porównywalność | 285, 286, 287 | rozdzielać zgodność wymiarową, źródło, wersję protokołu, niepewność i przydatność |
 | Integracja modułów, odtwarzalność i użyteczność wdrożenia | 77, 182, 183, 288, 289, 290 | oddzielać dowód, wykonalność, zgodność realizacji i skutek; kontrolować zależności |
 | Praktyczny transfer INT i plyometrii, profil rundowy | 19, 100, 113, 291, 292 | rozdzielać liczbę i intensywność ciosów, koszt fizjologiczny, pojedynczy cios i powtarzalność |
+| Praca nóg, zwinność reaktywna, równowaga i zmęczenie | 85, 104, 107, 112, 214, 293, 294, 295 | rozdzielać zmianę kierunku, wybór reakcji, kontrolę pozycji i transfer; weryfikować spójność tabel |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3690,3 +3691,59 @@ return rows.map(([group,count,is,hr,vo2])=>({group,count,is,hr,vo2,countChange:d
 console.log(audit());
 ```
 Ponowne obliczenia identyczne: true. Dane to średnie grupowe z publikacji, nie nowe pomiary. Nie przeprowadzono pełnego audytu tabel nowych rekordów ani niezależnej replikacji. Plan 3.0, SRT, aplikacja i widoczność pozostają bez zmian. Następny priorytet: bezpośrednia analiza jakości pracy nóg i celności pod zmęczeniem, z odróżnieniem zwinności planowanej od reaktywnej i transferu do zadania.
+
+## 72. CARLOS — Footwork Intelligence i Boxing Movement Economy (14.12.2026)
+
+Zakres: trzy nowe samodzielne rekordy bokserskie, audyt spójności QB-104 oraz QB-293, matematyczna analiza nieidentyfikowalności niezależnego wkładu testów zwinności. Nie przegląd systematyczny, diagnoza zawodnika ani nowy program treningowy.
+
+- QB-293 — Jorrye Jakiwa, Steve Yosores, Siti Azilah Atan, Shahrulfadly Rustam, Md Safwan Samsir, Zuliana Bacho, Mohd Syrinaz Azli (2026), The Effects of Plyometric and Ladder Drill Training on Agility Performance in Boxing, https://doi.org/10.13189/saj.2026.140508. PDF https://www.hrpub.org/download/20260730/SAJ8-19945354.pdf, dostępny indeksowany tekst i ekstrakcja tabel, próba screenshot strony 6 (indeks 5) nieudana. 20 mężczyzn 17–28 lat, deklarowany losowy przydział 10/10; 6 tygodni, 3 sesje/tydz. 20–25 min dodatkowej plyometrii i drabinki vs zwykły trening. Testy zaplanowanej zmiany kierunku i wykonania drabinki, nie transfer do reakcji na rywala. Brak izolacji składowych i wyrównania dodatkowej dawki. Niespójność tabel 3/4 i p w tekście — audyt 72.1. Nie rozstrzygnięto poprawnej wersji, brak danych parowanych i niezależnej analizy efektu między grupami. Nie wprowadzać nowych sesji.
+- QB-294 — Edyta Sienkiewicz-Dianzenza, Łukasz Maszczyk (2019), The impact of fatigue on agility and responsiveness in boxing, Biomedical Human Kinetics 11:131–135, https://doi.org/10.2478/bhk-2019-0018; https://openalex.org/W2974816446. Indeksowany abstrakt, strona wydawcy niedostępna przy otwarciu. 20 amatorów 14–45 lat, trzy poziomy zmęczenia określane z użyciem HR, testy biegu ze zmianą kierunku oraz reakcji wzrokowej. Przykład średniej prędkości biegu 1,73±0,12 do 1,55±0,11 m/s, własne przeliczenie -10.40%. Niezweryfikowane wszystkie warunki, kolejność i kowariancja, nie jest to RCT treningu anaerobowego. Wniosek autorów o poprawie po treningu wytrzymałości beztlenowej jest hipotezą, nie wynikiem interwencji. Decyzja: obserwować utrzymanie jakości w istniejących zadaniach, nie wywoływać dodatkowego zmęczenia ani ustalać progu HR z tej pracy.
+- QB-295 — Paolo De Blasiis, Allegra Fullin, Paolo Caravaggi i wsp. (online 17.06.2021, tom 2022), Long-term effects of asymmetrical posture in boxing assessed by baropodometry, https://doi.org/10.23736/S0022-4707.21.12040-7; PMID 34137570; https://pubmed.ncbi.nlm.nih.gov/34137570/. Abstrakt PubMed. 20 bokserów i 20 osób nietrenujących; pomiar nacisku stóp i wychwiań w statycznym staniu przy otwartych/zamkniętych oczach. Różnice rozkładu nacisku między grupami i stopami, różnica wskaźnika Romberga; nie pomiar ekonomii przemieszczania się w ringu. Przekrojowe, nie dowód przyczyny asymetrii, ochrony przed urazem, przewagi pozycji ani potrzeby korekcji każdej asymetrii. Decyzja: odróżniać funkcję i kontrolę pozycji w zadaniu od symetrii statycznej; brak nowych testów równowagi.
+
+### 72.1. Audyt QB-293 — spójność tabel
+
+Porównano Tab.3 (średnie przed/po) z Tab.4 (średnia różnica, SD i t). Założenie: te same 10 osób w każdej grupie, różnica post−pre. Jeśli SD w Tab.4 jest odchyleniem standardowym różnic parowanych, t = meanDiff/(SD/sqrt(10)); nie potwierdzono innej definicji SD. Wyniki arytmetyczne, nie odtworzenie testów.
+
+| Wynik | Pre | Post | Zmiana Tab.3 | Zmiana Tab.4 | t Tab.4 | t przeliczone warunkowo |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| TG cone | 9.2 | 8.6 | -0.60 | -1.4 | -4 | -8.85 |
+| CG cone | 9.1 | 9 | -0.10 | -0.3 | -1.2 | -2.37 |
+| TG ladder | 18 | 22 | 4.00 | 6 | 5.7 | 9.04 |
+| CG ladder | 17 | 18 | 1.00 | 1 | 1.2 | 2.11 |
+
+Kontrasty opisowe zmian Tab.3: cone -0.50 s (mniej = lepiej), ladder +3 kroki; nie CI i nie efekt skorygowany. Tab.4 przypisuje TG −1,4 s oraz +6 kroków, podczas gdy Tab.3 −0,6 s i +4 kroki. Ponadto tekst podaje dla TG p=0,0002/0,0001, tabela p=0,01/0,01. Nie można odtworzyć pewnego oszacowania na podstawie sprzecznych agregatów. Istotna zmiana w jednej grupie i nieistotna w drugiej nie dowodzi istotnej różnicy zmian. Wniosek: źródło hipotezy o poprawie ćwiczonych zadań, niewystarczające do ilościowej rekomendacji. Brak screenshotu oznacza, że nie wykluczono błędu ekstrakcji tabel.
+
+### 72.2. QB-104 — audyt BSAT (Luo i wsp., 24.06.2026)
+
+Pełny HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC13310042/, metody oraz Tab.1–2. 26 elitarnych mężczyzn, top n=12, pozostali n=14. BSAT losowe sygnały świetlne, 15 odpowiedzi, powrót do pozycji startowej, najlepszy wynik z trzech prób. Test reprezentuje ograniczony zestaw bodźców, nie rzeczywiste zachowanie przeciwnika. Czas całkowity 30,85±3,52 vs 37,97±3,39 s; względnie 18.75% krótszy czas elity top wobec pozostałych. AUC 0,93 (0,84–0,99) rozróżnienia poziomów w próbie, nie prognoza zwycięstwa. ICC 0,966; TEM 0,92 s, SWC0.2 1,04 s, MDC95 2,55 s. Kontrola 1,96*sqrt(2)*TEM=2.550 s zgodna z zaokrągleniem; MDC/SWC=2.45. Nie uznawać grupowego SWC za indywidualnie wykrywalną zmianę ani MDC za praktyczną istotność.
+
+DMT wg metod różnica najlepszego czasu YRA i YPA. Tab.2 podaje YRA 2,04±0,11 s, YPA 1,79±0,73 s, DMT 0,23±0,08 s. Przy założeniu tych samych obserwacji i definicji średnia różnic = 0.25 s, a SD różnic musi być w [0.62, 0.84] s (nierówność trójkąta dla SD). Implikowana korelacja 3.354 przekracza 1. Nawet przy zwykłym zaokrągleniu do 0,01 nie można pogodzić tych SD. Możliwa literówka, różne agregacje lub ekstrakcja; bez danych źródłowych nie rozstrzygnięto. Nie używać DMT jako czystego czasu poznawczego (różnica zadań obejmuje także wykonanie ruchu). W opisie wyników korelacje skoków różnią się od zakresu w Tab.2; nie rozstrzygano.
+
+### 72.3. Footwork Limiter Lab — analiza wrażliwości
+
+W Tab.2 QB-104 korelacja czasu BSAT z T-test i YRA wynosi po 0,77. Nie sumować r²=59,29% dwukrotnie. Dla hipotetycznego c=r(T,YRA) przy dokładnie r=0,77 i wspólnej próbie, dodatnio półokreślona macierz korelacji wymaga c>=2*r²−1=0.1858; dla c<1 model dwóch standaryzowanych predyktorów ma R²=2*r²/(1+c). Wyłącznie scenariusze algebraiczne, nie estymacja c, regresja na danych zawodników ani ocena przyczynowa. Przy zaokrąglonym r granica jest ilustracyjna.
+
+| Hipotetyczne c | R² obu | Przyrost wobec jednego | Korelacja cząstkowa |
+| ---: | ---: | ---: | ---: |
+| 0.20 | 98.82% | 39.53 p.p. | 0.985 |
+| 0.50 | 79.05% | 19.76 p.p. | 0.697 |
+| 0.80 | 65.88% | 6.59 p.p. | 0.402 |
+| 0.95 | 60.81% | 1.52 p.p. | 0.193 |
+
+Wysokie oddzielne korelacje nie określają niezależnego wkładu poznawczego i motorycznego. Brak macierzy pełnej i danych indywidualnych, mała próba; nie rozpoznawać ograniczenia zawodnika na podstawie rankingu korelacji.
+
+### 72.4. Praktyczny kierunek pracy nóg — projekt
+
+Rozdzielać szybkość w zaplanowanym zadaniu, poprawność odpowiedzi na sygnał, kontrolę końcowej pozycji, celność w ruchu i utrzymanie wykonania w porównywalnych rundach. Ekonomia ruchu wymaga pomiaru kosztu względem porównywalnego rezultatu, nie samej liczby kroków ani czasu. Z QB-85, 107, 112 i 295: kontekst i funkcja są ważniejsze niż jeden uniwersalny wzorzec pozycji. Jeśli istnieją już legalnie dostępne nagrania z zaplanowanych zadań bez kontaktu, rozważyć ocenę jakości przez trenera, bez narzucania rejestracji, dodatkowych prób, drabinki, skoków i nowego sprzętu. Nie ustalać progów z BSAT ani nie przenosić ich na SRT. Nie wymuszać asymetrii lub symetrii. Do półmaratonu zachować istniejący plan i priorytety. Nie założono wykonania jakichkolwiek testów CARLOS.
+
+### 72.5. Reprodukcja
+```javascript
+function audit(){
+const j=[["TG cone",9.2,8.6,-1.4,.5,-4],["CG cone",9.1,9,-.3,.4,-1.2],["TG ladder",18,22,6,2.1,5.7],["CG ladder",17,18,1,1.5,1.2]].map(([test,pre,post,d,sd,t])=>({test,pre,post,change:post-pre,relative:100*(post/pre-1),reportedChange:d,reportedSD:sd,reportedT:t,tIfSDChanges:d/(sd/Math.sqrt(10))}));
+const r=.77,lower=2*r*r-1;const scenarios=[.2,.5,.8,.95].map(c=>({c,det:1+2*r*r*c-2*r*r-c*c,R2:2*r*r/(1+c),increment:2*r*r/(1+c)-r*r,partial:r*(1-c)/Math.sqrt((1-c*c)*(1-r*r))}));
+const bsat={relative:100*(1-30.85/37.97),mdc:1.96*Math.sqrt(2)*.92,mdcSWC:2.55/1.04,meanDiff:2.04-1.79,reportedDMT:.23,sdMin:Math.abs(.73-.11),sdMax:.73+.11,impliedR:(.73**2+.11**2-.08**2)/(2*.73*.11)};
+return {j,contrasts:{cone:j[0].change-j[1].change,ladder:j[2].change-j[3].change},bsat,lower,scenarios,fatigue:100*(1.55/1.73-1)};
+}
+console.log(audit());
+```
+Ponowne obliczenia identyczne: true. Dane zagregowane i scenariusze matematyczne, bez danych jednostkowych. Plan 3.0, SRT, aplikacja, widoczność bez zmian. Następny priorytet: ocena jakości techniki w zadaniach ruchowych, rozdzielenie celności, kontroli pozycji, kosztu i zachowania zdolności między rundami.
