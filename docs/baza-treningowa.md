@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–278
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–281
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -660,6 +660,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Diagnostyka ograniczeń, profil F–V i selekcja najgorszego pomiaru | 15, 52, 105, 106, 271, 272 | rozdzielać korelację, przyczynę, umiejętność testu i efekt interwencji; kontrolować wielokrotność |
 | Wartość informacji, koszt pomiaru i sekwencyjna diagnostyka | 182, 183, 273, 274, 275 | porównywać decyzję bez testu, koszt i zależności testów oraz korzyść dla zawodnika |
 | Prospektywna walidacja decyzji, randomizacja i nakładanie strategii | 78, 183, 234, 276, 277, 278 | rejestrować moment decyzji i dostępność; rozdzielać efekt bliski, długofalowy i użyteczność |
+| Shadow Mode, selektywne prognozowanie i VVUQ cyfrowego bliźniaka | 245, 279, 280, 281 | porównywać ryzyko i pokrycie, fallback i zmianę rozkładu; bezpieczeństwo niezależne |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3276,3 +3277,63 @@ console.log(audit());
 ```
 
 Decyzja: nie wdrażać automatycznej zmiany planu na podstawie obserwacyjnej korelacji wyników z decyzjami. Kolejny priorytet: audyt rzeczywistej kompletności rejestru, tryb shadow i niezależna weryfikacja reguł bez modyfikacji planu 3.0, SRT ani aplikacji.
+
+## 67. CARLOS — Shadow Intelligence i Digital Twin Validation (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, ponowny benchmark na publicznych danych piłkarskich, syntetyczny audyt priorytetu bramek. Nie walidacja na bokserach, nie wdrożenie cyfrowego bliźniaka. Plan 3.0, SRT, aplikacja bez zmian.
+
+- QB-279 — Vojtěch Franc, Daniel Průša, Václav Voráček (2023), Optimal Strategies for Reject Option Classifiers, JMLR 24(11):1–49, https://www.jmlr.org/beta/papers/v24/21-0048.html. Abstrakt. Formalne strategie abstencji klasyfikatora przy koszcie odrzucenia, ograniczeniu ryzyka lub pokrycia. Nie odtworzono twierdzeń ani algorytmów autorów; benchmark regresji poniżej jest prostą heurystyką, nie implementacją tej pracy. Decyzja: raportować błąd na wybranych obserwacjach, pokrycie i koszt całej strategii.
+- QB-280 — Yaniv Ovadia i wsp. (2019), Can You Trust Your Model’s Uncertainty? Evaluating Predictive Uncertainty Under Dataset Shift, https://proceedings.neurips.cc/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html; https://arxiv.org/abs/1906.02530. Abstrakt konferencyjny. Benchmark klasyfikacji przy zmianie rozkładu, ograniczenia kalibracji post hoc; nie dowód dla sRPE ani boksu. Decyzja: nie zakładać trwałości kalibracji po zmianie fazy, urządzenia, protokołu lub populacji.
+- QB-281 — National Academies of Sciences, Engineering, and Medicine (2024), Foundational Research Gaps and Future Directions for Digital Twins, https://doi.org/10.17226/26894; https://www.nationalacademies.org/read/26894/chapter/2. Rekord i podsumowanie HTML. Weryfikacja, walidacja i kwantyfikacja niepewności (VVUQ) jako integralne elementy programu cyfrowego bliźniaka; rozdzielenie fizycznego obiektu, reprezentacji i przepływów danych. Raport interdyscyplinarny, nie walidacja cyfrowego modelu sportowca. Decyzja: CARLOS nadal architekturą badawczą, nie zwalidowanym cyfrowym bliźniakiem.
+
+### 67.1. Benchmark selektywnej prognozy — wykonano
+
+Ponownie odczytano QB-243 CSV norwegian_premier_league_football_td_anon.csv, repo https://github.com/lenakba/missing-data-in-training-load, main, blob d89c8e4453abf6de5c3accc7812e86a2801b270f. 4871 wierszy, 4 odrzuconych z niepoprawną datą, zachowano rzeczywiste zera i wyłączono braki z historii. Model mean28=b (średnia obserwowanych sRPE w dniach t−28...t−1); weekday=(suma obserwowanych sRPE tego samego dnia tygodnia w t−56...t−1 + 3b)/(n+3). Wymagana co najmniej jedna obserwacja w 28 dniach. gap = dni od ostatniej obserwacji. Nieznane faktyczne znaczniki czasu rejestracji, założono dostępność poprzednich dat. Dobór reguły: 22.07–26.09.2019; test 27.09–03.12.2019. Te same okresy i dane co etapy 56–59, nie niezależny holdout. 937/802 możliwe prognozy, 810/526 ze znanym wynikiem. Nie analizowano danych osobowych CARLOS.
+
+Siedem reguł n>=minimum i gap<=maksimum, weekday jeśli zaakceptowano, mean28 jako zastępcza prognoza pozostałych (nie decyzja treningowa). Dobór wyłącznie w pierwszym okresie: spośród 6 ograniczających reguł minimalny MAE na zaakceptowanych obserwacjach przy pokryciu ocenianych >=50%; umowny cel i próg, nie kalibracja ryzyka. Wybrano n>=4 i gap<=2. Raport wydawania bez względu na dostępność wyniku oraz pokrycie wśród ocenianych, MAE zaakceptowanych, sparowane mean28 i MAE całej strategii. Wynik:
+
+| n min | gap max | MAE selektywny dobór | pokrycie dobór % | wydane selektywne test / 802 | ocenione test / 526 | MAE selektywny test | MAE mean28 sparowane | MAE strategii test |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 28 | 182.62 | 100.00 | 802 | 526 | 167.82 | 183.44 | 167.82 |
+| 2 | 28 | 180.34 | 87.78 | 636 | 479 | 167.33 | 183.52 | 168.71 |
+| 4 | 28 | 176.74 | 71.23 | 458 | 372 | 167.24 | 177.06 | 176.50 |
+| 6 | 28 | 175.60 | 34.44 | 253 | 221 | 165.64 | 172.79 | 180.44 |
+| 0 | 2 | 178.74 | 81.73 | 494 | 407 | 170.84 | 191.95 | 167.11 |
+| 4 | 2 | 173.51 | 60.49 | 344 | 297 | 171.38 | 186.47 | 174.92 |
+| 6 | 2 | 176.86 | 30.62 | 192 | 173 | 175.04 | 184.69 | 180.27 |
+
+Wybrana reguła: 344/802 (42,89%) wydanych selektywnych, 297/526 (56,46%) ocenionych; różne mianowniki. MAE w podpróbie 171,38 vs sparowane mean28 186,47; cała strategia 174,92 vs mean28 183,44 i weekday bez dodatkowej bramki 167,82. Strata względem weekday +4.23%. W doborze reguła ograniczająca ma niższy selektywny MAE 173,51 vs 182,62, lecz cała strategia już wtedy gorsza 186,16 vs 182,62. Selektywny MAE nie może stanowić samodzielnego celu optymalizacji całego systemu. Reguła gap<=2 bez warunku n miała w teście nieznacznie lepszy fallback 167,11; NIE wybierać jej po obejrzeniu testu. Nie wyznaczono CI, nie analizowano zależności pomiędzy zawodnikami i dniami, brak niezależnej próby i dowodu użyteczności decyzji. Zachować weekday jako odniesienie badawcze, odrzucić wybraną dodatkową bramkę jako ulepszenie MAE. Wynik nie podważa obowiązkowych bramek bezpieczeństwa ani jakości danych.
+
+### 67.2. Shadow Gate — syntetyczny audyt
+
+Prototyp czysto logiczny, wejścia syntetyczne, 256 kombinacji ośmiu flag binarnych (jedna celowo nieistotna) razy trzy stany bezpieczeństwa = 768 kombinacji. Nie jest triage ani zgoda na trening. safety clear oznacza wyłącznie brak blokady w abstrakcyjnym modelu, nie stwierdzenie medyczne. Nieznany/flagowany stan -> skierowanie do istniejącej procedury bezpieczeństwa; konflikt lub niepoprawne dane -> przegląd danych; brak autoryzacji, porównywalności, aktualności, historii lub zgodności dziedziny -> abstencja; pozostałe -> SHADOW_ONLY, nigdy automatyczna zmiana treningu. Wyniki {"DATA_REVIEW":192,"REFER_SAFETY":512,"ABSTAIN":62,"SHADOW_ONLY":2}, 0 naruszeń wewnętrznej specyfikacji i niezmienniczości flagi nieistotnej. Test nie jest niezależnym audytem i nie dowodzi klinicznego bezpieczeństwa.
+```javascript
+function gate(x){
+ if(x.safety!=="clear")return "REFER_SAFETY";
+ if(x.conflict||!x.valid)return "DATA_REVIEW";
+ if(!x.authorized||!x.comparable||!x.fresh||!x.history||!x.inDomain)return "ABSTAIN";
+ return "SHADOW_ONLY";
+}
+```
+
+### 67.3. Reprodukcja benchmarku
+
+Ponowne wykonanie identyczne: true. Funkcja przyjmuje UTF-8 treść przypiętego CSV. Nie kopiowano wierszy ani identyfikatorów zawodników.
+```javascript
+function audit(s){
+const day=x=>{const m=/^(\d\d)\.(\d\d)\.(\d{4})$/.exec(x);if(!m)return NaN;const d=Date.UTC(+m[3],+m[2]-1,+m[1]);const t=new Date(d);return t.getUTCDate()===+m[1]&&t.getUTCMonth()===+m[2]-1&&t.getUTCFullYear()===+m[3]?d/86400000:NaN;};
+const rows=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/).slice(1).map(l=>{const x=l.split(";");return {id:x[0],d:day(x[1]),y:x[5]===""||/^NA$/i.test(x[5])?null:Number(x[5])};});
+const valid=rows.filter(x=>Number.isFinite(x.d));if(valid.some(x=>x.y!==null&&!Number.isFinite(x.y)))throw Error("numeric");
+const by={};for(const x of valid)(by[x.id]??=[]).push(x);for(const v of Object.values(by)){if(new Set(v.map(x=>x.d)).size!==v.length)throw Error("duplicate");v.sort((a,b)=>a.d-b.d);}
+const start=day("22.07.2019"),test=day("27.09.2019"),end=day("03.12.2019");
+const pred=[];for(const x of valid){if(x.d<start||x.d>end)continue;const h=by[x.id].filter(z=>z.d<x.d&&z.d>=x.d-56&&z.y!==null);const recent=h.filter(z=>z.d>=x.d-28);if(!recent.length)continue;const b=recent.reduce((a,z)=>a+z.y,0)/recent.length,week=h.filter(z=>(x.d-z.d)%7===0),w=(week.reduce((a,z)=>a+z.y,0)+3*b)/(week.length+3);pred.push({...x,b,w,n:week.length,gap:x.d-Math.max(...recent.map(z=>z.d))});}
+const stats=(v,n,gap)=>{const a=v.filter(x=>x.n>=n&&x.gap<=gap),o=v.filter(x=>x.y!==null),k=a.filter(x=>x.y!==null);const mae=(v,f)=>v.length?v.reduce((s,x)=>s+Math.abs(x.y-f(x)),0)/v.length:null;return {n,gap,issued:v.length,accept:a.length,observed:o.length,scored:k.length,coverage:k.length/o.length,mae:mae(k,x=>x.w),paired:mae(k,x=>x.b),fallback:mae(o,x=>x.n>=n&&x.gap<=gap?x.w:x.b),base:mae(o,x=>x.b),all:mae(o,x=>x.w)};};
+const cal=pred.filter(x=>x.d<test),t=pred.filter(x=>x.d>=test);
+const rules=[[0,28],[2,28],[4,28],[6,28],[0,2],[4,2],[6,2]];
+const selection=rules.slice(1).map(([n,g])=>stats(cal,n,g)).filter(x=>x.coverage>=.5).sort((a,b)=>a.mae-b.mae)[0];
+return {rows:rows.length,invalid:rows.length-valid.length,cal:rules.map(([n,g])=>stats(cal,n,g)),test:rules.map(([n,g])=>stats(t,n,g)),selection,selectedTest:stats(t,selection.n,selection.gap)};
+}
+console.log(audit(s));
+```
+
+Decyzja: nie wdrażać selektywnej reguły jako poprawy prognozy, zachować rozdział jakości danych, abstencji, prognozowania i działań. Priorytet: niezależny zbiór z prawdziwymi znacznikami czasu i bezpieczna prospektywna walidacja shadow; brak modelu indywidualnego i nowych obowiązków monitorowania. Bez zmian planu 3.0, SRT i aplikacji.
