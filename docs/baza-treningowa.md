@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–272
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–275
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -658,6 +658,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Antycypacja specyficzna dla boksu, kompromis szybkość–trafność i rozkład czasu | 265, 266, 267 | rozdzielać pominięcia, trafność wszystkich prób i krzywe poprawnych odpowiedzi w czasie |
 | Informacja zwrotna, nabywanie umiejętności, retencja i transfer | 268, 269, 270 | rozdzielać efekt pakietu, poziom odroczony, zmianę po treningu i transfer; audytować braki |
 | Diagnostyka ograniczeń, profil F–V i selekcja najgorszego pomiaru | 15, 52, 105, 106, 271, 272 | rozdzielać korelację, przyczynę, umiejętność testu i efekt interwencji; kontrolować wielokrotność |
+| Wartość informacji, koszt pomiaru i sekwencyjna diagnostyka | 182, 183, 273, 274, 275 | porównywać decyzję bez testu, koszt i zależności testów oraz korzyść dla zawodnika |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3128,3 +3129,86 @@ console.log(audit());
 ```
 
 Decyzja: rozszerzyć architekturę badawczą o kontrolę selekcji najsłabszej miary i alternatywnych przyczyn; nie diagnozować ograniczeń CARLOS bez porównywalnych pomiarów. Następny priorytet: minimalny protokół zbierania danych i prospektywna walidacja użyteczności decyzji. Bez zmian planu 3.0, SRT i aplikacji.
+
+## 65. CARLOS — Decision Utility Intelligence i Optimal Diagnostic Strategy (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, uzupełnienie QB-182/183, dokładny model dyskretny wartości informacji i optymalizacji kolejności pomiarów. Wyłącznie przykład teoretyczny, nie estymacja prawdopodobieństwa stanu CARLOS ani algorytm medyczny. Plan 3.0, SRT, aplikacja i widoczność bez zmian.
+
+- QB-273 — ISPOR Value of Information Analysis Emerging Good Practices Task Force (2020), Value of Information Analytical Methods: Report 2, https://doi.org/10.1016/j.jval.2020.01.004; PMID 32197720; https://pmc.ncbi.nlm.nih.gov/articles/PMC7373630/. Abstrakt i indeksowane fragmenty HTML; pełne otwarcie PMC zablokowane. EVPI, EVPPI, EVSI i ENBS pozwalają rozróżnić wartość idealnej informacji, informacji częściowej i konkretnego projektu zbierania danych od kosztu. To metodologia ekonomiki zdrowia; model 65.2 jest analogią jednokrotnej decyzji o hipotetycznym stanie, nie odtworzeniem analizy populacyjnej ISPOR. Decyzja: jawnie modelować wartość i koszt dodatkowego pomiaru.
+- QB-274 — Christopher H. Jackson, Gianluca Baio, Anna Heath, Mark Strong, Nicky J. Welton, Edward C.F. Wilson (online 2021, tom 2022), Value of Information Analysis in Models to Inform Health Policy, https://doi.org/10.1146/annurev-statistics-040120-010730; https://pmc.ncbi.nlm.nih.gov/articles/PMC7612603/. Abstrakt wydawcy i indeksowane fragmenty; pełne otwarcie PMC zablokowane. Przegląd metod decyzyjnych i ustalania priorytetów zbierania danych. Wartość zależy od modelu, funkcji straty i niepewności, nie tylko od precyzji. Nie potwierdza użyteczności testu bokserskiego. Decyzja: przeprowadzać analizę wrażliwości na priory, koszt i skutki decyzji.
+- QB-275 — Andrew J. Vickers, Elena B. Elkin (2006), Decision curve analysis: a novel method for evaluating prediction models, https://doi.org/10.1177/0272989X06295361; PMID 17099194. Abstrakt PubMed; strona wydawcy niedostępna. Net benefit uwzględnia względny koszt niepożądanego działania i zaniechania; porównuje strategie na zakresie progów. Nie wykonano klasycznej empirycznej DCA, a próg w 65.2 wynika z hipotetycznej funkcji straty, nie z ryzyka urazu. Decyzja: odróżniać trafność predykcyjną od użyteczności działania, zawsze porównywać z prostą strategią.
+
+### 65.1. Uzupełnienie dowodów sportowych
+
+QB-182, Rebelo i wsp. (2026), https://doi.org/10.1007/s40279-026-02417-4: minimalna, adekwatna i dokładna diagnostyka, interpretacja indywidualna i koszt błędów decyzji. QB-183, Besson i wsp. (2026), https://doi.org/10.3389/fspor.2026.1983979: dwa oddzielne poziomy oceny — zmiana decyzji oraz wynik istotny dla zawodnika; dodatkowo koszty, przestrzeganie reguły i modyfikacje trenera. Obie publikacje koncepcyjne; nie dowodzą efektu wdrożenia CARLOS. Ponowny audyt abstraktów i indeksowanych fragmentów, nie nowe rekordy.
+
+### 65.2. Dokładna optymalizacja sekwencyjna — wykonano
+
+Hipotetyczny stan s=1 oznacza, że niskokosztowa, odwracalna zmiana nieklinicznego zadania byłaby korzystna; s=0 oznacza brak takiej potrzeby. Działania base/change. Strata zaniechania przy s=1 równa F, niepotrzebnej zmiany przy s=0 równa 1, prawidłowych decyzji 0. Nie jest to model bezpieczeństwa, kontuzji ani zgoda na zwiększenie kontaktu. Próg decyzji wynika z porównania p*F i (1−p), tj. 1/(1+F). Test A: czułość 0,7, swoistość 0,8, koszt 0,04; R powtórzenie A: z prawdopodobieństwem 0,6 kopiuje odpowiedź A, w pozostałych 0,4 losuje niezależny wynik o tej samej czułości i swoistości; koszt 0,04. B: czułość 0,9, swoistość 0,9, warunkowo niezależny od A/R, koszt 0,30. Wszystkie liczby umowne, koszty w jednostkach straty, nie pieniądze, minuty lub sRPE. Model zna prawdziwe parametry i zakłada stan stały podczas testów.
+
+Enumeracja 16 światów (s,A,R,B). Rekurencja na masach prawdopodobieństwa: stop = min(F*P(s=1, historia), P(s=0, historia)); test = P(historia)*koszt + suma optymalnych strat dzieci; dopuszczalne jest zakończenie bez kolejnego testu. Każdy test maksymalnie raz, remis z tolerancją 1e-12 rozstrzygany na rzecz stop albo pierwszego testu w kolejności A,R,B. R jest generowany jako skorelowany wynik i może być obserwowany przed A w modelu matematycznym; w praktyce etykiety są wymienne, A i R mają te same rozkłady marginalne i koszty. Nie jest to zalecenie odwróconej kolejności rzeczywistych pomiarów. EVPI=wyjściowa minimalna strata przy bezkosztowej idealnej informacji i zerowej stracie poprawnej decyzji. Przy p=0,25, F=3, mnożniku kosztów 1:
+
+| Strategia | Oczekiwana strata łącznie z kosztami |
+| --- | ---: |
+| none | 0.7500 |
+| A | 0.4150 |
+| B | 0.4500 |
+| A+R | 0.4400 |
+| A+B | 0.4900 |
+| A+R+B | 0.5300 |
+| adaptacyjna | 0.4076 |
+
+W tym przykładzie strategia adaptacyjna: A, następnie R; gdy wyniki zgodne, stop (oba ujemne: base, oba dodatnie: change), gdy rozbieżne: B; wtedy ujemny B: base, dodatni B: change. Zysk netto vs bez testów 0,3424, vs sam A 0,0074 (1,78% mniejsza strata). Nie utożsamiać procentowej redukcji straty z poprawą sportową. B dokładniejszy, ale droższy, nie zawsze lepszy. Wymuszanie wszystkich testów kosztuje więcej niż ich wartość w tym przykładzie.
+
+### 65.3. Analiza wrażliwości — wykonano
+
+Siatka p=0,05…0,95 krokiem 0,05, F=1,3,5, mnożnik wszystkich kosztów 0,5/1/2: 171 scenariuszy. W 73 przypadkach optymalny stop bez testu (base 16, change 57); pierwszy A 92, pierwszy B 6. A i R symetryczne, rozstrzygnięcie remisu nie dowodzi przewagi A nad R. Nie jest to empiryczny rozkład prawdopodobieństw ani częstość prawidłowych decyzji na zawodnikach. W każdym scenariuszu sprawdzono: strata adaptacyjna nie większa od sześciu strategii stałych, nieujemna, zysk nie większy od EVPI. Wynik wszystkich kontroli: true; ponowne uruchomienie identyczne: true. Są to kontrole wewnętrzne, nie niezależna weryfikacja poprawności implementacji.
+
+| p | bez testu | A | B | adaptacyjna | pierwszy krok |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 0.05 | 0.1500 | 0.1900 | 0.4100 | 0.1500 | base |
+| 0.10 | 0.3000 | 0.3100 | 0.4200 | 0.2440 | A |
+| 0.15 | 0.4500 | 0.3450 | 0.4300 | 0.3060 | A |
+| 0.20 | 0.6000 | 0.3800 | 0.4400 | 0.3680 | A |
+| 0.25 | 0.7500 | 0.4150 | 0.4500 | 0.4076 | A |
+| 0.30 | 0.7000 | 0.4500 | 0.4600 | 0.4334 | A |
+| 0.40 | 0.6000 | 0.5200 | 0.4800 | 0.4240 | A |
+| 0.50 | 0.5000 | 0.5400 | 0.5000 | 0.3900 | A |
+| 0.60 | 0.4000 | 0.4400 | 0.5200 | 0.3560 | A |
+| 0.75 | 0.2500 | 0.2900 | 0.5500 | 0.2500 | change |
+| 0.90 | 0.1000 | 0.1400 | 0.4000 | 0.1000 | change |
+
+### 65.4. Decision Utility Gate — projekt prospektywny
+
+Z góry ustalić decyzję, istotny wynik zawodnika, horyzont i dopuszczalne alternatywy. Rejestrować decyzję trenera przed i po udostępnieniu nowej nieklinicznej informacji; dokumentować zgodność wykonania, przyczynę odstępstwa, czas i koszt pomiaru, późniejszy wynik i zdarzenia niepożądane. Nie ukrywać informacji bezpieczeństwa, nie odmawiać niezbędnych badań. Zmiana decyzji nie dowodzi poprawy wyniku; porównanie rezultatów po decyzjach może być obciążone wskazaniami, zmęczeniem, kalendarzem i zmianą stanu. Bez danych nie estymować prawdopodobieństwa, czułości ani wartości indywidualnej. Porównać w pierwszej kolejności prosty minimalny protokół z obecnym monitoringiem, bez dodatkowych sesji i kontaktu. Przyszłe wdrożenie wymaga zgody, kalibracji, odrębnej prospektywnej oceny użyteczności oraz ochrony danych.
+
+### 65.5. Kod reprodukcji
+
+```javascript
+function audit(){
+const tests=["A","R","B"],cost={A:.04,R:.04,B:.30};
+const worlds=[];for(let s=0;s<2;s++)for(let A=0;A<2;A++)for(let R=0;R<2;R++)for(let B=0;B<2;B++){
+ const pa=s?.7:.2,pb=s?.9:.1;
+ const pr=.6*Number(R===A)+.4*(R?pa:1-pa);
+ worlds.push({s,A,R,B,q:(A?pa:1-pa)*pr*(B?pb:1-pb)});
+}
+function evaluate(p,fn=3,m=1){
+ const w=worlds.map(x=>({...x,w:x.q*(x.s?p:1-p)}));
+ const sum=(v)=>v.reduce((a,x)=>a+x.w,0);
+ function stop(v){const l0=fn*sum(v.filter(x=>x.s)),l1=sum(v.filter(x=>!x.s));return {loss:Math.min(l0,l1),action:l0<=l1?"base":"change"};}
+ function split(v,k){return [v.filter(x=>!x[k]),v.filter(x=>x[k])];}
+ function fixed(v,ks){if(!ks.length)return stop(v).loss;const [k,...rem]=ks;return sum(v)*cost[k]*m+split(v,k).reduce((a,b)=>a+fixed(b,rem),0);}
+ function opt(v,ks){let best=stop(v);for(const k of ks){const children=split(v,k).map(b=>opt(b,ks.filter(t=>t!==k)));const loss=sum(v)*cost[k]*m+children.reduce((a,b)=>a+b.loss,0);if(loss<best.loss-1e-12)best={loss,action:k,children};}return best;}
+ const base=stop(w).loss,strategies=Object.fromEntries([[],["A"],["B"],["A","R"],["A","B"],["A","R","B"]].map(ks=>[ks.join("+")||"none",fixed(w,ks)]));const adaptive=opt(w,tests);
+ return {p,fn,m,base,strategies,adaptive,net:base-adaptive.loss,evpi:base};
+}
+const example=evaluate(.25);
+const grid=[];for(let i=1;i<=19;i++)for(const fn of [1,3,5])for(const m of [.5,1,2])grid.push(evaluate(i*.05,fn,m));
+const checks=grid.every(r=>r.adaptive.loss<=Math.min(...Object.values(r.strategies))+1e-10&&r.adaptive.loss>=-1e-10&&r.net<=r.evpi+1e-10);
+const counts={};for(const r of grid)counts[r.adaptive.action]=(counts[r.adaptive.action]||0)+1;
+return {example,grid:grid.length,checks,counts,curve:[.05,.1,.15,.2,.25,.3,.4,.5,.6,.75,.9].map(p=>{const r=evaluate(p);return [p,r.base,r.strategies.A,r.strategies.B,r.adaptive.loss,r.adaptive.action]})};
+}
+console.log(audit());
+```
+
+Decyzja: zachować optymalizację wartości informacji jako metodę badawczą, nie automatyzować decyzji treningowych i nie ustalać nowych progów. Następny priorytet: minimalny rejestr decyzji, obserwacja prospektywna oraz identyfikowalność skutku działania. Bez zmian planu 3.0, SRT i aplikacji.
