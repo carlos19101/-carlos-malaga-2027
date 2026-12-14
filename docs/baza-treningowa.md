@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–295
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–297
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -666,6 +666,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Integracja modułów, odtwarzalność i użyteczność wdrożenia | 77, 182, 183, 288, 289, 290 | oddzielać dowód, wykonalność, zgodność realizacji i skutek; kontrolować zależności |
 | Praktyczny transfer INT i plyometrii, profil rundowy | 19, 100, 113, 291, 292 | rozdzielać liczbę i intensywność ciosów, koszt fizjologiczny, pojedynczy cios i powtarzalność |
 | Praca nóg, zwinność reaktywna, równowaga i zmęczenie | 85, 104, 107, 112, 214, 293, 294, 295 | rozdzielać zmianę kierunku, wybór reakcji, kontrolę pozycji i transfer; weryfikować spójność tabel |
+| Celność, koordynacja wzrokowo-ruchowa, kontekst i biofeedback | 80, 81, 85, 107, 217, 296, 297 | rozdzielać celność trafienia, zgodność z modelem i strukturę zadań; kontrolować transfer i mianownik |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3747,3 +3748,49 @@ return {j,contrasts:{cone:j[0].change-j[1].change,ladder:j[2].change-j[3].change
 console.log(audit());
 ```
 Ponowne obliczenia identyczne: true. Dane zagregowane i scenariusze matematyczne, bez danych jednostkowych. Plan 3.0, SRT, aplikacja, widoczność bez zmian. Następny priorytet: ocena jakości techniki w zadaniach ruchowych, rozdzielenie celności, kontroli pozycji, kosztu i zachowania zdolności między rundami.
+
+## 73. CARLOS — Dynamic Punch Accuracy i Technical Movement Intelligence (14.12.2026)
+
+Zakres: dwa nowe samodzielne rekordy bokserskie, audyt regresji i interpretacji wskaźników, syntetyczny kontrprzykład wpływu struktury zadań na celność. Nie bezpośrednia walidacja celności w ruchu ani nowy program. Plan 3.0, SRT, aplikacja bez zmian.
+
+- QB-296 — Rui Wu, Qingyuan Yang, Weijia Cui, Dongxu Gao, Yifei Luo, Dexin Wang (16.07.2024), Relationship between visual ability assessment and punch performance in competition in male amateur boxers, https://doi.org/10.3389/fphys.2024.1429554. Pełny HTML Frontiers (metody, tabele 1–4), 26 wysoko wytrenowanych mężczyzn, dziesięć komputerowych testów przed zawodami sezonu 2023/24 i obserwacja celności w mistrzostwach krajowych. Średnia celność 26,28±6,49%, silne korelacje z trzema predyktorami wybranymi krokowo (czas reakcji, koordynacja oko–ręka, percepcja głębi). Skorygowane R² 0,925 w tej próbie, brak odrębnej walidacji. Badanie obserwacyjne, nie test treningu wzroku. W opisie metody mianownik jest niespójny z Tab.1 (tam trafienia/próby); w audycie przyjęto definicję tabeli, nie sprawdzono surowych danych. Wyniki GNG różne w tekście i Tab.3 (tekst −0,828, tabela +0,801). Nie rozstrzygnięto. Możliwe powiązanie populacji z QB-104 i innymi badaniami autorów; nie ustalono tożsamości prób. Audyt modelu 73.1.
+- QB-297 — Ilshat Khasanshin, Aleksey Osipov (29.11.2021), Using an artificial neural network to develop an optimal model of straight punch in boxing and training in punch techniques based on this model and real-time feedback, https://doi.org/10.1371/journal.pone.0259457; PMID 34843506; https://pmc.ncbi.nlm.nih.gov/articles/PMC8629283/. Pełny HTML PLOS, metody i wyniki; 10 doświadczonych mężczyzn do budowy modelu i 2 grupy mniej doświadczonych po 10 osób do miesięcznej interwencji. Pojedyncze proste na nieruchomej tarczy, nie kombinacje w ruchu. Grupy ćwiczyły w różnych salach; nie potwierdzono randomizacji, kontroli efektu sali ani odroczonej retencji. Średnia poprawa autorskiego wskaźnika jakości 17,51% z feedbackiem i 8,56% bez; różnica średnich względnych zmian 8.95 p.p., nie estymacja skorygowana, brak CI i testu różnicy w niniejszym audycie. Autorski wskaźnik oparty na szybkości i parametrach siłowo-czasowych nie mierzy trafienia w cel, pełnej jakości techniki ani bezpośrednio mocy mechanicznej. W Fig.9 accuracy oznacza podobieństwo do modelu, nie celność ciosu. Etykieta najlepszych 5% ciosów oparta na tych samych rodzajach parametrów; nie zweryfikowano rozdzielenia walidacji według osoby, niezależnej klasyfikacji jakości ani bezpieczeństwa. Repozytorium danych wskazane przez autorów https://github.com/hasanshin/punch_dataset, nie pobierano. Decyzja: nie tworzyć uniwersalnego wzorca techniki, rozdzielać podobieństwo do wzorca od skuteczności zadania i retencji, bez nowych prób lub urządzeń.
+
+### 73.1. Audyt spójności QB-296 — wykonano
+
+W Tab.3 przyjęto r dla RT −0,916, EHC −0,828, DP −0,820, w Tab.4 standaryzowane beta −0,441, −0,346, −0,297. Przy założeniu OLS z wyrazem wolnym, tej samej próby n=26 i trzech predyktorów: R²=1−(1−R²adj)*(n−k−1)/(n−1)=0.934000. Niezależna kontrola tożsamości OLS R²=sum(beta_j*r_j)=0.933984. Różnica -0.000016, zgodna z zaokrągleniami. Dla prostego modelu RT na tej samej próbie R²=r²=0.839056, R²adj=0.832350. Przyrost nieskorygowanego R² dwóch dalszych predyktorów 9.4944 p.p.; tylko dopasowanie wewnątrz próby, nie przyrost trafności predykcyjnej i nie niezależny udział przyczynowy. Nie odtworzono procesu doboru krokowego ani walidacji.
+
+Kontrola skali przedziałów Tab.4: przeliczenie standaryzowanych beta na niestandaryzowane b=beta*SDy/SDx przy SDy=6,49 p.p. i SD z Tab.2:
+
+| Zmienna | beta | Raportowany CI | b obliczone | CI zawiera beta | CI zawiera b |
+| --- | ---: | --- | ---: | --- | --- |
+| RT | -0.441 | -0.141 do -0.05 | -0.09556 | nie | tak |
+| EHC | -0.346 | -0.839 do -0.297 | -0.56849 | tak | tak |
+| DP | -0.297 | -0.059 do -0.016 | -0.03726 | nie | tak |
+
+Dwa z trzech przedziałów nie obejmują standaryzowanego oszacowania, ale wszystkie obejmują oszacowanie niestandaryzowane. Prawdopodobna różnica skal oznaczeń; bez wyników źródłowych nie rozstrzygać i nie przypisywać tych CI do beta. W tekście post hoc f²=0,33 dla jednego testowanego predyktora, podczas gdy pełne modelowe R²/(1−R²)=14.152. Są to potencjalnie różne kontrasty; brak definicji modelu zredukowanego, nie stwierdzać błędu samego f² i nie traktować mocy post hoc jako niezależnego potwierdzenia. Ujemna korelacja czasu z celnością nie dowodzi, że zmiana RT poprawi celność; wspólne doświadczenie, dobór przeciwników i struktura zadań mogą wpływać na oba wyniki.
+
+### 73.2. Context Mix Lab — wykonano
+
+Syntetyczny kontrprzykład: w warunku A (prostsze zadanie) celność przed 80%, po 85%; w B (trudniejsze zadanie) przed 40%, po 45%. Oba poprawiają się o 5 p.p., ale surowa celność zależy od proporcji. Przykład 100 obserwowalnych prób w każdym okresie: przed 80 A i 20 B, trafienia 64+8=72; po 20 A i 80 B, trafienia 17+36=53. Surowa zmiana −19 p.p., standaryzacja do równych wag 50/50: 60%→65%, +5 p.p. To wyłącznie matematyczna ilustracja, nie częstość trafień ani próg CARLOS.
+
+Enumeracja 11 udziałów A przed i 11 po (0,10,...,100%) = 121 kombinacji wartości oczekiwanych. W 45 surowa różnica była ujemna mimo dodatniej zmiany warunkowej; zakres -35 do +45 p.p. Przy udziałach 0 lub 100% jedna warstwa jest nieobserwowalna w danym okresie, więc z samych danych nie można zidentyfikować standaryzowanej zmiany; w generatorze znamy oba parametry, nie jest to imputacja rzeczywistych danych. Wagi 50/50 arbitralne; w realnej ocenie ustalać referencyjny rozkład warunków i minimalne pokrycie z góry. Raportować liczbę prób, trafienia, przypadki nieobserwowalne, kontekst, surową celność i porównania w tych samych warunkach; brak pokrycia = brak podstaw do bezpośredniego porównania. Różnice jakościowe mogą zależeć od przeciwnika, zmiany tempa, rodzaju ruchu i zmęczenia; nie uznawać zmiany agregatu za poprawę lub pogorszenie zdolności. Bez szacowania CI i bez danych indywidualnych.
+
+### 73.3. Technical Movement Gate — projekt
+
+Odrębne wyniki: celność wobec zadanego celu, obserwowalność, czas wykonania, zgodność z instrukcją, kontrola pozycji, koszt i retencja. Nie utożsamiać oceny trafienia z rozpoznaniem typu ruchu przez sensor ani zgodnością z wzorcem kinematycznym. W razie przyszłej oceny istniejących bezkontaktowych zadań porównywać podobny cel, warunki i horyzont; ocena trenerem, nie wymuszać stałego wzorca dla wszystkich zawodników. Nie zmieniać rubryki SRT na podstawie tych prac, nie wprowadzać nowych prób, urządzeń, kontaktu, sesji ani dodatkowego zmęczenia. Brak danych o dynamicznym trafieniu podczas przemieszczania w obu nowych pracach, brak podstaw do twierdzenia o konkretnym optymalnym wzorcu ruchu. Do półmaratonu zachować istniejące priorytety planu.
+
+### 73.4. Reprodukcja
+```javascript
+function audit(){
+const n=26,k=3,adj=.925,ySD=6.49;
+const R2=1-(1-adj)*(n-k-1)/(n-1);
+const rows=[["RT",-.916,-.441,29.95,[-.141,-.05]],["EHC",-.828,-.346,3.95,[-.839,-.297]],["DP",-.82,-.297,51.73,[-.059,-.016]]].map(([name,r,beta,sd,ci])=>({name,r,beta,sd,ci,b:beta*ySD/sd,containsBeta:ci[0]<=beta&&beta<=ci[1],containsB:ci[0]<=beta*ySD/sd&&beta*ySD/sd<=ci[1]}));
+const dot=rows.reduce((s,x)=>s+x.r*x.beta,0);
+const rtR2=rows[0].r**2,rtAdj=1-(1-rtR2)*(n-1)/(n-2);
+let grid=[];for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const pre=40+4*i,post=45+4*j;grid.push({i,j,pre,post,change:post-pre});}
+return {R2,dot,difference:dot-R2,rtR2,rtAdj,increment:R2-rtR2,fullF2:R2/(1-R2),rows,grid: grid.length,reversed:grid.filter(x=>x.change<0).length,example:grid.find(x=>x.i===8&&x.j===2),standardized:[60,65],min:Math.min(...grid.map(x=>x.change)),max:Math.max(...grid.map(x=>x.change)),feedbackContrast:17.51-8.56};
+}
+console.log(audit());
+```
+Ponowne obliczenia identyczne: true. Nie przeprowadzono niezależnej replikacji regresji lub interwencji, ani nowych pomiarów. Następny priorytet: porównywalność jakości techniki w ramach istniejących rund, dynamika zmienności celności, odróżnienie błędów wykonania i obserwacji. Plan 3.0, SRT, aplikacja i widoczność pozostają bez zmian.
