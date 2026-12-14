@@ -1,6 +1,6 @@
 # Baza treningowa — trenerzy, zawodnicy i protokoły
 
-Stan: 11.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
+Stan: 14.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
 
 ## Standard dokumentowania
 
@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–252
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–255
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -651,6 +651,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Benchmark chronologiczny i jakość prognoz obciążenia | 246, 247 | porównywać proste modele na wspólnych dniach, badać opóźnienia i nie utożsamiać obciążenia z adaptacją |
 | Prognozy sezonowe, kombinacje i indywidualny dobór modelu | 248, 249 | oddzielać dobór od testu, porównywać błędy mikro i makro, nie utożsamiać personalizacji z poprawą |
 | Niezależny zbiór biegowy i integralność chronologii | 250, 251, 252 | sprawdzać orientację okien, deduplikować dni, rozdzielać obciążenie i samoopis regeneracji |
+| Kalibracja przedziałów, zależność czasowa i pokrycie indywidualne | 253, 254, 255 | oceniać IS, szerokość, pokrycie mikro i makro, nie obiecywać gwarancji indywidualnych |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2665,3 +2666,51 @@ console.log(benchmark(s)); // s = UTF-8 treść wskazanego pliku
 ```
 
 Decyzja: zachować mean28 i weekday jako kandydatów do dalszej oceny, oddzielać prognozowanie dystansu i samoopisu od adaptacji. Nie stosować do ustalania dawki, gotowości lub urazów; nie modyfikować planu, SRT ani aplikacji. Priorytet: zbiór z pełnymi dziennikami i prawdziwymi czasami pomiaru, a następnie kalibracja przedziałów na osobnym okresie. Nie analizowano osobistych danych CARLOS, nie redystrybuowano danych źródłowych.
+
+## 58. CARLOS — Uncertainty Calibration Lab i Probabilistic Forecasting Intelligence (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, eksploracyjny benchmark przedziałów na wcześniej analizowanym zbiorze QB-243, bez zmian planu 3.0, SRT i aplikacji. Nie walidacja na bokserach ani prospektywna.
+
+- QB-253 — Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, Ryan J. Tibshirani (2021), The limits of distribution-free conditional predictive inference, https://doi.org/10.1093/imaiai/iaaa017. Abstrakt wydawcy. Marginalne pokrycie nie gwarantuje pokrycia warunkowego; bez założeń rozkładowych dokładne nietrywialne gwarancje warunkowe nie są ogólnie możliwe. Decyzja: raportować pokrycie per zawodnik i nie przedstawiać nominalnego 90% jako indywidualnej gwarancji.
+- QB-254 — Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, Ryan J. Tibshirani (2023), Conformal prediction beyond exchangeability, https://doi.org/10.1214/23-aos2276; https://arxiv.org/abs/2202.13415. Abstrakt i wybrane fragmenty tekstu HTML. Ważone kwantyle i granice luki pokrycia przy naruszeniach wymienności. Nie odtworzono twierdzeń ani algorytmów autorów. Decyzja: przy zależności i dryfie traktować empiryczną kalibrację jako wynik retrospektywny, nie gwarancję conformal.
+- QB-255 — Yaniv Romano, Evan Patterson, Emmanuel J. Candès (2019), Conformalized Quantile Regression, https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html; https://arxiv.org/abs/1905.03222. Rekord i abstrakt. Połączenie regresji kwantylowej z kalibracją conformal pozwala dostosować szerokość do heterogenicznej niepewności przy odpowiednich założeniach. Nie implementowano CQR; proste skalowanie w 58.1 nie jest CQR. Decyzja: porównywać adaptacyjne szerokości z prostą kalibracją, mierzyć straty w ogonach.
+
+### 58.1. Benchmark chronologiczny — wykonano
+
+Dane: https://github.com/lenakba/missing-data-in-training-load/blob/main/norwegian_premier_league_football_td_anon.csv, blob d89c8e4453abf6de5c3accc7812e86a2801b270f. 4871 wierszy, 4 bez poprawnego formatu daty wyłączono. Model punktowy weekday z etapu 56; odtworzono MAE 167,81698 na 526 wierszach (23 osoby). Kalibracja 22.07–26.09.2019: 810 ocenialnych wierszy, test 27.09–03.12.2019: 526. Wcześniejsza historia aktualizowana chronologicznie, brak rzeczywistych czasów dostępności. Wybór modelu punktowego był eksploracyjny i na tym samym zbiorze.
+
+Trzy metody: fixed — kwantyl bezwzględnych błędów kalibracyjnych; scaled — kwantyl błędów podzielonych przez max(100, prognoza), przemnożony przez skalę aktualnej prognozy; rolling — kwantyl błędów wszystkich osób z poprzednich 28 dni (minimum 197 obserwacji w teście), aktualizowany wyłącznie po wcześniejszych datach. Kwantyl rzędu ceil((n+1)*poziom); symetryczne półszerokości, dolna granica obcięta do 0 dla nieujemnego celu. Poziomy 80% i 90%, parametry 100 i 28 przyjęto roboczo. Nie ma gwarancji wymienności, niezależności, ani poprawnego pokrycia warunkowego. Nie jest to implementacja EnbPI, ACI ani CQR. Nie imputowano braków, oceniano tylko wspólne obserwowalne cele. Poprzednie dni testowe w rolling służą wyłącznie do sekwencyjnej kalibracji; nie dostrajano metody do wyników końcowych.
+
+| Nominalne pokrycie | Model | Pokrycie mikro % | Szerokość | IS | Pokrycie makro % | Minimum u osób z >=10 obserwacjami % |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 80% | fixed | 87.64 | 600.06 | 745.19 | 84.36 | 70.37 |
+| 80% | scaled | 83.46 | 567.96 | 759.05 | 77.27 | 57.89 |
+| 80% | rolling | 81.18 | 521.62 | 744.72 | 79.44 | 62.96 |
+| 90% | fixed | 94.11 | 719.29 | 867.91 | 90.08 | 76.92 |
+| 90% | scaled | 94.30 | 710.08 | 921.66 | 93.74 | 78.95 |
+| 90% | rolling | 90.68 | 650.26 | 879.00 | 86.83 | 70.37 |
+
+IS = U−L + 2/alpha * (max(0,L−y)+max(0,y−U)), mniejszy lepszy. Jednostki sRPE. Minimum indywidualne opisowe, 17 osób z >=10 obserwacjami, nie estymacja gwarancji. Przy 90% rolling uzyskał najbliższe nominalnemu pokrycie mikro i węższy przedział, fixed niższy IS. Scaled: 0% przekroczeń dolnej granicy i 5,70% górnej, asymetria po obcięciu do zera. Pokrycie rolling 90% w dwóch kolejnych połowach okresu testowego: 92,09% i 89,38%. Makro-pokrycie rolling 86,83%, minimum 70,37%. Nie wybierać zwycięzcy do wdrożenia na podstawie tych danych.
+
+### 58.2. Reprodukcja i ograniczenia
+
+Powtórne wykonanie kodu dało identyczny wynik: true. Kod operuje na źródłowym CSV; nie importowano surowych danych do repozytorium. Brak testów istotności, bootstrapu blokowego i niezależnej kalibracji na nowej kohorcie. Współzależność zawodników i dni ogranicza interpretację empirycznych częstości; nie stosowano przedziałów ufności zakładających niezależność. Wyniki dotyczą prognozy sRPE, nie regeneracji, ryzyka urazu, optymalnej dawki ani adaptacji. Nie utożsamiać pokrycia z pewnością pojedynczej prognozy.
+
+```javascript
+function run(s){
+ const lines=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/),h=lines.shift().split(";"),i=h.indexOf("p_id"),j=h.indexOf("training_date"),k=h.indexOf("srpe"),groups=new Map(),seen=new Set();let invalid=0;
+ const day=(y,m,d)=>Date.UTC(y,m-1,d)/864e5, start=day(2019,7,22),cut=day(2019,9,27);
+ for(const l of lines){const v=l.split(";"),m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(v[j]);if(!m){invalid++;continue;}const t=day(+m[3],+m[2],+m[1]),a=v[i],key=a+"|"+t;if(seen.has(key))throw Error("duplicate");seen.add(key);const y=v[k]===""||v[k]==="NA"?null:Number(v[k]);if(y!==null&&(!Number.isFinite(y)||y<0))throw Error("value");if(!groups.has(a))groups.set(a,new Map());groups.get(a).set(t,y);}
+ const avg=x=>x.reduce((a,b)=>a+b,0)/x.length;
+ const quant=(x,p)=>{const a=[...x].sort((a,b)=>a-b),rank=Math.ceil((a.length+1)*p);if(rank>a.length)throw Error("insufficient calibration");return a[Math.max(0,rank-1)];};
+ const rows=[];for(const [a,g] of groups){for(const [t,y] of g){if(t<start||y===null)continue;const past=[];for(let d=t-56;d<t;d++){const v=g.get(d);if(v!=null)past.push({d,v});}const base=past.filter(x=>x.d>=t-28);if(!base.length)continue;const b=avg(base.map(x=>x.v)),same=past.filter(x=>(t-x.d)%7===0),p=(same.reduce((z,x)=>z+x.v,0)+3*b)/(same.length+3);rows.push({a,t,y,p,e:Math.abs(y-p),scale:Math.max(100,p)});}}
+ rows.sort((a,b)=>a.t-b.t);const cal=rows.filter(r=>r.t<cut),test=rows.filter(r=>r.t>=cut),out={};
+ for(const level of [.8,.9]){const fixed=quant(cal.map(r=>r.e),level),scaled=quant(cal.map(r=>r.e/r.scale),level);const methods={fixed:r=>fixed,scaled:r=>scaled*r.scale,rolling:r=>quant(rows.filter(z=>z.t<r.t&&z.t>=r.t-28).map(z=>z.e),level)};const scores={};
+ for(const [name,q] of Object.entries(methods)){const scored=test.map(r=>{const w=q(r),lo=Math.max(0,r.p-w),hi=r.p+w,missLow=r.y<lo,missHigh=r.y>hi;return {...r,hit:!(missLow||missHigh)?1:0,low:+missLow,high:+missHigh,width:hi-lo,score:hi-lo+2/(1-level)*(Math.max(0,lo-r.y)+Math.max(0,r.y-hi))};});const persons=[...new Set(scored.map(x=>x.a))];const by=persons.map(a=>scored.filter(x=>x.a===a));const split=cut+Math.floor((Math.max(...test.map(x=>x.t))-cut+1)/2);scores[name]={coverage:avg(scored.map(x=>x.hit)),width:avg(scored.map(x=>x.width)),IS:avg(scored.map(x=>x.score)),low:avg(scored.map(x=>x.low)),high:avg(scored.map(x=>x.high)),macro:avg(by.map(z=>avg(z.map(x=>x.hit)))),min10:Math.min(...by.filter(z=>z.length>=10).map(z=>avg(z.map(x=>x.hit)))),n10:by.filter(z=>z.length>=10).length,first:avg(scored.filter(x=>x.t<split).map(x=>x.hit)),second:avg(scored.filter(x=>x.t>=split).map(x=>x.hit)),rollingMin:Math.min(...test.map(r=>rows.filter(z=>z.t<r.t&&z.t>=r.t-28).length))};}
+ out[level]={fixed,scaled,scores};}
+ return {rows:lines.length,invalid,cal:cal.length,test:test.length,athletes:new Set(test.map(x=>x.a)).size,mae:avg(test.map(x=>x.e)),out};
+}
+console.log(run(s)); // s = UTF-8 treść wskazanego CSV
+```
+
+Decyzja badawcza: zachować fixed i rolling jako kandydatów; dla każdego celu osobna kalibracja. Raportować nominalny poziom, empiryczne pokrycie mikro i makro, szerokość, IS, liczebności, asymetrię przekroczeń, zmiany w czasie i abstencje. Brak kalibracji prospektywnej na danych bokserskich oznacza status eksperymentalny. Następny priorytet: niezależny pełny dziennik, analiza blokowa i hierarchiczna, bez zmiany planu 3.0.
