@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–304
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–307
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -670,6 +670,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Koszt dawki siłowej, odpowiedź doraźna i odroczona, wskaźnik mocy | 11, 20, 33, 171, 298, 299 | rozdzielać objętość i próg VL, czas oceny, siłę i prędkość, nie utożsamiać iloczynu maksimów z mocą |
 | Profil wytrzymałości, tempo spadku i wiarygodność diagnostyki zmęczenia | 6, 19, 175, 177, 300, 301, 302 | rozdzielać poziom początkowy, bezwzględne wykonanie, spadek względny, przebieg i błąd pomiaru |
 | Trajektoria rund, nieobserwowalność i granice zmiany | 242, 243, 244, 296, 300, 303, 304 | oddzielać mianownik, brak obserwacji, granice identyfikacji, błąd pomiaru i zmianę przyczynową |
+| Powtarzalność nachylenia, kowariancja błędów i zmiany między sesjami | 14, 101, 127, 259–261, 300, 305–307 | oddzielać błąd pojedynczego wyniku, losową trajektorię i trwałą adaptację |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3978,3 +3979,56 @@ console.log(audit());
 ```
 
 Decyzja: oddzielić identyfikowalność trendu od precyzji i interpretacji fizjologicznej. Kolejny priorytet: powtarzalność profilu w czasie, korelacja błędów wewnątrz sesji i minimalne wykrywalne zmiany nachylenia. Bez danych indywidualnych nie estymować trwałości CARLOS. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
+
+## 77. CARLOS — Longitudinal Reliability Intelligence (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, analityczna wariancja nachylenia i benchmark Monte Carlo powtarzalności profilu rundowego. Nie badanie bokserów, nie estymacja indywidualna, nie zmiana planu.
+
+- QB-305 — John B. Willett (1989), Some Results on Reliability for the Longitudinal Measurement of Change: Implications for the Design of Studies of Individual Growth, https://doi.org/10.1177/001316448904900309. Abstrakt wydawcy, pełny tekst z ograniczonym dostępem. Powtarzalność oszacowanej zmiany zależy od heterogeniczności prawdziwego wzrostu, wariancji błędu i liczby obserwacji. Kontekst edukacyjno-psychologiczny, nie boks; dodatkowe pomiary nie są automatycznie uzasadnione. Decyzja: nie przenosić rzetelności pojedynczego wyniku na rzetelność trajektorii.
+- QB-306 — Andreas M. Brandmaier, Timo von Oertzen, Paolo Ghisletta, Ulman Lindenberger, Christopher Hertzog (17.04.2018), Precision, Reliability, and Effect Size of Slope Variance in Latent Growth Curve Models: Implications for Statistical Power Analysis, https://doi.org/10.3389/fpsyg.2018.00294; PMID 29755377; pełny HTML wydawcy, abstrakt i wprowadzenie. Autorzy rozróżniają precyzję projektu i wariancję międzyosobniczych nachyleń oraz proponują ECR w kontekście testów wariancji nachylenia. Nie jest to próg zmiany pojedynczego zawodnika; nie odtworzono modeli latentnych ani ECR. Decyzja: jawnie oddzielać błąd estymacji nachylenia, zróżnicowanie między osobami i powtarzalność wewnątrz osoby.
+- QB-307 — J. Martin Bland, Douglas G. Altman (2007), Agreement between methods of measurement with multiple observations per individual, https://doi.org/10.1080/10543400701329422; PMID 17613642. Abstrakt PubMed i wydawcy. Metody zgodności dla zagnieżdżonych powtarzanych pomiarów, także gdy prawdziwa wartość się zmienia. Uzupełnia QB-261, nie niezależny dowód skuteczności treningu. Nie wdrożono ich estymatora LoA. Decyzja: nie liczyć rund, prób ani dni tej samej osoby jako niezależnych uczestników; dobrać strukturę wariancji do pytania.
+
+### 77.1. Model niepewności zmiany nachylenia
+
+Osiem umownych porównywalnych rund, ciągły wynik w jednostkach arbitralnych (nie procent ani wynik SRT). OLS z wyrazem wolnym ma wagi w_i=(i−4,5)/42 dla i=1...8. Jeśli wektor błędów ma kowariancję Sigma, wariancja nachylenia wynosi w' Sigma w. Zwykła wariancja sigma²/42 zakłada niezależne homoskedastyczne błędy. Wspólny addytywny offset całej sesji znika z nachylenia, ale losowa zmiana nachylenia nie. Model: stacjonarny gaussowski AR(1) w rundach o marginalnym SD=5, rho sąsiednich błędów, niezależny offset SD=4 oraz opcjonalna przejściowa losowa składowa nachylenia o SD=1 jednostki/rundę. Sesje niezależne, prawdziwa trwała zmiana równa zero. Var(beta)=25*sum_i sum_j w_i*w_j*rho^abs(i−j)+SD_slope². Dla niezależnych sesji Var(delta)=2*Var(beta); przy zależnych sesjach konieczny składnik −2*Cov(beta1,beta2). Dla tych znanych parametrów normalnych nominalny dwustronny próg 95% to 1,96*sqrt(Var(delta)), nie CI estymowanego parametru ani walidowany MDC CARLOS. Wspólny offset nie znika z bezwzględnego poziomu wykonania, który należy oceniać odrębnie.
+
+### 77.2. Benchmark — wykonano
+
+7 scenariuszy, po 50 000 par sesji (350 000 par, 700 000 sesji; 5,6 mln syntetycznych wyników rund). Generator LCG seed 770014 i transformacja Box–Mullera. Porównano stały naiwny próg 2,1385 (rho=0, SD_slope=0) z progiem uwzględniającym prawdziwe parametry generatora, nie oszacowane z próby. Przekroczenie bezwzględnej różnicy nachyleń ponad próg to fałszywy sygnał trwałej zmiany w tym modelu. Nie rzeczywista częstość u bokserów.
+
+| rho | SD przejściowego nachylenia | SD różnicy teoretyczne | SD empiryczne | Próg modelowy 95% | Fałszywe sygnały naiwny % | Modelowy % |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| -0.5 | 0 | 0.7739 | 0.7726 | 1.5168 | 0.52 | 4.97 |
+| 0 | 0 | 1.0911 | 1.0929 | 2.1385 | 4.87 | 4.87 |
+| 0.4 | 0 | 1.3618 | 1.3509 | 2.6692 | 11.44 | 4.87 |
+| 0.8 | 0 | 1.3378 | 1.3364 | 2.6220 | 10.94 | 4.86 |
+| 0.95 | 0 | 0.8215 | 0.8216 | 1.6102 | 0.95 | 4.99 |
+| 0 | 1 | 1.7862 | 1.7773 | 3.5009 | 22.92 | 4.93 |
+| 0.8 | 1 | 1.9467 | 1.9451 | 3.8155 | 27.07 | 4.97 |
+
+Wysoka dodatnia korelacja nie zawsze zwiększa błąd nachylenia; przy rho bliskim 1 składnik wspólny częściowo znika. Naiwny próg może być nadmiernie konserwatywny lub liberalny. Próg modelowy kalibruje się blisko 5%, ponieważ generator spełnia założenia i parametry są znane. Nie dowód przewagi w rzeczywistych danych. Nie modelowano heteroskedastyczności, granic skali, braków, błędu etykiet, systematycznego driftu, uczenia, korelacji między dniami, zmiany kontekstu ani zależności nieliniowych. Przejściowa zmienność nachylenia może być realną zmianą stanu, ale nie trwałą adaptacją; z pojedynczej pary nie można oddzielić jej od błędu. Wielokrotne porównania wymagają odrębnej kontroli. Powtórzenie identyczne: true.
+
+### 77.3. Minimalny protokół oceny — projekt
+
+Najpierw warunki porównywalności, znany mianownik i obserwowalność (69, 73, 76). Zachować bezwzględny poziom, przebieg, wynik końcowy i nachylenie; nie interpretować mniejszego spadku jako poprawy przy niższej jakości początkowej. Oszacowanie powtarzalności wymaga istniejących porównywalnych sesji w odpowiednim kontekście, dokumentacji zmian sprzętu/protokołu i niepewności estymacji. Jeśli takich danych brak, status UNCALIBRATED; nie nadawać indywidualnego MDC z cudzej populacji. Jeśli zmiana przekracza wiarygodny błąd, oddzielnie ocenić praktyczne znaczenie i utrzymanie w czasie; nie dowód przyczyny. Nie mnożyć prób, nie wywoływać zmęczenia i nie zwiększać kontaktu; wyłącznie dobrowolnie udostępnione istniejące dane. Nie ustalać nowych progów SRT.
+
+### 77.4. Reprodukcja
+```javascript
+function audit(){
+const N=50000,n=8,sigma=5,w=Array.from({length:n},(_,i)=>(i-3.5)/42),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+let seed=770014;const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+const scenarios=[[-.5,0],[0,0],[.4,0],[.8,0],[.95,0],[0,1],[.8,1]];
+const naive=1.96*Math.sqrt(2*sigma*sigma/42);
+return scenarios.map(([rho,drift])=>{
+const variance=sigma*sigma*w.reduce((s,x,i)=>s+w.reduce((t,y,j)=>t+x*y*rho**Math.abs(i-j),0),0)+drift*drift;
+const threshold=1.96*Math.sqrt(2*variance);
+function session(){let e=z()*sigma,offset=4*z(),slope=drift*z();const y=[offset+e-3.5*slope];for(let i=1;i<n;i++){e=rho*e+sigma*Math.sqrt(1-rho*rho)*z();y.push(offset+e+(i-3.5)*slope);}return dot(w,y);}
+let naiveFlags=0,correctFlags=0,sum=0,sq=0;
+for(let i=0;i<N;i++){const d=session()-session();sum+=d;sq+=d*d;naiveFlags+=Math.abs(d)>naive;correctFlags+=Math.abs(d)>threshold;}
+return {rho,drift,N,naive,threshold,sd:Math.sqrt(2*variance),empSD:Math.sqrt(sq/N-(sum/N)**2),naiveRate:naiveFlags/N,correctRate:correctFlags/N};
+});
+}
+console.log(audit());
+```
+
+Decyzja: rozdzielać niepewność pomiaru trajektorii, przejściową zmianę stanu i trwałą adaptację. Kolejny priorytet: stabilność wielosesyjnego profilu, wpływ zależności między dniami i kontrola fałszywych alarmów w monitoringu sekwencyjnym. Nie zmieniono planu 3.0, SRT, aplikacji i widoczności. Brak danych CARLOS uniemożliwia walidację.
