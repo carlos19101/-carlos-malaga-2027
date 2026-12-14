@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–270
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–272
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -657,6 +657,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Trafność detekcji wideo, zgodność klas i jednostka zdarzenia | 262, 263, 264 | rozdzielać klatkę, zdarzenie, ocenę techniki i transfer; raportować rzadkie klasy |
 | Antycypacja specyficzna dla boksu, kompromis szybkość–trafność i rozkład czasu | 265, 266, 267 | rozdzielać pominięcia, trafność wszystkich prób i krzywe poprawnych odpowiedzi w czasie |
 | Informacja zwrotna, nabywanie umiejętności, retencja i transfer | 268, 269, 270 | rozdzielać efekt pakietu, poziom odroczony, zmianę po treningu i transfer; audytować braki |
+| Diagnostyka ograniczeń, profil F–V i selekcja najgorszego pomiaru | 15, 52, 105, 106, 271, 272 | rozdzielać korelację, przyczynę, umiejętność testu i efekt interwencji; kontrolować wielokrotność |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3057,3 +3058,73 @@ console.log(audit());
 ```
 
 Decyzja: dodać rozdzielenie nabywania, retencji, utraty wyniku i transferu do architektury badawczej. Priorytet: audyt rzeczywistej adaptacji do bezpiecznych istniejących zadań, standaryzacja i minimalny protokół obserwacyjny. Brak zmian planu 3.0, SRT, aplikacji i widoczności.
+
+## 64. CARLOS — Adaptive Skill Diagnostics i Performance Limiter Intelligence (14.12.2026)
+
+Zakres: dwa nowe rekordy, uzupełnienie wcześniejszych źródeł, porównanie opisowych zmian z eksperymentu oraz symulacja selekcji najsłabszej miary i regresji do średniej. Nie diagnoza CARLOS, walidacja testów ani zalecenie nowego programu. Plan 3.0, SRT i aplikacja bez zmian. Pierwszą próbę zapisu przerwano przez kontrolę duplikatu QB-015, bez modyfikacji pliku; poprawiono numerację.
+
+- QB-271 — Kolbjørn Lindberg i wsp. (2021), Should we individualize training based on force-velocity profiling to improve physical performance in athletes?, https://doi.org/10.1111/sms.14044; PMID 34473848. Indeksowany abstrakt i fragmenty HTML wydawcy; otwarcie pełnej strony nieudane. 40 krajowego poziomu zawodników hokeja, piłki ręcznej i nożnej ukończyło 10 tygodni; losowy przydział w stronę teoretycznego optimum F–V, od niego lub niezależnie od profilu (balanced). Nie potwierdzono przewagi optymalizacji; zmiany opisowe w 64.1. Możliwe włączenie do przeglądów QB-052, nie liczyć jako niezależne potwierdzenie. Nie odtworzono modeli i CI, brak dowodu równoważności. Decyzja: porównywać program dopasowany z prostym programem, nie zakładać przewagi korekty profilu.
+- QB-272 — Maarten F. Bobbert, Kolbjørn Lindberg, Gøran Paulsen (online 2024, tom 2025), Is the Force-Velocity Profile for Free Jumping a Sound Basis for Individualized Jump Training Prescriptions?, https://doi.org/10.1249/MSS.0000000000003612; PMID 39604155; https://research.vu.nl/en/publications/is-the-force-velocity-profile-for-free-jumping-a-sound-basis-for-/. Abstrakt instytucjonalny. Model symulacyjny czterech segmentów i sześciu układów mięśniowo-ścięgnistych nie odtworzył raportowanych zmian profilu przy realistycznych zmianach właściwości mięśni i pozycji wyjściowych; wrażliwość profilu na wynik skoku przy różnych obciążeniach. Autorzy proponują wyjaśnienie związane z umiejętnością wykonania testu; hipoteza, nie pomiar u ludzi. Nie odtworzono symulacji autorów. Decyzja: oddzielać uczenie testu od adaptacji fizjologicznej i transferu.
+
+### 64.1. Audyt bezpośredniości i wyników
+
+QB-015 Penna, Jelaska, Altavilla (19.08.2026), https://doi.org/10.55860/9304ke09: ponownie zlokalizowano abstrakt wydawcy, potwierdzono 46 prac w jakościowej syntezie i zakres 01.2010–01.2026, PubMed oraz Google Scholar. Heterogeniczność metod, brak bezpośredniego pomiaru sztywności mięśniowo-ścięgnistej w pracach włączonych wg autorów. Nie oznacza braku wszystkich takich badań poza zakresem; pełna strona niedostępna, nie sprawdzono listy prób ani ryzyka błędu. Nie używać RSI/skoku jako bezpośredniej miary sztywności ani siły ciosu. To uzupełnienie, nie nowy rekord.
+
+QB-105/106: korelacje przekrojowe między siłą i mocą a uderzeniem nie identyfikują efektu zwiększenia siły u jednej osoby. Różnice protokołów, masy, płci, techniki oraz poziomu doświadczenia mogą zmieniać zależności. QB-052: metaanalizy F–V mogą zawierać nakładające się próby i dotyczą głównie skoku; przegląd Li i wsp. 2026 raportuje przewagę w wyskoku, nie potwierdza przewagi w Pmax i sprincie. Nie jest to dowód transferu do boksu. Uzupełnienie QB-271, opisowe zmiany procentowe z abstraktu, różnica kolumn toward minus balanced wyłącznie arytmetyczna:
+
+| Wynik | Toward % | Away % | Balanced % | Różnica toward−balanced (p.p.) |
+| --- | ---: | ---: | ---: | ---: |
+| 1RM squat | 2.9 | 4.6 | 6.5 | -3.6 |
+| 10m sprint time | 1 | -0.9 | -1.7 | 2.7 |
+| 30m sprint time | 0.9 | -0.6 | -0.4 | 1.3 |
+| CMJ | 4.3 | 3.1 | 5.7 | -1.4 |
+| SJ | 4.8 | 3.7 | 5.7 | -0.9 |
+| leg press power | 6.7 | 4.2 | 2.9 | 3.8 |
+
+Dla czasu sprintu mniej znaczy lepiej; pozostałe wyniki więcej. Nie porównywać procentów różnych zmiennych jako wspólnej skali ani interpretować różnic jako skorygowanych efektów. Nie potwierdzono CI z danych jednostkowych. Nie rozstrzyga to skuteczności wszystkich programów F–V; nie wprowadzać obowiązkowej diagnostyki sprzętowej.
+
+### 64.2. Limiter Selection Audit — wykonano na danych syntetycznych
+
+Sześć hipotetycznych miar standaryzowanych o prawdziwej wartości 0 (brak ograniczenia we wszystkich). Normalny szum o wariancji 1; jednostronny próg −1,64485 daje nominalnie 5% flag na miarę. Wybiera się najniższą z sześciu miar dnia 1; potwierdzenie oznacza przekroczenie tego samego progu przez tę samą miarę dnia 2. Korelacja pomiędzy miarami w dniu rho = 0, 0,5 lub 0,9; korelacja błędu tej samej miary między dniami persistent = 0 lub 0,5, w modelu wspólny i niezależny składnik normalny AR(1) dla dwóch dni. 100000 replikacji na scenariusz, 600000 łącznie, generator LCG seed 640014. Brak fizjologicznych danych wejściowych; nie jest to estymacja ryzyka rzeczywistego zawodnika ani normy.
+
+| rho | persistent | Flaga dzień 1 % | Flaga i potwierdzenie % wszystkich | Potwierdzenie % flag | Śr. wybrany z dzień 1 | Śr. ten sam z dzień 2 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 26.40 | 1.34 | 5.07 | -2.091 | -0.001 |
+| 0 | 0.5 | 26.52 | 6.60 | 24.91 | -2.090 | -1.046 |
+| 0.5 | 0 | 18.54 | 0.90 | 4.85 | -2.119 | -0.011 |
+| 0.5 | 0.5 | 18.77 | 4.72 | 25.18 | -2.115 | -1.059 |
+| 0.9 | 0 | 9.92 | 0.49 | 4.96 | -2.101 | -0.004 |
+| 0.9 | 0.5 | 9.84 | 2.50 | 25.38 | -2.104 | -1.061 |
+
+Dla niezależnych miar i dni wartość analityczna 1−0,95^6 = 26.4908%, potwierdzenie tej samej miary w obu dniach 1.3245%. Wybór najgorszego wyniku powoduje regresję do średniej nawet bez adaptacji; powtarzanie obniża liczbę flag, lecz korelacja między dniami ogranicza tę korzyść. Przykłady nie dowodzą, że dowolny próg lub liczba prób są odpowiednie dla boksu. Nie ignorować rzeczywistych sygnałów bezpieczeństwa i nie używać tych progów medycznie.
+
+### 64.3. Identyfikowalność ograniczenia — kontrprzykład teoretyczny
+
+X i Y standaryzowane, niezależne U,V,W ~ N(0,1). Świat A: X=U, Y=0,8X+0,6V. Świat B: X=sqrt(0,8)*U+sqrt(0,2)*V, Y=sqrt(0,8)*U+sqrt(0,2)*W. W obu rozkład łączny X,Y identyczny (średnie 0, wariancje 1, korelacja 0,8), lecz przy wymuszeniu X=x, bez zmiany innych równań, średnia Y w A=0,8x, w B=0. To kontrprzykład matematyczny, nie model biomechaniki. Sama korelacja nie pozwala rozpoznać, czy X jest przyczyną, czy współwskaźnikiem. Interwencja treningowa nie jest identyczna z do(X=x).
+
+### 64.4. Adaptive Diagnostic Gate — projekt
+
+Dla realnego problemu: (1) zdefiniować istotny wynik bokserski i warunki; (2) sprawdzić porównywalność i niepewność pomiaru (60–61); (3) wymienić konkurencyjne wyjaśnienia techniczne, motoryczne, fizjologiczne, poznawcze, kontekstowe; (4) nie wybierać ograniczenia tylko jako najniższego wyniku z baterii; (5) ustalić uprzednio, która bezpieczna obserwacja rozróżnia hipotezy; (6) ocenić utrzymanie i transfer (62–63). Statusy UNCALIBRATED / HYPOTHESIS / SUPPORTED_IN_TASK / TRANSFER_UNCONFIRMED to oznaczenia dowodów, nie diagnoza medyczna. Brak wystarczających danych = wstrzymanie nowej hipotezy wdrożeniowej, nie wstrzymanie obowiązującego planu. Nie mnożyć prób maksymalnych, nie zwiększać kontaktu; bezpieczeństwo ma niezależne pierwszeństwo. Ocena potencjalnej wartości dodatkowego pomiaru przed poniesieniem kosztu. W przyszłości porównywać decyzję trenera z dodatkową informacją i bez niej oraz wynik działania, zgodnie z QB-183.
+
+### 64.5. Kod reprodukcji
+
+Powtórne uruchomienie zwróciło identyczne wyniki: true. Dane z abstraktu QB-271 są zagregowane; reszta to symulacja.
+```javascript
+function audit(){
+ const k=6,reps=100000,threshold=-1.6448536269514722;let seed=640014;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed+.5)/4294967296;};const norm=()=>Math.sqrt(-2*Math.log(rand()))*Math.cos(2*Math.PI*rand());const rows=[];
+ for(const rho of [0,.5,.9])for(const persistent of [0,.5]){
+  let flagged=0,confirmed=0,sum1=0,sum2=0,n=0;
+  for(let i=0;i<reps;i++){
+   const c1=norm(),c2=persistent*c1+Math.sqrt(1-persistent*persistent)*norm();let min=Infinity,follow=0;
+   for(let j=0;j<k;j++){const e1=norm(),e2=persistent*e1+Math.sqrt(1-persistent*persistent)*norm();const x=Math.sqrt(rho)*c1+Math.sqrt(1-rho)*e1,y=Math.sqrt(rho)*c2+Math.sqrt(1-rho)*e2;if(x<min){min=x;follow=y;}}
+   if(min<threshold){flagged++;if(follow<threshold)confirmed++;sum1+=min;sum2+=follow;n++;}
+  }
+  rows.push({rho,persistent,flagged:flagged/reps,confirmed:confirmed/reps,conditional:confirmed/flagged,mean1:sum1/n,mean2:sum2/n});
+ }
+ const trial=[["1RM squat",2.9,4.6,6.5],["10m sprint time",1,-.9,-1.7],["30m sprint time",.9,-.6,-.4],["CMJ",4.3,3.1,5.7],["SJ",4.8,3.7,5.7],["leg press power",6.7,4.2,2.9]].map(([m,toward,away,balanced])=>({m,toward,away,balanced,contrast:toward-balanced}));
+ return {k,reps,rows,independent:1-.95**k,independentConfirm:(1-.95**k)*.05,trial};
+}
+console.log(audit());
+```
+
+Decyzja: rozszerzyć architekturę badawczą o kontrolę selekcji najsłabszej miary i alternatywnych przyczyn; nie diagnozować ograniczeń CARLOS bez porównywalnych pomiarów. Następny priorytet: minimalny protokół zbierania danych i prospektywna walidacja użyteczności decyzji. Bez zmian planu 3.0, SRT i aplikacji.
