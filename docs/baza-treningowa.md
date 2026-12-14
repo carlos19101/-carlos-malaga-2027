@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–275
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–278
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -659,6 +659,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Informacja zwrotna, nabywanie umiejętności, retencja i transfer | 268, 269, 270 | rozdzielać efekt pakietu, poziom odroczony, zmianę po treningu i transfer; audytować braki |
 | Diagnostyka ograniczeń, profil F–V i selekcja najgorszego pomiaru | 15, 52, 105, 106, 271, 272 | rozdzielać korelację, przyczynę, umiejętność testu i efekt interwencji; kontrolować wielokrotność |
 | Wartość informacji, koszt pomiaru i sekwencyjna diagnostyka | 182, 183, 273, 274, 275 | porównywać decyzję bez testu, koszt i zależności testów oraz korzyść dla zawodnika |
+| Prospektywna walidacja decyzji, randomizacja i nakładanie strategii | 78, 183, 234, 276, 277, 278 | rejestrować moment decyzji i dostępność; rozdzielać efekt bliski, długofalowy i użyteczność |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3212,3 +3213,66 @@ console.log(audit());
 ```
 
 Decyzja: zachować optymalizację wartości informacji jako metodę badawczą, nie automatyzować decyzji treningowych i nie ustalać nowych progów. Następny priorytet: minimalny rejestr decyzji, obserwacja prospektywna oraz identyfikowalność skutku działania. Bez zmian planu 3.0, SRT i aplikacji.
+
+## 66. CARLOS — Prospective Validation Intelligence i Adaptive Decision Lab (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, symulacja obciążenia wskazaniami i słabego nakładania strategii, projekt minimalnego rejestru prospektywnego. Nie badanie na bokserach, nie wdrożenie randomizacji i nie zmiana planu 3.0, SRT ani aplikacji.
+
+- QB-276 — Predrag Klasnja, Eric B. Hekler, Saul Shiffman, Audrey Boruvka, Daniel Almirall, Ambuj Tewari, Susan A. Murphy (2015), Microrandomized trials: An experimental design for developing just-in-time adaptive interventions, https://doi.org/10.1037/hea0000305; PMID 26651463; https://pmc.ncbi.nlm.nih.gov/articles/PMC4732571/. Abstrakt i indeksowane fragmenty pełnego tekstu. MRT wielokrotnie losuje dostępne warianty na uprzednio określonych momentach, bada efekty bliskie i moderację w czasie; dostępność do interwencji jest odrębnym warunkiem. Uzupełnienie Qian i wsp. (2022), https://pubmed.ncbi.nlm.nih.gov/35025583/, abstrakt indeksowany, otwarcie zablokowane. Nie dowód skuteczności treningu bokserskiego; nie przenosić liczebności ani schematów losowania. Decyzja: krótkoterminowy feedback oceniać odrębnie od długotrwałej adaptacji.
+- QB-277 — Shiyu Zhang, John J. Dziak, Devin C. Tomlinson, Inbal Nahum-Shani (13.03.2026), Experimental designs with repeated randomizations for optimizing adaptive interventions: guidelines and practical considerations, https://doi.org/10.1093/abm/kaag006. Abstrakt i streszczenie wydawcy; pełny tekst płatny. Artykuł koncepcyjny rozróżnia SMART dla wolniej adaptowanych strategii i MRT dla częstych decyzji; dobór momentu randomizacji, wyniku, ograniczeń i liczebności zależy od pytania. Nie jest porównaniem skuteczności tych projektów w boksie. Decyzja: nie używać pojedynczego efektu krótkiego jako dowodu długofalowej strategii.
+- QB-278 — Vasey i wsp. (2022), DECIDE-AI, https://doi.org/10.1038/s41591-022-01772-9 oraz równoległa publikacja https://doi.org/10.1136/bmj-2022-070904; https://pmc.ncbi.nlm.nih.gov/articles/PMC9116198/. Abstrakty i indeksowane fragmenty HTML. Wytyczne raportowania wczesnej oceny rzeczywistego klinicznego wsparcia decyzji przez AI, 27 pozycji (17 AI i 10 ogólnych), nacisk na użyteczność, bezpieczeństwo i czynniki ludzkie. Jeden standard w dwóch czasopismach, nie dwie niezależne próby. Adaptacja wyłącznie organizacyjna do sportu, nie walidacja ani certyfikat CARLOS. Decyzja: oddzielić ocenę w trybie obserwacyjnym, wpływ na decyzję, zgodność działania i efekt sportowy.
+
+### 66.1. Confounding by indication — kontrprzykład i symulacja
+
+Hipotetyczne niezależne okazje do bezpiecznego zadania, dwie warstwy stanu s=0/1 po 50%. Wynik binarny oznacza spełnienie uprzednio ustalonego celu nieklinicznego. Bez modyfikacji prawdopodobieństwo wyniku 0,80/0,30, z modyfikacją 0,85/0,45. Prawdziwy marginalny efekt różnicy ryzyka +0,10. Warianty przypisania modyfikacji e(s)=(0,5;0,5), (0,1;0,9), (0,02;0,98). Parametry umowne, stan w modelu w pełni zaobserwowany przed decyzją, bez ukrytych zakłóceń, efektów przeniesienia i zależności między okazjami. Nie prawdopodobieństwa dla CARLOS. Analityczna nieskorygowana różnica średnich: +0,10; -0,26; -0,332. Odwrócenie kierunku mimo korzyści w obu warstwach jest skutkiem doboru działania według stanu.
+
+Wykonano 2000 replikacji po 400 niezależnych okazji w każdym z 3 scenariuszy (6000 replikacji, 2,4 mln symulowanych okazji; powtórzenie kontrolne identyczne). Estymatory: crude różnica średnich według działania; Horvitz–Thompson (HT) średnia A*Y/e(s)−(1−A)*Y/(1−e(s)) z prawdziwymi znanymi prawdopodobieństwami; standaryzacja różnic wewnątrz warstw z wagami 0,5/0,5 znanymi z generatora. Przy pustej komórce standaryzacja wstrzymuje ocenę, bez imputacji. Raport RMSE względem +0,10, w standaryzacji warunkowo na wykonanej ocenie. Nie odtworzono pełnej analizy MRT, nie oceniano CI ani mocy statystycznej rzeczywistego badania.
+
+| e(s=0)/e(s=1) | Estymator | Średnia efektu (p.p.) | RMSE (p.p.) | Wykonane oceny |
+| --- | --- | ---: | ---: | ---: |
+| 0.5/0.5 | naive | 9.98 | 5.03 | 2000 |
+| 0.5/0.5 | HT | 10.12 | 7.82 | 2000 |
+| 0.5/0.5 | stratified | 9.97 | 4.48 | 2000 |
+| 0.1/0.9 | naive | -26.07 | 36.37 | 2000 |
+| 0.1/0.9 | HT | 10.13 | 12.39 | 2000 |
+| 0.1/0.9 | stratified | 10.03 | 7.20 | 2000 |
+| 0.02/0.98 | naive | -33.24 | 43.47 | 2000 |
+| 0.02/0.98 | HT | 10.64 | 27.61 | 2000 |
+| 0.02/0.98 | stratified | 9.77 | 16.79 | 1934 |
+
+Przy e=(0,02;0,98) standaryzacja nie wykonała 66/2000 ocen (3,3%) z braku co najmniej jednej komórki. Znajomość prawdziwych prawdopodobieństw nie usuwa wysokiej wariancji HT, RMSE wzrasta z 7,82 do 27,61 p.p. Nie przyjmować tych proporcji jako optymalnej randomizacji. W obserwacyjnej praktyce prawdopodobieństwa nie są z góry znane, mogą występować niezmierzone zakłócenia oraz brak nakładania, a złożony estimator ich automatycznie nie usuwa. Wynik przy abstencji raportować razem z pokryciem.
+
+### 66.2. Minimalny rejestr decyzji — projekt, bez zbierania danych
+
+Pola przed decyzją: identyfikator okazji/sesji, czas, wersja planu i reguły, z góry określony cel, dostępność/kwalifikacja do obu bezpiecznych alternatyw, powód niedostępności, niezbędny kontekst i jego czas pomiaru, propozycja trenera przed informacją. Pola decyzji: informacja dostępna, rekomendacja systemu (lub abstencja), decyzja trenera, uzasadnienie i odstępstwo, prawdopodobieństwo przypisania wyłącznie jeśli faktycznie znane z projektu losowania. Po decyzji: wykonanie, wynik w uprzednio ustalonym horyzoncie, koszt/obciążenie, zdarzenia niepożądane, przyczyna braku wyniku. Nie uzupełniać danych przeddecyzyjnych informacją późniejszą. Nie zapisywać identyfikujących danych lub nagrań do repozytorium.
+
+Bramki: (1) retrospektywna kontrola chronologii; (2) tryb shadow — rekomendacja nie steruje treningiem, ocena zgodności i wykonalności bez ukrywania informacji bezpieczeństwa; (3) dopiero odrębna zaakceptowana ocena prospektywna bezpiecznych, równorzędnych alternatyw; (4) ocena odległego transferu i kosztu. Shadow nie identyfikuje efektu alternatywnej decyzji; sama zmiana decyzji trenera nie potwierdza korzyści. Nie losować obciążenia, kontaktu, decyzji medycznych ani postępowania przy objawach, nie zwiększać dawki. Obowiązujące procedury bezpieczeństwa i decyzje specjalistów nadrzędne. Ewentualny projekt wymaga zgody, odpowiedniego nadzoru, predefinicji wyników, analizy zależności wewnątrz osoby, retencji, efektów przeniesienia i liczebności; nie proponowano terminów ani dawek. Bez nowych obowiązków dla CARLOS.
+
+### 66.3. Kod reprodukcji
+
+Powtórne uruchomienie identyczne: true. Nie użyto danych sportowców.
+```javascript
+function audit(){
+const N=400,R=2000,tau=.1;let seed=660014;const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+const scenarios=[[.5,.5],[.1,.9],[.02,.98]];
+const result=[];
+for(const e of scenarios){
+const metrics={naive:[],HT:[],stratified:[]};let empty=0;
+for(let r=0;r<R;r++){
+let n=[[0,0],[0,0]],y=[[0,0],[0,0]],ht=0;
+for(let i=0;i<N;i++){const s=+(u()<.5),a=+(u()<e[s]),v=+(u()<([.8,.3][s]+a*[.05,.15][s]));n[s][a]++;y[s][a]+=v;ht+=a?v/e[s]:-v/(1-e[s]);}
+const n1=n[0][1]+n[1][1],n0=N-n1;
+if(n1&&n0)metrics.naive.push((y[0][1]+y[1][1])/n1-(y[0][0]+y[1][0])/n0);
+metrics.HT.push(ht/N);
+if(n.flat().every(x=>x>0))metrics.stratified.push(.5*(y[0][1]/n[0][1]-y[0][0]/n[0][0]+y[1][1]/n[1][1]-y[1][0]/n[1][0]));else empty++;
+}
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const exact=(.5*e[0]*.85+.5*e[1]*.45)/(.5*(e[0]+e[1]))-(.5*(1-e[0])*.8+.5*(1-e[1])*.3)/(.5*(2-e[0]-e[1]));
+result.push({e,exact,empty,metrics:Object.fromEntries(Object.entries(metrics).map(([k,a])=>[k,{n:a.length,mean:mean(a),bias:mean(a)-tau,rmse:Math.sqrt(mean(a.map(x=>(x-tau)**2)))}]))});
+}
+return {N,R,tau,result};
+}
+console.log(audit());
+```
+
+Decyzja: nie wdrażać automatycznej zmiany planu na podstawie obserwacyjnej korelacji wyników z decyzjami. Kolejny priorytet: audyt rzeczywistej kompletności rejestru, tryb shadow i niezależna weryfikacja reguł bez modyfikacji planu 3.0, SRT ani aplikacji.
