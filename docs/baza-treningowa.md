@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–302
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–304
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -669,6 +669,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Celność, koordynacja wzrokowo-ruchowa, kontekst i biofeedback | 80, 81, 85, 107, 217, 296, 297 | rozdzielać celność trafienia, zgodność z modelem i strukturę zadań; kontrolować transfer i mianownik |
 | Koszt dawki siłowej, odpowiedź doraźna i odroczona, wskaźnik mocy | 11, 20, 33, 171, 298, 299 | rozdzielać objętość i próg VL, czas oceny, siłę i prędkość, nie utożsamiać iloczynu maksimów z mocą |
 | Profil wytrzymałości, tempo spadku i wiarygodność diagnostyki zmęczenia | 6, 19, 175, 177, 300, 301, 302 | rozdzielać poziom początkowy, bezwzględne wykonanie, spadek względny, przebieg i błąd pomiaru |
+| Trajektoria rund, nieobserwowalność i granice zmiany | 242, 243, 244, 296, 300, 303, 304 | oddzielać mianownik, brak obserwacji, granice identyfikacji, błąd pomiaru i zmianę przyczynową |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3898,3 +3899,82 @@ console.log(audit());
 ```
 
 Ponowne obliczenia identyczne: true. Dane syntetyczne i arytmetyka opublikowanych agregatów, nie niezależna replikacja. Priorytet: istniejący profil rund (poziom, średnia, końcowy poziom, przebieg i jakość), następnie błąd powtarzalności przy tym samym zadaniu i kontekście. Bez nowych obowiązków monitorowania, zmian planu 3.0, SRT, aplikacji i widoczności. Następny etap: ocena jakości w czasie i niepewności pomiaru trajektorii; brak rzeczywistych danych CARLOS uniemożliwia dopasowanie indywidualnego modelu.
+
+## 76. CARLOS — Technical Trajectory Intelligence i Measurement Uncertainty (14.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne, dokładny benchmark granic nachylenia trajektorii dla nieobserwowanych wyników binarnych, projekt minimalnej interpretacji. Nie badanie zawodnika, nie nowy test ani zmiana planu.
+
+- QB-303 — Dan Jackson, Ian R. White, Dan Mason, Stephen Sutton (2014), A general method for handling missing binary outcome data in randomized controlled trials, https://doi.org/10.1111/add.12721; PMID 25171441; https://pmc.ncbi.nlm.nih.gov/articles/PMC4241048/. Indeksowane abstrakt i fragmenty metody, pełne otwarcie PMC zablokowane. Analiza wrażliwości na założenia o brakach binarnych, przykłady dwóch prób dotyczących zaprzestania palenia (489 i 1758 uczestników). Umiarkowane założenia prowadziły w tych przykładach do względnie stabilnych wniosków, skrajne zmieniały wyniki; nie uniwersalna odporność. Metodologia z badań klinicznych, nie dowód dla boksu. Decyzja: jawnie oddzielać wartości nieobserwowane od niepowodzeń i analizować zakres możliwych zmian.
+- QB-304 — Thomas Cook, Ryan Zea (online 2019, tom 2020), Missing data and sensitivity analysis for binary data with implications for sample size and power of randomized clinical trials, https://doi.org/10.1002/sim.8428; PMID 31726480; https://pmc.ncbi.nlm.nih.gov/articles/PMC6916420/. Indeksowany abstrakt i fragmenty wprowadzenia, pełne otwarcie PMC zablokowane. Sama większa próba nie rozwiązuje problemu selekcji obserwacji; badanie metodologiczne analizuje moc i wpływ założeń o brakach. Nie przenosić liczebności ani progów klinicznych na boks. Decyzja: oceniać niepewność identyfikacji przed estymacją statystyczną, nie zastępować braków automatycznie zerem.
+
+### 76.1. Trajectory Uncertainty Lab — dokładne granice
+
+Rozszerzenie QB-242–244 i 73.2/75.3. Cztery porównywalne hipotetyczne rundy (r=1,2,3,4). W każdej znana liczba faktycznie wykonanych i zarejestrowanych jako zdarzenia prób n>0, h udanych, m nieudanych, u=n−h−m z wynikiem nieznanym. Wymaga wiarygodnego mianownika i poprawności obserwowanych etykiet. Niewykonana próba, nieznana liczba prób lub nieporównywalne zadanie to inne problemy. Nie zakłada się żadnej zależności braków od wyniku. Faktyczna proporcja udanych prób w rundzie należy do [h/n,(h+u)/n]; wartości dyskretne. Nie jest to CI populacyjny, nie uwzględnia błędnych etykiet, zmienności biologicznej, korelacji między próbami, reprezentatywności, zmiany struktury zadań ani przyczynowości.
+
+Nachylenie OLS z wyrazem wolnym (rundy równo odległe i równe wagi): beta = (−3*p1−p2+p3+3*p4)/10, jednostka proporcja/rundę. Dolna granica podstawia górne wartości proporcji dla ujemnych wag oraz dolne dla dodatnich; górna odwrotnie. Granice osiągalne przy dopuszczeniu niezależnych uzupełnień binarnych, nie wszystkie wartości pośrednie muszą być osiągalne. Gdy dolna >0, wszystkie uzupełnienia dają dodatnie nachylenie; gdy górna <0, wszystkie dają ujemne; gdy obie zero, nachylenie identycznie zero, niekoniecznie stały przebieg. W pozostałych przypadkach kierunek ścisłej zmiany nierozstrzygnięty. Kierunek nie oznacza praktycznej istotności ani mechanizmu zmęczenia.
+
+### 76.2. Benchmark — wykonano
+
+Trzy umowne próby w każdej z czterech rund. 10 możliwych trójek liczebności (h,m,u) na rundę, 10^4 profili bez wag probabilistycznych. Porównano granice analityczne z minimum i maksimum niezależnej enumeracji liczby sukcesów w brakach (nie enumeracją wszystkich indywidualnych sekwencji). Tolerancja 1e-10. Wyniki:
+
+| Kontrola | Liczba |
+| --- | ---: |
+| Profile | 10000 |
+| Uzupełnienia liczebności | 160000 |
+| Rozbieżności granic | 0 |
+| Ściśle dodatnie nachylenie dla wszystkich uzupełnień | 1640 |
+| Ściśle ujemne dla wszystkich | 1640 |
+| Dokładnie zerowe | 22 |
+| Nierozstrzygnięty ścisły kierunek | 6698 |
+| Nachylenie z obserwowanych prób dostępne | 6561 |
+| Niezerowe nachylenie z obserwowanych | 5970 |
+| Wśród niezerowych: granice obejmują zero | 3180 |
+| Wśród niezerowych: możliwy znak przeciwny | 2506 |
+
+Liczba 2506 nie oznacza rzeczywistej liczby błędów, jedynie istnienie co najmniej jednego dopuszczalnego uzupełnienia o przeciwnym znaku. Przy braku choć jednej obserwowanej próby w rundzie nie liczono nachylenia complete-case; granice nadal możliwe przy znanym n. Powtórzenie identyczne: true. Benchmark nie jest testem niezależnym ani walidacją predykcyjną.
+
+### 76.3. Dwa przykłady interpretacji (syntetyczne)
+
+Po 20 znanych prób na rundę, zapis h/m/u. Nachylenia w punktach procentowych na rundę.
+
+| Przykład | R1 | R2 | R3 | R4 | Tylko obserwowane | Dolna | Górna |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: |
+| 1 | 14/4/2 | 12/4/4 | 10/4/6 | 8/2/10 | 0.31 | -15.00 | 8.00 |
+| 2 | 16/3/1 | 14/5/1 | 12/7/1 | 10/9/1 | -10.53 | -12.00 | -8.00 |
+
+W pierwszym przykładzie obserwowana poprawa liniowa +0,31 p.p./rundę może maskować pogorszenie lub poprawę, granice −15 do +8. W drugim nawet skrajne uzupełnienia dają ujemne nachylenie (−12 do −8). Nie oznacza to, że przyczyną jest zmęczenie ani że każda kolejna runda jest gorsza. Równa waga rund odpowiada pytaniu o typową rundę, a nie przeciętną próbę; w praktyce ustalić estimand przed analizą.
+
+### 76.4. Minimalna bramka interpretacji — projekt
+
+Najpierw znany mianownik i zadanie porównywalne; potem zachowanie kolejności rund i rozdzielenie sukcesu, niepowodzenia i nieobserwowalności. Raportować obserwowane proporcje, pokrycie, granice i bezwzględną jakość. Jeśli etykiety są niepewne, nie stosować powyższych granic jako pełnego modelu niepewności. Następnie osobno powtarzalność między sesjami, błąd obserwatora i praktyczna wielkość zmiany; nie traktować prób w jednej sesji jako niezależnych uczestników. Brak danych nie jest zgodą na dodatkowe obciążenie. Wykorzystanie wyłącznie istniejących, dobrowolnie udostępnionych porównywalnych zapisów bez dodatkowego kontaktu, prób do wyczerpania, sprzętu ani nowych obowiązków. Nie zastępować obowiązujących kryteriów SRT, nie ustalać progu dla CARLOS.
+
+### 76.5. Reprodukcja
+```javascript
+function audit(){
+const W=[-3,-1,1,3],N=3,states=[];
+for(let h=0;h<=N;h++)for(let m=0;m<=N-h;m++)states.push({h,m,u:N-h-m});
+function bounds(rows){
+const lo=rows.reduce((s,r,i)=>s+W[i]*(r.h+(W[i]<0?r.u:0))/r.n,0)/10;
+const hi=rows.reduce((s,r,i)=>s+W[i]*(r.h+(W[i]>0?r.u:0))/r.n,0)/10;
+const observed=rows.every(r=>r.h+r.m>0)?rows.reduce((s,r,i)=>s+W[i]*r.h/(r.h+r.m),0)/10:null;
+return {lo,hi,observed};
+}
+let cases=0,completions=0,errors=0,positive=0,negative=0,ambiguous=0,flat=0,observedAvailable=0,observedNonzero=0,observedUnresolved=0,possibleOpposite=0;
+const eps=1e-10;
+for(const a of states)for(const b of states)for(const c of states)for(const d of states){
+ const rows=[a,b,c,d].map(r=>({...r,n:N})),z=bounds(rows);let l=Infinity,h=-Infinity;cases++;
+ for(let i=0;i<=a.u;i++)for(let j=0;j<=b.u;j++)for(let k=0;k<=c.u;k++)for(let q=0;q<=d.u;q++){
+  const v=(W[0]*(a.h+i)+W[1]*(b.h+j)+W[2]*(c.h+k)+W[3]*(d.h+q))/(10*N);
+  l=Math.min(l,v);h=Math.max(h,v);completions++;
+ }
+ if(Math.abs(l-z.lo)>eps||Math.abs(h-z.hi)>eps)errors++;
+ if(z.lo>eps)positive++;else if(z.hi< -eps)negative++;else if(Math.abs(z.lo)<eps&&Math.abs(z.hi)<eps)flat++;else ambiguous++;
+ if(z.observed!==null){observedAvailable++;if(Math.abs(z.observed)>eps){observedNonzero++;if(z.lo<=eps&&z.hi>=-eps)observedUnresolved++;if(z.observed>eps&&z.lo< -eps||z.observed< -eps&&z.hi>eps)possibleOpposite++;}}
+}
+const examples=[[[14,4,2],[12,4,4],[10,4,6],[8,2,10]],[[16,3,1],[14,5,1],[12,7,1],[10,9,1]]].map(arr=>{const rows=arr.map(([h,m,u])=>({h,m,u,n:h+m+u}));return {rows,...bounds(rows),rates:rows.map(r=>({observed:r.h/(r.h+r.m),lo:r.h/r.n,hi:(r.h+r.u)/r.n}))};});
+return {cases,completions,errors,positive,negative,ambiguous,flat,observedAvailable,observedNonzero,observedUnresolved,possibleOpposite,examples};
+}
+console.log(audit());
+```
+
+Decyzja: oddzielić identyfikowalność trendu od precyzji i interpretacji fizjologicznej. Kolejny priorytet: powtarzalność profilu w czasie, korelacja błędów wewnątrz sesji i minimalne wykrywalne zmiany nachylenia. Bez danych indywidualnych nie estymować trwałości CARLOS. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
