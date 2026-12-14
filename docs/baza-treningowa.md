@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–258
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–261
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -653,6 +653,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Niezależny zbiór biegowy i integralność chronologii | 250, 251, 252 | sprawdzać orientację okien, deduplikować dni, rozdzielać obciążenie i samoopis regeneracji |
 | Kalibracja przedziałów, zależność czasowa i pokrycie indywidualne | 253, 254, 255 | oceniać IS, szerokość, pokrycie mikro i makro, nie obiecywać gwarancji indywidualnych |
 | Łączenie historii indywidualnej i grupowej, niepewność przewagi oraz adaptacja | 256, 257, 258 | porównywać mikro i makro, resampling blokowy, nie utożsamiać obciążenia z odpowiedzią |
+| Powtarzalność pomiarów bokserskich i wykrywalność zmiany | 259, 260, 261 | oddzielać ICC, SEM, LoA, MDC i SWC; kontrolować systematyczne przesunięcia i zależności prób |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2803,3 +2804,72 @@ console.log(run(s)); // s = UTF-8 treść wskazanego CSV
 ```
 
 Decyzja: zachować weekday jako prosty punkt odniesienia, rhythm14 jako kandydat badawczy, nie zmieniać rekomendacji. Priorytet: nowy pełny dziennik, bezpośrednia obserwacja bokserska i wiarygodność pomiaru umiejętności, zamiast kolejnego strojenia tego samego testu.
+
+## 60. CARLOS — Boxing Performance Data Lab i Measurement Reliability Intelligence (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, ponowny audyt rzeczywistych statystyk zagregowanych QB-014, obliczenia dla 12 kombinacji cios–miara i teoretyczna analiza uśredniania powtórzeń. Nie analiza surowych danych zawodników ani nowy eksperyment. Plan 3.0, SRT i aplikacja bez zmian.
+
+- QB-259 — Joseph P. Weir (2005), Quantifying test-retest reliability using the intraclass correlation coefficient and the SEM, https://doi.org/10.1519/15184.1; PMID 15705040. Abstrakt PubMed. Wybór wersji ICC zależy od projektu i uwzględnienia błędu systematycznego; SEM może wspierać interpretację różnicy indywidualnej. Nie przenosić grupowego SEM na dowolny protokół ani ignorować uczenia i zmęczenia. Decyzja: raportować definicję ICC, jednostkę, metodę SEM i zgodność między dniami.
+- QB-260 — Konstantin Warneke, Thomas Gronwald, Sebastian Wallot i wsp. (2025), Discussion on the validity of commonly used reliability indices in sports medicine and exercise science: a critical review with data simulations, https://doi.org/10.1007/s00421-025-05720-6; PMID 39939564. Pełny HTML, wybrane metody i symulacje. Wysokie ICC może współwystępować z dużym rozrzutem różnic; autorzy porównują miary zgodności i błędu bezwzględnego. Nie przyjmować bezkrytycznie wszystkich wzorów i nomenklatur artykułu. Decyzja: bez danych sparowanych nie rozstrzygać źródła rozbieżności SEM i LoA.
+- QB-261 — J. Martin Bland, Douglas G. Altman (1999), Measuring agreement in method comparison studies, https://pubmed.ncbi.nlm.nih.gov/10501650/. Abstrakt. Rozszerzenia oceny granic zgodności dla powtarzanych pomiarów, również przy nierównych liczbach powtórzeń i zmiennym poziomie badanego zjawiska. Nie wdrożono modelu wariancji autorów. Decyzja: przy zagnieżdżonych próbach i dniach nie traktować wszystkich uderzeń jak niezależnych jednostek.
+
+### 60.1. Audyt danych zagregowanych QB-014 — wykonano
+
+Finlay, Page, Greig, Bridge (2023), https://doi.org/10.1371/journal.pone.0289791; tabela 1, sekcja Between-day, https://pmc.ncbi.nlm.nih.gov/articles/PMC10414587/. 10 elitarnych amatorów mężczyzn, dwa dni w odstępie do 48 godzin, porównanie średniej prób pierwszego dnia z próbą PM drugiego dnia; nierówna agregacja. Dane tabelaryczne, nie udostępnione pary indywidualne. Odczytano 12 zestawów SEM, SWC, ICC, różnic i raportowanych 95% LoA. Wyliczono klasyczny orientacyjny MDC95 = 1,96*sqrt(2)*SEM, zakładając podobny niezależny błąd obu wyników, bez systematycznego przesunięcia; założenia nie zostały potwierdzone dla asymetrycznej agregacji autorów. Nie zastępować empirycznych granic zgodności przeliczeniem SEM; nie wyznaczono nowych CI.
+
+| Cios | Jednostka | ICC | SEM | SWC0.2 | Obliczone MDC95 | % średniej | MDC/SWC0.2 | Raportowane LoA (pojedyncza wartość) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| jab | N | 0.98 | 90 | 109 | 249.47 | 15.17 | 2.29 | 249 |
+| jab | N/kg | 0.95 | 1.2 | 1 | 3.33 | 16.11 | 3.33 | 3.3 |
+| jab | N/s | 0.94 | 11529 | 8402 | 31956.76 | 27.39 | 3.80 | 33708 |
+| cross | N | 0.96 | 133 | 112 | 368.66 | 15.20 | 3.29 | 368 |
+| cross | N/kg | 0.84 | 1.7 | 0.8 | 4.71 | 15.40 | 5.89 | 4.7 |
+| cross | N/s | 0.97 | 12568 | 12646 | 34836.72 | 18.05 | 2.75 | 35715 |
+| lead hook | N | 0.91 | 188 | 109 | 521.11 | 20.65 | 4.78 | 443 |
+| lead hook | N/kg | 0.58 | 2.5 | 0.7 | 6.93 | 21.79 | 9.90 | 7.1 |
+| lead hook | N/s | 0.95 | 21553 | 16831 | 59741.87 | 23.26 | 3.55 | 59743 |
+| rear hook | N | 0.89 | 222 | 120 | 615.35 | 23.45 | 5.13 | 615 |
+| rear hook | N/kg | 0.61 | 2.9 | 0.9 | 8.04 | 24.32 | 8.93 | 8 |
+| rear hook | N/s | 0.97 | 22019 | 20771 | 61033.55 | 20.59 | 2.94 | 61032 |
+
+MDC przekracza SWC0.2 w 12/12 i SWC0.6 w 9/12 porównań. SWC autorów jest oparte na międzyosobniczej SD, nie indywidualnym progu praktycznym. Szczególnie lead hook N: SEM 188, obliczone MDC 521,09, raportowane LoA 443; jab RFD: SEM 11529, MDC ok. 31956, LoA 33708. Rozbieżności nie można rozstrzygnąć bez danych sparowanych i pełnej implementacji obliczeń; nie oskarżać autorów o błąd. Wysokie ICC w niejednorodnej grupie nie dowodzi dobrej czułości na zmianę osobniczą. Przy interpretacji LoA jako półszerokości (zgodnej z większością stosunków), dla jabu siła różnica +56, LoA 249, granice orientacyjne −193 i +305 N, nie symetryczny próg wokół zera. Nie uznawać tej rekonstrukcji za nowe dane źródłowe. Zmiana większa od MDC nie dowodzi adaptacji ani transferu do walki.
+
+### 60.2. Analiza uśredniania — model teoretyczny
+
+Przy równej wariancji błędu pojedynczej próby sigma^2 i jednakowej korelacji rho między powtórzeniami, SD średniej n prób / sigma = sqrt((1+(n−1)*rho)/n). Dwa niezależne zestawy po n prób o jednakowej strukturze błędu mają MDC skalowane tym samym współczynnikiem. Przy n=4: rho=0 => 0,500; rho=0,25 => 0,661; rho=0,5 => 0,791. To nie oszacowania korelacji bokserów. Błąd systematyczny nie maleje automatycznie, powtórzenia tej samej sesji nie zastępują powtórzeń dni. Nie stosować do SEM QB-014, które już dotyczy agregatów o różnych liczbach prób. Nie zwiększać liczby prób maksymalnych dla samej precyzji.
+
+### 60.3. Bramka Measurement Reliability Intelligence — projekt
+
+Warunki porównywalności: ten sam protokół i wersja urządzenia, jednostka, kontekst testu, liczba prób i reguła agregacji, pora i odległość od ciężkiej sesji; rejestr braków, bólu i zmęczenia. Oddzielić błąd urządzenia od biologicznej zmienności oraz błędu obserwatora. Jeżeli brak porównywalności lub lokalnej kalibracji, status NOT_COMPARABLE / UNCALIBRATED; nie podawać liczbowego prawdopodobieństwa adaptacji. Po kalibracji oceniać zmianę względem granic zgodności i niezależnie określonej praktycznej istotności. Nie uznawać niewykrytej zmiany za dowód braku adaptacji, wykrytej za dowód przyczynowości. Przyszłe obserwacje wyłącznie w ramach bezpiecznych istniejących sesji po zgodzie, bez dodatkowego kontaktu, bez zmiany SRT i planu.
+
+### 60.4. Pozyskiwanie bezpośrednich danych
+
+Ponownie zlokalizowano QB-087 (Zenodo 22299415) oraz depozyt https://doi.org/10.5281/zenodo.10729180 z danymi IMU i platformy dla prostych ciosów. Indeksowane metadane dostępne, pełne strony nie otworzyły się. Nie pobrano surowych plików, nie potwierdzono sesji międzydniowych, niezależności kohort i licencji; nie deklarować analizy danych jednostkowych. Nie przypisano nowego QB depozytowi 10729180 do czasu ustalenia nakładania. Priorytet: uzyskać dostęp do danych sparowanych, weryfikować schemat osoba–dzień–próba, a nie mnożyć rekordy za samą obecność linku.
+
+### 60.5. Kod reprodukcji obliczeń tabelarycznych
+
+Powtórne uruchomienie zwróciło identyczny wynik: true. Dane wejściowe przepisane z tabeli publikacji, nie surowe pomiary. Kod:
+```javascript
+function audit(){
+const data=[
+["jab","N",1616,1673,56,249,.98,90,62,164,109,328],
+["jab","N/kg",20.3,21,.7,3.3,.95,1.2,.8,2.2,1,2.9],
+["jab","N/s",112782,120568,7786,33708,.94,11529,7930,21047,8402,25205],
+["cross","N",2389,2461,72,368,.96,133,91,242,112,335],
+["cross","N/kg",30.1,31.1,1,4.7,.84,1.7,1.2,3.1,.8,2.3],
+["cross","N/s",186552,199457,12905,35715,.97,12568,8645,22944,12646,37938],
+["lead hook","N",2488,2560,72,443,.91,188,130,344,109,327],
+["lead hook","N/kg",31.3,32.3,.9,7.1,.58,2.5,1.7,4.6,.7,2.2],
+["lead hook","N/s",258073,255553,-2520,59743,.95,21553,14825,39348,16831,50493],
+["rear hook","N",2620,2629,10,615,.89,222,152,405,120,359],
+["rear hook","N/kg",33,33.1,.2,8,.61,2.9,2,5.3,.9,2.6],
+["rear hook","N/s",298412,294485,-3927,61032,.97,22019,15145,40197,20771,62313]];
+const f=1.96*Math.sqrt(2);
+const results=data.map(([p,u,a,b,bias,loa,icc,sem,l,h,swc,swcm])=>({p,u,mean:(a+b)/2,bias,loa,icc,sem,mdc:f*sem,mdcl:f*l,mdch:f*h,swc,swcm,ratio:f*sem/swc,rel:100*f*sem/((a+b)/2),gap:100*(f*sem-loa)/loa,lo:bias-loa,hi:bias+loa}));
+const repeats=[1,2,3,4,8].flatMap(n=>[0,.25,.5].map(rho=>({n,rho,ratio:Math.sqrt((1+(n-1)*rho)/n)})));
+return {results,repeats,small:results.filter(x=>x.mdc>x.swc).length,moderate:results.filter(x=>x.mdc>x.swcm).length};
+}
+console.log(audit());
+```
+
+Decyzja: dodać bramkę jakości pomiaru do architektury badawczej; brak indywidualnej kalibracji oznacza brak podstaw do jednoznacznego wnioskowania o małej zmianie. Nie modyfikować planu 3.0, SRT ani aplikacji. Następny priorytet: dane sparowane, analiza wariancji między dniami i obserwatorami, bezpieczna standaryzacja istniejących testów.
