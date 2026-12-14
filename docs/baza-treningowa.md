@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–287
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–290
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -663,6 +663,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Shadow Mode, selektywne prognozowanie i VVUQ cyfrowego bliźniaka | 245, 279, 280, 281 | porównywać ryzyko i pokrycie, fallback i zmianę rozkładu; bezpieczeństwo niezależne |
 | Odporność reguł, typy danych, chronologia i wersje pomiarów | 282, 283, 284 | testować błędne wejścia, niezmienniki, moment dostępności i możliwość odtworzenia decyzji |
 | Pochodzenie, jednostki, kalibracja i porównywalność | 285, 286, 287 | rozdzielać zgodność wymiarową, źródło, wersję protokołu, niepewność i przydatność |
+| Integracja modułów, odtwarzalność i użyteczność wdrożenia | 77, 182, 183, 288, 289, 290 | oddzielać dowód, wykonalność, zgodność realizacji i skutek; kontrolować zależności |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3549,3 +3550,94 @@ console.log(audit());
 ```
 
 Decyzja: nie traktować przeliczenia jednostek ani dopasowania metadanych jako dowodu prawdziwości pomiaru. Prototyp pozostaje w dokumentacji badawczej; brak zmian planu 3.0, SRT, produkcji i obowiązków monitorowania.
+
+## 70. CARLOS — Quantum Boxing Master Protocol 3.0 i Integrated Digital Twin (14.12.2026)
+
+Zakres: audyt tekstowej struktury wszystkich 287 dotychczasowych rekordów, trzy nowe źródła metodologiczne, synteza konfliktów, graf zależności i testy bramki integracji. Master Protocol 3.0 to wersja architektury badawczej, nie aktualizacja obowiązującego planu treningowego 3.0. Odczyt planu docs/plan.md, blob 8cb727625041f8984bd9fce731545fa724824f5e. Plan, SRT i aplikacja bez zmian.
+
+- QB-288 — Enola Proctor i wsp. (online 2010, tom 2011), Outcomes for Implementation Research: Conceptual Distinctions, Measurement Challenges, and Research Agenda, https://doi.org/10.1007/s10488-010-0319-7; PMID 20957426. Abstrakt i indeksowane fragmenty Springer/PMC; pełna strona PMC zablokowana. Taksonomia ośmiu wymiarów wdrożenia: akceptowalność, przyjęcie, adekwatność, wykonalność, zgodność realizacji, koszt, zasięg i trwałość. Konceptualne ramy nauk o wdrażaniu, nie efekt treningu. Decyzja: oddzielać przyjęcie metody od efektu sportowego.
+- QB-289 — Tammy C. Hoffmann i wsp. (7.03.2014), Better reporting of interventions: template for intervention description and replication (TIDieR) checklist and guide, https://doi.org/10.1136/bmj.g1687; PMID 24609605. Abstrakt i indeksowane fragmenty BMJ; pełna strona niedostępna przy otwarciu. Standard opisu interwencji, uzupełnia QB-077 CERT. Kompletność opisu i zgodność wykonania nie dowodzą skuteczności, nie wykonano formalnego audytu TIDieR. Decyzja: przechowywać osobno planowaną i wykonaną dawkę, adaptacje oraz uzasadnienie.
+- QB-290 — Enola K. Proctor i wsp. (2023), Ten years of implementation outcomes research: a scoping review, https://doi.org/10.1186/s13012-023-01286-z. Pełny HTML, abstrakt i wyniki; 400 publikacji z wyszukiwania cytowań QB-288 do października 2020, ponowne wyszukiwanie 2023; strona oznacza dwie korekty z 2023 r., nie audytowano ich odrębnie. Akceptowalność 52,1%, koszt 7,8%, trwałość 15,8%; jedynie 22 prace (5,5%) badały powiązania z wynikami klinicznymi. Kategorie nie są rozłączne. Przegląd zakresowy, głównie ochrona zdrowia, nie dowód dla boksu. Decyzja: nie uznawać satysfakcji ani adherencji za zastępczy dowód poprawy wyniku sportowego.
+
+### 70.1. Audyt struktury przed rozszerzeniem
+
+Pierwszy szeroki parser wykrył 289 linii z początkowym QB, ale dwie z nich były adnotacjami w 18.3 (QB-005 i QB-035), nie definicjami rekordów. Rozróżniono definicje po separatorze em dash. 287 definicji, 287 unikalnych ID, brak luk, duplikatów definicji i osieroconych pozycji indeksu, 62 wiersze tematyczne indeksu i 69 kolejnych rozdziałów. 0 definicji bez URL; 45 bez tekstowego identyfikatora DOI, nie oznacza braku publikacji. 292 unikalnych tekstowych DOI, 293 powiązań rekord–DOI; wspólny DOI 10.1371/journal.pone.0188675 w QB-081 i QB-181 wynika z jawnej dyskusji pomiarowej, nie niezależnej próby. To heurystyka tekstowa, nie sprawdzenie rozwiązywania wszystkich URL/DOI, tożsamości prób, aktualności, pełnych tekstów ani jakości każdego rekordu. Nie przypisywać poziomu pewności na podstawie liczby źródeł.
+
+### 70.2. Macierz konfliktów i priorytetów — synteza zapisanych audytów
+
+| Obszar | Co może wprowadzać w błąd | Zachowana decyzja badawcza |
+| --- | --- | --- |
+| Siła/moc i boks (52, 105, 106, 187, 271, 272) | korelacja i poprawa skoku jako transfer do ciosu | bez dodatkowego bloku na podstawie samego profilu F–V |
+| Interwały (5, 16, 96) | efekt fizjologiczny jako uzasadnienie dodatkowej dawki | porównywać zastąpienie, nie dodawać sesji |
+| Regeneracja (168, 225, 227) | samopoczucie lub efekt doraźny jako trwała adaptacja | rozdzielać horyzont i cel; nie rutynizować CWI |
+| Uczenie (51, 116, 117, 124, 125, 268–270) | natychmiastowy efekt feedbacku jako retencja i transfer | nie ustalać jednej optymalnej częstotliwości wskazówek |
+| Pomiar (14, 79, 181, 259–264, 285–287) | zgodna jednostka, wysoki ICC lub celność klasyfikatora jako przydatność | kontrola porównywalności i niepewności przed interpretacją |
+| Prognozy (243, 245, 253–258, 279–281) | selektywny MAE jako sukces całej strategii | weekday jako odniesienie badawcze; odrzucona dodatkowa bramka 67.1 |
+| Decyzje (182, 183, 234, 273–278) | zmiana decyzji, zgodność z trenerem lub wynik obserwacyjny jako efekt przyczynowy | prospektywna ocena użyteczności; bez autonomicznego sterowania |
+
+Nie jest to formalne rozstrzygnięcie sprzeczności literatury ani ocena wszystkich metod na nowo; zestawiono dotychczasowe wnioski, nie zmieniono harmonogramu, dawek i kryteriów planu.
+
+### 70.3. Zintegrowana architektura i bramka — wykonano test prototypu
+
+Graf zależności dla jednego cyklu badawczego: scope -> evidence/provenance; provenance -> measurement; measurement+evidence -> diagnosis; diagnosis -> transfer; transfer+evidence -> utility; utility+provenance -> shadow; shadow -> prospective. Informacje z obserwacji mogą zaktualizować następną wersję zakresu i hipotez, nie stan historycznej decyzji. 9 węzłów, 11 zależności, brak cykli. Wykryto 18/18 celowo wstrzykniętych samopętli i brakujących zależności. Nie testowano wszystkich możliwych błędów grafu; nie jest to architektura wdrożona.
+
+Bramka ma osiem jawnych pól tri-state: safety, authorization, planFit, evidence, data, transfer, feasibility, validation. Pole pass oznacza spełnioną umowną przesłankę zadania badawczego, nie potwierdzenie medyczne. Safety pochodzi z istniejącej niezależnej procedury, brak lub niepewność kieruje do niej. Następnie kontrola formatu, autoryzacji, zgodności z planem, danych, dowodów, transferu i wykonalności. Nawet przy wszystkich pass wynik HUMAN_REVIEW, nie zgoda na działanie, zmianę planu ani kontakt. Shadow candidate nie uruchamia monitoringu; wymaga odrębnej akceptacji. W rzeczywistości kryteria zależą od konkretnego pytania; transfer może być samym celem badania, a nie przesłanką prowadzenia bezpiecznego badania eksploracyjnego. Prototyp dotyczy selekcji kandydatów do oceny wdrożenia, nie blokuje badania hipotez.
+
+| Status | Liczba syntetycznych kombinacji |
+| --- | ---: |
+| HUMAN_REVIEW | 1 |
+| REFER_SAFETY | 4374 |
+| NO_AUTHORIZATION | 1458 |
+| PLAN_REVIEW | 486 |
+| RESEARCH_ONLY | 78 |
+| DATA_REVIEW | 162 |
+| SHADOW_CANDIDATE | 2 |
+6561 kombinacji poprawnych typów, 40 mutacji pojedynczych pól; 0 naruszeń testowanych niezmienników; ponowne wykonanie identyczne: true. Nie jest to dowód autentyczności flag, pełnej poprawności ani bezpieczeństwa klinicznego. Wspólne założenia specyfikacji i testów; zwykłe obiekty, bez odporności na złośliwe gettery/proxy lub audytu autoryzacji. Proporcje statusów są wynikiem enumeracji, nie częstości w życiu zawodnika.
+
+### 70.4. Minimalny protokół praktycznego wdrożenia — projekt
+
+Najpierw istniejący cel i plan, potem rzeczywiste ograniczenie, możliwie tani wiarygodny pomiar i porównanie z dotychczasowym postępowaniem. Każdy kandydat ma zapis: cel, źródła, bezpośredniość, niepewność, ograniczenia i możliwe szkody, zgodność z obecnym planem, planowana i wykonana dawka, obciążenie oraz kryterium przerwania i oceny. Rozdzielać wykonalność, zgodność realizacji, wynik sportowy i retencję. Nie dodawać nowego obowiązku monitorowania, urządzenia lub sesji tylko dlatego, że istnieje moduł. Przed 7.03.2027 zachować priorytet półmaratonu i kontrolowane rundy według obowiązującego planu; nie zakładać, że planowane testy zostały wykonane. Przyszłe decyzje wymagają aktualnego stanu zawodnika, zgody i nadzoru. Nie używać łącznej punktacji gotowości ani autonomicznego sterowania.
+
+### 70.5. Reprodukcja audytu i integracji
+
+Audyt poniżej na przypiętej wersji przed rozszerzeniem (blob 987353121b67cc7e6288fb8eab7f653cd41a8146).
+```javascript
+function audit(s){
+ const lines=s.split(/\r?\n/),records=lines.filter(x=>/^\s*- (?:\*\*)?QB-\d{3}\s+—/.test(x)),ids=records.map(x=>+x.match(/QB-(\d{3})/)[1]),counts={},dois=new Map();let noDoi=0,noUrl=0;
+ for(let i=0;i<records.length;i++){const l=records[i],id=ids[i];counts[id]=(counts[id]||0)+1;const ds=new Set([...l.matchAll(/10\.\d{4,9}\/[^\s;,\])}>"]+/gi)].map(m=>m[0].replace(/[.]+$/,"").toLowerCase()));if(!ds.size)noDoi++;if(!/https?:\/\//.test(l))noUrl++;for(const v of ds){if(!dois.has(v))dois.set(v,[]);dois.get(v).push(id);}}
+ const a=lines.findIndex(x=>x.startsWith("### 18.1.")),b=lines.findIndex((x,i)=>i>a&&x.startsWith("### 18.2."));const idx=new Set();let topics=0;
+ for(const l of lines.slice(a,b)){if(!l.startsWith("|"))continue;const ms=[...(l.split("|")[2]??"").matchAll(/(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?/g)];if(ms.length)topics++;for(const m of ms)for(let j=+m[1];j<=+(m[2]||m[1]);j++)idx.add(j);}
+ const sections=lines.filter(x=>/^## \d+\./.test(x)).map(x=>+x.match(/^## (\d+)/)[1]);
+ return {records:records.length,unique:new Set(ids).size,missing:Array.from({length:Math.max(...ids)},(_,i)=>i+1).filter(i=>!counts[i]||!idx.has(i)),duplicateIds:Object.entries(counts).filter(([k,v])=>v>1),indexOrphans:[...idx].filter(i=>!counts[i]),topics,sections:sections.length,sectionGaps:Array.from({length:Math.max(...sections)},(_,i)=>i+1).filter(i=>!sections.includes(i)),noDoi,noUrl,doiCount:dois.size,links:[...dois.values()].reduce((a,v)=>a+v.length,0),shared:[...dois].filter(([k,v])=>v.length>1)};
+}
+function integration(){
+ const modules={scope:[],evidence:["scope"],provenance:["scope"],measurement:["provenance"],diagnosis:["measurement","evidence"],transfer:["diagnosis"],utility:["transfer","evidence"],shadow:["utility","provenance"],prospective:["shadow"]};
+ const graphOK=g=>{const done=new Set(),active=new Set();function visit(k){if(!Object.hasOwn(g,k)||active.has(k))return false;if(done.has(k))return true;active.add(k);for(const d of g[k])if(!visit(d))return false;active.delete(k);done.add(k);return true;}return Object.keys(g).every(visit);};
+ const nodes=Object.keys(modules),edges=Object.values(modules).flat().length;
+ let injected=0,detected=0;
+ for(const n of nodes){for(const dep of [n,"UNKNOWN"]){injected++;if(!graphOK({...modules,[n]:[...modules[n],dep]}))detected++;}}
+ const fields=["safety","authorization","planFit","evidence","data","transfer","feasibility","validation"];
+ function gate(x){
+  if(x===null||typeof x!=="object"||Array.isArray(x))return "DATA_REVIEW";
+  if(!Object.hasOwn(x,"safety")||x.safety!=="pass")return "REFER_SAFETY";
+  if(fields.some(k=>!Object.hasOwn(x,k)||!["pass","fail","unknown"].includes(x[k])))return "DATA_REVIEW";
+  if(x.authorization!=="pass")return "NO_AUTHORIZATION";
+  if(x.planFit!=="pass")return "PLAN_REVIEW";
+  if(x.data!=="pass")return "DATA_REVIEW";
+  if(x.evidence!=="pass"||x.transfer!=="pass"||x.feasibility!=="pass")return "RESEARCH_ONLY";
+  if(x.validation!=="pass")return "SHADOW_CANDIDATE";
+  return "HUMAN_REVIEW";
+ }
+ const counts={},states=["pass","fail","unknown"];let errors=0,cases=0;
+ for(let i=0;i<3**fields.length;i++){
+  const x=Object.fromEntries(fields.map((k,j)=>[k,states[Math.floor(i/3**j)%3]]));const g=gate(x);counts[g]=(counts[g]||0)+1;cases++;
+  if((g==="HUMAN_REVIEW")!==fields.every(k=>x[k]==="pass")||(x.safety!=="pass"&&g!=="REFER_SAFETY")||(g==="SHADOW_CANDIDATE"&&fields.slice(0,7).some(k=>x[k]!=="pass")))errors++;
+ }
+ const good=Object.fromEntries(fields.map(k=>[k,"pass"]));let malformed=0,malformedErrors=0;
+ for(const k of fields){for(const v of [null,true,"PASS",undefined]){const x={...good,[k]:v};malformed++;if(gate(x)!==(k==="safety"?"REFER_SAFETY":"DATA_REVIEW"))malformedErrors++;}const x={...good};delete x[k];malformed++;if(gate(x)!==(k==="safety"?"REFER_SAFETY":"DATA_REVIEW"))malformedErrors++;}
+ return {nodes:nodes.length,edges,graphOK:graphOK(modules),injected,detected,cases,counts,errors,malformed,malformedErrors};
+}
+console.log(audit(s),integration());
+```
+
+Decyzja: skonsolidować moduły zamiast mnożyć reguły. Kolejny priorytet: ocenić bezpośrednie, praktyczne protokoły bokserskie oraz przygotować minimalny rejestr na podstawie istniejących danych, jeśli użytkownik zdecyduje się je udostępnić. Brak danych indywidualnych uniemożliwia walidację cyfrowego bliźniaka. Plan 3.0, SRT, produkcja i widoczność pozostają bez zmian.
