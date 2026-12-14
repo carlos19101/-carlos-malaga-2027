@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–247
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–249
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -649,6 +649,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Regeneracja, kalibracja i niepewność prognoz | 238, 239, 240, 241 | oceniać błąd, szerokość, pokrycie, braki i zmianę fazy oddzielnie |
 | Integralność danych, brakujące obserwacje i porównanie prognoz | 242, 243, 244, 245 | rozróżnić zero od braku, zachować mianowniki i porównywać modele na wspólnych zadaniach |
 | Benchmark chronologiczny i jakość prognoz obciążenia | 246, 247 | porównywać proste modele na wspólnych dniach, badać opóźnienia i nie utożsamiać obciążenia z adaptacją |
+| Prognozy sezonowe, kombinacje i indywidualny dobór modelu | 248, 249 | oddzielać dobór od testu, porównywać błędy mikro i makro, nie utożsamiać personalizacji z poprawą |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -2489,3 +2490,89 @@ console.log(benchmark(s));
 ### 55.3. Decyzja dla CARLOS
 
 Zachować proste odniesienia jako kandydatów do późniejszej walidacji na odpowiednim wyniku i rzeczywiście dostępnych danych. Nie przenosić wyniku średniej 28-dniowej na plan biegania, boks, formę ani gotowość. Obciążenie zrealizowane jest innym celem predykcji niż odpowiedź na obciążenie i nie jest optymalną dawką. Przed rozwojem bardziej złożonych modeli: ustalić zamierzony moment prognozy, zamrozić harmonogram kwalifikowanych zadań, zachować migawki z czasem dostępności, osobno mierzyć adaptację, stosować walidację po wyborze modelu na nowych danych i raportować niepewność z uwzględnieniem zależności czasowych. Nie publikowano surowych wierszy ani identyfikatorów, brak sprawdzonej licencji redystrybucji. Nie analizowano danych osobistych CARLOS. Plan 3.0, SRT, kod produkcyjny i widoczność pozostają bez zmian.
+
+
+## 56. CARLOS — Advanced Forecasting Lab i Individual Response Intelligence (14.12.2026)
+
+Zakres: dwa źródła metodologiczne, eksploracyjne porównanie 11 modeli i indywidualnej strategii wyboru, chronologiczna ewaluacja na danych QB-243. Nie jest to przegląd systematyczny, formalny GRADE, niezależna replikacja na nowym zbiorze ani walidacja zawodnika. Bez zmian planu 3.0, aplikacji i widoczności.
+
+- QB-248 — Felix Chan, Laurent L. Pauwels (2018), Some theoretical results on forecast combinations, International Journal of Forecasting 34:64–74, https://doi.org/10.1016/j.ijforecast.2017.08.005. Abstrakt i udostępnione fragmenty HTML wydawcy. Analiza teoretyczna błędów kwadratowych kombinacji; estymacja wag i wybór najlepszej metody na podstawie błędów próbki mogą wprowadzać niepewność. Nie dowodzi uniwersalnej przewagi średniej ani nie uzasadnia przeniesienia twierdzeń MSFE na MAE bez dodatkowych założeń. Nie odtworzono dowodów i symulacji autorów. Decyzja: proste modele i kombinacje jako odniesienie dla złożonych metod, wybór parametrów oddzielnie od testu.
+- QB-249 — Xiaoqian Wang, Rob J. Hyndman, Feng Li, Yanfei Kang (2023), Forecast combinations: An over 50-year review, International Journal of Forecasting 39:1518–1547, https://doi.org/10.1016/j.ijforecast.2022.11.005. Abstrakt, indeksowane fragmenty i rekord instytucjonalny https://research.monash.edu/en/publications/forecast-combinations-an-over-50-year-review/. Bez pełnego audytu tekstu i oprogramowania. Kombinacje mogą ograniczać ryzyko wyboru błędnej specyfikacji, ale wyniki zależą od jakości i zależności modeli, doboru wag oraz zmian rozkładu. Powiązanie QB-246/248. Nie jest to walidacja treningu. Decyzja: porównywać kombinacje z prostymi składnikami na tych samych zadaniach; nie traktować średniej prognoz punktowych jako skalibrowanego przedziału.
+
+### 56.1. Rzeczywisty benchmark — rozszerzenie etapu 55
+
+Plik QB-243 norwegian_premier_league_football_td_anon.csv, blob d89c8e4453abf6de5c3accc7812e86a2801b270f; ponownie odczytano 4871 wierszy, cztery bez prawidłowej daty wyłączono. Podział kalendarzowy 60/20/20 w przybliżeniu: historia przed 22.07.2019; wybór modelu 22.07–26.09.2019; późniejszy test 27.09–03.12.2019. Wszystkie metody używają wyłącznie dat < t, przy założeniu dostępności następnego dnia. Dane retrospektywne, brak rzeczywistych czasów dostępności i harmonogramu znanego przed prognozą. Nie było niezależnego zbioru końcowego: w etapie 55 analizowano oba okresy. Rozdzielenie wyboru algorytmu w kodzie nie chroni w pełni przed eksploracyjnym wyborem klasy modeli na podstawie wcześniejszej wiedzy o zbiorze. Brak prerejestracji.
+
+Wspólna bramka dostępności: co najmniej jeden niebrakujący sRPE w t−28…t−1; wszystkie modele na identycznych dniach, bez imputacji wyniku. mean7/14/28/56 to średnie dostępnych obserwacji w kalendarzowych oknach; przy pustym krótszym oknie użyto mean28. ew3/7/14/28: znormalizowana średnia wykładniczo ważona ostatnich 56 dni, w=2^{−(t−data)/h}; h w dniach, nie klasyczna rekurencyjna SES przy nieregularnej obserwacji. weekday: suma dostępnych wyników z tego samego dnia tygodnia w ostatnich 56 dniach + 3×mean28, podzielona przez liczebność tych wyników + 3. Heurystyka kurczenia do własnej średniej zawodnika, nie estymowany efekt populacyjny ani 3 niezależne dodatkowe obserwacje. median28: mediana z 28 dni. blend: prosta średnia mean28, ew14, weekday. Wszystkie okna, wagi, 3 i próg 10 dobrano roboczo; nie są normami fizjologicznymi. Nie używano wyniku, RPE, czasu lub GPS dnia docelowego.
+
+Mianowniki: wybór {"eligible":960,"observed":820,"issued":937,"scored":810}, test {"eligible":851,"observed":536,"issued":802,"scored":526}. Ocenialnych w teście 526 z 851 kwalifikowanych, 526 z 536 obserwowanych wyników, 23 osoby. Wybór wspólny: najniższe MAE w okresie wyboru (remis wg kolejności zdefiniowanych modeli). Indywidualny wybór analogicznie dla osób z >=10 ocenialnymi obserwacjami okresu wyboru, inaczej wspólna wybrana metoda. Wspólny algorytm doboru, a nie wspólne parametry poziomu sRPE: wszystkie prognozy już korzystają z własnej historii osoby. W teście aktualizowano historyczne wartości, nie dokonywano ponownego wyboru klasy modelu. Wyniki innych modeli na teście opisowo, bez zmiany wyboru.
+
+| Model | MAE wybór | MAE test | RMSE test | Bias test (prognoza−wynik) |
+| --- | ---: | ---: | ---: | ---: |
+| mean28 | 192.52 | 183.44 | 231.43 | 20.14 |
+| mean7 | 202.43 | 205.01 | 259.79 | 16.51 |
+| mean14 | 198.83 | 187.12 | 235.84 | 20.17 |
+| mean56 | 197.20 | 183.28 | 229.75 | 28.80 |
+| ew3 | 203.70 | 198.47 | 249.91 | 22.43 |
+| ew7 | 195.69 | 189.40 | 236.98 | 22.23 |
+| ew14 | 194.99 | 185.29 | 231.84 | 24.45 |
+| ew28 | 195.77 | 183.71 | 230.15 | 26.50 |
+| weekday | 182.62 | 167.82 | 215.03 | 22.16 |
+| median28 | 195.99 | 184.72 | 238.44 | -5.18 |
+| blend | 188.15 | 177.31 | 222.66 | 22.25 |
+
+Wspólnie wybrano weekday. MAE w teście niższe o 8.52% względem mean28 i RMSE niższe o 7.09%. Jednostki sRPE. Błąd dodatni oznacza średnie przeszacowanie; oba modele miały dodatni bias w późniejszym okresie. Nie wyliczono przedziałów ufności, testów istotności ani niepewności uwzględniającej zależność w czasie i obrębie osób/drużyny. Nie wnioskować o wyższości populacyjnej. Prognozowano zrealizowane obciążenie, nie adaptację, gotowość, ryzyko urazu ani optymalną dawkę.
+
+### 56.2. Czy indywidualny wybór jest lepszy?
+
+Dla 26 osób spełniony roboczy próg 10 obserwacji wyboru, w teście 19 spośród 23 osób (488 z 526 ocenialnych wierszy) miało tak wybraną metodę, dla pozostałych wspólny weekday. Rozkład wyborów bez identyfikatorów: {"mean28":2,"mean7":2,"mean14":0,"mean56":2,"ew3":1,"ew7":0,"ew14":0,"ew28":0,"weekday":14,"median28":2,"blend":3}.
+
+| Strategia | MAE po wierszach | Makro-MAE (równa waga osoby) | Osoby lepiej / remis / gorzej od mean28 |
+| --- | ---: | ---: | --- |
+| mean28 | 183.44 | 182.14 | 0 / 23 / 0 |
+| wspólny wybór weekday | 167.82 | 171.77 | 13 / 2 / 8 |
+| indywidualny wybór + fallback | 176.75 | 182.63 | 10 / 2 / 11 |
+
+Indywidualny wybór uzyskał lepsze mikro-MAE niż mean28, lecz makro-MAE nieco gorsze (różnica +0.50). Wspólny weekday miał najmniejsze MAE w obu sposobach agregowania spośród tych trzech strategii. Liczebności i niepewność indywidualnych porównań nierówne, liczba wygranych to statystyka opisowa, nie test. Nie twierdzić, że personalizacja jest nieskuteczna: badano tylko wybór klasy spośród małej puli przy arbitralnym progu danych. Wynik może odzwierciedlać wariancję wyboru, rytm tygodnia drużyny, braki i selekcję dni. Nie ustalono mechanizmu.
+
+### 56.3. Reprodukcja i ograniczenia
+
+Wykonano 1811 kontroli po zastąpieniu wszystkich wartości od daty docelowej włącznie i późniejszych liczbą 999999, zero rozbieżności dla wektora prognoz lub abstencji. Nie sprawdza to rzeczywistych czasów zapisu, korekt wstecznych ani wyboru przyszłych wierszy. Wybór klasy modelu ograniczono datami w kodzie. Ponowne uruchomienie funkcji zapisanej jako tekst zwróciło identyczne wyniki. Kod:
+```javascript
+function run(s){
+ const lines=s.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/),h=lines.shift().split(";"),rows=lines.map(x=>x.split(";"));
+ const ix=["p_id","training_date","srpe"].map(k=>h.indexOf(k));if(ix.some(i=>i<0)||rows.some(r=>r.length!==h.length))throw Error("schema");
+ const day=x=>{const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec(x);if(!m)return null;const t=Date.UTC(+m[3],+m[2]-1,+m[1]);const d=new Date(t);return d.getUTCFullYear()===+m[3]&&d.getUTCMonth()===+m[2]-1&&d.getUTCDate()===+m[1]?t/86400000:null};
+ const all=rows.map(r=>({id:r[ix[0]],t:day(r[ix[1]]),y:r[ix[2]]===""||/^NA$/i.test(r[ix[2]])?null:Number(r[ix[2]])}));
+ if(all.some(r=>!r.id||(r.y!==null&&(!Number.isFinite(r.y)||r.y<0))))throw Error("value");
+ const dated=all.filter(r=>r.t!==null);if(new Set(dated.map(r=>r.id+"|"+r.t)).size!==dated.length)throw Error("duplicate");
+ const groups=new Map();for(const r of dated){if(!groups.has(r.id))groups.set(r.id,[]);groups.get(r.id).push(r);}
+ const min=Math.min(...dated.map(r=>r.t)),max=Math.max(...dated.map(r=>r.t));
+ const cut=min+Math.floor((max-min+1)*.6),test=cut+Math.floor((max-cut+1)/2);
+ const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+ const keys=["mean28","mean7","mean14","mean56","ew3","ew7","ew14","ew28","weekday","median28","blend"];
+ function pred(g,t){
+  const past=g.filter(r=>r.t<t&&r.y!==null),win=d=>past.filter(r=>r.t>=t-d),w28=win(28),base=avg(w28.map(r=>r.y));if(base===null)return null;
+  const p={mean28:base};for(const d of [7,14,56])p["mean"+d]=avg(win(d).map(r=>r.y))??base;
+  for(const d of [3,7,14,28]){const a=win(56),w=a.map(r=>2**(-(t-r.t)/d));p["ew"+d]=a.reduce((z,r,i)=>z+r.y*w[i],0)/w.reduce((a,b)=>a+b,0);}
+  const same=win(56).filter(r=>(t-r.t)%7===0);p.weekday=(same.reduce((z,r)=>z+r.y,0)+3*base)/(same.length+3);
+  const a=w28.map(r=>r.y).sort((a,b)=>a-b),mid=(a.length-1)/2;p.median28=(a[Math.floor(mid)]+a[Math.ceil(mid)])/2;
+  p.blend=(base+p.ew14+p.weekday)/3;return p;
+ }
+ let checks=0,errors=0;const out=[];
+ for(const [id,g] of groups){g.sort((a,b)=>a.t-b.t);for(const r of g){if(r.t<cut)continue;const p=pred(g,r.t);const changed=g.map(x=>x.t>=r.t?{...x,y:999999}:x);checks++;if(JSON.stringify(p)!==JSON.stringify(pred(changed,r.t)))errors++;out.push({id,t:r.t,y:r.y,p});}}
+ const valid=out.filter(r=>r.y!==null&&r.p!==null),sel=valid.filter(r=>r.t<test),hold=valid.filter(r=>r.t>=test);
+ const score=(a,k)=>{const err=a.map(r=>r.p[typeof k==="function"?k(r):k]-r.y);return {n:a.length,mae:avg(err.map(Math.abs)),rmse:Math.sqrt(avg(err.map(e=>e*e))),bias:avg(err)};};
+ const pick=a=>keys.slice().sort((x,y)=>score(a,x).mae-score(a,y).mae)[0];
+ const chosen=pick(sel),personal=new Map();for(const [id] of groups){const a=sel.filter(r=>r.id===id);if(a.length>=10)personal.set(id,pick(a));}
+ const per=r=>personal.get(r.id)??chosen;
+ const comparison=keys.map(k=>({model:k,select:score(sel,k),test:score(hold,k)}));
+ const ids=[...new Set(hold.map(r=>r.id))],summary=k=>{const dif=ids.map(id=>{const a=hold.filter(r=>r.id===id);return score(a,k).mae-score(a,"mean28").mae;});return {wins:dif.filter(x=>x< -1e-9).length,ties:dif.filter(x=>Math.abs(x)<=1e-9).length,losses:dif.filter(x=>x>1e-9).length,macroMAEDelta:avg(dif),macroMAE:avg(ids.map(id=>score(hold.filter(r=>r.id===id),k).mae))};};
+ const fmt=t=>new Date(t*86400000).toISOString().slice(0,10);
+ const counts=a=>({eligible:a.length,observed:a.filter(r=>r.y!==null).length,issued:a.filter(r=>r.p!==null).length,scored:a.filter(r=>r.y!==null&&r.p!==null).length});
+ return {rows:rows.length,undated:all.length-dated.length,selectionStart:fmt(cut),testStart:fmt(test),selection:counts(out.filter(r=>r.t<test)),test:counts(out.filter(r=>r.t>=test)),chosen,comparison,personal:{selected:personal.size,testWithSelection:ids.filter(id=>personal.has(id)).length,testRowsWithSelection:hold.filter(r=>personal.has(r.id)).length,distribution:Object.fromEntries(keys.map(k=>[k,[...personal.values()].filter(x=>x===k).length])),score:score(hold,per),summary:summary(per)},globalSummary:summary(chosen),baseSummary:summary("mean28"),testPersons:ids.length,checks,errors};
+}
+console.log(run(s)); // s = UTF-8 treść pliku o wskazanym SHA
+```
+
+Nie importowano danych osobowych lub surowych wierszy do CARLOS, nie potwierdzono licencji redystrybucji. Następny priorytet: niezależny zbiór, a nie dalsze strojenie na tym samym końcowym okresie. Możliwa oddzielna kalibracja przedziałów na innych danych z kontrolą pokrycia i zależności. Nie ustalono przydatności dla treningu boksera ani prognozy reakcji na bodziec. Plan 3.0, kryteria SRT, kod produkcyjny i widoczność pozostają bez zmian.
