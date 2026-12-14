@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–290
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–292
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -664,6 +664,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Odporność reguł, typy danych, chronologia i wersje pomiarów | 282, 283, 284 | testować błędne wejścia, niezmienniki, moment dostępności i możliwość odtworzenia decyzji |
 | Pochodzenie, jednostki, kalibracja i porównywalność | 285, 286, 287 | rozdzielać zgodność wymiarową, źródło, wersję protokołu, niepewność i przydatność |
 | Integracja modułów, odtwarzalność i użyteczność wdrożenia | 77, 182, 183, 288, 289, 290 | oddzielać dowód, wykonalność, zgodność realizacji i skutek; kontrolować zależności |
+| Praktyczny transfer INT i plyometrii, profil rundowy | 19, 100, 113, 291, 292 | rozdzielać liczbę i intensywność ciosów, koszt fizjologiczny, pojedynczy cios i powtarzalność |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3641,3 +3642,51 @@ console.log(audit(s),integration());
 ```
 
 Decyzja: skonsolidować moduły zamiast mnożyć reguły. Kolejny priorytet: ocenić bezpośrednie, praktyczne protokoły bokserskie oraz przygotować minimalny rejestr na podstawie istniejących danych, jeśli użytkownik zdecyduje się je udostępnić. Brak danych indywidualnych uniemożliwia walidację cyfrowego bliźniaka. Plan 3.0, SRT, produkcja i widoczność pozostają bez zmian.
+
+## 71. CARLOS — Applied Boxing Intelligence i Practical Performance Optimization (14.12.2026)
+
+Zakres: dwa nowe samodzielne rekordy bokserskie (jeden wcześniej przywołany w QB-113), rozszerzenie audytu QB-019, praktyczna synteza bez zmiany planu. Nie przegląd systematyczny, indywidualna diagnoza ani eksperyment.
+
+- QB-291 — Zhen Niu, Zijing Huang, Gan Zhao, Chao Chen (30.10.2024), Impact of three weeks of integrative neuromuscular training on the athletic performance of elite female boxers, https://doi.org/10.7717/peerj.18311; PMID 39494303; https://pmc.ncbi.nlm.nih.gov/articles/PMC11531254/. Abstrakt i indeksowane fragmenty; pełne otwarcie PMC i PeerJ nieudane. 37 reprezentantek Chin, 3 tygodnie INT, 11 sesji/tydz.; pomiary przed i po, bez odrębnej grupy kontrolnej w opisie abstraktu i wcześniejszym audycie QB-113 (sformułowanie before-and-after controlled experiment w abstrakcie nie ustanawia odrębnej grupy). Istotne zmiany w testach siły, skokach, biegach, koordynacji i powtarzanych ciosach 10 s, 30 s, 3 min; brak istotnych zmian pojedynczego uderzenia. Nie zweryfikowano pełnych tabel, szczegółowych jednostek ani kontroli wielokrotności. Wcześniej przywołany w QB-113, teraz osobny opis, nie nowo odkryta ani niezależna replikacja skuteczności przyczynowej. Nie kopiować objętości kadry, nie porównywać istotności między płciami jako testu interakcji. 
+- QB-292 — Mehmet Söyler, Alper Cenk Gürkan, İdris Kayantaş i wsp. (10.06.2025), Investigation of the Effects of Different Plyometric Training Protocols on Punching Force and Muscle Performance in Male Boxers, https://doi.org/10.3390/app15126532. Abstrakt, indeksowane fragmenty HTML oraz rekord instytucjonalny https://repository.unitbv.ro/entities/publication/f0a85230-a5ef-46f4-95d0-8039b558508d; pełne otwarcie niedostępne. 20 mężczyzn, po 10 przydzielonych losowo do dwóch pakietów plyometrycznych (skoki na schodach vs reaktywne skoki na skrzyni), 8 tygodni; brak trzeciej grupy bez interwencji. W abstrakcie związki prędkości uderzenia tylnej ręki z prędkością wyciskania, wyniki dla przedniej ręki mniej spójne; regresja i korelacje na małych podgrupach nie identyfikują efektu zwiększenia siły. Prędkość mierzona czujnikiem w rękawicy, nie utożsamiać jej z siłą uderzenia. Nie odtworzono modeli, pełnych tabel, efektu między grupami, dawkowania ani walidacji czujnika. Wzmianka bibliograficzna w przeglądzie QB-015, nie liczyć niezależnie od syntezy. Decyzja: nie dodawać plyometrii ani maksymalnych prób na podstawie tych danych.
+
+### 71.1. Audyt profilu rundowego QB-019 — wykonano
+
+Penna i wsp. 2026, https://doi.org/10.3390/sci8060141, tabele 2 i 3, odczyt indeksowanej tabeli oraz tekstu PDF strony 6 (próba kontroli zrzutu strony nieudana); zgodność wartości elity mężczyzn z wcześniejszym QB-019. 20 bokserów, n=5 w każdej podgrupie; powtarzane pomiary podczas jednego RPAT (3×90 s, interwały 5/10), nie klasyczna walka ani SRT. IS to złożony niejawny wskaźnik Hykso (AU); według metod uśredniony w rundzie, nie bezpośrednia siła lub moc. Liczby uderzeń wg tabeli 2; zachowano sposób agregacji autorów, nie rekonstruowano indywidualnych liczb z zaokrąglonych średnich.
+
+| Grupa | Liczba R1→R3 | IS R1→R3 | HR R1→R3 bpm | VO2 R1→R3 ml/kg/min |
+| --- | --- | --- | --- | --- |
+| Amateur F | 33.78→30.12 | 132.2→74.78 | 155.76→173.53 | 34.86→41.19 |
+| Amateur M | 33.47→29.06 | 198.2→87.95 | 160.09→178.74 | 36.73→42.77 |
+| Elite F | 30.88→28 | 154.98→105.71 | 151.13→170.47 | 35.71→47.33 |
+| Elite M | 28.48→24.97 | 227.95→117.33 | 156.8→176.42 | 37.71→47.48 |
+
+Własne różnice względne 100×(R3/R1−1), ilorazy zaokrąglonych średnich grupowych, NIE średnie zmian osobniczych:
+
+| Grupa | Liczba ciosów % | IS % | HR % | VO2 % | HR różnica bpm |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Amateur F | -10.83 | -43.43 | 11.41 | 18.16 | 17.77 |
+| Amateur M | -13.18 | -55.63 | 11.65 | 16.44 | 18.65 |
+| Elite F | -9.33 | -31.79 | 12.80 | 32.54 | 19.34 |
+| Elite M | -12.32 | -48.53 | 12.51 | 25.91 | 19.62 |
+
+We wszystkich podgrupach liczba ciosów i IS maleją, HR i VO2 rosną między R1 i R3. Większy względny spadek IS niż liczby nie dowodzi większego spadku siły na cios, gdyż IS zależy m.in. od częstości, prędkości i przyspieszenia, bez jawnych wag. Nie dzielić IS przez liczbę ciosów i nie nazywać wyniku siłą, mocą ani ekonomią energetyczną. Brak danych parowanych i kowariancji: nie wyliczano CI różnic ani testu różnicy trajektorii. Różnice opisowe między podgrupami nie dowodzą przewagi elity czy płci w odporności na zmęczenie. Interakcja runda×poziom dla IS p=0,555 wg wcześniejszego audytu QB-019; nie dowód równoważności. Nie wnioskować o kosztach metabolicznych pojedynczego ciosu z VO2 całej rundy.
+
+### 71.2. Praktyczne wnioski dla istniejącego planu
+
+Z QB-113 i QB-291: obserwowany postęp powtarzanych ciosów przy różnych wynikach pojedynczych uderzeń wspiera rozdzielanie celów, nie potwierdza przyczynowej przewagi INT. Z QB-100 i QB-019: HR odzwierciedla odpowiedź wewnętrzną, a zadania worka/tarcz i ich wynik nie są równoważne. Z QB-292 i QB-017: różne typy i strony ciosu oraz długość zadania wymagają odrębnej oceny; nie zakładać, że korzyść w krótkiej próbie przechodzi na rundę. Priorytet zachować technikę i kontrolowaną jakość w istniejących rundach, odnotować wykonanie oraz obciążenie zgodnie z obecnym planem, bez nowego testu, sprzętu, kontaktu czy dawkowania. Wskaźniki SRT interpretować wyłącznie w ich własnym protokole. Nie kopiować wysokiej objętości elitarnych zgrupowań. Do półmaratonu zachować plan; nie zakładać realizacji testów ani aktualnego stanu CARLOS. W razie przyszłego rozważenia nowych metod: zastąpienie zamiast dodawania, porównywalne zadania i ustalony wynik, ocena przez trenera, bez naruszania procedur bezpieczeństwa.
+
+### 71.3. Reprodukcja
+```javascript
+function audit(){
+const rows=[
+["Amateur F",[33.78,30.47,30.12],[132.2,83.55,74.78],[155.76,177.51,173.53],[34.86,42.64,41.19]],
+["Amateur M",[33.47,29.51,29.06],[198.2,103.05,87.95],[160.09,180.31,178.74],[36.73,44.04,42.77]],
+["Elite F",[30.88,28.48,28],[154.98,108.56,105.71],[151.13,167.38,170.47],[35.71,45.90,47.33]],
+["Elite M",[28.48,25.85,24.97],[227.95,128.07,117.33],[156.80,173.21,176.42],[37.71,46.96,47.48]]];
+const delta=a=>100*(a[2]/a[0]-1);
+return rows.map(([group,count,is,hr,vo2])=>({group,count,is,hr,vo2,countChange:delta(count),isChange:delta(is),hrChange:delta(hr),vo2Change:delta(vo2),hrBpm:hr[2]-hr[0],vo2Absolute:vo2[2]-vo2[0]}));
+}
+console.log(audit());
+```
+Ponowne obliczenia identyczne: true. Dane to średnie grupowe z publikacji, nie nowe pomiary. Nie przeprowadzono pełnego audytu tabel nowych rekordów ani niezależnej replikacji. Plan 3.0, SRT, aplikacja i widoczność pozostają bez zmian. Następny priorytet: bezpośrednia analiza jakości pracy nóg i celności pod zmęczeniem, z odróżnieniem zwinności planowanej od reaktywnej i transferu do zadania.
