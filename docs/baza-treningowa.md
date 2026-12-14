@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–307
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–310
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -671,6 +671,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Profil wytrzymałości, tempo spadku i wiarygodność diagnostyki zmęczenia | 6, 19, 175, 177, 300, 301, 302 | rozdzielać poziom początkowy, bezwzględne wykonanie, spadek względny, przebieg i błąd pomiaru |
 | Trajektoria rund, nieobserwowalność i granice zmiany | 242, 243, 244, 296, 300, 303, 304 | oddzielać mianownik, brak obserwacji, granice identyfikacji, błąd pomiaru i zmianę przyczynową |
 | Powtarzalność nachylenia, kowariancja błędów i zmiany między sesjami | 14, 101, 127, 259–261, 300, 305–307 | oddzielać błąd pojedynczego wyniku, losową trajektorię i trwałą adaptację |
+| Monitoring sekwencyjny, alarmy i trwałość zmiany | 253–258, 305–310 | kalibrować ryzyko w całym horyzoncie, badać zależności i opóźnienie wykrycia, oddzielać sygnał od adaptacji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4032,3 +4033,80 @@ console.log(audit());
 ```
 
 Decyzja: rozdzielać niepewność pomiaru trajektorii, przejściową zmianę stanu i trwałą adaptację. Kolejny priorytet: stabilność wielosesyjnego profilu, wpływ zależności między dniami i kontrola fałszywych alarmów w monitoringu sekwencyjnym. Nie zmieniono planu 3.0, SRT, aplikacji i widoczności. Brak danych CARLOS uniemożliwia walidację.
+
+## 78. CARLOS — Sequential Monitoring Intelligence i Adaptive Progress Detection (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, kalibracja sekwencyjnego monitoringu i porównanie odporności na autokorelację oraz przejściowy impuls. Nie badanie zawodnika, nie potwierdzenie adaptacji, nie wdrożenie alarmów ani zmiana planu.
+
+- QB-308 — E. S. Page (1954), Continuous Inspection Schemes, Biometrika 41:100–115, https://doi.org/10.1093/biomet/41.1-2.100. Rekord wydawcy, pełny tekst niezweryfikowany; uzupełnienie NIST CUSUM ARL https://itl.nist.gov/div898/handbook/pmc/section3/pmc3231.htm (opis HTML). Kumulacja odchyleń i kontrola czasu do alarmu w statystycznym monitoringu procesów. Przeniesienie na sport wyłącznie metodologiczne; nie ustalono optymalności dla boksu. Decyzja: porównywać alarmy przy podobnym ryzyku na całym horyzoncie, nie przy tych samych progach liczbowych.
+- QB-309 — NIST/SEMATECH Engineering Statistics Handbook, EWMA control chart, https://itl.nist.gov/div898/handbook/mpc/section2/mpc2211.htm (opis HTML; bez ustalania daty wydania rozdziału). Wygładzanie wykładnicze nadaje większą wagę nowszym obserwacjom. Standardowe limity wymagają właściwego modelu zmienności; nie przenosić przemysłowych limitów na zawodnika. Decyzja: uwzględniać korelację i odrębnie walidować sygnał przy zmianie warunków.
+- QB-310 — Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon (2021), Time-uniform, nonparametric, nonasymptotic confidence sequences, https://doi.org/10.1214/20-AOS1991; https://arxiv.org/abs/1810.08240. Abstrakt i rekord bibliograficzny; sekwencje przedziałów o gwarancji jednoczesnego pokrycia w czasie przy określonych założeniach. Nie każda metoda sekwencyjna ma taką gwarancję, zwłaszcza przy nieznanej zależności. Nie zaimplementowano confidence sequences autorów; benchmark niżej dotyczy ustalonego skończonego horyzontu. Decyzja: nie używać pojedynczego CI jako gwarancji dla dowolnej liczby obserwacji.
+
+### 78.1. Sequential Monitoring Lab — model i kalibracja
+
+Jednostka to hipotetyczny standaryzowany wynik porównywalnej sesji (nie runda, nie SRT, nie wartość kliniczna), większy = lepiej. 40 sesji na ścieżkę, stacjonarny gaussowski AR(1) ze średnią 0, marginalnym SD=1 i rho=0 lub 0,6. Trwałe przesunięcie średniej +0,5 lub +1 od sesji 11 albo pojedynczy impuls +2 wyłącznie w sesji 11. Znana baza 0, bez estymowania parametrów z danych sportowca. Jednostronne statystyki: x_t; C_t=max(0,C_(t-1)+x_t−0,25); E_t=0,25*x_t+0,75*E_(t-1), C_0=E_0=0. Parametry arbitralne, nie optymalizowano ich. Pierwsze przekroczenie ścisłe kończy monitorowanie; brak resetów i nieograniczonego horyzontu.
+
+Kalibracja: po 20 000 ścieżek bez zmiany dla każdego rho, empiryczny 95. percentyl maksimum każdej statystyki w 40 sesjach; następnie osobne ścieżki testowe (inne odcinki deterministycznego generatora). Stały punktowy próg 1,64485 jako naiwny jednostronny poziom 5% pojedynczego pomiaru; przy niezależności ryzyko dowolnego alarmu w 40 = 1−0,95^40 = 87.15%. Brak gwarancji 5% poza modelem i horyzontem kalibracji.
+
+| Statystyka | Próg iid | Próg rho=0,6 |
+| --- | ---: | ---: |
+| Punktowa | 3.0118 | 2.9623 |
+| CUSUM | 7.4376 | 16.5799 |
+| EWMA | 1.0986 | 1.6572 |
+
+### 78.2. Wyniki benchmarku — wykonano
+
+40 000 ścieżek kalibracyjnych i 160 000 ścieżek testowych (8 scenariuszy po 20 000), łącznie 8 mln syntetycznych obserwacji sesji na jedno uruchomienie. Wszystkie metody w scenariuszu korzystają z tych samych ścieżek. W tabeli odsetek dowolnego pierwszego alarmu w 40 sesjach bez zmiany, a dla scenariuszy z bodźcem odsetek pierwszych alarmów od sesji 11 włącznie (mianownik wszystkie ścieżki, wcześniejszy alarm liczy się jako niepowodzenie detekcji po zmianie). Impuls przejściowy nie jest trwałą adaptacją; alarm po nim nie dowodzi wykrycia właśnie impulsu. 
+
+| rho | Przesunięcie | Naiwny % | Punkt iid % | CUSUM iid % | EWMA iid % | Punkt AR % | CUSUM AR % | EWMA AR % |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | brak | 87.16 | 5.18 | 4.90 | 4.91 | 6.15 | 0.00 | 0.02 |
+| 0.6 | brak | 74.28 | 4.23 | 37.30 | 33.85 | 4.93 | 4.78 | 4.76 |
+| 0 | trwałe +0.5 | 58.30 | 16.68 | 73.45 | 50.08 | 18.73 | 10.35 | 1.96 |
+| 0.6 | trwałe +0.5 | 62.61 | 13.41 | 72.61 | 62.28 | 14.98 | 33.06 | 21.83 |
+| 0 | trwałe +1 | 59.97 | 48.54 | 99.72 | 97.47 | 52.50 | 91.14 | 38.11 |
+| 0.6 | trwałe +1 | 69.08 | 38.66 | 92.27 | 86.46 | 41.67 | 80.00 | 61.67 |
+| 0 | impuls +2 | 54.93 | 17.93 | 10.45 | 11.31 | 19.58 | 0.03 | 0.17 |
+| 0.6 | impuls +2 | 58.44 | 17.74 | 38.91 | 34.31 | 19.24 | 7.00 | 7.18 |
+
+Dla rho=0 przy zmianie +0,5 i kalibracji iid CUSUM osiągnął 73,46% pierwszych alarmów po zmianie vs 16,69% punktowa i 50,08% EWMA. Przy rho=0,6 i błędnej kalibracji iid fałszywe alarmy CUSUM 37,31%, EWMA 33,85%; po kalibracji zgodnej z generatorem 4,78% i 4,76%. Koszt: w tym scenariuszu detekcja przesunięcia +0,5 tylko 33,06% i 21,84%. Przy poprawnej kalibracji i +1 CUSUM 80,00%, EWMA 61,67%, punktowa 41,67%. CUSUM nie jest uniwersalnie najlepszy, a kalibracja AR nie rozwiązuje nieznanej korelacji rzeczywistych danych. Dla impulsu +2 nawet zgodnie skalibrowane metody mogą sygnalizować zmianę; sygnał nie jest dowodem trwałości. Nie porównywać skuteczności naiwnych progów do kalibrowanych bez uwzględnienia różnicy ryzyka.
+
+Dodatkowe metryki dla dopasowanej kalibracji i trwałego przesunięcia: średnie opóźnienie warunkowe w liczbie sesji od 11 (alarm w 11 = 1) oraz umowny koszt opóźnienia z karą 31 za brak alarmu lub alarm przed zmianą. Nie formalny ARL ani średnia czasu do wykrycia w nieskończonym horyzoncie.
+
+| rho | Przesunięcie | Metoda | Przed zmianą % | Po zmianie % | Opóźnienie warunkowe | Opóźnienie z karą |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 0 | 0.5 | point iid | 1.46 | 16.68 | 15.06 | 28.34 |
+| 0 | 0.5 | CUSUM iid | 0.24 | 73.45 | 16.70 | 20.49 |
+| 0 | 0.5 | EWMA iid | 1.04 | 50.08 | 15.60 | 23.29 |
+| 0.6 | 0.5 | point AR | 1.23 | 14.98 | 14.84 | 28.58 |
+| 0.6 | 0.5 | CUSUM AR | 0.04 | 33.06 | 19.54 | 27.21 |
+| 0.6 | 0.5 | EWMA AR | 0.83 | 21.83 | 15.79 | 27.68 |
+| 0 | 1 | point iid | 1.25 | 48.54 | 13.81 | 22.65 |
+| 0 | 1 | CUSUM iid | 0.19 | 99.72 | 9.41 | 9.47 |
+| 0 | 1 | EWMA iid | 0.91 | 97.47 | 9.65 | 10.19 |
+| 0.6 | 1 | point AR | 1.47 | 41.67 | 13.77 | 23.82 |
+| 0.6 | 1 | CUSUM AR | 0.05 | 80.00 | 17.19 | 19.95 |
+| 0.6 | 1 | EWMA AR | 0.85 | 61.67 | 14.45 | 20.79 |
+
+Powtórne uruchomienie identyczne: true. Nie niezależna walidacja. Nie badano braków, estymacji bazy, heteroskedastyczności, zmian protokołu, wielowymiarowego monitoringu, zależności nieliniowych, kolejnych resetów ani rzeczywistej wartości decyzji. Symulacja nie wykazuje skuteczności treningu.
+
+### 78.3. Adaptive Progress Gate — projekt
+
+Warunki: porównywalny wynik, wiarygodna obserwacja, ustalony z góry cel, kierunek, horyzont oraz tolerancja fałszywych sygnałów; bez danych do kalibracji status UNCALIBRATED. Rozróżniać punktowe odchylenie i sekwencyjny sygnał, sprawdzać kontekst i powtarzalność, następnie znaczenie praktyczne i trwałość. Sygnał oznacza hipotezę do oceny, nie automatyczną zmianę treningu. Nie ignorować istniejących procedur bezpieczeństwa, nie czekać na potwierdzenie statystyczne przy objawach. Nie wprowadzać nowych pomiarów, kontaktu, prób do wyczerpania, zmian obciążenia ani kryteriów SRT. Kolejny priorytet: kalibracja ze skończonej historii, niepewność parametrów i walidacja na nowych okresach.
+
+### 78.4. Reprodukcja
+```javascript
+function audit(){
+const H=40,N=20000,changeAt=11,lambda=.25,k=.25;let seed=780014;
+const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+function path(rho,shift,transient){let e=z(),c=0,m=0;const out=[];for(let t=1;t<=H;t++){if(t>1)e=rho*e+Math.sqrt(1-rho*rho)*z();const x=e+(transient?(t===changeAt?shift:0):t>=changeAt?shift:0);c=Math.max(0,c+x-k);m=lambda*x+(1-lambda)*m;out.push([x,c,m]);}return out;}
+const methods=["point","CUSUM","EWMA"];
+function calibrate(rho){const maxima=methods.map(()=>[]);for(let i=0;i<N;i++){const p=path(rho,0,false);methods.forEach((_,j)=>maxima[j].push(Math.max(...p.map(v=>v[j]))));}return maxima.map(v=>v.sort((a,b)=>a-b)[Math.ceil(.95*N)-1]);}
+const iid=calibrate(0),ar=calibrate(.6);
+function evaluate(rho,shift,transient){const specs=[["naive",0,1.64485362695147],...methods.map((m,j)=>[m+" iid",j,iid[j]]),...methods.map((m,j)=>[m+" AR",j,ar[j]])];const acc=specs.map(()=>({early:0,late:0,delay:0,penalty:0}));for(let i=0;i<N;i++){const p=path(rho,shift,transient);specs.forEach(([,j,h],a)=>{const first=p.findIndex(v=>v[j]>h)+1;const r=acc[a];if(first&&first<changeAt)r.early++;else if(first){r.late++;r.delay+=first-changeAt+1;}if(!first||first<changeAt)r.penalty+=H-changeAt+2;else r.penalty+=first-changeAt+1;});}return {rho,shift,transient,results:specs.map(([method,j,h],i)=>{const a=acc[i];return {method,h,alarm:(a.early+a.late)/N,early:a.early/N,late:a.late/N,conditionalDelay:a.late?a.delay/a.late:null,penalized:a.penalty/N};})};}
+return {H,N,changeAt,lambda,k,iid,ar,scenarios:[[0,0,false],[.6,0,false],[0,.5,false],[.6,.5,false],[0,1,false],[.6,1,false],[0,2,true],[.6,2,true]].map(s=>evaluate(...s))};
+}
+console.log(audit());
+```
+Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak danych indywidualnych CARLOS uniemożliwia rzeczywistą kalibrację.
