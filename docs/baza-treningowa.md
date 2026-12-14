@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–284
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–287
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -662,6 +662,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Prospektywna walidacja decyzji, randomizacja i nakładanie strategii | 78, 183, 234, 276, 277, 278 | rejestrować moment decyzji i dostępność; rozdzielać efekt bliski, długofalowy i użyteczność |
 | Shadow Mode, selektywne prognozowanie i VVUQ cyfrowego bliźniaka | 245, 279, 280, 281 | porównywać ryzyko i pokrycie, fallback i zmianę rozkładu; bezpieczeństwo niezależne |
 | Odporność reguł, typy danych, chronologia i wersje pomiarów | 282, 283, 284 | testować błędne wejścia, niezmienniki, moment dostępności i możliwość odtworzenia decyzji |
+| Pochodzenie, jednostki, kalibracja i porównywalność | 285, 286, 287 | rozdzielać zgodność wymiarową, źródło, wersję protokołu, niepewność i przydatność |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3440,3 +3441,111 @@ console.log(audit());
 ```
 
 Decyzja: V1 zastąpić V2 w przyszłych prototypach badawczych, stosować rozdzielenie czasu pomiaru i dostępności oraz wersjonowanie. Brak danych nie jest zgodą na działanie. Następny priorytet: niezależny audyt źródła flag i integralności strumienia, identyfikatory sesji i jednostek, a następnie rzeczywisty log prospektywny za zgodą zawodnika. Bez zmian planu 3.0, SRT, aplikacji i bez nowych obowiązków monitorowania.
+
+## 69. CARLOS — Data Provenance Intelligence i Digital Twin Architecture (14.12.2026)
+
+Zakres: trzy nowe rekordy normatywno-metodologiczne; syntetyczny prototyp kontroli jednostek i odwołań do rejestru kalibracji oraz porównywalności. Nie pełna implementacja standardów, rzeczywiste uwierzytelnianie, kalibracja, walidacja zawodnika ani cyfrowego bliźniaka. Plan 3.0, SRT, aplikacja bez zmian.
+
+- QB-285 — W3C (30.04.2013), PROV-DM: The PROV Data Model, https://www.w3.org/TR/2013/REC-prov-dm-20130430/ oraz https://www.w3.org/TR/prov-dm/. Pełny HTML, sekcje 2.1–2.2. Model pochodzenia opisuje encje, aktywności, agentów i ich relacje; wersje, przekształcenia oraz odpowiedzialność. Sam zapis deklaracji nie potwierdza jej prawdziwości ani kompletności. Decyzja: zachowywać surową encję, przekształcenie, wersję, źródło i czas dostępności, nie nadpisywać historii.
+- QB-286 — JCGM 200:2012, International vocabulary of metrology (VIM3), https://jcgm.bipm.org/vim/en/2.39.html i https://jcgm.bipm.org/vim/en/2.41.html, definicje HTML kalibracji i spójności pomiarowej; uzupełnienie NIST https://www.nist.gov/calibrations/traceability. Udokumentowany nieprzerwany łańcuch kalibracji względem odniesienia, z wkładem w niepewność. Sama spójność pomiarowa nie gwarantuje adekwatnej niepewności ani braku pomyłek (uwaga 5). Decyzja: nie utożsamiać zgodności identyfikatora kalibracji z wykazaną spójnością metrologiczną, ani jednostki N z porównywalnością różnych urządzeń.
+- QB-287 — Gunther Schadow, Clement J. McDonald, The Unified Code for Units of Measure (UCUM), wersja 2.2, 17.06.2024, https://ucum.org/ucum. Pełny HTML, paragrafy 1–3 i 16–20. Składnia i semantyka jednostek, równoważność i zgodność wymiarowa. Prototyp ma zamknięty słownik 8 napisów, nie pełny parser UCUM ani deklarację zgodności nawet ograniczonej. Decyzja: jawny słownik, jednostka oryginalna i przeliczenie z udokumentowanym współczynnikiem; nie zgadywać jednostki.
+
+### 69.1. Provenance Gate — projekt i audyt wykonany
+
+Syntetyczny zaufany rejestr: cztery rodzaje wielkości × dwa zestawy source/device/protocol/calibration. Każdy wpis ma umowny przedział obowiązywania [from,to) i pierwszy czas dostępności available. Rekord obserwacji ma 11 własnych pól (metric, source, device, protocol, calibration, unit, value, u, measured, available, kind). Wartości i czasy umowne, przyjęto ten sam podmiot i tę samą definicję zadania dla każdego protokołu. U oznacza nieujemną liczbową niepewność absolutną o ustalonej w przykładzie wspólnej interpretacji; nie wyznaczono poziomu pokrycia, SEM, MDC ani budżetu rzeczywistej niepewności. Nie są to dane CARLOS.
+
+| Wielkość | Jednostka docelowa | Alternatywa | Mnożnik alternatywy |
+| --- | --- | --- | ---: |
+| siła | N | kN | 1000 |
+| prędkość | m/s | km/h | 1/3,6 |
+| czas | ms | s | 1000 |
+| przyspieszenie | m/s2 | cm/s2 | 0,01 |
+
+Mnożenie wartości i absolutnej niepewności przez odpowiednie współczynniki (dla niepewności wartość bezwzględna). Nie dodawać niepewności kalibracyjnej bez modelu, nie stosować do jednostek afinicznych, skal logarytmicznych, arbitralnych wskaźników sRPE ani do przeliczenia przyspieszenia pięści na siłę kontaktu. Niepewność po konwersji nie jest walidacją pomiaru. W rejestrze wymaga się dokładnie jednego dopasowania identyfikatorów oraz ważności w chwili pomiaru i dostępności przed momentem decyzji. Zasada porównania konserwatywna: oba rekordy znormalizowane i wszystkie identyfikatory zgodne. W szczególności nie zezwala automatycznie na porównanie po zmianie urządzenia lub kalibracji; nie dowodzi też równoważności przy identycznych identyfikatorach. Dodatkowy most walidacyjny może być uzasadniony w przyszłości. Dane szacowane otrzymują ESTIMATED_ONLY, bez dopuszczenia do tego porównania; nie jest to potwierdzenie ich jakości.
+
+### 69.2. Benchmark — wykonano
+
+| Kontrola | Liczba | Rozbieżności |
+| --- | ---: | ---: |
+| Normalizacja wartości i u | 16 | 0 |
+| Kombinacje wielkości i jednostek | 128 | 0 |
+| Uporządkowane pary (w tym z samym sobą) | 256 | 0 |
+| Mutacja pojedynczego pola (18 wariantów) | 288 | 0 nieprawidłowych NORMALIZED |
+| Usuwanie każdego wymaganego pola | 176 | 0 |
+| Rejestr: brak, powielenie, przed/po ważności, późniejsza dostępność | 80 | 0 |
+| Przypadki graniczne | 5 | 0 |
+| Razem | 949 | 0 |
+
+Spośród 256 uporządkowanych par 32 spełniły warunki COMPARABLE_IN_MODEL, 224 nie (w tym różne wielkości i zestawy identyfikatorów). To konsekwencja restrykcyjnej reguły i konstrukcji próby, nie rzeczywisty odsetek porównywalnych pomiarów. Zero i u=0 dopuszczono arytmetycznie; nie oznacza to rzeczywistej zerowej niepewności. Test przepełnienia arytmetycznego odrzuca Infinity; nie testowano niedomiaru zmiennoprzecinkowego ani wszystkich zakresów fizycznych. Kontrola typów i dopasowania rejestru nie wykrywa sfałszowanej wartości lub identyfikatorów, błędnej etykiety jednostki mieszczącej się w dozwolonej rodzinie, błędnej kalibracji, zmian warunków przy identycznym protokole czy danych wielu osób. Rejestr w funkcji to zaufane wejście syntetyczne, bez walidacji jego schematu, podpisów, uprawnień, unieważnienia, pełnej historii czy odporności na ataki. Mutacje i wzorzec testu współdzielą założenia specyfikacji. Nie przeprowadzono niezależnego audytu. Powtórzenie identyczne: true.
+
+### 69.3. Kontrakt architektury — projekt
+
+Warstwa surowa: identyfikator zdarzenia i podmiotu pseudonimowego, sesja, rodzaj i definicja wielkości, oryginalna wartość/jednostka, urządzenie i wersja, protokół, czas pomiaru i faktycznej dostępności. Warstwa pochodzenia: wersja kalibracji i odniesienia, deklarowana niepewność wraz z definicją i źródłem, tożsamość uprawnionego dostawcy, historia rewizji, odwołanie do surowego rekordu i wersji algorytmu transformacji. Warstwa porównania: identyfikator zadania i warunki, metoda agregacji, porównywalność, niepewność i uzasadnienie. Warstwa decyzji: istniejący Shadow Gate, jawny status abstencji i nadzór człowieka. To projekt, nie wdrożony magazyn; nie zaimplementowano jeszcze podmiotów, sesji, deduplikacji, konfliktów wersji obserwacji ani grafu PROV. Uzupełnia 68.2, nie zastępuje odtwarzania historii. W kolejnym etapie priorytetem integracja identyfikacji i as-of replay z wersjonowaniem rejestru, weryfikacja uprawnień i testy między strumieniami. Nie publikować danych identyfikujących zawodnika ani pozyskiwać nowych danych bez zgody.
+
+### 69.4. Kod reprodukcji
+```javascript
+function audit(){
+const defs={force:["N","kN",1000],speed:["m/s","km/h",1/3.6],duration:["ms","s",1000],acceleration:["m/s2","cm/s2",.01]};
+const registry=Object.keys(defs).flatMap(metric=>[0,1].map(i=>({metric,source:"S"+i,device:"D"+i,protocol:"P"+i,calibration:"C"+i,from:0,to:100,available:0})));
+const fields=["metric","source","device","protocol","calibration","unit","value","u","measured","available","kind"];
+const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+const plain=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+const time=x=>Number.isSafeInteger(x)&&x>=0;
+const close=(a,b)=>Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(a),Math.abs(b));
+function normalize(r,at,reg=registry){
+ if(!plain(r)||!time(at)||!fields.every(k=>own(r,k)))return {status:"DATA_REVIEW"};
+ if(!time(r.available)||!time(r.measured)||r.measured>r.available)return {status:"DATA_REVIEW"};
+ if(r.available>at)return {status:"NOT_AVAILABLE"};
+ if(typeof r.metric!=="string"||!own(defs,r.metric)||!["source","device","protocol","calibration","unit"].every(k=>typeof r[k]==="string"&&r[k].length>0)||!Number.isFinite(r.value)||!Number.isFinite(r.u)||r.u<0)return {status:"DATA_REVIEW"};
+ if(!["observed","estimated"].includes(r.kind))return {status:"DATA_REVIEW"};
+ if(r.kind==="estimated")return {status:"ESTIMATED_ONLY"};
+ const [canonical,alt,f]=defs[r.metric],factor=r.unit===canonical?1:r.unit===alt?f:null;
+ if(factor===null)return {status:"UNIT_MISMATCH"};
+ const matches=reg.filter(c=>["metric","source","device","protocol","calibration"].every(k=>c[k]===r[k])&&c.available<=at&&c.from<=r.measured&&r.measured<c.to);
+ if(matches.length!==1)return {status:"PROVENANCE_REVIEW"};
+ const v=r.value*factor,u=r.u*Math.abs(factor);
+ if(!Number.isFinite(v)||!Number.isFinite(u))return {status:"DATA_REVIEW"};
+ return {status:"NORMALIZED",metric:r.metric,unit:canonical,value:v,u,source:r.source,device:r.device,protocol:r.protocol,calibration:r.calibration};
+}
+function compare(a,b,at){
+ const x=normalize(a,at),y=normalize(b,at);
+ if(x.status!=="NORMALIZED"||y.status!=="NORMALIZED")return "ABSTAIN";
+ return ["metric","unit","source","device","protocol","calibration"].every(k=>x[k]===y[k])?"COMPARABLE_IN_MODEL":"NOT_COMPARABLE";
+}
+const units=Object.values(defs).flatMap(x=>x.slice(0,2));
+const metrics=Object.keys(defs),base=metrics.flatMap(metric=>[0,1].flatMap(i=>[0,1].map(j=>{
+ const [canonical,alt,f]=defs[metric],factor=j?f:1;
+ return {metric,source:"S"+i,device:"D"+i,protocol:"P"+i,calibration:"C"+i,unit:j?alt:canonical,value:10/factor,u:.5/factor,measured:10,available:12,kind:"observed"};
+})));
+let unitChecks=0,unitErrors=0,pairs=0,pairErrors=0,comparable=0,normal=0,normalErrors=0;
+for(const r of base){
+ const v=normalize(r,20);normal++;if(v.status!=="NORMALIZED"||!close(v.value,10)||!close(v.u,.5))normalErrors++;
+ for(const unit of units){unitChecks++;const z=normalize({...r,unit},20);if(z.status!==(defs[r.metric].slice(0,2).includes(unit)?"NORMALIZED":"UNIT_MISMATCH"))unitErrors++;}
+ for(const q of base){pairs++;const want=r.metric===q.metric&&r.source===q.source;const got=compare(r,q,20)==="COMPARABLE_IN_MODEL";if(got)comparable++;if(got!==want)pairErrors++;}
+}
+const mutations=[
+["source","UNKNOWN"],["device","UNKNOWN"],["protocol","UNKNOWN"],["calibration","UNKNOWN"],
+["value","10"],["value",NaN],["value",Infinity],["u",-1],["u","0.5"],["u",Infinity],
+["metric","toString"],["unit","UNKNOWN"],["kind","estimated"],["kind","unknown"],
+["available",21],["available",null],["measured",13],["measured",-1]
+];
+let mutationChecks=0,mutationErrors=0,omissions=0,omissionErrors=0;
+for(const r of base){
+ for(const [k,v] of mutations){mutationChecks++;if(normalize({...r,[k]:v},20).status==="NORMALIZED")mutationErrors++;}
+ for(const k of fields){const x={...r};delete x[k];omissions++;if(normalize(x,20).status!=="DATA_REVIEW")omissionErrors++;}
+}
+let registryChecks=0,registryErrors=0;
+for(const r of base){
+ const c=registry.find(c=>c.metric===r.metric&&c.source===r.source);
+ for(const reg of [[],[c,c],[{...c,from:11}],[{...c,to:10}],[{...c,available:21}]]){
+ registryChecks++;if(normalize(r,20,reg).status!=="PROVENANCE_REVIEW")registryErrors++;
+ }
+}
+const edge=[[{...base[0],value:0,u:0},20,"NORMALIZED"],[{...base[0],value:Number.MAX_VALUE,unit:"kN"},20,"DATA_REVIEW"],[base[0],11,"NOT_AVAILABLE"],[null,20,"DATA_REVIEW"],[base[0],-1,"DATA_REVIEW"]];
+const edgeErrors=edge.filter(([r,t,w])=>normalize(r,t).status!==w).length;
+return {normal,normalErrors,unitChecks,unitErrors,pairs,comparable,pairErrors,mutationChecks,mutationErrors,omissions,omissionErrors,registryChecks,registryErrors,edges:edge.length,edgeErrors,total:normal+unitChecks+pairs+mutationChecks+omissions+registryChecks+edge.length};
+}
+console.log(audit());
+```
+
+Decyzja: nie traktować przeliczenia jednostek ani dopasowania metadanych jako dowodu prawdziwości pomiaru. Prototyp pozostaje w dokumentacji badawczej; brak zmian planu 3.0, SRT, produkcji i obowiązków monitorowania.
