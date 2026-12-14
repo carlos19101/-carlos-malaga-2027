@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–267
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–270
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -656,6 +656,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Powtarzalność pomiarów bokserskich i wykrywalność zmiany | 259, 260, 261 | oddzielać ICC, SEM, LoA, MDC i SWC; kontrolować systematyczne przesunięcia i zależności prób |
 | Trafność detekcji wideo, zgodność klas i jednostka zdarzenia | 262, 263, 264 | rozdzielać klatkę, zdarzenie, ocenę techniki i transfer; raportować rzadkie klasy |
 | Antycypacja specyficzna dla boksu, kompromis szybkość–trafność i rozkład czasu | 265, 266, 267 | rozdzielać pominięcia, trafność wszystkich prób i krzywe poprawnych odpowiedzi w czasie |
+| Informacja zwrotna, nabywanie umiejętności, retencja i transfer | 268, 269, 270 | rozdzielać efekt pakietu, poziom odroczony, zmianę po treningu i transfer; audytować braki |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3004,3 +3005,55 @@ console.log(audit());
 ```
 
 Decyzja: nie używać średniego RT lub wspólnego wskaźnika jako samodzielnego miernika taktycznej poprawy; kontrolować bezpośredniość dowodów i mianowniki. Następny priorytet: retencja, transfer i wiarygodność pomiaru na bezpiecznych, istniejących zadaniach, bez zmian planu 3.0 i aplikacji.
+
+## 63. CARLOS — Skill Acquisition Intelligence i Motor Learning Optimization (14.12.2026)
+
+Zakres: trzy nowe rekordy z 2026 r., audyt zagregowanych danych RCT, obliczenia opisowe i analiza skrajnych scenariuszy braków oraz syntetyczny audyt ilorazu retencji. Nie eksperyment na bokserach, nie wdrożenie AI i nie zmiana planu 3.0, SRT ani aplikacji.
+
+- QB-268 — J. Dong, Z. Zhang (30.09.2026), From generative-AI feedback to sport skill learning: the roles of perceived competence and autonomous motivation in university physical education, https://doi.org/10.3389/fpsyg.2026.1965551; PMID 42876861; https://pmc.ncbi.nlm.nih.gov/articles/PMC13661541/. Pełny HTML, metody, tabela 6 i wyniki 4.1–4.2 (retencja również w dalszej części wyników). 240 studentów losowo przydzielonych 120/120 do ośmiotygodniowej nauki koszykówki z pisemnym ustrukturyzowanym GenAI lub ustnym feedbackiem instruktora; dopasowane program, planowana dawka, rubryka i moment feedbacku. T2 14 dni bez eksperymentalnego feedbacku, dostępne dane 115/114. Skorygowana różnica T2 celności 6,1 p.p. (95% CI 3,7–8,5) i techniki 1,63 pkt (1,01–2,25); oba współpierwotne wyniki po Holm. Różnica spadku celności T1–T2 −0,41 p.p. (−2,35 do 1,53; p=0,68), techniki p=0,84. Nie dowód równoważności spadku, wyłącznego efektu AI ani transferu; alternatywne modele mediatorów zgodne z danymi. Nie odtworzono modeli mieszanych i surowych danych. Decyzja: porównywać całe pakiety instrukcji i samodzielny wynik odroczony, nie przypisywać przyczynowego efektu pojedynczemu składnikowi.
+- QB-269 — Aïmen Khacharem (7.07.2026 online, tom październik), Not just when, but how: An exploratory dual-control approach to video feedback in motor learning, https://doi.org/10.1016/j.humov.2026.103506; PMID 42413171. Indeksowany abstrakt i fragmenty wydawcy; pełna strona PubMed zablokowana. 64 początkujących dorosłych, losowo cztery warunki kontroli momentu dostępu i interaktywnego odtwarzania w zadaniu rzutów do tarczy. Dwie sesje nabywania (120 prób), retencja 24 h i 72 h; interakcje grupa × czas dla wyników eta_p² 0,140–0,234, najlepsze raportowane wyniki pełnej kontroli. Badanie eksploracyjne, brak odtworzenia kontrastów i danych; nie dowód dla bokserów ani optymalnej dawki wideo. Decyzja: jeżeli przyszły bezpieczny test będzie uzasadniony, oddzielić autonomię dostępu od funkcji odtwarzacza, kontrolować ekspozycję i retencję.
+- QB-270 — F. Tian, H. Zeng, Y. Jiang, W. Li (2026), Real-time movement sonification supports motor performance during feedback and after withdrawal: a systematic review and robust multilevel meta-analysis, https://doi.org/10.3389/fpsyg.2026.1977231. Indeksowany abstrakt i fragmenty HTML wydawcy; wyszukiwanie do 4.08.2026. Retencja >=24 h: 5 badań, 12 efektów, g=1,112 (95% CI 0,336–1,888), przedział predykcyjny obejmuje zero, pewność bardzo niska. Wykonanie podczas feedbacku: 17 badań, 28 efektów, g=1,747 (0,719–2,774), I²=97,1%. Nie sumować liczebności jako niezależnych badań; nie porównywać istotności jako testu różnicy faz. Brak pełnego audytu suplementów i modelu, brak dowodu bokserskiego. Decyzja: dźwiękowy feedback jako hipoteza badawcza, bez zakupów sprzętu i bez obietnic trwałego uczenia.
+
+### 63.1. Audyt trajektorii uczenia — wykonano
+
+QB-268, tabela 6, średnie niekorygowane. T0 baza, T1 po nauce, T2 retencja 14 dni. Własne różnice średnich, nie indywidualne zmiany i nie estymaty modelu mieszanego. Iloraz (T2−T0)/(T1−T0) to opis stosunku zmian średnich, nie średnia indywidualnych ilorazów ani miara przyczynowego zapominania.
+
+| Miernik | Pakiet | Przyrost T1−T0 | Przyrost T2−T0 | Zmiana T2−T1 | Iloraz zachowanego przyrostu |
+| --- | --- | ---: | ---: | ---: | ---: |
+| accuracy | AI | 18.60 | 15.70 | -2.90 | 84.41% |
+| accuracy | coach | 11.60 | 9.10 | -2.50 | 78.45% |
+| technique | AI | 5.24 | 4.71 | -0.53 | 89.89% |
+| technique | coach | 3.34 | 2.84 | -0.50 | 85.03% |
+
+Dla celności różnica zmian T1−T0 = 7,0 p.p., T2−T0 = 6,6 p.p., T2−T1 = −0,4 p.p. (AI minus instruktor). Skorygowane estymaty autorów różnią się od prostych różnic średnich. Nie wyliczono CI z nieznanej kowariancji powtarzanych pomiarów. Pakiet AI osiągnął wyższy poziom odroczony, lecz brak potwierdzenia wolniejszego zapominania; dla obu grup brak testu transferu. Nie przenosić wyniku na boks.
+
+### 63.2. Analiza skrajnych braków — wykonano
+
+Celność ograniczona 0–100%. Przy założeniu, że średnie T2 z tabeli 6 są średnimi dostępnych 115 i 114 uczestników, uzupełniono czysto teoretyczne granice średniej wszystkich 120 osób na grupę, przypisując każdej brakującej obserwacji 0 lub 100. AI [56.45; 60.61]%, instruktor [50.07; 55.07]%; nieskorygowana różnica AI−instruktor [1.38; 10.55] p.p. zaokrąglona. Jest to granica arytmetyczna przy wskazanych mianownikach i zaokrąglonych średnich, nie przedział ufności, imputacja zastosowana przez autorów ani dowód przyczynowości. Nie rozstrzyga błędów pomiaru, selekcji całego badania, baseline i innych zagrożeń. Nie wykonywano analizy na danych indywidualnych.
+
+### 63.3. Retention Metric Audit — dane syntetyczne
+
+120 hipotetycznych profili z przyrostem T1−T0 od 1 do 20 jednostek i stratą T1−T2 od 0 do 5. Iloraz zachowanego przyrostu od −400% do 100%; nie istnieje dla zerowego mianownika i staje się niestabilny przy małym przyroście. Przykłady: przyrost 2, strata 1 oraz przyrost 20, strata 10 mają po 50% zachowanego przyrostu, ale pozostaje odpowiednio 1 i 10 jednostek. Przykłady nie pochodzą od bokserów, wartości robocze. Nie stosować samego ilorazu do decyzji.
+
+### 63.4. Learning Quality Gate — projekt
+
+Najpierw ustalić cel i porównywalną jednostkę, stan i protokół pomiaru (60), jakość oceny techniki (61), czas i poprawność decyzji (62). Rejestrować odrębnie: wykonanie wspomagane, samodzielny wynik po nauce, opóźnioną retencję bez dodatkowych wskazówek i transfer do z góry określonego nowego zadania. Zachować bazę, liczebności i błąd pomiaru, nie przypisywać poprawy jednej metodzie na podstawie pojedynczego testu. Transfer wymaga odrębnej obserwacji; poziom T2 i utrata T1–T2 to różne pytania. Nie wyłączać instrukcji bezpieczeństwa, nie zwiększać kontaktu, nie dodawać obowiązkowych sesji ani maksymalnych prób. W przyszłości kontrolować rodzaj i liczbę wskazówek, czas dostępu, formę, rzeczywistą ekspozycję oraz ingerencję trenera. Informacja zwrotna AI wymaga kontroli człowieka i zgody na dane; nie publikować nagrań osobistych. Wobec QB-124/125 brak uniwersalnej przewagi konkretnej częstotliwości; nie ustanawiać arbitralnego 50% feedbacku ani optymalnego czasu retencji.
+
+### 63.5. Kod reprodukcji
+
+Powtórne obliczenia identyczne: true. Dane wejściowe zagregowane i syntetyczne, bez nowego eksperymentu na człowieku.
+```javascript
+function audit(){
+ const data={accuracy:{AI:[43.2,61.8,58.9],coach:[43.6,55.2,52.7]},technique:{AI:[14.10,19.34,18.81],coach:[14.18,17.52,17.02]}};
+ const trajectories=Object.fromEntries(Object.entries(data).map(([m,v])=>{const z=Object.fromEntries(Object.entries(v).map(([k,[b,p,r]])=>[k,{acquisition:p-b,retained:r-b,postToRet:r-p,fraction:(r-b)/(p-b)}]));return [m,{...z,contrasts:{acquisition:z.AI.acquisition-z.coach.acquisition,retained:z.AI.retained-z.coach.retained,postToRet:z.AI.postToRet-z.coach.postToRet}}];}));
+ const bound=(n,m,N=120)=>[n*m/N,(n*m+(N-n)*100)/N];
+ const ai=bound(115,58.9),coach=bound(114,52.7);
+ const missingness={ai,coach,difference:[ai[0]-coach[1],ai[1]-coach[0]]};
+ const grid=[];for(let gain=1;gain<=20;gain++)for(let loss=0;loss<=5;loss++)grid.push({gain,loss,retained:gain-loss,fraction:(gain-loss)/gain});
+ const examples=[{gain:2,loss:1},{gain:20,loss:10},{gain:1,loss:2},{gain:10,loss:2}].map(x=>({...x,retained:x.gain-x.loss,fraction:(x.gain-x.loss)/x.gain}));
+ return {trajectories,missingness,profiles:grid.length,fractionRange:[Math.min(...grid.map(x=>x.fraction)),Math.max(...grid.map(x=>x.fraction))],examples};
+}
+console.log(audit());
+```
+
+Decyzja: dodać rozdzielenie nabywania, retencji, utraty wyniku i transferu do architektury badawczej. Priorytet: audyt rzeczywistej adaptacji do bezpiecznych istniejących zadań, standaryzacja i minimalny protokół obserwacyjny. Brak zmian planu 3.0, SRT, aplikacji i widoczności.
