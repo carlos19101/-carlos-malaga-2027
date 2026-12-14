@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–299
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–302
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -668,6 +668,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Praca nóg, zwinność reaktywna, równowaga i zmęczenie | 85, 104, 107, 112, 214, 293, 294, 295 | rozdzielać zmianę kierunku, wybór reakcji, kontrolę pozycji i transfer; weryfikować spójność tabel |
 | Celność, koordynacja wzrokowo-ruchowa, kontekst i biofeedback | 80, 81, 85, 107, 217, 296, 297 | rozdzielać celność trafienia, zgodność z modelem i strukturę zadań; kontrolować transfer i mianownik |
 | Koszt dawki siłowej, odpowiedź doraźna i odroczona, wskaźnik mocy | 11, 20, 33, 171, 298, 299 | rozdzielać objętość i próg VL, czas oceny, siłę i prędkość, nie utożsamiać iloczynu maksimów z mocą |
+| Profil wytrzymałości, tempo spadku i wiarygodność diagnostyki zmęczenia | 6, 19, 175, 177, 300, 301, 302 | rozdzielać poziom początkowy, bezwzględne wykonanie, spadek względny, przebieg i błąd pomiaru |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3847,3 +3848,53 @@ return {doses,scenarios,pairs,unequal,min,max};
 console.log(audit());
 ```
 Ponowne obliczenia identyczne: true. Nie odtwarzano modeli mieszanych, nie uzyskano pełnych danych ani nie zweryfikowano tożsamości prób. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
+
+## 75. CARLOS — Boxing Durability Profiling i Individual Performance Decay (14.12.2026)
+
+Zakres: trzy nowe rekordy, audyt spójności testów skokowych, enumeracja hipotetycznych profili ośmiu rund i nieidentyfikowalności trajektorii z agregatów. Nie badanie indywidualne, nie nowe testy ani zmiana planu.
+
+- QB-300 — Callum Blades, Mick Wilkinson (3.05.2022), The reliability and validity of different jump-test performance metrics for fatigue monitoring in amateur boxing, https://doi.org/10.36905/jses.2022.02.03; PDF https://jses.net/wp-content/uploads/2022/05/Blades-Wilkinson-2022.pdf. Odczyt tekstu PDF stron 90–95, w tym Tab.1–2; próba screenshot strony 93 nieudana. 14 mężczyzn (7 początkujących, 7 doświadczonych), osiem kategorii skoków, 12 agregacji każdej (96 kombinacji), trzy sesje pomiarowe; kontrola powtarzalności między pierwszą i drugą, porównanie przed/24 h po sparingu w drugiej i trzeciej. Brak grupy bez sparingu, małe grupy, liczne testy (Bonferroni dla kontrastów po interakcji, brak potwierdzenia korekty całej rodziny 96 wyników). Autorzy wyróżnili jednostronny pionowy squat jump, średnią dwóch prób po zapoznawczej; rozbieżność TE i definicji w tabelach — 75.1. Różnica grup po sparingu 2,0 cm (95% CI 1,1–3,0), nie indywidualna zmiana ani dowód wartości decyzji. Nie potwierdzono trafności w przewidywaniu jakości następnej rundy. Decyzja: nie dodawać baterii skoków ani kontaktu do diagnostyki.
+- QB-301 — Olivier Girard, Alberto Mendez-Villanueva, David Bishop (2011), Repeated-sprint ability – part I: factors contributing to fatigue, https://doi.org/10.2165/11590550-000000000-00000; PMID 21780851. Abstrakt PubMed. Przegląd mechanizmów zmęczenia i zależności spadku od początkowego wykonania oraz rodzaju zadania/przerw. Zależności metaboliczne i nerwowe nie pozwalają identyfikować pojedynczego mechanizmu z samego wyniku. Nie przegląd boksu, nie ustala dawki dla rund. Powiązać z QB-175/177, gdzie omawiano pacing i rzetelność miar spadku. Decyzja: nie oceniać odporności na zmęczenie samym procentem spadku.
+- QB-302 — Nicolas Thébault, Luc A. Léger, Philippe Passelergue (2011), Repeated-sprint ability and aerobic fitness, https://doi.org/10.1519/JSC.0b013e318207ef37; PMID 21912345. Abstrakt PubMed, 19 żołnierzy, grupy wg MAS (10 i 9), testy powtarzanych sprintów oraz wydolności. Autorzy raportują r=0,90 dla testu wahadłowego 20 m i r=0,66 dla ciągłego testu UMTT w odniesieniu do wskaźników RSA; nie potwierdzono konkretnej definicji/kierunku wskaźnika dla każdego r z pełnych tabel. Brak formalnego porównania zależnych korelacji i danych indywidualnych, przekrojowe; nie dowód przyczynowości ani progu MAS 17 km/h dla boksu. Decyzja: wydolność tlenowa i specyficzna powtarzalność są odrębnymi wynikami, nie wyznaczać nowych celów biegowych na podstawie tej pracy.
+
+### 75.1. Audyt TE i interpretacji zmiany — wykonano
+
+W QB-300 Tab.2 podaje UV-SJ MEA P+2 TE=1,7 cm, a MAX P+2 TE=1,3 cm. Abstrakt i dyskusja dla MEA P+2 przypisują 1,3 cm. Tab.1 w wierszu MEA P+2 opisuje trzy rejestrowane próby, podczas gdy oznaczenia oraz wnioski mówią o dwóch. W wynikach UV-SJ MED P+3 różnica 0,1 cm i CI [0,4;3,1] cm nie są spójne. Brak screenshotu oznacza, że nie wykluczono błędu ekstrakcji pozostałych liczb. Nie wybierać arbitralnie korzystniejszej wartości.
+
+Ilustracyjne MDC95=1,96*sqrt(2)*TE przy równych niezależnych błędach normalnych i braku systematycznego przesunięcia: dla TE 1,3 cm -> 3.60 cm, dla 1,7 -> 4.71 cm. TE w badaniu obliczane z SD różnic / sqrt(2). Nie porównywać tego MDC indywidualnego bezpośrednio z CI różnicy średnich grup jako testu istotności. Nie potwierdzono założeń, estymacji niepewności TE, jej przenoszalności na pojedynczą osobę ani minimalnej praktycznie ważnej zmiany. Nie ustalać progu dla CARLOS.
+
+### 75.2. Durability Profile Lab — wykonano
+
+Hipotetyczne nieujemne wyniki ośmiu porównywalnych rund, większy = lepiej, arbitralne jednostki. Start 80,90,100,110,120; liniowy spadek na rundę 0,2,4,6,8. 25 profili, 300 nieuporządkowanych par. Spadek końcowy = 100*(1−R8/R1), spadek względem najlepszego wyniku = 100*(1−mean/max), oba mniejsze = lepiej, podczas gdy średnia i wynik końcowy większe = lepiej. Konflikt to ścisła przeciwna kolejność (tolerancja numeryczna 1e-10), nie każda para ani przypadek remisu. 63 par z przeciwnym rankingiem spadku końcowego i średniej; 29 z przeciwnym rankingiem spadku i końca. 12 par z równym spadkiem. Nie częstość w populacji i nie algorytm wyboru taktyki.
+
+Przykład A: 120, 116, 112, 108, 104, 100, 96, 92, średnia 106, koniec 92, spadek 23.33%. B: 80, 80, 80, 80, 80, 80, 80, 80, średnia 80, koniec 80, spadek 0.00%. B ma mniejszy spadek, ale A wyższy wynik w każdej rundzie. Nie oznacza, że należy zaczynać maksymalnie: obie trajektorie są umowne, nie model fizjologiczny, nie uwzględniają kosztu, jakości ani ryzyka.
+
+### 75.3. Niejednoznaczność agregatów
+
+Trzy syntetyczne profile o tych samych wartościach start/koniec, średniej i maksymalnej, ale innej kolejności wewnątrz zadania:
+
+| Profil | R1–R8 | Średnia | Spadek końcowy % | Spadek względem maksimum % | Pierwsza runda poniżej 90 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | 100, 90, 90, 90, 90, 90, 90, 80 | 90 | 20.00 | 10.00 | 8 |
+| 2 | 100, 100, 100, 100, 80, 80, 80, 80 | 90 | 20.00 | 10.00 | 5 |
+| 3 | 100, 80, 100, 80, 100, 80, 100, 80 | 90 | 20.00 | 10.00 | 2 |
+
+Próg 90 arbitralny wyłącznie ilustracyjny; nie kryterium SRT. Profil trzeci nie jest monotoniczny; pojedynczy wynik poniżej progu nie oznacza trwałego pogorszenia. Agregaty nie określają momentu ani wzorca pogorszenia. W realnej analizie zachować kolejność, warunki, liczbę prób i nieobserwowalność, nie imputować brakującej rundy zerem ani przenosić wyniku na dłuższe zadanie. Zmiany w liczbie rund i trudności zadania wykluczają proste porównanie spadku. Nie stosować testów do wyczerpania lub nowych prób; dane z istniejących rund tylko jeśli dostępne, zgodne z planem i porównywalne.
+
+### 75.4. Kod reprodukcji
+
+```javascript
+function audit(){
+const mdc=[1.3,1.7].map(te=>({te,mdc:1.96*Math.sqrt(2)*te}));
+const profiles=[];for(let start=80;start<=120;start+=10)for(let slope=0;slope<=8;slope+=2){const y=Array.from({length:8},(_,i)=>start-i*slope);profiles.push({start,slope,y,end:y[7],mean:y.reduce((a,b)=>a+b)/8,decline:100*(1-y[7]/y[0]),decrement:100*(1-y.reduce((a,b)=>a+b)/(8*Math.max(...y)))});}
+let comparisons=0,oppositeMean=0,oppositeEnd=0,ties=0;
+for(let i=0;i<profiles.length;i++)for(let j=i+1;j<profiles.length;j++){const a=profiles[i],b=profiles[j];comparisons++;const dd=a.decline-b.decline;if(Math.abs(dd)<1e-10){ties++;continue;}if(dd*(a.mean-b.mean)>1e-10)oppositeMean++;if(dd*(a.end-b.end)>1e-10)oppositeEnd++;}
+const A=profiles.find(p=>p.start===120&&p.slope===4),B=profiles.find(p=>p.start===80&&p.slope===0);
+const p1=[100,90,90,90,90,90,90,80],p2=[100,100,100,100,80,80,80,80],p3=[100,80,100,80,100,80,100,80];
+const same=[p1,p2,p3].map(y=>({y,mean:y.reduce((a,b)=>a+b)/8,decline:100*(1-y[7]/y[0]),decrement:100*(1-y.reduce((a,b)=>a+b)/(8*Math.max(...y))),firstBelow90:y.findIndex(v=>v<90)+1}));
+return {mdc,profiles:profiles.length,comparisons,oppositeMean,oppositeEnd,ties,A,B,same};
+}
+console.log(audit());
+```
+
+Ponowne obliczenia identyczne: true. Dane syntetyczne i arytmetyka opublikowanych agregatów, nie niezależna replikacja. Priorytet: istniejący profil rund (poziom, średnia, końcowy poziom, przebieg i jakość), następnie błąd powtarzalności przy tym samym zadaniu i kontekście. Bez nowych obowiązków monitorowania, zmian planu 3.0, SRT, aplikacji i widoczności. Następny etap: ocena jakości w czasie i niepewności pomiaru trajektorii; brak rzeczywistych danych CARLOS uniemożliwia dopasowanie indywidualnego modelu.
