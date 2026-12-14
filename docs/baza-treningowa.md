@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–281
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–284
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -661,6 +661,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Wartość informacji, koszt pomiaru i sekwencyjna diagnostyka | 182, 183, 273, 274, 275 | porównywać decyzję bez testu, koszt i zależności testów oraz korzyść dla zawodnika |
 | Prospektywna walidacja decyzji, randomizacja i nakładanie strategii | 78, 183, 234, 276, 277, 278 | rejestrować moment decyzji i dostępność; rozdzielać efekt bliski, długofalowy i użyteczność |
 | Shadow Mode, selektywne prognozowanie i VVUQ cyfrowego bliźniaka | 245, 279, 280, 281 | porównywać ryzyko i pokrycie, fallback i zmianę rozkładu; bezpieczeństwo niezależne |
+| Odporność reguł, typy danych, chronologia i wersje pomiarów | 282, 283, 284 | testować błędne wejścia, niezmienniki, moment dostępności i możliwość odtworzenia decyzji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3337,3 +3338,105 @@ console.log(audit(s));
 ```
 
 Decyzja: nie wdrażać selektywnej reguły jako poprawy prognozy, zachować rozdział jakości danych, abstencji, prognozowania i działań. Priorytet: niezależny zbiór z prawdziwymi znacznikami czasu i bezpieczna prospektywna walidacja shadow; brak modelu indywidualnego i nowych obowiązków monitorowania. Bez zmian planu 3.0, SRT i aplikacji.
+
+## 68. CARLOS — System Reliability Intelligence i Robustness Validation (14.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, poprawiony prototyp Shadow Gate V2, odtworzenie stanu informacji na moment decyzji (as-of replay), testy regresji, niepoprawnych typów i niezmienników. Kod wyłącznie badawczy w dokumentacji. Nie walidacja medyczna, kliniczna ani wdrożenie cyfrowego bliźniaka. Plan 3.0, SRT, aplikacja i widoczność bez zmian.
+
+- QB-282 — National Institute of Standards and Technology (26.01.2023), Artificial Intelligence Risk Management Framework (AI RMF 1.0), https://doi.org/10.6028/NIST.AI.100-1; oficjalny HTML https://airc.nist.gov/airmf-resources/airmf/5-sec-core/. Cztery funkcje govern/map/measure/manage, ciągła kontrola ryzyka, dokumentacja, nadzór i weryfikacja. Dobrowolne ramy zarządzania, nie gotowa lista zaliczeniowa ani certyfikat. Strona wskazuje trwające prace nad aktualizacją; zapis dotyczy wersji 1.0, nie najnowszego projektu. Decyzja: jawny zakres, wersja, testy, odpowiedzialność, możliwość wycofania reguły.
+- QB-283 — Tsong Yueh Chen, Fei-Ching Kuo, Huai Liu, Pak-Lok Poon, Dave Towey, T.H. Tse, Zhi Quan Zhou (2018), Metamorphic Testing: A Review of Challenges and Opportunities, ACM Computing Surveys 51(1), https://doi.org/10.1145/3143561; https://hub.hku.hk/handle/10722/254895. Abstrakt i rekord uczelni. Testy relacji pomiędzy wynikiem a kontrolowaną transformacją wejścia mogą ujawniać wady, także gdy trudno uzyskać niezależny wzorzec odpowiedzi. Nie gwarantują kompletności ani poprawności specyfikacji. Decyzja: sprawdzać niezmienność przy zmianie kolejności, powtórzeniu identycznego rekordu i dodaniu danych dostępnych dopiero później.
+- QB-284 — D. Sculley i wsp. (2015), Hidden Technical Debt in Machine Learning Systems, NeurIPS 28, https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/; https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html. Abstrakt i rekord konferencyjny. Ryzyka zależności danych, pętli zwrotnych, konfiguracji i zmian środowiska; artykuł koncepcyjny, nie walidacja systemu bokserskiego. Decyzja: rozdzielać regułę, źródło danych, wersję, czas rejestracji i jej zastosowanie; nie integrować prototypów badawczych automatycznie z produkcją.
+
+### 68.1. Shadow Gate V2 — audyt wykonany
+
+W prototypie z 67.2 sprawdzano wartości za pomocą truthiness, nie typów. Przykład: przy prawidłowych pozostałych polach authorized="false" jest w JS truthy, a brak conflict jest falsy; oba mogą prowadzić do SHADOW_ONLY. Null/undefined jako całe wejście powodują wyjątek. To wady odporności prototypu, nie udokumentowane incydenty aplikacji. W V2: rekord danych z własnym polem safety o wartości dokładnie clear jest warunkiem dalszej oceny; nieznany/flagowany/brak -> REFER_SAFETY, abstrakcyjny status kierowania do istniejącej procedury, nie ocena medyczna. Następnie siedem wymaganych własnych pól logicznych (conflict, valid, authorized, comparable, fresh, history, inDomain). Brak/niewłaściwy typ -> DATA_REVIEW; konflikt/invalid -> DATA_REVIEW; niespełnione pozostałe warunki -> ABSTAIN; wszystkie wymagania -> SHADOW_ONLY. Niezależnie od wyniku brak automatycznej zmiany planu. Bramka nie ocenia prawdziwości flag, jedynie ich reprezentację. Wartość safety musi pochodzić z uprawnionej procedury; kod nie potwierdza jej autentyczności.
+
+| Kontrola | Liczba | Wynik |
+| --- | ---: | --- |
+| Poprawne kombinacje 2^7 × 3 | 384 | 0 różnic V1/V2 |
+| Mutacja pojedynczego pola (9 wariantów) | 24192 | V1 68, V2 0 nieprawidłowych SHADOW_ONLY |
+| Zgodność V2 z oczekiwanym statusem mutacji | 24192 | 0 rozbieżności |
+| Nietypowe całe wejścia | 7 | V1 2 wyjątki, V2 0 rozbieżności |
+Warianty: undefined, null, tekst true/false, liczby 0/1, tablica, obiekt, usunięcie pola. Poprawne kombinacje porównano z V1, nie niezależnym formalnym wzorcem; 384 kombinacje nie obejmują ósmej celowo nieistotnej flagi z 67.2. Mutacje są przypadkami testowymi, nie estymatą częstości błędu. Zakres: zwykłe zdeserializowane dane i wybrane przypadki JS (w tym odziedziczone pola); bez ochrony przed Proxy/getterami, atakami, wyścigami, autoryzacją i pełną walidacją schematu integracji. Nie wdrożono.
+
+### 68.2. As-of Replay — kontrola dostępności informacji
+
+Dla pojedynczego strumienia jednej umownej miary jednego podmiotu (bez danych osobowych) rekord ma measured (czas pomiaru), available (pierwszy czas dostępności danej wersji), revision (wersja), value (skończona liczba). Czasy umowne, nie zegar rzeczywisty. Moment decyzji at. Wymagać measured <= available <= at dla widocznych rekordów, pomijać rekordy o znanym available > at; brak wiarygodnego available oznacza DATA_REVIEW, nie dopuszczenie. Widoczny konflikt tej samej pary measured/revision -> DATA_REVIEW; identyczny duplikat nie zmienia wyniku. Najnowszy według measured, potem revision; NO_DATA nie jest zerem. Przyjęto monotoniczne znaczenie numeru rewizji, odrębne strumienie i unikalny pomiar na znacznik measured; nie jest to magazyn zdarzeń ani kompletny model współbieżności. Chronologia dostępności musi pochodzić z wiarygodnego zapisu, nie można jej odtworzyć z samej daty treningu.
+
+64 podzbiory sześciu syntetycznych rekordów × 11 momentów decyzji = 704 kontroli odtwarzania względem alternatywnej redukcji. Trzy transformacje na przypadek = 2112 kontroli niezmienników (odwrócenie kolejności, dodanie rekordu z późniejszą dostępnością, powielenie identycznego wpisu). 8 przypadków granicznych: konflikt wersji, niemożliwa chronologia, brak available, tekst zamiast liczby, prawidłowe zero, przyszła dostępność, pusty strumień, błędny at. Rozbieżności: 0. Powtórne uruchomienie: true. Nie jest to dowód kompletności ani test na rzeczywistym systemie; wspólne założenia implementacji i wzorca mogą ukrywać błędy. Łączna liczba kontroli podstawowych i transformacyjnych w obu audytach: 27407; każda liczona raz, powtórzenie nie jest niezależnym eksperymentem.
+
+### 68.3. Reprodukcja
+```javascript
+function audit(){
+const flags=["conflict","valid","authorized","comparable","fresh","history","inDomain"];
+const own=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
+const record=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&(Object.getPrototypeOf(x)===Object.prototype||Object.getPrototypeOf(x)===null);
+function old(x){if(x.safety!=="clear")return "REFER_SAFETY";if(x.conflict||!x.valid)return "DATA_REVIEW";if(!x.authorized||!x.comparable||!x.fresh||!x.history||!x.inDomain)return "ABSTAIN";return "SHADOW_ONLY";}
+function gate(x){
+ if(!record(x)||!own(x,"safety")||x.safety!=="clear")return "REFER_SAFETY";
+ if(flags.some(k=>!own(x,k)||typeof x[k]!=="boolean"))return "DATA_REVIEW";
+ if(x.conflict||!x.valid)return "DATA_REVIEW";
+ if(flags.slice(2).some(k=>!x[k]))return "ABSTAIN";
+ return "SHADOW_ONLY";
+}
+const good={safety:"clear",conflict:false,valid:true,authorized:true,comparable:true,fresh:true,history:true,inDomain:true};
+let normal=0,normalMismatch=0,mutations=0,wrongOldShadow=0,wrongNewShadow=0,mutationMismatch=0,exceptions=0;
+for(let mask=0;mask<128;mask++){
+ const x=Object.fromEntries(flags.map((k,i)=>[k,Boolean(mask&(1<<i))]));
+ for(const safety of ["clear","unknown","flagged"]){
+  const y={...x,safety};
+  normal++;if(old(y)!==gate(y))normalMismatch++;
+  for(const k of flags)for(const bad of [undefined,null,"true","false",0,1,[],{},"DELETE"]){
+   const z={...y};if(bad==="DELETE")delete z[k];else z[k]=bad;
+   mutations++;
+   const want=safety==="clear"?"DATA_REVIEW":"REFER_SAFETY";
+   if(old(z)==="SHADOW_ONLY")wrongOldShadow++;
+   if(gate(z)==="SHADOW_ONLY")wrongNewShadow++;
+   if(gate(z)!==want)mutationMismatch++;
+  }
+ }
+}
+const malformed=[null,undefined,[],42,"clear",{},Object.create(good)];
+let malformedMismatch=0;for(const x of malformed){try{old(x);}catch{exceptions++;}if(gate(x)!=="REFER_SAFETY")malformedMismatch++;}
+const time=x=>Number.isSafeInteger(x)&&x>=0;
+function snapshot(rows,at){
+ if(!Array.isArray(rows)||!time(at))return {status:"DATA_REVIEW"};
+ const seen=new Map();
+ for(const x of rows){
+  if(!record(x)||!own(x,"available")||!time(x.available))return {status:"DATA_REVIEW"};
+  if(x.available>at)continue;
+  if(!["measured","revision","value"].every(k=>own(x,k))||!time(x.measured)||!time(x.revision)||x.measured>x.available||!Number.isFinite(x.value))return {status:"DATA_REVIEW"};
+  const k=`${x.measured}/${x.revision}`,p=seen.get(k);
+  if(p&&(p.value!==x.value||p.available!==x.available))return {status:"DATA_REVIEW"};
+  seen.set(k,{measured:x.measured,revision:x.revision,available:x.available,value:x.value});
+ }
+ const a=[...seen.values()].sort((a,b)=>b.measured-a.measured||b.revision-a.revision);
+ return a.length?{status:"OBSERVED",...a[0]}:{status:"NO_DATA"};
+}
+const data=[{measured:1,available:2,revision:0,value:10},{measured:1,available:6,revision:1,value:20},{measured:3,available:5,revision:0,value:30},{measured:3,available:8,revision:1,value:40},{measured:7,available:7,revision:0,value:50},{measured:9,available:10,revision:0,value:60}];
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);let snapshots=0,properties=0,failures=0;
+for(let mask=0;mask<64;mask++)for(let at=0;at<=10;at++){
+ const r=data.filter((_,i)=>mask&(1<<i)),out=snapshot(r,at);
+ const visible=r.filter(x=>x.available<=at);
+ const want=visible.reduce((p,x)=>!p||x.measured>p.measured||(x.measured===p.measured&&x.revision>p.revision)?x:p,null);
+ snapshots++;if(want?!(out.status==="OBSERVED"&&["measured","available","revision","value"].every(k=>out[k]===want[k])):out.status!=="NO_DATA")failures++;
+ for(const altered of [[...r].reverse(),[...r,{measured:0,available:at+1,revision:99,value:999}],r.length?[...r,r[0]]:r]){
+  properties++;if(!equal(out,snapshot(altered,at)))failures++;
+ }
+}
+const edge=[
+ [[{measured:1,available:2,revision:0,value:10},{measured:1,available:2,revision:0,value:11}],3,"DATA_REVIEW"],
+ [[{measured:5,available:3,revision:0,value:10}],3,"DATA_REVIEW"],
+ [[{measured:1,revision:0,value:10}],3,"DATA_REVIEW"],
+ [[{measured:1,available:2,revision:0,value:"10"}],3,"DATA_REVIEW"],
+ [[{measured:1,available:2,revision:0,value:0}],3,"OBSERVED"],
+ [[{measured:1,available:4,revision:0,value:10}],3,"NO_DATA"],
+ [[],3,"NO_DATA"],
+ [data,-1,"DATA_REVIEW"]
+];let edgeErrors=edge.filter(([r,t,w])=>snapshot(r,t).status!==w).length;
+return {normal,normalMismatch,mutations,wrongOldShadow,wrongNewShadow,mutationMismatch,malformed:malformed.length,exceptions,malformedMismatch,snapshots,properties,failures,edges:edge.length,edgeErrors,example:[2,4,5,6,7,8,10].map(t=>({t,out:snapshot(data,t)}))};
+}
+console.log(audit());
+```
+
+Decyzja: V1 zastąpić V2 w przyszłych prototypach badawczych, stosować rozdzielenie czasu pomiaru i dostępności oraz wersjonowanie. Brak danych nie jest zgodą na działanie. Następny priorytet: niezależny audyt źródła flag i integralności strumienia, identyfikatory sesji i jednostek, a następnie rzeczywisty log prospektywny za zgodą zawodnika. Bez zmian planu 3.0, SRT, aplikacji i bez nowych obowiązków monitorowania.
