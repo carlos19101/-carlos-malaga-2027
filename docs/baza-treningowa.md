@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–297
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–299
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -667,6 +667,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Praktyczny transfer INT i plyometrii, profil rundowy | 19, 100, 113, 291, 292 | rozdzielać liczbę i intensywność ciosów, koszt fizjologiczny, pojedynczy cios i powtarzalność |
 | Praca nóg, zwinność reaktywna, równowaga i zmęczenie | 85, 104, 107, 112, 214, 293, 294, 295 | rozdzielać zmianę kierunku, wybór reakcji, kontrolę pozycji i transfer; weryfikować spójność tabel |
 | Celność, koordynacja wzrokowo-ruchowa, kontekst i biofeedback | 80, 81, 85, 107, 217, 296, 297 | rozdzielać celność trafienia, zgodność z modelem i strukturę zadań; kontrolować transfer i mianownik |
+| Koszt dawki siłowej, odpowiedź doraźna i odroczona, wskaźnik mocy | 11, 20, 33, 171, 298, 299 | rozdzielać objętość i próg VL, czas oceny, siłę i prędkość, nie utożsamiać iloczynu maksimów z mocą |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -3794,3 +3795,55 @@ return {R2,dot,difference:dot-R2,rtR2,rtAdj,increment:R2-rtR2,fullF2:R2/(1-R2),r
 console.log(audit());
 ```
 Ponowne obliczenia identyczne: true. Nie przeprowadzono niezależnej replikacji regresji lub interwencji, ani nowych pomiarów. Następny priorytet: porównywalność jakości techniki w ramach istniejących rund, dynamika zmienności celności, odróżnienie błędów wykonania i obserwacji. Plan 3.0, SRT, aplikacja i widoczność pozostają bez zmian.
+
+## 74. CARLOS — Technical Durability Intelligence i Boxing Fatigue Resistance (14.12.2026)
+
+Zakres: dwa nowe rekordy bokserskie, audyt dawki i potencjalnego nakładania próby, analiza matematyczna wskaźnika mocy. Nie badanie trwałości techniki podczas rund, indywidualna diagnoza ani zmiana planu.
+
+- QB-298 — Penglin Diao, Jinxuan Bao, Xiaoyu Liu i wsp. (14.10.2026), Acute effects of bench press conditioning performed with different velocity-loss thresholds on punch performance in elite adolescent boxers, https://doi.org/10.3389/fphys.2026.1973551; PMID 42952512; https://pmc.ncbi.nlm.nih.gov/articles/PMC13713327/. Abstrakt i indeksowane fragmenty HTML metod, wyników i ograniczeń; pełne otwarcie PMC nieudane. 18 mężczyzn 16–19 lat, randomizowany zrównoważony crossover czterech warunków, 72 h przerwy; aktywna kontrola z małym obciążeniem, trzy warunki 85% 1RM i różny VL (10/20/30%), po dwie serie. Oceny 4,8,12,16 min; korzystniejsze wybrane wyniki tylnego prostego przy VL10/20 po 8–12 min, wybrane ujemne różnice VL30 vs kontrola wcześniej. Brak interakcji dla prędkości przedniej ręki (p=0,391), brak istotnych różnic VL10 vs VL20, nie równoważność; brak wyrównania dawki, nieznana powtarzalność pomiaru, niepotwierdzona trafność tarczy. Iloczyn maksimów siły i prędkości z niesynchronizowanych urządzeń nie jest bezpośrednią mocą mechaniczną. Nie mierzono celności, odporności rundowej ani chronicznej adaptacji. Decyzja: nie kopiować rozgrzewki lub progów VL.
+- QB-299 — Yinkai Zhang, Xiaoyu Liu, Jinxuan Bao i wsp., w tym Penglin Diao i Juan Del Coso (2026), Delayed lead straight punch performance following resistance priming with different velocity-loss thresholds in highly trained boxers, https://doi.org/10.3389/fphys.2026.1828882; PMID 42755828; https://pmc.ncbi.nlm.nih.gov/articles/PMC13581863/. Abstrakt i indeksowane fragmenty HTML metod/wyników; pełne otwarcie stron nieudane. 18 mężczyzn, pięć warunków w randomizowanym crossover, pięć dni odstępu: aktywna kontrola, PBT (3×5), VBT 10/20/30%; warunki aktywne 85% 1RM. Ocena przedniej ręki 6,24,48 h. Prędkość przy VL10 vs CON po 6 h +0,17 m/s (95% CI 0,03–0,31), VL20 +0,15 (0,01–0,30); po 24 h odpowiednio +0,20 (0,01–0,38) i +0,21 (0,02–0,39), PBT +0,20 (0,01–0,38). Brak istotnej interakcji warunek×czas dla wszystkich trzech wyników, brak kontrastów zmian od baseline, brak bezpośredniego porównania aktywnych protokołów; nie dowód odroczonej przewagi zmiany ani optymalności. Po 48 h brak wykazanych różnic od kontroli, nie równoważność. Dawki różne, brak pomiaru mechanizmu zmęczenia i rzeczywistej mocy. Nie przenosić wyników na planowanie konkretnych godzin przed boksem.
+
+### 74.1. Audyt nakładania prób
+
+QB-298 i QB-299 mają identyczne n=18, zakres wieku 16–19, średni wiek 17,6±0,7, siedmiu niepełnoletnich, doświadczenie 3,2±1,7 lat i tygodniową objętość boksu 27,8±5,2 h oraz współautorów. Bardzo prawdopodobne nakładanie próby; nie potwierdzono indywidualnej tożsamości ani dokładnego stopnia nakładania. Traktować jako potencjalnie powiązaną rodzinę badań, nie sumować jako 36 niezależnych osób i nie liczyć jako niezależnej replikacji. Różne warunki, liczby serii, ciosy i horyzonty nie pozwalają zestawić ich jako jednej krzywej odpowiedzi. Wyniki QB-011, QB-020 i QB-171 pozostają dowodami zależnymi od protokołu, nie dowodem że spokojne bieganie lub każda sesja siłowa pogarsza technikę. W QB-011 sześć typów w wynikach, niespójny opis liczby prób w metodach; bez surowych danych nie rozstrzygano.
+
+### 74.2. Audyt faktycznej dawki — wykonano
+
+Wartości średnie z sekcji 3.1 obu nowych badań, sumy powtórzeń i volume-load (kg jako suma obciążeń, nie praca mechaniczna). Własne ilorazy zaokrąglonych średnich względem VL10 w tym samym badaniu; nie średnie ilorazów indywidualnych.
+
+| Badanie | VL | Powtórzenia | Volume-load kg | Powtórzenia / VL10 | Volume-load / VL10 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| acute | 10% | 4.6 | 339.4 | 1.000 | 1.000 |
+| acute | 20% | 5.9 | 432.6 | 1.283 | 1.275 |
+| acute | 30% | 6.9 | 508.8 | 1.500 | 1.499 |
+| delayed | 10% | 6.2 | 454.7 | 1.000 | 1.000 |
+| delayed | 20% | 11.7 | 860.1 | 1.887 | 1.892 |
+| delayed | 30% | 16.1 | 1178.3 | 2.597 | 2.591 |
+
+W badaniu odroczonym PBT 15 powtórzeń i 1095,8 kg; w obu kontrolach brak zachowanych indywidualnych obciążeń, nie szacować ich objętości. Przy VL30 vs VL10 objętość wzrosła o 49.91% doraźnie i 159.14% w drugim badaniu. Porównanie całych pakietów, nie niezależny efekt progu VL. Nie porównywać tych procentów z adaptacją sportową, nie ma podstaw do indywidualnej dawki.
+
+### 74.3. Peak Product Lab — wykonano
+
+Nawet przy założeniu nieujemnych, zsynchronizowanych i współliniowych składowych F,v iloczyn max(F)*max(v) jest tylko górnym ograniczeniem max(F*v). W rzeczywistości moc mechaniczna wymaga zgodnych wektorów siły i prędkości w odpowiednim punkcie i czasie; uderzenie z oddzielnych czujników może nie spełniać tego warunku. Przykład syntetyczny F=[100,50,0] N, v=[4,2,0] lub [2,4,0] lub [0,0,4] m/s: zawsze iloczyn maksimów 400, maksymalny iloczyn chwilowy odpowiednio 400/200/0 W w uproszczonym modelu. Nie są to trajektorie prawdziwego ciosu.
+
+Enumeracja F=[10,a,b], v=[c,10,d], a,b,c,d całkowite 0...10; 14641 kombinacji, iloczyn maksimów 100 zawsze, w 12000 przypadkach większy niż maksymalny iloczyn chwilowy; zakres tego ostatniego 0–100. To konstrukcja matematyczna, nie oszacowanie błędu któregokolwiek badania ani częstości zawyżenia w boksie. Zachować nazewnictwo wskaźnik szacunkowy, nie W jako potwierdzona moc i nie używać do oceny ekonomii ruchu.
+
+### 74.4. Praktyczne zastosowanie — projekt
+
+Ocena utrzymania techniki wymaga porównywalnego zadania, liczby prób, celności, jakości i odpowiedzi fizjologicznej; rozdzielić pojedynczy maksymalny cios od jakości w całej rundzie. Dwie nowe prace nie mierzą celności ani trwałości techniki podczas rund. Nie ustanawiać progu VL, czasu rozgrzewki, nowych prób siłowych lub obciążeń; zachować obowiązujący plan do półmaratonu, kryteria SRT, nadzór i bezpieczeństwo. Dalszy priorytet: realne profile jakości rund, wiarygodność pomiaru i rozróżnienie zmiany poziomu początkowego od tempa spadku. Bez nowych danych CARLOS.
+
+### 74.5. Reprodukcja
+```javascript
+function audit(){
+const doses=[{study:"acute",reps:[4.6,5.9,6.9],load:[339.4,432.6,508.8]},{study:"delayed",reps:[6.2,11.7,16.1],load:[454.7,860.1,1178.3]}].map(x=>({...x,repsRatio:x.reps.map(v=>v/x.reps[0]),loadRatio:x.load.map(v=>v/x.load[0])}));
+const F=[100,50,0];
+const scenarios=[[4,2,0],[2,4,0],[0,0,4]].map(V=>({F,V,productOfPeaks:Math.max(...F)*Math.max(...V),peakProduct:Math.max(...F.map((f,i)=>f*V[i]))}));
+let pairs=0,unequal=0,min=Infinity,max=0;
+for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let c=0;c<=10;c++)for(let d=0;d<=10;d++){
+ const F=[10,a,b],V=[c,10,d],p=Math.max(...F.map((x,i)=>x*V[i]));pairs++;if(p!==100)unequal++;min=Math.min(min,p);max=Math.max(max,p);
+}
+return {doses,scenarios,pairs,unequal,min,max};
+}
+console.log(audit());
+```
+Ponowne obliczenia identyczne: true. Nie odtwarzano modeli mieszanych, nie uzyskano pełnych danych ani nie zweryfikowano tożsamości prób. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
