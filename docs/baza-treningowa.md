@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–322
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–325
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -676,6 +676,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Uczenie online, drift i zachowanie odniesienia historycznego | 308–316 | osobno oceniać prognozy i wykrywanie zmiany, zachować zamrożoną bazę oraz historię wersji |
 | Łączna kalibracja dwóch baz, drift kontekstu i kwarantanna aktualizacji | 280, 285–287, 308–319 | kontrolować ryzyko wspólnego alarmu, nie przypisywać zmiany wyniku zdolności bez porównywalności, zamrażać przy nieznanym kontekście |
 | Odtwarzanie stanu, korekty wsteczne i zachowanie decyzji historycznych | 285–287, 314–322 | rozdzielać stan znany w czasie decyzji i stan przeliczony po korekcie; odrzucać niezgodne punkty kontrolne |
+| Integralność modelu, wersje algorytmów i warunkowe zatwierdzenie | 282–287, 320–325 | osobno weryfikować prefiks, stan, wersję, uprawnienie i generację; odróżniać test logiczny od trwałej transakcji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4455,3 +4456,97 @@ console.log(audit());
 ```
 
 Decyzja: rozdzielać historyczną wiedzę, aktualny stan po korekcie oraz faktycznie wykonane działania. Kolejny priorytet: niezależny audyt integralności punktu kontrolnego, wersji algorytmu, konfliktów wielostrumieniowych i atomowości wznowienia.
+
+## 83. CARLOS — Model Integrity Intelligence i Quality Assurance (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, audyt luki prototypu 82, dwustrumieniowe deterministyczne odtwarzanie stanu i alternatywna implementacja odniesienia, tablica logiczna zatwierdzania. Nie kryptograficzny audyt, produkcyjna transakcja, walidacja zawodnika ani zmiana planu.
+
+- QB-323 — Anders Rundgren, Bret Jordan, Samuel Erdtman (czerwiec 2020), RFC 8785, JSON Canonicalization Scheme (JCS), https://www.rfc-editor.org/rfc/rfc8785.html; DOI 10.17487/RFC8785. Tekst HTML i opis standardu. Deterministyczna serializacja ograniczonego zbioru danych JSON dla zastosowań m.in. kryptograficznych. Sama kanonizacja nie potwierdza autentyczności ani prawdziwości danych. Nie zaimplementowano pełnego RFC 8785; porównanie JSON.stringify dotyczy wyłącznie kontrolowanych struktur prototypu. Decyzja: przed przyszłym podpisywaniem jawnie określić schemat, reprezentację i wersję.
+- QB-324 — NIST (2022), Secure Software Development Framework (SSDF) Version 1.1, SP 800-218, https://doi.org/10.6028/NIST.SP.800-218; https://csrc.nist.gov/pubs/sp/800/218/final. Rekord i opis HTML. Praktyki bezpiecznego rozwoju, w tym kontrola integralności i materiałów wydania. Nie audytowano pełnej zgodności, nie wdrożono podpisów i nie certyfikowano aplikacji. Decyzja: punkt kontrolny musi odnosić się do zweryfikowanej wersji kodu i parametrów, nie tylko danych.
+- QB-325 — SQLite, Atomic Commit In SQLite, https://www.sqlite.org/atomiccommit.html; uzupełnienie https://www.sqlite.org/transactional.html i https://www.sqlite.org/lang_transaction.html. Dokumentacja HTML, nie recenzowane badanie sportowe. Atomowość i izolacja wymagają właściwego mechanizmu magazynu danych oraz założeń o środowisku. Nie uruchomiono SQLite ani testów awarii dysku. Decyzja: przyszły stan i jego zapis audytowy zatwierdzać razem, pod warunkiem aktualności generacji i uprawnienia; nie utożsamiać przypisania obiektu w pamięci z transakcją trwałą.
+
+### 83.1. Audyt luki i nowy prototyp
+
+W 82.1 punkt kontrolny sprawdzany był przez zgodność prefiksu, ale stan był zaufany. Mutacja stanu lub wersji przy niezmienionym prefiksie przechodziłaby tę kontrolę. W niniejszym eksperymencie porównano sam warunek zgodności prefiksu (odpowiednik starej bramki, nie uruchomienie całej poprzedniej implementacji) z dodatkową kontrolą wersji i ponownym obliczeniem stanu. Dwa syntetyczne niezależne strumienie A/B, klucz (stream,t), widoczność avail≤at, wersje od 1 bez luk, rosnący avail, identyczne duplikaty dozwolone, konflikt blokuje snapshot. Nie rozwiązano arbitrażu między urządzeniami mierzącymi tę samą cechę; A i B są odrębnymi metrykami umownymi. Brak uwierzytelnienia źródła i czasu. Wartości całkowite ±1000 lub null (wycofanie, bez aktualizacji). 
+
+Celowo zmieniono model testowy na arytmetykę całkowitą: b=floor((4*b+x)/5), C=max(0,C+x−1), D=max(0,D+x−b_old−1); progi C>13 lub D>9. Nie jest to migracja algorytmu 82 ani równoważny model zmiennoprzecinkowy; zaokrąglanie w dół może wprowadzać bias, dopuszczalne tutaj jako prosta umowna reguła testowa. Alternatywna implementacja odniesienia oblicza bazę przez BigInt z jawnym zaokrągleniem ujemnych liczb, a CUSUM jako maksimum sum końcowych podciągów zamiast rekurencji. Wspólna specyfikacja i snapshot, ale inna implementacja obliczeń; nie zewnętrzny niezależny audyt. Punkt kontrolny wymaga zgodności identyfikatora wersji, granicy czasu, prefiksu oraz stanu z obliczeniem odniesienia. Pełne przeliczenie prefiksu nie daje oszczędności obliczeń w obecnym prototypie; celem jest walidacja, nie optymalizacja. Nie zapewnia autentyczności danych, podpisów ani ochrony przed manipulacją całym zaufanym wejściem.
+
+### 83.2. Benchmark — wykonano
+
+Sześć obserwacji w dwóch strumieniach, po trzy pomiary. Każda bez korekty, z korektą x−12 lub wycofaniem. 3^6=729 historii, cztery punkty kontrolne (cut=0..3) dla każdej. Sprawdzenia historycznego snapshotu, kolejności, identycznych duplikatów, zgodności pełnego replay z alternatywną implementacją, akceptacji punktów i dalszego replay. Sześć mutacji każdego zgodnego punktu: b, C, D, licznik, lista przekroczeń i wersja. Cztery dodatkowe nieprawidłowe wpisy. Wszystkie dane syntetyczne.
+
+| Kontrola | Wynik |
+| --- | ---: |
+| Historie | 729 |
+| Sprawdzenia logiczne łącznie | 12991 |
+| Zgodne punkty kontrolne | 820 |
+| Niezgodne prefiksy | 2096 |
+| Mutacje zgodnych punktów | 4920 |
+| Mutacje przepuszczane przez sam warunek prefiksu | 4920 |
+| Mutacje odrzucone przez nową kontrolę | 4920 |
+| Odrzucone dodatkowe nieprawidłowe wpisy | 4 |
+| Rozbieżności we wszystkich sprawdzeniach | 0 |
+
+Nie są to niezależne losowe przypadki awarii: enumeracja celowo skonstruowanych historii i mutacji, z powtarzającymi się prefiksami. Nie testowano złośliwych obiektów JS, skrajnych długości, przepełnień przy długich strumieniach, autentyczności identyfikatora wersji, bezpieczeństwa uprawnień, czasu źródła ani dowolnych konfliktów wielostrumieniowych. Liczba 4920 nie oznacza liczby rzeczywistych luk ani oszacowania częstości błędów.
+
+### 83.3. Tablica logiczna warunkowego zatwierdzenia
+
+48 kombinacji flagi autoryzacji, aktualnej i oczekiwanej generacji (0/1), flagi poprawności danych oraz umownego przerwania przed/bez/po zatwierdzeniu. Cztery kombinacje dopuszczają zmianę wspólnego obiektu stanu i audytu, pozostałe zachowują go bez zmiany. Sprawdzenie 48 przypadków jest wyłącznie tablicą prawdy tego samego warunku (nie niezależny test atomowości, nie test współbieżności i nie symulacja trwałego zapisu). Potrzebne osobne testy transakcji, dwóch piszących, awarii, wznowienia po utracie potwierdzenia i uprawnień. Nie implementowano prawdziwego CAS, SQLite ani autoryzacji.
+
+### 83.4. Integrity Gate — projekt
+
+Warunki kolejno: wiarygodność danych i kontekstu, zgodność kluczy i wersji, odtworzenie i kontrola stanu, zweryfikowana wersja modelu wraz z konfiguracją, autoryzacja człowieka i aktualna generacja, następnie atomowe zatwierdzenie stanu i audytu. Przy braku potwierdzenia nie wznawiać uczenia ani nie powtarzać historycznych działań. W przyszłości weryfikować podpisy i zaufane klucze, obsługę zmian konfiguracji, ograniczenia zasobów, kontrolę dostępu i ochronę prywatności; nie przechowywać danych osobowych w publicznych logach. Żaden wynik nie autoryzuje zmiany obciążeń ani nie zastępuje procedur bezpieczeństwa. Kolejny priorytet: test rzeczywistej atomowości, konfliktu dwóch aktualizacji i idempotencji po utracie potwierdzenia; później powrót do bezpośrednio bokserskich danych i praktycznej użyteczności.
+
+### 83.5. Reprodukcja
+```javascript
+function audit(){
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),clone=a=>JSON.parse(JSON.stringify(a)),version="integer-v1",streams=["A","B"];
+function snapshot(log,at){
+if(!Number.isSafeInteger(at)||at<0)throw Error("time");
+const groups=new Map();
+for(const e of log){
+ if(!e||!Number.isSafeInteger(e.avail)||e.avail<0)throw Error("avail");
+ if(e.avail>at)continue;
+ if(!streams.includes(e.stream)||!Number.isSafeInteger(e.t)||e.t<1||e.t>e.avail||!Number.isSafeInteger(e.rev)||e.rev<1||!(e.x===null||Number.isSafeInteger(e.x)&&Math.abs(e.x)<=1000))throw Error("format");
+ const row={stream:e.stream,t:e.t,rev:e.rev,avail:e.avail,x:e.x},key=e.stream+":"+e.t;
+ if(!groups.has(key))groups.set(key,new Map());const g=groups.get(key);
+ if(g.has(e.rev)&&!eq(g.get(e.rev),row))throw Error("conflict");g.set(e.rev,row);
+}
+return [...groups.values()].map(g=>{const a=[...g.values()].sort((x,y)=>x.rev-y.rev);if(a.some((e,i)=>e.rev!==i+1||(i>0&&e.avail<=a[i-1].avail)))throw Error("revision");return a.at(-1);}).sort((a,b)=>a.t-b.t||a.stream.localeCompare(b.stream));
+}
+const zero=()=>({b:0,c:0,d:0,alarms:[],used:0});
+function advance(s,e){if(e.x===null)return s;const x=e.x,r=x-s.b,c=Math.max(0,s.c+x-1),d=Math.max(0,s.d+r-1);return {b:Math.floor((4*s.b+x)/5),c,d,alarms:c>13||d>9?[...s.alarms,e.t]:s.alarms,used:s.used+1};}
+function replay(rows,init=null){const s=init?clone(init):{A:zero(),B:zero()};for(const e of rows)s[e.stream]=advance(s[e.stream],e);return s;}
+function oracle(rows){
+ const out={};
+ for(const stream of streams){const es=rows.filter(e=>e.stream===stream&&e.x!==null);let b=0;const rs=[],xs=[],alarms=[];
+ for(const e of es){xs.push(e.x-1);rs.push(e.x-b-1);const tail=a=>Math.max(0,...a.map((_,i)=>a.slice(i).reduce((s,v)=>s+v,0)));if(tail(xs)>13||tail(rs)>9)alarms.push(e.t);const numerator=4n*BigInt(b)+BigInt(e.x);b=Number(numerator>=0n?numerator/5n:(numerator-4n)/5n);}
+ const tail=a=>Math.max(0,...a.map((_,i)=>a.slice(i).reduce((s,v)=>s+v,0)));
+ out[stream]={b,c:tail(xs),d:tail(rs),alarms,used:es.length};}
+ return out;
+}
+function validate(rows,cp){return cp!==null&&typeof cp==="object"&&cp.version===version&&Number.isSafeInteger(cp.cut)&&cp.cut>=0&&cp.cut<=6&&eq(cp.prefix,rows.filter(e=>e.t<=cp.cut))&&eq(cp.state,oracle(cp.prefix));}
+const orig=[4,8,-4,12,8,-8].map((x,i)=>({stream:i%2?"B":"A",t:Math.floor(i/2)+1,rev:1,avail:Math.floor(i/2)+1,x}));
+const old=snapshot(orig,3);
+const checkpoints=Array.from({length:4},(_,cut)=>({version,cut,prefix:old.filter(e=>e.t<=cut),state:replay(old.filter(e=>e.t<=cut))}));
+let checks=0,errors=0,valid=0,stale=0,mutations=0,legacyAccepted=0,mutRejected=0,conflicts=0;
+function ck(b){checks++;if(!b)errors++;}
+for(let k=0;k<729;k++){
+ const log=orig.slice();for(let i=0;i<6;i++){const m=Math.floor(k/3**i)%3;if(m)log.push({...orig[i],rev:2,avail:10+i,x:m===1?orig[i].x-12:null});}
+ const rows=snapshot(log,15),expected=oracle(rows);ck(eq(replay(rows),expected));ck(eq(snapshot(log,3),old));ck(eq(snapshot(log.concat(log).reverse(),15),rows));
+ for(const cp of checkpoints){const actual=validate(rows,cp),expect=eq(cp.prefix,rows.filter(e=>e.t<=cp.cut));ck(actual===expect);if(actual){valid++;ck(eq(replay(rows.filter(e=>e.t>cp.cut),cp.state),expected));for(const mutate of [p=>p.state.A.b++,p=>p.state.B.c++,p=>p.state.A.d++,p=>p.state.B.used++,p=>p.state.A.alarms.push(99),p=>p.version="integer-v0"]){const p=clone(cp);mutate(p);mutations++;if(eq(p.prefix,rows.filter(e=>e.t<=p.cut)))legacyAccepted++;const reject=!validate(rows,p);if(reject)mutRejected++;ck(reject);}}else{stale++;ck(eq(replay(rows),expected));}}
+}
+for(const bad of [{...orig[0],x:99},{...orig[0],stream:"C"},{...orig[0],rev:3,avail:10},{...orig[0],rev:2,avail:0}]){let caught=false;try{snapshot([...orig,bad],15);}catch{caught=true;conflicts++;}ck(caught);}
+let atomic=0,committed=0;
+for(const authorized of [false,true])for(const currentVersion of [0,1])for(const expectedVersion of [0,1])for(const dataOk of [false,true])for(const interruption of ["before","none","after"]){
+ let store={generation:currentVersion,state:"old",audit:"old"};
+ const allowed=authorized&&currentVersion===expectedVersion&&dataOk;
+ if(allowed&&interruption!=="before"){store={generation:currentVersion+1,state:"new",audit:"new"};committed++;}
+ ck(eq(store,allowed&&interruption!=="before"?{generation:currentVersion+1,state:"new",audit:"new"}:{generation:currentVersion,state:"old",audit:"old"}));atomic++;
+}
+return {histories:729,checks,errors,valid,stale,mutations,legacyAccepted,mutRejected,conflicts,atomic,committed};
+}
+console.log(audit());
+```
+
+Powtórne obliczenia identyczne: true. Nie zmieniono planu 3.0, SRT, aplikacji produkcyjnej ani widoczności. Brak indywidualnych danych CARLOS uniemożliwia rzeczywistą walidację sportową.
