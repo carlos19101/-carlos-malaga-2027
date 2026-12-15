@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–310
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–313
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -672,6 +672,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Trajektoria rund, nieobserwowalność i granice zmiany | 242, 243, 244, 296, 300, 303, 304 | oddzielać mianownik, brak obserwacji, granice identyfikacji, błąd pomiaru i zmianę przyczynową |
 | Powtarzalność nachylenia, kowariancja błędów i zmiany między sesjami | 14, 101, 127, 259–261, 300, 305–307 | oddzielać błąd pojedynczego wyniku, losową trajektorię i trwałą adaptację |
 | Monitoring sekwencyjny, alarmy i trwałość zmiany | 253–258, 305–310 | kalibrować ryzyko w całym horyzoncie, badać zależności i opóźnienie wykrycia, oddzielać sygnał od adaptacji |
+| Kalibracja przy krótkiej historii, niepewność parametrów i błędna specyfikacja | 308–313 | uwzględniać estymację bazy, kontrolować ryzyko marginalne i warunkowe, walidować model zależności |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4110,3 +4111,93 @@ return {H,N,changeAt,lambda,k,iid,ar,scenarios:[[0,0,false],[.6,0,false],[0,.5,f
 console.log(audit());
 ```
 Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak danych indywidualnych CARLOS uniemożliwia rzeczywistą kalibrację.
+
+## 79. CARLOS — Adaptive Calibration Intelligence i Personalized Learning Engine (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, benchmark wpływu krótkiej historii i błędnego modelu zależności na kalibrację CUSUM/EWMA. Nie rzeczywista kalibracja zawodnika, nie wdrożenie alarmów, nie zmiana planu.
+
+- QB-311 — Willis A. Jensen, L. Allison Jones-Farmer, Charles W. Champ, William H. Woodall (2006), Effects of Parameter Estimation on Control Chart Properties: A Literature Review, https://doi.org/10.1080/00224065.2006.11918623. Abstrakt i rekord instytucjonalny https://digitalcommons.georgiasouthern.edu/math-sci-facpubs/494/. Przegląd skutków estymacji parametrów procesu na właściwości kart kontrolnych. Nie przegląd sportowy ani zalecenie liczebności dla CARLOS. Decyzja: nie używać limitów dla znanych parametrów bez sprawdzenia wpływu estymacji.
+- QB-312 — L. Allison Jones, Charles W. Champ, Steven E. Rigdon (2001), The Performance of Exponentially Weighted Moving Average Charts With Estimated Parameters, https://doi.org/10.1198/004017001750386279. Abstrakt i rekord https://digitalcommons.georgiasouthern.edu/math-sci-facpubs/503/. Metodologia działania EWMA z estymowaną bazą, nie dowód dla boksu. Nie odtworzono wyników autorów. Decyzja: walidować monitoring na rozłącznych okresach i jawnie uwzględniać niepewność bazy.
+- QB-313 — Axel Gandy, Jan Terje Kvaløy (2013), Guaranteed Conditional Performance of Control Charts via Bootstrap Methods, https://doi.org/10.1002/sjos.12006; https://arxiv.org/abs/1111.4180. Abstrakt i opis metod w pracy o pakiecie https://journal.r-project.org/articles/RJ-2017-014/index.html. Bootstrap do korekty limitów ze względu na estymację i zapewnienia z określonym prawdopodobieństwem warunkowej jakości monitoringu, przy odpowiednich założeniach. Nie zaimplementowano bootstrapu autorów, nie dowiedziono gwarancji warunkowej. Decyzja: odróżniać ryzyko uśrednione po historiach od ryzyka dla konkretnej historii.
+
+### 79.1. Model i benchmark — wykonano
+
+Rozszerzenie 78.1. Dwie niezależne stacjonarne gaussowskie sekwencje AR(1) ze średnią 0, marginalnym SD=1 i rho=0 lub 0,6: historia długości n=10,20,40,80 oraz horyzont monitoringu H=40. Niezależność sekwencji oznacza reset stanu między historią i monitoringiem, nie ciągłą serię; to uproszczenie. Poziom odniesienia estymowany średnią, skala odchyleniem standardowym z mianownikiem n−1 (przy korelacji nie gwarantuje nieobciążoności). Parametry zamrożone w okresie monitoringu; nie uczono online. Trwałe przesunięcie +0,5 lub +1 SD generatora od 11. sesji, lub brak zmiany. Standaryzacja wyniku v=(x−mean_history)/sd_history, C=max(0,C+v−0,25), E=0,25*v+0,75*E, start 0. Parametry arbitralne. Trzy zestawy progów: (K) dla znanej średniej i SD, przy prawdziwym rho; (F) dla estymowanej średniej/SD i prawdziwym rho, z powtórną estymacją historii w każdej kalibracyjnej ścieżce; (I) dla estymowanych parametrów przy założeniu iid, nawet przy faktycznej korelacji. Wszystkie testy używają estymowanych parametrów. Progi to empiryczny 95. percentyl maksymalnej statystyki w 40 sesjach; w kalibracji i teście rozłączne odcinki generatora. Nie estymowano rho, kalibracja F zna prawdziwy model generatora. Nie wdrożenie metody Gandy/Kvaløy ani gwarancja dla indywidualnego zawodnika.
+
+14 zestawów kalibracyjnych po 20 000 ścieżek (280 000), 24 scenariusze testowe po 20 000 (480 000), łącznie 30,4 mln syntetycznych obserwacji monitoringu, poza historią; powtórzenie nie liczone dodatkowo. Każdy zestaw progów w danym scenariuszu testowany na tych samych ścieżkach. Metryka: dowolne przekroczenie progu w całym H; przy przesunięciu obejmuje też alarm przed sesją 11, więc nie jest czystą mocą detekcji ani miarą opóźnienia. Dla braku przesunięcia jest marginalnym odsetkiem fałszywych alarmów w horyzoncie, nie warunkowym ryzykiem dla konkretnej historii. 
+
+### 79.2. Wyniki
+
+| rho | n | CUSUM K próg | CUSUM F próg | CUSUM I próg | EWMA K próg | EWMA F próg | EWMA I próg |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 10 | 7.4134 | 18.4952 | 18.4952 | 1.0929 | 1.6145 | 1.6145 |
+| 0 | 20 | 7.4134 | 12.5637 | 12.5637 | 1.0929 | 1.3496 | 1.3496 |
+| 0 | 40 | 7.4134 | 9.7860 | 9.7860 | 1.0929 | 1.2194 | 1.2194 |
+| 0 | 80 | 7.4134 | 8.5356 | 8.5356 | 1.0929 | 1.1578 | 1.1578 |
+| 0.6 | 10 | 16.6044 | 50.1691 | 18.2363 | 1.6617 | 3.1233 | 1.6109 |
+| 0.6 | 20 | 16.6044 | 33.0187 | 12.4546 | 1.6617 | 2.3693 | 1.3285 |
+| 0.6 | 40 | 16.6044 | 24.8798 | 9.8921 | 1.6617 | 2.0238 | 1.2272 |
+| 0.6 | 80 | 16.6044 | 21.0210 | 8.5984 | 1.6617 | 1.8521 | 1.1619 |
+
+| rho | n | Przesunięcie | CUSUM K % | CUSUM F % | CUSUM I % | EWMA K % | EWMA F % | EWMA I % |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 10 | 0 | 23.82 | 4.97 | 4.97 | 21.20 | 4.80 | 4.80 |
+| 0 | 10 | 0.5 | 64.65 | 26.91 | 26.91 | 54.24 | 20.23 | 20.23 |
+| 0 | 10 | 1 | 94.42 | 69.02 | 69.02 | 86.88 | 52.09 | 52.09 |
+| 0 | 20 | 0 | 16.86 | 4.84 | 4.84 | 14.57 | 5.01 | 5.01 |
+| 0 | 20 | 0.5 | 67.58 | 40.63 | 40.63 | 54.17 | 29.54 | 29.54 |
+| 0 | 20 | 1 | 97.72 | 90.03 | 90.03 | 91.62 | 74.34 | 74.34 |
+| 0 | 40 | 0 | 11.65 | 4.98 | 4.98 | 9.88 | 5.03 | 5.03 |
+| 0 | 40 | 0.5 | 68.86 | 53.33 | 53.33 | 52.65 | 37.41 | 37.41 |
+| 0 | 40 | 1 | 99.22 | 97.59 | 97.59 | 94.66 | 88.33 | 88.33 |
+| 0 | 80 | 0 | 8.43 | 5.10 | 5.10 | 7.51 | 5.02 | 5.02 |
+| 0 | 80 | 0.5 | 71.03 | 62.66 | 62.66 | 52.60 | 43.13 | 43.13 |
+| 0 | 80 | 1 | 99.64 | 99.39 | 99.39 | 96.41 | 93.98 | 93.98 |
+| 0.6 | 10 | 0 | 28.61 | 4.98 | 25.99 | 29.50 | 5.04 | 31.34 |
+| 0.6 | 10 | 0.5 | 51.11 | 13.66 | 48.15 | 48.51 | 11.09 | 50.48 |
+| 0.6 | 10 | 1 | 74.32 | 28.56 | 71.68 | 69.22 | 22.96 | 71.14 |
+| 0.6 | 20 | 0 | 20.70 | 5.25 | 29.53 | 20.39 | 5.36 | 34.44 |
+| 0.6 | 20 | 0.5 | 46.27 | 17.85 | 57.80 | 40.85 | 14.94 | 58.88 |
+| 0.6 | 20 | 1 | 75.16 | 41.63 | 83.56 | 67.16 | 32.81 | 82.27 |
+| 0.6 | 40 | 0 | 14.54 | 5.32 | 32.85 | 13.46 | 5.09 | 34.48 |
+| 0.6 | 40 | 0.5 | 42.70 | 22.61 | 65.84 | 35.44 | 17.89 | 63.37 |
+| 0.6 | 40 | 1 | 76.13 | 55.08 | 90.40 | 64.36 | 41.98 | 86.90 |
+| 0.6 | 80 | 0 | 10.14 | 4.93 | 34.75 | 9.50 | 5.17 | 34.55 |
+| 0.6 | 80 | 0.5 | 37.45 | 24.65 | 70.28 | 29.15 | 18.82 | 66.02 |
+| 0.6 | 80 | 1 | 77.55 | 65.13 | 94.16 | 63.35 | 49.38 | 90.94 |
+
+Przy rho=0,6 i n=10 kalibracja K dla CUSUM daje 28,61% fałszywych alarmów, F 4,99%, I 25,99%. Przy n=80 odpowiednio 10,15%, 4,93%, 34,75%. Niepewność estymacji maleje w tym przykładzie z długością historii, ale błędna struktura zależności pozostaje; przy I odsetek rośnie w badanych scenariuszach, nie uniwersalne prawo. Kalibracja F daje około 5% ryzyka marginalnego kosztem mniejszego odsetka alarmów przy przesunięciu: przy rho=0,6, n=10 i +0,5 CUSUM 13,66%, przy n=80 24,65%; dla +1 odpowiednio 28,56% i 65,13%. Alarmy obejmują także wcześniejsze, nie nazywać tych odsetków skutecznością wykrycia zmiany. Nie testowano warunkowego ryzyka, czasu detekcji, zmian protokołu, braków, estymacji rho, przejść między okresami, niestacjonarności, odstających obserwacji ani skutków decyzji. Nie ma gwarancji dla każdego zawodnika. Powtórzenie identyczne: true.
+
+### 79.3. Personalization Gate — projekt
+
+Warstwa jakości i porównywalności danych, jawna definicja wyniku i historii, rozdzielenie okresów estymacji i weryfikacji, wersjonowanie modelu i okresu jego ważności. Jeśli historia nie pozwala wiarygodnie oszacować poziomu i struktury zmienności, UNCALIBRATED; nie podawać indywidualnej pewności. Nie wyznaczać z benchmarku minimalnej liczby sesji dla boksera, nie dodawać testów. W przyszłości osobno ocenić marginalne i warunkowe ryzyko alarmu, kalibrację przy zmianach kontekstu, oraz opóźnienie i zdolność odróżniania sygnału przejściowego od trwałego. Każdy sygnał wyłącznie do oceny człowieka, procedury bezpieczeństwa niezależne. Nie zmieniać planu 3.0, SRT, aplikacji, widoczności ani obowiązków monitorowania.
+
+### 79.4. Reprodukcja
+```javascript
+function audit(){
+const H=40,N=20000,k=.25,lambda=.25;let seed=790015;
+const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+const q=(a,p)=>a.sort((x,y)=>x-y)[Math.ceil(p*a.length)-1];
+function sample(n,rho){let e=z();const a=[e];for(let i=1;i<n;i++){e=rho*e+Math.sqrt(1-rho*rho)*z();a.push(e);}return a;}
+function stat(a,mu,sd){let c=0,m=0,mc=-Infinity,me=-Infinity;for(const x of a){const v=(x-mu)/sd;c=Math.max(0,c+v-k);m=lambda*v+(1-lambda)*m;mc=Math.max(mc,c);me=Math.max(me,m);}return [mc,me];}
+function run(n,rho,shift=0,known=false){const a=sample(n,rho),mu=a.reduce((s,x)=>s+x,0)/n,sd=Math.sqrt(a.reduce((s,x)=>s+(x-mu)**2,0)/(n-1));const p=sample(H,rho).map((x,i)=>x+(i>=10?shift:0));return stat(p,known?0:mu,known?1:sd);}
+function thresholds(n,rho,known=false){const a=[[],[]];for(let i=0;i<N;i++){const s=run(n,rho,0,known);s.forEach((v,j)=>a[j].push(v));}return a.map(v=>q(v,.95));}
+const rows=[];
+for(const rho of [0,.6]){
+const known=thresholds(10,rho,true);
+for(const n of [10,20,40,80]){
+ const fitted=thresholds(n,rho),iid=rho===0?fitted:thresholds(n,0);
+ const sets=[known,fitted,iid];
+ for(const shift of [0,.5,1]){
+ const counts=sets.map(()=>[0,0]);for(let i=0;i<N;i++){const s=run(n,rho,shift);sets.forEach((t,k)=>s.forEach((v,j)=>{if(v>t[j])counts[k][j]++;}));}
+ rows.push({rho,n,shift,known,fitted,iid,rates:counts.map(v=>v.map(x=>x/N))});
+ }
+}
+}
+return {N,H,rows};
+}
+console.log(audit());
+```
+
+Decyzja: sama personalizacja nie zapewnia jakości, a dłuższa historia nie naprawia błędnego modelu. Następny priorytet: ryzyko warunkowe dla pojedynczej historii, odporność na zmianę kontekstu, porównanie prostych modeli z adaptacją online. Brak danych CARLOS uniemożliwia rzeczywistą walidację.
