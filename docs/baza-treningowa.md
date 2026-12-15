@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–313
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–316
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -673,6 +673,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Powtarzalność nachylenia, kowariancja błędów i zmiany między sesjami | 14, 101, 127, 259–261, 300, 305–307 | oddzielać błąd pojedynczego wyniku, losową trajektorię i trwałą adaptację |
 | Monitoring sekwencyjny, alarmy i trwałość zmiany | 253–258, 305–310 | kalibrować ryzyko w całym horyzoncie, badać zależności i opóźnienie wykrycia, oddzielać sygnał od adaptacji |
 | Kalibracja przy krótkiej historii, niepewność parametrów i błędna specyfikacja | 308–313 | uwzględniać estymację bazy, kontrolować ryzyko marginalne i warunkowe, walidować model zależności |
+| Uczenie online, drift i zachowanie odniesienia historycznego | 308–316 | osobno oceniać prognozy i wykrywanie zmiany, zachować zamrożoną bazę oraz historię wersji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4201,3 +4202,95 @@ console.log(audit());
 ```
 
 Decyzja: sama personalizacja nie zapewnia jakości, a dłuższa historia nie naprawia błędnego modelu. Następny priorytet: ryzyko warunkowe dla pojedynczej historii, odporność na zmianę kontekstu, porównanie prostych modeli z adaptacją online. Brak danych CARLOS uniemożliwia rzeczywistą walidację.
+
+## 80. CARLOS — Online Learning Intelligence i Dynamic Model Adaptation (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, porównanie czterech prostych modeli sekwencyjnych przy stałym i zmiennym rozkładzie danych, projekt rozdzielenia prognozowania od oceny postępu. Nie implementacja ADWIN, nie rzeczywista kalibracja zawodnika, nie zmiana planu.
+
+- QB-314 — João Gama, Indrė Žliobaitė, Albert Bifet, Mykola Pechenizkiy, Abdelhamid Bouchachia (2014), A survey on concept drift adaptation, https://doi.org/10.1145/2523813. Abstrakt i rekord instytucjonalny https://research.aalto.fi/en/publications/a-survey-on-concept-drift-adaptation/. Przegląd adaptacji modeli do zmieniających się rozkładów i metod oceny algorytmów. Nie dowód dla boksu. Decyzja: oddzielać zmianę rozkładu obserwacji od zmiany zdolności i przyczyny zmiany.
+- QB-315 — Albert Bifet, Ricard Gavaldà (2007), Learning from Time-Changing Data with Adaptive Windowing, https://doi.org/10.1137/1.9781611972771.42. Abstrakt SIAM. ADWIN dynamicznie dobiera długość okna w odpowiedzi na zmiany; nie odtwarzano algorytmu, założeń gwarancji ani wyników. Proste EWMA poniżej nie jest ADWIN. Decyzja: adaptację okna traktować jako hipotezę do porównania z prostym modelem, nie automatyczną zgodę na zapomnienie danych.
+- QB-316 — A. Philip Dawid (1984), Present Position and Potential Developments: Some Personal Views. Statistical Theory: The Prequential Approach, https://doi.org/10.2307/2981683. Rekord wydawcy https://academic.oup.com/jrsssa/article/147/2/278/7106293 i indeksowany fragment wprowadzenia. Ocena kolejnych prognoz względem później obserwowanych wyników. Nie audytowano pełnej pracy. Decyzja: prognoza, następnie obserwacja i ocena, dopiero potem aktualizacja, bez przecieku przyszłości.
+
+### 80.1. Online Learning Lab — model
+
+20 obserwacji historii, 60 monitoringu, jedna ciągła gaussowska sekwencja AR(1) ze średnią 0, marginalnym SD=1 i rho=0 lub 0,6. Pięć scenariuszy: stabilny; trwały skok średniej +1 od 21. sesji; liniowy wzrost +0,05 na sesję przez 20 sesji od 21., potem +1; impuls +2 w sesjach 21–25; pojedyncza obserwacja +8 w 21. sesji. Zmiana dodana do szumu. Wynik umowny, nie miara SRT ani zdolności CARLOS. Wszystkie modele startują ze średniej 20 obserwacji; przed wynikiem przewidują b_t. Po wyniku x_t obliczają r=x_t−b_t, aktualizują b_(t+1)=b_t+alpha*r, lub alpha*clip(r,−2,2). Warianty fixed alpha=0, slow=0,05, fast=0,2, clipped=0,2 z obcięciem wyłącznie aktualizacji, NIE reszty alarmowej. Skala znana z generatora; nie estymowano rho ani SD. Parametry przyjęto arbitralnie. Oceniono MAE prognoz (przed aktualizacją), MAE sesji 41–60 i końcową zmianę b względem historii. Dla detekcji C_t=max(0,C_(t-1)+r−0,25), start 0; osobno kalibrowano 95. percentyl maksimum C dla każdego modelu i rho na stabilnych ścieżkach. Alarm = pierwsze ścisłe przekroczenie; nie resetuje modelu ani nie zatrzymuje oceny prognoz. Odsetek post oznacza pierwszy alarm od sesji 21 (wszystkie ścieżki w mianowniku), nie weryfikację przyczyny. Dla stabilnego scenariusza suma early i post jest ryzykiem alarmu w 60 sesjach.
+
+20 000 ścieżek kalibracyjnych i 100 000 testowych, 10 scenariuszy po 10 000; 9,6 mln obserwacji wraz z historią (7,2 mln monitoringu), nie licząc powtórzenia. Te same ścieżki dla czterech modeli w scenariuszu, rozłączne odcinki generatora dla kalibracji i testu. Kalibracja zna prawdziwą strukturę szumu, nie warunkowa gwarancja dla pojedynczej historii.
+
+### 80.2. Wyniki — wykonano
+
+| rho | Próg fixed | slow | fast | clipped |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 14.3429 | 7.1454 | 5.3769 | 5.5476 |
+| 0.6 | 37.0215 | 15.2392 | 8.6924 | 9.0156 |
+
+| rho | Scenariusz | Model | MAE | MAE 41–60 | Alarm przed 21 % | Pierwszy alarm 21–60 % | Zmiana b na końcu |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | stable | fixed | 0.8172 | 0.8155 | 0.15 | 4.91 | 0.0000 |
+| 0 | stable | slow | 0.8091 | 0.8054 | 1.42 | 3.45 | -0.0004 |
+| 0 | stable | fast | 0.8395 | 0.8388 | 0.96 | 3.69 | 0.0015 |
+| 0 | stable | clipped | 0.8375 | 0.8367 | 1.01 | 3.84 | 0.0020 |
+| 0 | step | fixed | 1.0571 | 1.1750 | 0.12 | 94.27 | 0.0000 |
+| 0 | step | slow | 0.8722 | 0.8287 | 1.49 | 92.33 | 0.8692 |
+| 0 | step | fast | 0.8560 | 0.8396 | 1.18 | 38.61 | 0.9949 |
+| 0 | step | clipped | 0.8552 | 0.8376 | 1.14 | 40.23 | 0.9951 |
+| 0 | ramp | fixed | 0.9820 | 1.1766 | 0.13 | 84.35 | 0.0000 |
+| 0 | ramp | slow | 0.8544 | 0.8711 | 1.10 | 85.24 | 0.7811 |
+| 0 | ramp | fast | 0.8459 | 0.8431 | 1.14 | 20.43 | 0.9958 |
+| 0 | ramp | clipped | 0.8444 | 0.8413 | 1.21 | 21.89 | 0.9946 |
+| 0 | pulse | fixed | 0.9175 | 0.8171 | 0.08 | 28.14 | 0.0000 |
+| 0 | pulse | slow | 0.9093 | 0.8158 | 1.33 | 79.46 | 0.0721 |
+| 0 | pulse | fast | 0.9224 | 0.8412 | 1.08 | 76.37 | -0.0034 |
+| 0 | pulse | clipped | 0.9232 | 0.8393 | 1.08 | 76.81 | -0.0031 |
+| 0 | outlier | fixed | 0.9361 | 0.8163 | 0.17 | 20.72 | 0.0000 |
+| 0 | outlier | slow | 0.9389 | 0.8110 | 1.50 | 89.74 | 0.0580 |
+| 0 | outlier | fast | 0.9985 | 0.8395 | 1.06 | 98.78 | 0.0050 |
+| 0 | outlier | clipped | 0.9586 | 0.8373 | 1.12 | 98.65 | 0.0047 |
+| 0.6 | stable | fixed | 0.8665 | 0.8687 | 0.01 | 4.63 | 0.0000 |
+| 0.6 | stable | slow | 0.7869 | 0.7807 | 0.93 | 4.05 | -0.0039 |
+| 0.6 | stable | fast | 0.7386 | 0.7390 | 0.87 | 4.21 | 0.0008 |
+| 0.6 | stable | clipped | 0.7399 | 0.7404 | 0.85 | 3.97 | 0.0003 |
+| 0.6 | step | fixed | 1.0922 | 1.2117 | 0.04 | 43.81 | 0.0000 |
+| 0.6 | step | slow | 0.8494 | 0.8035 | 0.97 | 51.53 | 0.8716 |
+| 0.6 | step | fast | 0.7554 | 0.7388 | 0.80 | 20.81 | 1.0040 |
+| 0.6 | step | clipped | 0.7577 | 0.7401 | 0.79 | 20.47 | 1.0039 |
+| 0.6 | ramp | fixed | 1.0217 | 1.2149 | 0.02 | 30.22 | 0.0000 |
+| 0.6 | ramp | slow | 0.8331 | 0.8508 | 0.90 | 42.28 | 0.7830 |
+| 0.6 | ramp | fast | 0.7446 | 0.7423 | 0.89 | 15.76 | 0.9899 |
+| 0.6 | ramp | clipped | 0.7463 | 0.7438 | 0.91 | 15.42 | 0.9896 |
+| 0.6 | pulse | fixed | 0.9623 | 0.8662 | 0.01 | 10.06 | 0.0000 |
+| 0.6 | pulse | slow | 0.8868 | 0.7852 | 0.96 | 19.42 | 0.0766 |
+| 0.6 | pulse | fast | 0.8278 | 0.7359 | 1.08 | 29.67 | 0.0009 |
+| 0.6 | pulse | clipped | 0.8320 | 0.7371 | 1.06 | 31.74 | 0.0012 |
+| 0.6 | outlier | fixed | 0.9879 | 0.8695 | 0.04 | 8.98 | 0.0000 |
+| 0.6 | outlier | slow | 0.9182 | 0.7836 | 1.02 | 15.70 | 0.0549 |
+| 0.6 | outlier | fast | 0.9047 | 0.7380 | 0.79 | 52.83 | 0.0051 |
+| 0.6 | outlier | clipped | 0.8654 | 0.7394 | 0.79 | 60.50 | 0.0048 |
+
+Przy rho=0,6 i skoku +1 fast obniża MAE 1,0922→0,7554 (30,83%), ale pierwszy alarm od sesji 21 spada z 43,81% fixed do 20,81%; slow daje 51,53% przy MAE 0,8494. Przy ramp fast MAE 0,7446, alarm 15,76%; slow MAE 0,8331, alarm 42,28%. Fast prawie całkowicie włącza trwałe przesunięcie do b (średnio +1,004), więc mała reszta nie oznacza braku postępu względem dawnej bazy. Przy braku korelacji i stabilnym procesie fast ma wyższy MAE niż fixed; nie uniwersalny zwycięzca. W scenariuszu outlier przy rho=0,6 clipped ma MAE 0,8654 vs fast 0,9047, lecz więcej alarmów po 21 (60,50% vs 52,83%); ograniczenie wpływu obserwacji na prognozę nie chroni automatycznie alarmu. W impulsie i outlier nie ma trwałej zmiany, więc alarm nie dowodzi adaptacji. Nie badano ujemnych zmian, innych progów, wielokrotnych resetów, braków, estymacji skali, błędnej specyfikacji, zmian kontekstu ani opóźnienia alarmów. Wyniki modelowe, nie walidacja sportowa. Powtórzenie identyczne: true.
+
+### 80.3. Identyfikowalność i dwie bazy — projekt
+
+Kontrprzykład: obserwacja x_t=ability_t+bias_t+e_t. Świat A: po 21. sesji zdolność +1 i bias=0; świat B: zdolność bez zmian i bias urządzenia +1. Przy tym samym szumie obserwacje są identyczne punkt po punkcie. Żaden model korzystający wyłącznie z x nie rozróżni przyczyny bez dodatkowych informacji lub założeń. Nie dowód błędu rzeczywistego urządzenia. Dla bezszumowego stałego skoku d po k aktualizacjach błąd względem nowej średniej wynosi d*(1−alpha)^k; półokres asymilacji alpha 0,05 około 13,51 sesji, alpha 0,2 około 3,11. Nie tempo fizjologicznej adaptacji.
+
+Projekt Dual Reference: zachować niezmienioną historyczną bazę do porównań, oddzielną wersjonowaną bazę prognozującą, oraz monitor jakości źródła i protokołu. Prognozowanie oceniać na nowych obserwacjach, detekcję przy osobno kalibrowanym ryzyku, utrzymywanie zmiany przy porównywalnym zadaniu i z uwzględnieniem niepewności. Nie aktualizować historycznego odniesienia automatycznie, nie interpretować zgodności obu modeli jako potwierdzenia przyczynowego. Zmiana urządzenia/protokołu wymaga kontroli pochodzenia i porównywalności (69), nie automatycznego uczenia. Bez historii indywidualnej UNCALIBRATED. Nie zaimplementowano wspólnej reguły alarmowej dwóch baz ani nie oszacowano jej ryzyka łącznego. Zachować bezpieczeństwo i nadzór; nie zwiększać pomiarów, kontaktu ani dawki.
+
+### 80.4. Reprodukcja
+```javascript
+function audit(){
+const N=10000,H=60,B=20,alphas=[0,.05,.2,.2],names=["fixed","slow","fast","clipped"];let seed=800015;
+const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+const scenarios=["stable","step","ramp","pulse","outlier"];
+function path(kind,rho){let e=z();const a=[];for(let i=-B;i<H;i++){if(i>-B)e=rho*e+Math.sqrt(1-rho*rho)*z();const shift=i<20?0:kind==="step"?1:kind==="ramp"?Math.min(1,(i-19)/20):kind==="pulse"&&i<25?2:kind==="outlier"&&i===20?8:0;a.push(e+shift);}return a;}
+function run(a){const base=a.slice(0,B).reduce((s,x)=>s+x,0)/B;const b=names.map(()=>base),c=names.map(()=>0),max=names.map(()=>0),first=names.map(()=>[]),mae=names.map(()=>0),late=names.map(()=>0);
+for(let t=0;t<H;t++){const x=a[B+t];for(let j=0;j<names.length;j++){const r=x-b[j];mae[j]+=Math.abs(r);if(t>=40)late[j]+=Math.abs(r);c[j]=Math.max(0,c[j]+r-.25);max[j]=Math.max(max[j],c[j]);first[j].push(c[j]);b[j]+=alphas[j]*(j===3?Math.max(-2,Math.min(2,r)):r);}}return {max,first,mae:mae.map(v=>v/H),late:late.map(v=>v/20),absorbed:b.map(v=>v-base)};}
+const rows=[],thresholds=[];
+for(const rho of [0,.6]){const cal=names.map(()=>[]);for(let i=0;i<N;i++){const r=run(path("stable",rho));r.max.forEach((v,j)=>cal[j].push(v));}const th=cal.map(a=>a.sort((x,y)=>x-y)[Math.ceil(.95*N)-1]);thresholds.push({rho,th});
+for(const kind of scenarios){const acc=names.map(()=>({mae:0,late:0,early:0,post:0,absorbed:0}));for(let i=0;i<N;i++){const r=run(path(kind,rho));for(let j=0;j<names.length;j++){const a=acc[j],t=r.first[j].findIndex(x=>x>th[j]);a.mae+=r.mae[j];a.late+=r.late[j];a.absorbed+=r.absorbed[j];if(t>=0&&t<20)a.early++;else if(t>=20)a.post++;}}rows.push({rho,kind,results:acc.map((a,j)=>({name:names[j],...Object.fromEntries(Object.entries(a).map(([k,v])=>[k,v/N]))}))});}}
+return {N,H,B,thresholds,rows};
+}
+console.log(audit());
+```
+
+Decyzja: rozdzielić prognozowanie, wykrywanie zmiany i jej interpretację, zachować historyczny punkt odniesienia. Kolejny priorytet: łączna kalibracja dwóch baz, rozpoznawanie zmian kontekstu i test zamrożenia aktualizacji przy błędach danych. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak danych CARLOS uniemożliwia rzeczywistą walidację.
