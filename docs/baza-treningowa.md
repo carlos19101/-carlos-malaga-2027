@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–325
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–327
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -677,6 +677,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Łączna kalibracja dwóch baz, drift kontekstu i kwarantanna aktualizacji | 280, 285–287, 308–319 | kontrolować ryzyko wspólnego alarmu, nie przypisywać zmiany wyniku zdolności bez porównywalności, zamrażać przy nieznanym kontekście |
 | Odtwarzanie stanu, korekty wsteczne i zachowanie decyzji historycznych | 285–287, 314–322 | rozdzielać stan znany w czasie decyzji i stan przeliczony po korekcie; odrzucać niezgodne punkty kontrolne |
 | Integralność modelu, wersje algorytmów i warunkowe zatwierdzenie | 282–287, 320–325 | osobno weryfikować prefiks, stan, wersję, uprawnienie i generację; odróżniać test logiczny od trwałej transakcji |
+| Transakcje, konkurencyjny zapis i idempotencja odzyskiwania | 320–327 | wspólny commit stanu i audytu, kontrola generacji, rozpoznanie ponowienia oraz odrzucenie konfliktu identyfikatora |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4550,3 +4551,83 @@ console.log(audit());
 ```
 
 Powtórne obliczenia identyczne: true. Nie zmieniono planu 3.0, SRT, aplikacji produkcyjnej ani widoczności. Brak indywidualnych danych CARLOS uniemożliwia rzeczywistą walidację sportową.
+
+## 84. CARLOS — Transactional Reliability i Digital Twin Resilience (15.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne, rzeczywiste testy SQLite na syntetycznej bazie lokalnej, nie wdrożenie aplikacji, nie walidacja sportowa.
+
+- QB-326 — SQLite, Isolation In SQLite, https://www.sqlite.org/isolation.html; uzupełnienie PRAGMA synchronous i journal_mode https://www.sqlite.org/pragma.html. Dokumentacja HTML, uzupełnia QB-325 (nie niezależne badanie). Izolacja połączeń, serializacja piszących, BEGIN IMMEDIATE i potencjalny SQLITE_BUSY. WAL i DELETE odmiennie realizują zapis; synchronous FULL nie jest bezwarunkową gwarancją trwałości w każdym środowisku. Decyzja: testować faktyczne zachowanie magazynu i odróżniać konflikt blokady od nieaktualnej generacji.
+- QB-327 — Malcolm Featonby, Making retries safe with idempotent APIs, AWS Builders' Library, https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/; uzupełnienie https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html. Opisy inżynierskie, nie badanie sportowe. Identyfikator ponowienia i porównanie parametrów pierwotnego żądania umożliwiają rozróżnienie ponowienia od konfliktu intencji. Nie gwarancja exactly-once dla zewnętrznych skutków. Decyzja: zapisać rezultat i parametry żądania atomowo ze stanem, nie powtarzać mutacji po utracie odpowiedzi.
+
+### 84.1. Rzeczywisty eksperyment
+
+Python sqlite3, SQLite 3.46.1, lokalne pliki tymczasowe, journal_mode DELETE i WAL, synchronous FULL na każdym połączeniu, timeout=0, jawne BEGIN IMMEDIATE. Baza: stan (id,gen,val) i audit (req PRIMARY KEY,expected,delta,result UNIQUE). Początek (gen=0,val=0). Aktualizacja: najpierw umowna flaga autoryzacji; w transakcji sprawdzenie wcześniejszego req wraz z expected i delta; identyczne żądanie zwraca wcześniej zapisany numer generacji, konflikt parametrów odrzucony. Następnie UPDATE ... WHERE gen=expected, wymagany rowcount=1; INSERT audytu; COMMIT. SQLITE_BUSY zwracany odrębnie, rollback jeśli transakcja aktywna. Stan i audyt mają jeden commit. Flaga autoryzacji jest założeniem testowym, nie rzeczywisty system uwierzytelniania. Wartość val i delta to umowne liczby, nie model treningowy.
+
+Testy procesu potomnego: os._exit(71) po UPDATE przed audytem, os._exit(72) po audycie przed commit, os._exit(73) po commit przed odpowiedzią. Sprawdzono rzeczywisty kod wyjścia i odczyt na ponownie otwartym połączeniu, stan, listę audytu i PRAGMA integrity_check. Po dwóch pierwszych przypadkach oczekiwano braku zmiany, po trzecim zapisanej zmiany. Następnie ponowiono żądanie, sprawdzono ponowne identyczne żądanie, konflikt parametrów przy tym samym req, nieaktualną generację i odmowę przy fladze autoryzacji false. Drugi eksperyment: połączenie A utrzymuje transakcję zapisu z aktualizacją i audytem; B próbuje zapisać przed commitem A (BUSY), po commicie przy starej generacji (STALE), potem z aktualną generacją (APPLIED); ponowienie A zwraca pierwotny rezultat. Końcowy stan (2,16), dwa wpisy audytu. Kontrolowana kolejność dwóch połączeń, nie wyścig wielu niezależnych wątków.
+
+### 84.2. Wyniki — wykonano
+
+Pierwszą próbę większej serii (20 powtórzeń na tryb) przerwał limit czasu wykonania; nie wliczano częściowych rezultatów. Ukończono serię czterech powtórzeń na tryb, następnie niezależnie uruchomiono cały ten sam skrypt ponownie. Obie ukończone serie miały identyczne wyniki zbiorcze. Poniżej jedna seria, bez podwajania liczebności.
+
+| Kontrola | DELETE | WAL | Razem |
+| --- | ---: | ---: | ---: |
+| Świeże bazy testowe | 16 | 16 | 32 |
+| Przerwania procesu przed audytem | 4 | 4 | 8 |
+| Przerwania po audycie przed commit | 4 | 4 | 8 |
+| Przerwania po commit bez odpowiedzi | 4 | 4 | 8 |
+| SQLITE_BUSY (oczekiwany) | 4 | 4 | 8 |
+| STALE (odrzucona generacja) | 16 | 16 | 32 |
+| REPLAY (bez dodatkowej mutacji) | 20 | 20 | 40 |
+| CONFLICT (zmienione parametry req) | 12 | 12 | 24 |
+| DENIED (umowna flaga) | 12 | 12 | 24 |
+| Odczyty stanu, audytu i integrity_check = ok | 28 | 28 | 56 |
+| Nieudane asercje | 0 | 0 | 0 |
+
+Łącznie 232 asercje w jednej ukończonej serii, 24 rzeczywiste zakończenia procesu bez normalnego zamknięcia połączenia, 8 kontrolowanych konfliktów dwóch połączeń. Druga seria: również 232 asercje, identyczne liczniki. Nie są to niezależne losowe awarie; nie szacować prawdopodobieństwa awarii. Nie testowano przerwania w trakcie samego COMMIT, utraty zasilania, awarii systemu operacyjnego, uszkodzenia dysku, sieciowego FS, wielu maszyn, uprawnień, retencji tokenów, efektów zewnętrznych ani długotrwałego obciążenia. Nie stwierdzać przewagi WAL nad DELETE na podstawie tych testów. Nie używano danych CARLOS.
+
+### 84.3. Reprodukcja — rdzeń uruchomionego eksperymentu
+
+Poniższy kod odpowiada funkcjom użytym w ukończonej serii; do reprodukcji scenariuszy należy użyć świeżych baz, w osobnym procesie uruchamiać apply z parametrem crash i sprawdzać stan zgodnie z 84.1–84.2. Nie uruchamiać os._exit w głównym procesie aplikacji.
+
+```python
+import sqlite3, os
+
+def connect(p):
+    c=sqlite3.connect(p,timeout=0,isolation_level=None)
+    c.execute('PRAGMA synchronous=FULL')
+    return c
+
+def init(p,mode):
+    with connect(p) as c:
+        assert c.execute('PRAGMA journal_mode='+mode).fetchone()[0]==mode.lower()
+        c.executescript('CREATE TABLE state(id INTEGER PRIMARY KEY, gen INTEGER NOT NULL, val INTEGER NOT NULL); INSERT INTO state VALUES(1,0,0); CREATE TABLE audit(req TEXT PRIMARY KEY, expected INTEGER NOT NULL, delta INTEGER NOT NULL, result INTEGER NOT NULL UNIQUE);')
+
+def apply(c,req,expected,delta,authorized=True,crash='none'):
+    if not authorized:return 'DENIED'
+    try:
+        c.execute('BEGIN IMMEDIATE')
+        prev=c.execute('SELECT expected,delta,result FROM audit WHERE req=?',(req,)).fetchone()
+        if prev is not None:
+            c.rollback()
+            return ('REPLAY',prev[2]) if prev[:2]==(expected,delta) else 'CONFLICT'
+        changed=c.execute('UPDATE state SET gen=gen+1,val=val+? WHERE id=1 AND gen=?',(delta,expected)).rowcount
+        if changed!=1:c.rollback();return 'STALE'
+        if crash=='state':os._exit(71)
+        c.execute('INSERT INTO audit VALUES(?,?,?,?)',(req,expected,delta,expected+1))
+        if crash=='audit':os._exit(72)
+        c.commit()
+        if crash=='commit':os._exit(73)
+        return ('APPLIED',expected+1)
+    except sqlite3.OperationalError as e:
+        if c.in_transaction:c.rollback()
+        if e.sqlite_errorcode==sqlite3.SQLITE_BUSY:return 'BUSY'
+        raise
+
+def inspect(p):
+    with connect(p) as c:
+        return (c.execute('SELECT gen,val FROM state').fetchone(),c.execute('SELECT req,expected,delta,result FROM audit ORDER BY result').fetchall(),c.execute('PRAGMA integrity_check').fetchone()[0])
+```
+
+### 84.4. Praktyczne znaczenie i decyzja
+
+W przyszłym Boxing Digital Twin korekta danych, stan po odtworzeniu i zapis audytowy powinny być zatwierdzane warunkowo w jednej transakcji. Po konflikcie nie nadpisywać stanu bez ponownej weryfikacji; przy utraconym potwierdzeniu rozpoznać identyczne ponowienie, nie stosować ponownie zmiany. Oddzielić status techniczny od autoryzacji człowieka i od wartości sportowej. Nie wdrożono tego mechanizmu do produkcji; brak rzeczywistych danych CARLOS i brak walidacji indywidualnej. Parametry i scenariusze przyjęto samodzielnie. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Następny priorytet: powrót do bezpośrednio bokserskich badań i audyt praktycznej użyteczności istniejącej bazy zamiast rozbudowy samej infrastruktury.
