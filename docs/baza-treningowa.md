@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–341
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–346
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -684,6 +684,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Ekonomia techniki, kontekst rund i lokalne utlenowanie | 1, 100, 120, 193, 204–208, 332, 334, 335 | nie utożsamiać lokalnego sygnału ani kosztu podzielonego przez liczbę ciosów ze sprawnością mechaniczną; dopasować zadanie i jakość |
 | Reprezentatywność bodźców i odpowiedzi, transfer antycypacji, struktura trudności | 4, 9, 45, 118, 217, 219–221, 265, 296, 336–338 | rozdzielać trening, retencję i transfer; oceniać nowe bodźce i stały rozkład trudności bez zwiększania kontaktu |
 | Retencja techniki, transfer i rozłączność materiałów | 9, 116–119, 217, 268–270, 336–341 | oddzielać wynik końcowy od zachowanego przyrostu, grupować źródłowe sekwencje i nie mylić zapamiętania z generalizacją |
+| Minimalna praktyka podtrzymująca i rozkład dawki | 29–31, 116–119, 225, 339–346 | oddzielać rozstaw prób od rozstawu sesji, przyrost od podtrzymania, koszt od częstotliwości; nie wyznaczać dawki indywidualnej bez danych |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4919,3 +4920,94 @@ console.log(audit());
 ```
 
 Następny priorytet: minimalna skuteczna praktyka podtrzymująca i rozkład ćwiczeń przy ograniczonym budżecie regeneracji; odróżniać częstotliwość od łącznej dawki i nie dodawać obciążenia bez podstaw.
+
+## 91. CARLOS — Minimum Effective Practice i Skill Maintenance Intelligence (15.12.2026)
+
+Zakres: pięć nowych rekordów, porównanie sprzecznych wyników rozłożenia praktyki i dokładna enumeracja rozkładów stałej tygodniowej dawki. Nie wyznaczono minimalnej skutecznej dawki bokserskiej ani harmonogramu indywidualnego.
+
+- QB-342 — Corey E. Tatel, Phillip L. Ackerman (2.06.2025), Procedural skill retention and decay: A meta-analytic review, Psychological Bulletin 151(6):696–736, https://doi.org/10.1037/bul0000481; PMID 40455501. Abstrakt PubMed; 1344 wielkości efektu z 457 raportów, metaregresja zmian wraz z czasem nieużywania umiejętności. Średnie różnice standaryzowane zwiększały się o 0,08/miesiąc dla miar dokładności i 0,06 dla szybkości oraz miar mieszanych. Szacowane czasy utraty połowy początkowych przyrostów: 6,5/13/11 mies. odpowiednio. Zależne od zadania i modelu, nie biologiczne półokresy wykładnicze, nie indywidualne prognozy. Nie audytowano pełnej macierzy prób, moderatorów i modeli; nie potwierdzono podgrupy boksu. Decyzja: oddzielać celność, szybkość, ponowne uczenie i retencję; nie wyznaczać kalendarza na podstawie tych średnich.
+- QB-343 — Charles H. Shea, Qin Lai, Charles Black, Jin-Hoon Park (2000), Spacing practice sessions across days benefits the learning of motor skills, https://doi.org/10.1016/S0167-9457(00)00021-X. Abstrakt wydawcy. Dwa eksperymenty: równowaga dynamiczna (2 sesje po 7 prób, odstęp 20 min lub 24 h) oraz zadanie czasowe z klawiszami (3 sesje, warianty zadania); retencja 24 h po praktyce. Autorzy opisują lepszą retencję przy rozłożeniu na dni. Nie audytowano n, efektów i pełnych procedur. Nie boks ani dowód minimalnej dawki. Decyzja: odróżniać rozkład między dniami od przerw wewnątrz sesji.
+- QB-344 — Timothy D. Lee, Elizabeth D. Genovese (1989), Distribution of practice in motor skill acquisition: different effects for discrete and continuous tasks, https://doi.org/10.1080/02701367.1989.10607414; PMID 2489826. Abstrakt PubMed. Wersja dyskretna i ciągła zadania czasowego, odstęp między próbami 0,5 s vs 25 s. Dłuższy odstęp sprzyjał nabywaniu i retencji wersji ciągłej, krótszy wersji dyskretnej. Nie ustalono liczebności, pełnej analizy i transferu do boksu. Decyzja: nie ekstrapolować odstępów między próbami na harmonogram tygodniowy.
+- QB-345 — Leandro Nogueira Dutra, Carlos Eduardo Campos, Cícero Luciano Alves Costa, Arthur Moreira Ferreira, Crislaine Rangel Couto, Herbert Ugrinowitsch (online 8.08.2025, tom kwiecień 2026), Massed practice improves learning of serial motor skills, https://doi.org/10.1177/17470218251369711; PMID 40778584. Abstrakt PubMed, 30 dzieci, randomizacja, sekwencja czterech klawiszy, przerwy między próbami 2 vs 30 s, retencja 24 h w obu warunkach testu. Raportowana przewaga krótkich przerw. Nie audytowano pełnych efektów, dawki i procedur; populacja i zadanie niebokserskie. Decyzja: brak uniwersalnej przewagi rozproszenia praktyki.
+- QB-346 — Mohan W. Gupta, Timothy C. Rickard (23.05.2026), Spaced practice and reactive inhibition have limited or no effects on motor sequence learning, Scientific Reports 16:23602, https://doi.org/10.1038/s41598-026-52702-5. Pełny HTML, metody i wyniki; dwa eksperymenty z sekwencjami klawiszy, n=163 i 186 po wykluczeniach, jednakowa liczba poprawnych sekwencji w każdym eksperymencie, różne odstępy i długość prób. Po 15 min przerwy wspólne warunki testu, d czasu poprawnej sekwencji 0,54→0,14 i 0,68→0,15 (koniec praktyki vs test); BF01 testu 2,76 i 2,51, słabe wsparcie braku różnicy, nie dowód równoważności. W teście grupa rozproszonej praktyki popełniała więcej błędów (0,44 vs 0,17 oraz 0,99 vs 0,60 na poprawną sekwencję); nie utożsamiać czasu z całością umiejętności. Krótki horyzont, brak kontroli losowej sekwencji i długotrwałej retencji. Dane i kod deklarowane https://osf.io/ukwf9/; nie pobierano i nie odtwarzano modeli. Decyzja: chwilowa przewaga podczas praktyki nie wystarcza do zalecenia częstotliwości.
+
+### 91.1. Maintenance Scheduling Lab — model i dokładna enumeracja
+
+Siedmiodniowy cykl powtarzany nieskończenie, 6 umownych jednostek praktyki tygodniowo, całkowite d_t≥0, sum d=6. Wszystkie 924 kompozycje (C(12,6)); rotacje tygodnia pozostają odrębnymi harmonogramami, nie niezależnymi danymi. Stan hipotetyczny x_t=r*x_(t−1)+d_t, po dziennej dawce, r=0,85 lub 0,97, nie empiryczne tempo zaniku boksu i nie wartości QB-342. Liniowa skuteczność każdej jednostki, brak nasycenia, brak interakcji z bieganiem, brak opóźnionej konsolidacji, nie model fizjologiczny. W stanie okresowo ustalonym x_t=sum_(j=0..6) r^j*d_(t−j mod 7)/(1−r^7). Średnia tygodniowa =6/(7*(1−r)), identyczna dla wszystkich rozkładów przy danym r. Cel: maksymalizować najniższy stan na końcu dnia, wyrażony jako część średniej; nie średnią zdolność. Umowny koszt C=6+h*k+0,25*sum(d_t²), k=liczba dni z praktyką, h=0,25 lub 2 (narzut dnia praktyki). Koszt nie sRPE, czas, kalorie ani miara rzeczywistej regeneracji. Parametry i budżety arbitralne. Sprawdzono cztery kombinacje, 3696 sprawdzeń zgodności średniej i rekurencji (łącznie w jednym warunku na harmonogram); 0 rozbieżności, identyczne powtórzenie.
+
+### 91.2. Wyniki — najlepsze minimum dla danej liczby dni
+
+| r | h | Dni | Przykładowy rozkład | Koszt | Minimum/średnia % |
+| ---: | ---: | ---: | --- | ---: | ---: |
+| 0.85 | 0.25 | 1 | 0,0,0,0,0,0,6 | 15.25 | 58.29 |
+| 0.85 | 0.25 | 2 | 0,0,0,3,0,0,3 | 11.00 | 76.60 |
+| 0.85 | 0.25 | 3 | 0,0,2,0,2,0,2 | 9.75 | 83.54 |
+| 0.85 | 0.25 | 4 | 0,1,1,0,2,0,2 | 9.50 | 86.82 |
+| 0.85 | 0.25 | 5 | 0,1,1,1,1,0,2 | 9.25 | 89.20 |
+| 0.85 | 0.25 | 6 | 0,1,1,1,1,1,1 | 9.00 | 90.91 |
+| 0.85 | 2 | 1 | 0,0,0,0,0,0,6 | 17.00 | 58.29 |
+| 0.85 | 2 | 2 | 0,0,0,3,0,0,3 | 14.50 | 76.60 |
+| 0.85 | 2 | 3 | 0,0,2,0,2,0,2 | 15.00 | 83.54 |
+| 0.85 | 2 | 4 | 0,1,1,0,2,0,2 | 16.50 | 86.82 |
+| 0.85 | 2 | 5 | 0,1,1,1,1,0,2 | 18.00 | 89.20 |
+| 0.85 | 2 | 6 | 0,1,1,1,1,1,1 | 19.50 | 90.91 |
+| 0.97 | 0.25 | 1 | 0,0,0,0,0,0,6 | 15.25 | 91.10 |
+| 0.97 | 0.25 | 2 | 0,0,0,3,0,0,3 | 11.00 | 95.46 |
+| 0.97 | 0.25 | 3 | 0,0,2,0,2,0,2 | 9.75 | 96.94 |
+| 0.97 | 0.25 | 4 | 0,1,1,0,2,0,2 | 9.50 | 97.47 |
+| 0.97 | 0.25 | 5 | 0,1,1,1,1,0,2 | 9.25 | 97.97 |
+| 0.97 | 0.25 | 6 | 0,1,1,1,1,1,1 | 9.00 | 98.44 |
+| 0.97 | 2 | 1 | 0,0,0,0,0,0,6 | 17.00 | 91.10 |
+| 0.97 | 2 | 2 | 0,0,0,3,0,0,3 | 14.50 | 95.46 |
+| 0.97 | 2 | 3 | 0,0,2,0,2,0,2 | 15.00 | 96.94 |
+| 0.97 | 2 | 4 | 0,1,1,0,2,0,2 | 16.50 | 97.47 |
+| 0.97 | 2 | 5 | 0,1,1,1,1,0,2 | 18.00 | 97.97 |
+| 0.97 | 2 | 6 | 0,1,1,1,1,1,1 | 19.50 | 98.44 |
+
+### 91.3. Optymalizacja w granicach budżetu
+
+| r | h | Budżet | Dni najlepszego dopuszczalnego rozkładu | Koszt | Minimum/średnia % |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0.85 | 0.25 | 10 | 6 | 9.00 | 90.91 |
+| 0.85 | 0.25 | 12 | 6 | 9.00 | 90.91 |
+| 0.85 | 0.25 | 14 | 6 | 9.00 | 90.91 |
+| 0.85 | 0.25 | 16 | 6 | 9.00 | 90.91 |
+| 0.85 | 0.25 | 20 | 6 | 9.00 | 90.91 |
+| 0.85 | 2 | 10 | brak | — | — |
+| 0.85 | 2 | 12 | brak | — | — |
+| 0.85 | 2 | 14 | brak | — | — |
+| 0.85 | 2 | 16 | 3 | 15.00 | 83.54 |
+| 0.85 | 2 | 20 | 6 | 19.50 | 90.91 |
+| 0.97 | 0.25 | 10 | 6 | 9.00 | 98.44 |
+| 0.97 | 0.25 | 12 | 6 | 9.00 | 98.44 |
+| 0.97 | 0.25 | 14 | 6 | 9.00 | 98.44 |
+| 0.97 | 0.25 | 16 | 6 | 9.00 | 98.44 |
+| 0.97 | 0.25 | 20 | 6 | 9.00 | 98.44 |
+| 0.97 | 2 | 10 | brak | — | — |
+| 0.97 | 2 | 12 | brak | — | — |
+| 0.97 | 2 | 14 | brak | — | — |
+| 0.97 | 2 | 16 | 3 | 15.00 | 96.94 |
+| 0.97 | 2 | 20 | 6 | 19.50 | 98.44 |
+
+Przy r=0,85 i h=2 budżet 16 pozwala na najlepszy rozkład trzydniowy 2+2+2 (minimum 83,54% średniej, koszt 15), a budżet 20 na sześć dni (90,91%, koszt 19,5). Przy h=0,25 sześć dni jest dopuszczalne już przy budżecie 10 (koszt 9). Przy r=0,97 względne wahania są mniejsze: odpowiednio 96,94% i 98,44% dla trzech/sześciu dni. W modelu r=0,85 vs 0,97 różni się także bezwzględna średnia; nie porównywać tych procentów jako absolutnej zdolności. Żadna dawka nie jest minimalna, bo całkowita dawka 6 jest narzucona i brak rzeczywistego progu. Brak dopuszczalnego rozwiązania w budżecie nie uzasadnia automatycznego zwiększenia budżetu. Nie stosować przykładowych rozkładów jako planu.
+
+### 91.4. Skill Maintenance Gate — praktyczne decyzje
+
+Podtrzymywanie umiejętności i rozwijanie nowych zdolności wymagają oddzielnych kryteriów; oceniać porównywalną technikę i retencję, a nie sam czas praktyki. Najpierw wykorzystać istniejące zadania, nie zwiększać obciążenia i liczby dni, nie skracać odpoczynku na podstawie badań klawiszowych. Gdy w przyszłości dostępne będą wiarygodne indywidualne dane, można porównać równą łączną dawkę w różnych rozkładach, z oceną zmęczenia i rzeczywistego kosztu. Do tego czasu brak zwalidowanej minimalnej dawki i brak uzasadnienia zmiany planu 3.0, SRT, aplikacji lub widoczności. Nie używano danych CARLOS.
+
+### 91.5. Reprodukcja arytmetyki
+```javascript
+function audit(){
+const schedules=[];function rec(a,left){if(a.length===6){schedules.push([...a,left]);return;}for(let x=0;x<=left;x++)rec([...a,x],left-x);}rec([],6);
+let checks=0,errors=0;const out=[];
+for(const r of [.85,.97])for(const h of [.25,2]){
+ const rows=schedules.map(d=>{const x=d.map((_,t)=>Array.from({length:7},(_,j)=>r**j*d[(t-j+7)%7]).reduce((a,b)=>a+b,0)/(1-r**7));const mean=6/(7*(1-r)),k=d.filter(v=>v>0).length,cost=6+h*k+.25*d.reduce((s,v)=>s+v*v,0),min=Math.min(...x)/mean;checks++;if(Math.abs(x.reduce((a,b)=>a+b,0)/7-mean)>1e-9||x.some((v,i)=>Math.abs(v-r*x[(i+6)%7]-d[i])>1e-9))errors++;return {d,k,cost,min};});
+ const best=Array.from({length:6},(_,i)=>rows.filter(v=>v.k===i+1).sort((a,b)=>b.min-a.min||a.cost-b.cost)[0]);
+ const budgets=[10,12,14,16,20].map(b=>({budget:b,best:rows.filter(v=>v.cost<=b+1e-10).sort((a,b)=>b.min-a.min||a.cost-b.cost)[0]??null}));
+ out.push({r,h,best,budgets});
+}
+return {schedules:schedules.length,checks,errors,out};}
+console.log(audit());
+```
+
+Powtórne obliczenia identyczne: true. Następny priorytet: audyt rzeczywistej wykonalności istniejącej praktyki i kosztu konkurencyjnych celów; nie zwiększać złożoności bez wartości sportowej.
