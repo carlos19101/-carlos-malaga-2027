@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–338
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–341
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -683,6 +683,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Wytrzymałość bokserska, lokalna oksydacja i transfer interwałów | 1, 5, 16, 18, 19, 96, 97, 108, 332, 333 | oddzielać czas wysiłku, lokalną oksydację, regenerację tętna, liczbę ciosów i jakość rund; kontrolować wielokrotność |
 | Ekonomia techniki, kontekst rund i lokalne utlenowanie | 1, 100, 120, 193, 204–208, 332, 334, 335 | nie utożsamiać lokalnego sygnału ani kosztu podzielonego przez liczbę ciosów ze sprawnością mechaniczną; dopasować zadanie i jakość |
 | Reprezentatywność bodźców i odpowiedzi, transfer antycypacji, struktura trudności | 4, 9, 45, 118, 217, 219–221, 265, 296, 336–338 | rozdzielać trening, retencję i transfer; oceniać nowe bodźce i stały rozkład trudności bez zwiększania kontaktu |
+| Retencja techniki, transfer i rozłączność materiałów | 9, 116–119, 217, 268–270, 336–341 | oddzielać wynik końcowy od zachowanego przyrostu, grupować źródłowe sekwencje i nie mylić zapamiętania z generalizacją |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4859,3 +4860,62 @@ console.log(audit());
 ```
 
 Następny priorytet: walidacja retencji i generalizacji do nowych bodźców przy rozłącznych zbiorach materiałów, bez zwiększania obciążenia zawodnika.
+
+## 90. CARLOS — Skill Retention Intelligence i Generalization Engine (15.12.2026)
+
+Zakres: trzy nowe rekordy, audyt zaokrąglonych agregatów bezpośrednio bokserskiego QB-119, kontrprzykład przecieku materiałów oceny. Nie interwencja, indywidualna walidacja ani zmiana planu.
+
+- QB-339 — Shailesh S. Kantak, Carolee J. Winstein (online 2011, tom 2012), Learning-performance distinction and memory processes for motor skills: a focused review and perspective, https://doi.org/10.1016/j.bbr.2011.11.028; PMID 22142953. Abstrakt i indeksowane fragmenty wydawcy; przegląd koncepcyjny, nie metaanaliza boksu. Oddzielenie krótkotrwałego wykonania od utrzymanej zdolności, rola kodowania, konsolidacji i wydobywania pamięci. Decyzja: nie traktować wyniku w trakcie ćwiczeń ani wyniku z podpowiedziami jako dowodu retencji.
+- QB-340 — Raphael Q. Gastrock, Setayesh Nezakatiolfati, Denise Y. P. Henriques (17.08.2026 online, tom 1.09.2026), Practice-dependent refinement of motor execution is retained and broadly transferable but constrained by movement direction, https://doi.org/10.1152/jn.00124.2026; PMID 42607302. Abstrakt finalnej publikacji PubMed, pełne otwarcie niedostępne. Dwa eksperymenty, 83 osoby (54 kobiety), praworęczni, laboratoryjna kontrola rysikiem w zadaniu wyścigu po torze, 300 okrążeń treningowych. Szybkość poprawiała się i częściowo utrzymywała, korzyść przenosiła się na obrócony i odwrócony tor; zmiana kierunku ograniczała transfer ekonomii mierzonej długością trajektorii. Celność początkowo wysoka, bez dowodu przyrostu offline; przejściowe pogorszenie szybkości i celności na nowych torach. Nie potwierdzono dokładnych efektów, odstępu retencji ani transferu do boksu. Preprint i finalna publikacja mają odmienną listę autorów, nie liczyć jako dwóch prób. Decyzja: oddzielać szybkość, celność i ekonomię w poszczególnych kontekstach.
+- QB-341 — David R. Roberts i wsp. (2017), Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure, https://doi.org/10.1111/ecog.02881. Abstrakt i indeksowany HTML wydawcy, uzupełniająco dokumentacja https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html. Dobór bloków walidacji do struktury zależności oraz celu predykcji; nie dowód uczenia motorycznego ani badanie boksu. Decyzja: oceniać generalizację na rozłącznych źródłowych sekwencjach, osobach lub sesjach zależnie od pytania, bez używania materiału testowego do doboru modelu.
+
+### 90.1. Audyt QB-119 — zachowany przyrost a utrata wyniku
+
+Francesca Martusciello, Andrea Perazzetti, Arben Kaçurri, Sead Bushati, Aldo Muçalliu, Antonio Tessitore (8.01.2026), https://doi.org/10.3390/jfmk11010026; PMID 41562744. Abstrakt PubMed z ośmioma parami zaokrąglonych zmian procentowych, indeksowane fragmenty HTML wydawcy; pełne otwarcie niedostępne. 19 początkujących studentek ukończyło program, brak równoległej kontroli, ocena po czterech tygodniach (T2) i po dwóch miesiącach obserwacji (T3). Rubryka BNPTE, warunki statyczne i dynamiczne; nie pomiar celności w walce. Brak danych indywidualnych, pełnego audytu rzetelności i ekspozycji w okresie obserwacji.
+
+Jeżeli raportowane procenty są względnymi zmianami tych samych średnich, normalizujemy T1=100. Dla straty L% od T2 i zmiany G% od T1: T3=100+G, T2=(100+G)/(1−L/100); zachowany przyrost R=100*(T3−100)/(T2−100). R nie jest odsetkiem zachowanych punktów wyniku, ani procentem zawodników; zależy od mianownika i może być ujemny. Odtworzone T2 nie są oryginalnymi średnimi. Analiza zaokrągleń: przy założeniu niezależnego zaokrąglenia L i G do najbliższego całego procentu, przeliczenie czterech kombinacji granic ±0,5 pp; w tych zakresach mianownik dodatni, funkcja monotoniczna w każdym argumencie. To zakres warunkowy zaokrągleń, nie CI i nie niepewność biologiczna. Nie potwierdzono, czy procenty autorów to ilorazy średnich, czy średnie indywidualnych zmian; jeśli drugie, powyższa rekonstrukcja nie jest uprawniona.
+
+| Zadanie | L % | G % | T2 indeks | T3 indeks | R % | Zakres zaokrągleń R % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pozycja statyczna | 18 | 3 | 125.61 | 103 | 11.71 | 9.70 do 13.75 |
+| Proste statycznie | 17 | 19 | 143.37 | 119 | 43.81 | 42.40 do 45.23 |
+| Sierpy statycznie | 19 | 22 | 150.62 | 122 | 43.46 | 42.21 do 44.73 |
+| Podbródkowe statycznie | 19 | 29 | 159.26 | 129 | 48.94 | 47.80 do 50.09 |
+| Pozycja dynamiczna | 22 | -7 | 119.23 | 93 | -36.40 | -42.05 do -31.48 |
+| Proste dynamicznie | 18 | 29 | 157.32 | 129 | 50.60 | 49.42 do 51.78 |
+| Sierpy dynamicznie | 19 | 29 | 159.26 | 129 | 48.94 | 47.80 do 50.09 |
+| Podbródkowe dynamicznie | 21 | 31 | 165.82 | 131 | 47.10 | 46.04 do 48.16 |
+
+Dla prostych statycznie spadek 17% wartości końcowej oznacza warunkowo zachowanie 43,81% pierwotnego przyrostu, nie 83% przyrostu. Dla pozycji dynamicznej T3 opisowo poniżej T1 (−7%), R ujemny; brak testu tej konkretnej różnicy w niniejszym audycie. Nie przypisywać utraty wyłącznie zaprzestaniu treningu, nie ustalać tempa zapominania ani indywidualnej minimalnej dawki z trzech pomiarów. Nie uśredniać R między zadaniami bez określenia wag.
+
+### 90.2. Generalization Leakage Lab — dokładny kontrprzykład
+
+Hipotetyczne niezależne losowanie wariantów do zbioru treningowego z p=0,8, do oceny z p=0,2. Każde źródło ma n wariantów z identyczną etykietą binarną, etykiety źródeł niezależne, zrównoważone w oczekiwaniu. Warunkowo dla jednego wariantu w ocenie, prawdopodobieństwo co najmniej jednego innego wariantu tego samego źródła w treningu = 1−0,2^(n−1). Umowny idealny identyfikator zapamiętujący etykiety źródeł ma trafność 1 przy znanym źródle i 0,5 dla nieznanego (bez umiejętności generalizacji). Oczekiwana trafność = 0,5+0,5*P(przeciek), nie rzeczywisty wynik modelu ani zawodnika. Przy całkowicie rozłącznych źródłach w ocenie trafność tego identyfikatora 0,5. Zastosowano dokładną enumerację wszystkich 2^(n−1) konfiguracji dla n=2..12 i porównano z wzorem; 11 kontroli, 0 rozbieżności, powtórzenie identyczne true.
+
+| Warianty na źródło | P(wspólne źródło) % | Hipotetyczna trafność % |
+| ---: | ---: | ---: |
+| 2 | 80.000000 | 90.000000 |
+| 3 | 96.000000 | 98.000000 |
+| 4 | 99.200000 | 99.600000 |
+| 5 | 99.840000 | 99.920000 |
+| 6 | 99.968000 | 99.984000 |
+| 7 | 99.993600 | 99.996800 |
+| 8 | 99.998720 | 99.999360 |
+| 9 | 99.999744 | 99.999872 |
+| 10 | 99.999949 | 99.999974 |
+| 11 | 99.999990 | 99.999995 |
+| 12 | 99.999998 | 99.999999 |
+
+Nie jest to estymata przecieku w istniejących danych, nie dowód że rzeczywisty zawodnik lub model identyfikuje źródło idealnie. Przy zadaniach ludzkich analogia dotyczy znajomości materiału, nie klasyfikatora. Rozdzielanie źródeł może zmieniać trudność, wymaga więc jawnego doboru porównywalnych kontekstów i raportowania niepewności.
+
+### 90.3. Skill Retention Gate — projekt
+
+Odrębnie oceniać wynik podczas nauki, wynik bez dodatkowej podpowiedzi, utrzymany przyrost w odroczonym pomiarze i transfer do nowego porównywalnego zadania. Zachować rozłączne materiały według źródła nagrania/sekwencji, zamrozić reguły i rozkład trudności przed oceną, nie dostrajać metod na zbiorze końcowym. Nie wymuszać odroczenia feedbacku, nie zwiększać kontaktu, obciążenia ani liczby sesji; ewentualna ocena w ramach istniejących bezkontaktowych zadań po uzgodnieniu z trenerem. Nie ustanawiać progu diagnostycznego ani zgody na kontakt. Nie ma danych indywidualnych CARLOS, dlatego status UNVALIDATED. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Parametry i scenariusze analizy przyjęto samodzielnie.
+
+### 90.4. Reprodukcja arytmetyki
+```javascript
+function audit(){const rows=[["Pozycja statyczna",18,3],["Proste statycznie",17,19],["Sierpy statycznie",19,22],["Podbródkowe statycznie",19,29],["Pozycja dynamiczna",22,-7],["Proste dynamicznie",18,29],["Sierpy dynamicznie",19,29],["Podbródkowe dynamicznie",21,31]].map(([name,loss,gain])=>{const calc=(l,g)=>{const end=100+g,post=end/(1-l/100);return {post,end,retained:100*g/(post-100)};};const v=calc(loss,gain),corners=[-0.5,.5].flatMap(a=>[-.5,.5].map(b=>calc(loss+a,gain+b).retained));return {name,loss,gain,...v,lo:Math.min(...corners),hi:Math.max(...corners)};});const leak=[];let checks=0,errors=0;for(let n=2;n<=12;n++){let probability=0;for(let mask=0;mask<2**(n-1);mask++){let k=0;for(let j=0;j<n-1;j++)k+=(mask>>j)&1;if(k>0)probability+=.8**k*.2**(n-1-k);}const expected=1-.2**(n-1);checks++;if(Math.abs(probability-expected)>1e-10)errors++;leak.push({n,overlap:expected,accuracy:.5+.5*expected});}return {rows,leak,checks,errors};}
+console.log(audit());
+```
+
+Następny priorytet: minimalna skuteczna praktyka podtrzymująca i rozkład ćwiczeń przy ograniczonym budżecie regeneracji; odróżniać częstotliwość od łącznej dawki i nie dodawać obciążenia bez podstaw.
