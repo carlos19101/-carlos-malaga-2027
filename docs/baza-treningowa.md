@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–316
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–319
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -674,6 +674,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Monitoring sekwencyjny, alarmy i trwałość zmiany | 253–258, 305–310 | kalibrować ryzyko w całym horyzoncie, badać zależności i opóźnienie wykrycia, oddzielać sygnał od adaptacji |
 | Kalibracja przy krótkiej historii, niepewność parametrów i błędna specyfikacja | 308–313 | uwzględniać estymację bazy, kontrolować ryzyko marginalne i warunkowe, walidować model zależności |
 | Uczenie online, drift i zachowanie odniesienia historycznego | 308–316 | osobno oceniać prognozy i wykrywanie zmiany, zachować zamrożoną bazę oraz historię wersji |
+| Łączna kalibracja dwóch baz, drift kontekstu i kwarantanna aktualizacji | 280, 285–287, 308–319 | kontrolować ryzyko wspólnego alarmu, nie przypisywać zmiany wyniku zdolności bez porównywalności, zamrażać przy nieznanym kontekście |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4294,3 +4295,78 @@ console.log(audit());
 ```
 
 Decyzja: rozdzielić prognozowanie, wykrywanie zmiany i jej interpretację, zachować historyczny punkt odniesienia. Kolejny priorytet: łączna kalibracja dwóch baz, rozpoznawanie zmian kontekstu i test zamrożenia aktualizacji przy błędach danych. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak danych CARLOS uniemożliwia rzeczywistą walidację.
+
+## 81. CARLOS — Dual Reference Validation i Context Drift Intelligence (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, kalibracja dwóch zależnych statystyk alarmowych i kontrprzykłady kwarantanny danych. Nie wykrywanie driftu na danych CARLOS, nie implementacja produkcyjna, nie zmiana planu.
+
+- QB-317 — Stephan Rabanser, Stephan Günnemann, Zachary C. Lipton (2019), Failing Loudly: An Empirical Study of Methods for Detecting Dataset Shift, https://proceedings.neurips.cc/paper_files/paper/2019/hash/846c260d715e5b854ffad5f70a516c88-Abstract.html; https://arxiv.org/abs/1810.11953. Abstrakt NeurIPS; benchmark zmian rozkładu m.in. dla klasyfikacji obrazów. Detekcja i charakterystyka zmiany rozkładu nie są dowodem przyczyny ani skuteczności treningu. Nie odtworzono algorytmów autorów. Decyzja: oddzielać sygnał zmiany rozkładu od interpretacji sportowej.
+- QB-318 — Eric Breck, Neoklis Polyzotis, Sudip Roy, Steven Euijong Whang, Martin Zinkevich (2019), Data Validation for Machine Learning, https://research.google/pubs/data-validation-for-machine-learning/. Abstrakt i rekord instytucjonalny Google Research. Walidacja danych w potokach ML, błędy wejściowe mogą propagować się w systemie uczenia. Nie dowód dla boksu; nie odtworzono TFX. Decyzja: kontrola porównywalności i wersji danych przed aktualizacją, nie po niej.
+- QB-319 — Jay Bartroff, Jinlin Song (2014), Sequential tests of multiple hypotheses controlling type I and II familywise error rates, https://doi.org/10.1016/j.jspi.2014.05.010; PMID 25092948; https://pmc.ncbi.nlm.nih.gov/articles/PMC4118217/. Indeksowany abstrakt, PubMed przy otwarciu zablokowany. Sekwencyjna procedura Holma przy odpowiednio kontrolowanych indywidualnych testach; nie wymaga modelu korelacji między strumieniami. Nie implementowano tej procedury. Benchmark niżej używa prostego podziału budżetu i empirycznego maksimum dla skończonego horyzontu, bez gwarancji ogólnej. Decyzja: oceniać ryzyko wspólnego alarmu w obu bazach.
+
+### 81.1. Dual Reference Lab — model i kalibracja
+
+20 obserwacji historii i 60 kolejnych sesji w ciągłej stacjonarnej gaussowskiej sekwencji AR(1) o marginalnym SD=1 i rho=0 lub 0,6. Obie bazy startują z tej samej średniej historii b0. Historyczna b0 zamrożona; adaptacyjna b aktualizowana po wyniku b←b+0,2*(x−b). CUSUM C=max(0,C+x−b0−0,25), D=max(0,D+x−b−0,25), start 0; jednostronny alarm wzrostu. Porównano OR (którykolwiek próg przekroczony) w trzech wersjach: osobne empiryczne progi 95. percentyla maksimum C,D w 60 sesjach (naive); osobne 97,5. percentyle (Bonferroni-style); wspólne skalowanie progów 95. percentylem max(Cmax/hC,Dmax/hD) (joint). Kalibracja na tych samych 20 000 ścieżkach dla danego rho, test na rozłącznych odcinkach generatora, znane rho. Podział budżetu ma teoretyczne uzasadnienie przez nierówność sumy, jeśli indywidualne ryzyka rzeczywiście kontrolowane; empiryczne percentyle nie gwarantują dokładnie nominalnego ryzyka. Wspólny próg zależy od generatora, horyzontu i sposobu łączenia. Nie gwarancja dla pojedynczej historii.
+
+| rho | osobny C | osobny D | Bonf C | Bonf D | wspólny C | wspólny D |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 14.2372 | 5.3410 | 18.3216 | 5.7550 | 16.0854 | 6.0344 |
+| 0.6 | 36.2481 | 8.6917 | 44.8805 | 9.4404 | 41.1773 | 9.8737 |
+
+### 81.2. Kwarantanna — wykonano
+
+W każdym rho 20 000 niezależnie wygenerowanych ścieżek kalibracyjnych i 20 000 testowych szumu; 7 scenariuszy na każdej ścieżce testowej, zatem 40 000 kalibracyjnych i 280 000 ocen scenariuszowych (40 000 unikalnych ścieżek testowych szumu, łącznie 6,4 mln bazowych obserwacji z historią w jednym wykonaniu). Scenariusze: stabilny; prawdziwy skok +1 od sesji 21; identyczny skok wynikający z nieoznaczonego biasu urządzenia; bias oznaczony przed sesją 21; bias oznaczony przed sesją 31; błędna flaga od 21 przy rzeczywistej poprawie; błędna flaga od 21 w stabilnym procesie. Flagi są dostarczone z zewnątrz w konstrukcji eksperymentu, nie wykrywane przez algorytm. Po fladze oba CUSUM i adaptacyjna aktualizacja zostają zamrożone do końca horyzontu (brak ponownej autoryzacji w symulacji); wcześniejsze alarmy pozostają w zapisie. Wiersze paired wykorzystują ten sam szum, nie niezależne replikacje. Dla stabilnego procesu raport dowolnego alarmu, dla pozostałych pierwszego alarmu od sesji 21, mianownik wszystkie ścieżki (wcześniejszy alarm liczy się jako brak detekcji po zmianie). Alarm nie zatrzymuje aktualizacji, dopiero flaga kontekstu. Zmiana b to końcowe przesunięcie b względem b0, nie zmiana zdolności.
+
+| rho | scenariusz | osobne OR % | Bonferroni-style % | joint % | przesunięcie b | zamrożone sesje |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | stable | 9.42 | 4.95 | 4.94 | -0.0021 | 0 |
+| 0 | true step | 94.71 | 90.09 | 92.84 | 0.9978 | 0 |
+| 0 | unmarked bias | 94.71 | 90.09 | 92.84 | 0.9978 | 0 |
+| 0 | marked bias | 0.00 | 0.00 | 0.00 | -0.0010 | 40 |
+| 0 | late flag bias | 39.43 | 26.63 | 25.44 | 0.8868 | 30 |
+| 0 | false flag step | 0.00 | 0.00 | 0.00 | -0.0010 | 40 |
+| 0 | false flag stable | 0.00 | 0.00 | 0.00 | -0.0010 | 40 |
+| 0.6 | stable | 9.44 | 4.78 | 4.89 | 0.0083 | 0 |
+| 0.6 | true step | 54.28 | 39.66 | 42.80 | 1.0082 | 0 |
+| 0.6 | unmarked bias | 54.28 | 39.66 | 42.80 | 1.0082 | 0 |
+| 0.6 | marked bias | 0.00 | 0.00 | 0.00 | 0.0067 | 40 |
+| 0.6 | late flag bias | 13.63 | 8.38 | 6.88 | 0.8959 | 30 |
+| 0.6 | false flag step | 0.00 | 0.00 | 0.00 | 0.0067 | 40 |
+| 0.6 | false flag stable | 0.00 | 0.00 | 0.00 | 0.0067 | 40 |
+
+Przy rho=0,6 ryzyko OR osobnych progów 9,44%, po podziale budżetu 4,78%, wspólna kalibracja 4,89%. Przy trwałym skoku pierwsze alarmy od sesji 21 odpowiednio 54,28%,39,66%,42,80%; nie uniwersalna przewaga joint. Przy nieoznaczonym biasie wyniki identyczne z prawdziwym skokiem z konstrukcji generatora, co potwierdza nieidentyfikowalność na podstawie x. Przy natychmiastowej fladze brak alarmów od 21, przesunięcie b bliskie zera średnio, ale całkowita utrata monitoringu w 40 sesjach; nie jest to dowód skutecznej automatycznej detekcji. Przy opóźnieniu flagi o 10 sesji joint nadal daje 6,88% pierwszych alarmów od 21, przesunięcie b około +0,8959; samo zamrożenie nie cofa skażenia historii. Błędna flaga przy prawdziwym skoku blokuje także wykrywanie postępu. Ryzyko wcześniejszego alarmu joint przy rho=0,6 wynosi 0,19%, także w scenariuszu zamrożenia. Nie stwierdzać, że wszystkie ścieżki zamrożone są wolne od alarmów. Powtórzenie identyczne: true. Nie badano ujemnego driftu, błędów estymacji rho, ponownego uruchomienia, rzeczywistej jakości flag, konsekwencji błędnego przypisania przyczyny lub użyteczności decyzji.
+
+### 81.3. Context Drift Gate — projekt
+
+1. Przed aktualizacją sprawdzać tożsamość metryki, wersję protokołu, źródło, urządzenie, kalibrację, jednostkę, kompletność i czas dostępności zgodnie z 68–69. Nieznany/zmieniony kontekst → DATA_REVIEW lub ABSTAIN, nie zero i nie automatyczna imputacja.
+2. Zachować osobną niezmienną bazę porównawczą oraz dziennik wersji bazy adaptacyjnej, obserwacji i alarmów. Przy rozpoznanym problemie wstrzymać interpretację sportową i aktualizację, nie usuwać zapisów.
+3. Przy późno wykrytym problemie oznaczyć zakres dotkniętych danych; ewentualna rekonstrukcja wymaga przypiętej czystej wersji, zaufanych danych i audytowalnego odtworzenia. Nie zaimplementowano rollbacku, nie zakładać że flaga automatycznie naprawia model.
+4. Wznowienie wyłącznie po ocenie porównywalności, jawnej akceptacji i kalibracji dla nowego kontekstu; nie narzucać nowych pomiarów. Sygnał statystyczny nie autoryzuje zmiany treningu. Procedury bezpieczeństwa pozostają niezależne; kwarantanna nie może blokować zgłoszenia objawów.
+
+### 81.4. Reprodukcja
+```javascript
+function audit(){
+const N=20000,B=20,H=60;let seed=810015;
+const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296};
+const z=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+function path(rho){let e=z();const a=[e];for(let i=1;i<B+H;i++){e=rho*e+Math.sqrt(1-rho*rho)*z();a.push(e);}return a;}
+function run(a,shift=0,stop=H){const base=a.slice(0,B).reduce((s,x)=>s+x,0)/B;let b=base,c=0,d=0;const stat=[];for(let t=0;t<stop;t++){const x=a[B+t]+(t>=20?shift:0);c=Math.max(0,c+x-base-.25);d=Math.max(0,d+x-b-.25);stat.push([c,d]);b+=.2*(x-b);}return {stat,max:[0,1].map(j=>Math.max(0,...stat.map(v=>v[j]))),delta:b-base};}
+const q=(a,p)=>a.sort((x,y)=>x-y)[Math.ceil(p*a.length)-1];
+const out=[];
+for(const rho of [0,.6]){
+ const cal=Array.from({length:N},()=>run(path(rho)).max);
+ const h=[0,1].map(j=>q(cal.map(x=>x[j]),.95));
+ const bon=[0,1].map(j=>q(cal.map(x=>x[j]),.975));
+ const joint=q(cal.map(x=>Math.max(x[0]/h[0],x[1]/h[1])),.95);
+ const th=[h,bon,h.map(x=>x*joint)];
+ const specs=[["stable",0,H],["true step",1,H],["unmarked bias",1,H],["marked bias",1,20],["late flag bias",1,30],["false flag step",1,20],["false flag stable",0,20]];
+ const acc=specs.map(()=>({early:[0,0,0],post:[0,0,0],delta:0,freeze:0}));
+ for(let i=0;i<N;i++){const a=path(rho);specs.forEach(([name,shift,stop],j)=>{const r=run(a,shift,stop),s=acc[j];s.delta+=r.delta;s.freeze+=H-stop;th.forEach((v,k)=>{const t=r.stat.findIndex(x=>x[0]>v[0]||x[1]>v[1]);if(t>=0&&t<20)s.early[k]++;else if(t>=20)s.post[k]++;});});}
+ out.push({rho,h,bon,joint,jointThreshold:th[2],rows:specs.map(([name],j)=>({name,early:acc[j].early.map(x=>x/N),post:acc[j].post.map(x=>x/N),total:acc[j].early.map((x,k)=>(x+acc[j].post[k])/N),delta:acc[j].delta/N,freeze:acc[j].freeze/N}))});
+}
+return {N,B,H,out};
+}
+console.log(audit());
+```
+
+Decyzja: łączna kalibracja i kontrola pochodzenia to odrębne zadania; nie interpretować zgodności dwóch modeli jako dowodu rzeczywistej adaptacji. Kolejny priorytet: audytowalne odtworzenie i rollback po spóźnionej korekcie, kontrola stanu oraz wersji. Brak danych CARLOS uniemożliwia rzeczywistą walidację. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
