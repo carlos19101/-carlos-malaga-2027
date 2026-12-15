@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–333
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–335
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -681,6 +681,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Aktualizacja badań bokserskich, transfer VBT i bezpieczeństwo wzrokowo-ruchowe | 17, 174, 201, 328, 329 | odróżniać efekt doraźny od adaptacji, kontrolować wielokrotność wyników i nie traktować testów jako zgody na kontakt |
 | Specyficzność transferu, trening rotacyjny i efekty doraźne | 7, 17, 105, 187, 189, 298, 299, 330, 331 | oddzielać test trenowany, transfer, zmianę doraźną i trwałą; kontrolować selekcję uczestników |
 | Wytrzymałość bokserska, lokalna oksydacja i transfer interwałów | 1, 5, 16, 18, 19, 96, 97, 108, 332, 333 | oddzielać czas wysiłku, lokalną oksydację, regenerację tętna, liczbę ciosów i jakość rund; kontrolować wielokrotność |
+| Ekonomia techniki, kontekst rund i lokalne utlenowanie | 1, 100, 120, 193, 204–208, 332, 334, 335 | nie utożsamiać lokalnego sygnału ani kosztu podzielonego przez liczbę ciosów ze sprawnością mechaniczną; dopasować zadanie i jakość |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4759,3 +4760,46 @@ console.log(audit());
 ```
 
 Następny priorytet: ocenić relację pomiędzy wynikiem ilościowym, jakością techniki i kosztem wysiłku podczas powtarzanych zadań, w szczególności przegląd danych rundowych i kosztu dodatkowego bodźca.
+
+## 88. CARLOS — Boxing Efficiency Intelligence i Technical Economy (15.12.2026)
+
+Zakres: dwa nowe rekordy, audyt agregatów rundowych QB-001 i kosztu tlenowego QB-193, kontrprzykład normalizacji przez liczbę ciosów. Nie badanie zawodnika, nie pomiar kosztu mechanicznego, nie nowa interwencja.
+
+- QB-334 — Andrew Usher, John Babraj (2025), The Importance of Skeletal Muscle Oxygenation Kinetics for Repeated Wingate-Based Sprint Performance, https://doi.org/10.3390/muscles4020018; PMID 40757561; https://pmc.ncbi.nlm.nih.gov/articles/PMC12196490/. Indeksowany abstrakt i sekcja 3.4, otwarcie pełnej strony wydawcy i PMC nieudane. 10 zawodowych bokserów i 6 bokserek, powtarzany wysiłek rowerowy z NIRS. Autorzy raportują modele wielozmiennowe, np. składowe regeneracji lewej nogi po pierwszym sprincie wyjaśniają 74% zmienności średniej mocy drugiego sprintu i 82% po normalizacji do beztłuszczowej masy ciała. Dla prawej nogi nie wykazano istotnych powiązań składowych regeneracji z wynikami drugiego sprintu. To zależności w analizowanej próbie, nie zweryfikowana prognoza, przyczynowość, dowód asymetrii mechanizmu ani wynik rundy bokserskiej. Mała próba i liczne modele; brak audytu danych źródłowych, selekcji predyktorów, korekt i walidacji zewnętrznej. Możliwe nakładanie kohorty mężczyzn z QB-001 (zbliżone cechy, wspólny projekt pracy doktorskiej); nie liczyć jako potwierdzonej niezależnej replikacji. Decyzja: lokalna oksydacja to hipoteza pomocnicza, bez zakupu NIRS lub kopiowania testów maksymalnych.
+- QB-335 — Stephane Perrey, Valentina Quaresima, Marco Ferrari (12.02.2024), Muscle Oximetry in Sports Science: An Updated Systematic Review, https://doi.org/10.1007/s40279-023-01987-x; PMID 38345731. Pełny HTML, metody i abstrakt; 191 prac, 3435 uczestników, wyszukiwanie do marca 2023, 37 obszarów sportowych. NIRS jako uzupełnienie miar obciążenia i odpowiedzi, zależność od miejsca, techniki oraz warunków pomiaru, ograniczenia aparatury i potrzeba badań podłużnych. Autorzy nie przeprowadzili formalnej oceny ryzyka błędu (wg metod/indeksowanych fragmentów). Nie metaanaliza skuteczności treningu bokserskiego ani dowód trafności każdej miary producenta. Decyzja: nie przeliczać SmO2 na całkowity koszt energetyczny, sprawność mechaniczną lub indywidualne zmęczenie bez walidacji.
+
+### 88.1. Audyt QB-001 — rzeczywiste agregaty
+
+Usher i Babraj, 1.09.2023 online, tom 2024, https://doi.org/10.1007/s00421-023-05305-1. Pełny HTML metod i wyników, tabela 1 w odczycie tekstu PDF https://rke.abertay.ac.uk/files/78782379/Usher_UseOfNIRS_Published_2024.pdf, strona 598 (indeks 3), próba screenshotu nieudana. 10 zawodowych mężczyzn, ta sama kolejność: worek, tarcze, sparing, min. 24 h między sesjami, 6×3 min, 1 min przerwy; wcześniejsze obciążenia niekontrolowane, technika tarcz ustalana przez jednego trenera. Sumy zaokrąglonych średnich rundowych, nie surowe liczby ciosów całej grupy, bez CI dla sumy i zmian (brak kowariancji). Kadencja dotyczy 18 minut pracy, bez przerw.
+
+| Zadanie | R1 | R2 | R3 | R4 | R5 | R6 | Suma średnich | Ciosy/min | Zmiana R6 vs R1 % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| worek | 187 | 165 | 177 | 187 | 178 | 189 | 1083 | 60.17 | 1.07 |
+| tarcze | 172 | 159 | 182 | 138 | 138 | 141 | 930 | 51.67 | -18.02 |
+| sparing | 58 | 60 | 58 | 56 | 58 | 55 | 345 | 19.17 | -5.17 |
+
+Sparing: opisowo -68.14% mniej ciosów względem worka oraz -62.90% względem tarcz; główny efekt rodzaju zadania w liczbie ciosów p<0,001. Dla szybkości desaturacji mięśnia nie wykazano głównego efektu rodzaju zadania p=0,600, a po normalizacji przez czas fazy i liczbę ciosów p<0,001. Brak istotności nie dowodzi równoważności. Podział przez liczbę ciosów zmienia interpretację; SmO2 nie jest energią i nie pozwala obliczyć kosztu uderzenia. Praca nóg, obrona, wybór akcji, siła i celność nie zostały wyrównane. Nie ustalono związku przyczynowego między rodzajem zadania a ekonomią. Brak podstaw do zwiększania kontaktu lub porównywania sparingu z workiem w jednym trendzie.
+
+### 88.2. Audyt mianownika — QB-193 i kontrprzykład
+
+Arseneau, Mekary, Léger (2011), https://pubmed.ncbi.nlm.nih.gov/21217532/. Dane z abstraktu, dziewięciu amatorów: przy zadanej kadencji 60/120/180 ciosów/min VO2 wynosi odpowiednio 24,7/30,4/38,3 ml/kg/min. Iloraz średniego VO2 i nominalnej kadencji jest jedynie opisowym wskaźnikiem zużycia tlenu na nominalne uderzenie (ml/kg), nie indywidualnym kosztem netto, całkowitą energią ani pomiarem skuteczności.
+
+| Kadencja | VO2 | Iloraz VO2/kadencja | Model umowny: całkowity koszt/min | Model: iloraz |
+| ---: | ---: | ---: | ---: | ---: |
+| 60 | 24.7 | 0.4117 | 24.00 | 0.4000 |
+| 120 | 30.4 | 0.2533 | 30.00 | 0.2500 |
+| 180 | 38.3 | 0.2128 | 36.00 | 0.2000 |
+
+Iloraz obserwowany maleje, mimo wzrostu całkowitego VO2. Kontrprzykład: przy stałym umownym koszcie dodatkowym jednego ruchu c=0,1 i stałym koszcie tła B=18 na minutę, całkowity koszt wynosi B+c*n. Iloraz B/n+c maleje z 0,4 do 0,2 przy zwiększeniu n z 60 do 180, mimo identycznego c. Tło obejmuje hipotetyczny koszt utrzymania postawy lub innej pracy, nie estymowane VO2 spoczynkowe. Parametry nie są dopasowane do danych badania. Algebraicznie dla n<m i B>0 różnica B/n−B/m jest dodatnia, przy B=0 ilorazy równe. Enumeracja B=0..20, c=1..10, 1≤n<m≤10: 9450 kontroli, 0 rozbieżności, identyczne powtórzenie true. Nie estymacja częstości błędów. Bez dopasowanej jakości, ekspozycji i kosztów innych czynności nie da się identyfikować ekonomii jednego ciosu z samego ilorazu.
+
+### 88.3. Technical Economy Gate — projekt
+
+Warunki: porównywalny rodzaj zadania, czas, przerwy, kadencja i wymagania techniczne; oddzielne raportowanie jakości, liczby prób, celności (jeśli wiarygodnie oceniana), HR/RPE jako odpowiedzi pomocniczych, a nie kosztu mechanicznego; nie interpretować spadku HR przy niższym wykonaniu jako poprawy. Wymaga powtarzalności i oceny niepewności (60, 75–77). Jeśli nie ma danych jakościowych albo kontekst się zmienił, status INCOMPARABLE/UNVERIFIED; nie wymuszać stałego rozluźnienia lub usztywnienia (QB-120, 206). Preferować istniejące zadania techniczne bez kontaktu i bez dodatkowych pomiarów, sprzętu, obciążenia lub zmian w planie. Nie jest to walidowany wskaźnik ani próg SRT. Nie używano danych indywidualnych CARLOS.
+
+### 88.4. Reprodukcja arytmetyki
+```javascript
+function audit(){const rows=[["worek",[187,165,177,187,178,189]],["tarcze",[172,159,182,138,138,141]],["sparing",[58,60,58,56,58,55]]].map(([name,v])=>({name,total:v.reduce((s,x)=>s+x,0),rate:v.reduce((s,x)=>s+x,0)/18,change:(v[5]/v[0]-1)*100}));const observed=[[60,24.7],[120,30.4],[180,38.3]].map(([n,vo])=>({n,vo,gross:vo/n}));const baseline=[0,5,10,15,20].map(b=>({b,cost:observed.map(x=>(x.vo-b)/x.n)}));const equalCost=observed.map(x=>({n:x.n,total:18+.1*x.n,ratio:(18+.1*x.n)/x.n,increment:.1}));let checks=0,errors=0;for(let b=0;b<=20;b++)for(let c=1;c<=10;c++)for(let n=1;n<=10;n++)for(let m=n+1;m<=10;m++){const a=(b+c*n)/n,z=(b+c*m)/m;checks++;if(b>0?!(z<a):Math.abs(z-a)>1e-10)errors++;}return {rows,observed,baseline,equalCost,checks,errors,sparVsBag:100*(rows[2].total/rows[0].total-1),sparVsPad:100*(rows[2].total/rows[1].total-1)};}
+console.log(audit());
+```
+
+Decyzja: oddzielać ekonomię wykonania, koszt fizjologiczny i jakość techniki; nie premiować jednego ilorazu w oderwaniu od zadania. Następny priorytet: reprezentatywność zadań technicznych i transfer percepcyjno-decyzyjny, z wykorzystaniem istniejących danych, jeśli dostępne. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
