@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–327
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–329
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -678,6 +678,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Odtwarzanie stanu, korekty wsteczne i zachowanie decyzji historycznych | 285–287, 314–322 | rozdzielać stan znany w czasie decyzji i stan przeliczony po korekcie; odrzucać niezgodne punkty kontrolne |
 | Integralność modelu, wersje algorytmów i warunkowe zatwierdzenie | 282–287, 320–325 | osobno weryfikować prefiks, stan, wersję, uprawnienie i generację; odróżniać test logiczny od trwałej transakcji |
 | Transakcje, konkurencyjny zapis i idempotencja odzyskiwania | 320–327 | wspólny commit stanu i audytu, kontrola generacji, rozpoznanie ponowienia oraz odrzucenie konfliktu identyfikatora |
+| Aktualizacja badań bokserskich, transfer VBT i bezpieczeństwo wzrokowo-ruchowe | 17, 174, 201, 328, 329 | odróżniać efekt doraźny od adaptacji, kontrolować wielokrotność wyników i nie traktować testów jako zgody na kontakt |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4631,3 +4632,37 @@ def inspect(p):
 ### 84.4. Praktyczne znaczenie i decyzja
 
 W przyszłym Boxing Digital Twin korekta danych, stan po odtworzeniu i zapis audytowy powinny być zatwierdzane warunkowo w jednej transakcji. Po konflikcie nie nadpisywać stanu bez ponownej weryfikacji; przy utraconym potwierdzeniu rozpoznać identyczne ponowienie, nie stosować ponownie zmiany. Oddzielić status techniczny od autoryzacji człowieka i od wartości sportowej. Nie wdrożono tego mechanizmu do produkcji; brak rzeczywistych danych CARLOS i brak walidacji indywidualnej. Parametry i scenariusze przyjęto samodzielnie. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Następny priorytet: powrót do bezpośrednio bokserskich badań i audyt praktycznej użyteczności istniejącej bazy zamiast rozbudowy samej infrastruktury.
+
+## 85. CARLOS — Applied Boxing Research i Performance Optimization 2.0 (15.12.2026)
+
+Zakres: powrót do bezpośrednio bokserskich dowodów, dwie publikacje z 14–15.12.2026, ponowny audyt wyników VBT QB-017. Nie nowa interwencja, diagnoza ani indywidualna walidacja.
+
+- QB-328 — Acute effects of high-intensity punching exercise with different levels of blood flow restriction in elite boxers: a randomized crossover trial (14.12.2026), BMC Sports Science, Medicine and Rehabilitation, https://doi.org/10.1186/s13102-026-02331-2. Indeksowane fragmenty abstraktu wydawcy i Scilit; pełne otwarcie wydawcy i mirroru niedostępne. 14 elitarnych mężczyzn, cztery warunki w randomizowanym crossover, powtarzany wysiłek bokserski z trzema poziomami BFR i bez niego. Pomiary fizjologiczne, percepcyjne i wykonania. Autorzy sugerują kompromis pomiędzy miejscowym stresem fizjologicznym a odczuciem wysiłku dla jednego warunku; nie zweryfikowano pełnych wyników ilościowych, zdarzeń niepożądanych, korekty wielokrotności, kryteriów kwalifikacji ani trwałej adaptacji. Podobieństwo protokołu do QB-174 (16 kobiet), inna raportowana populacja; nie łączyć bez audytu, nie wnioskować o różnicach płci ani przenosić dawki. Decyzja: nie wprowadzać BFR, samodzielnych prób ograniczania przepływu ani dodatkowej intensywności.
+- QB-329 — Vestibular, oculomotor, sleep, and sensory organization findings in amateur boxers: a cross-sectional controlled study (15.12.2026), Egyptian Journal of Otolaryngology 42, 299, https://doi.org/10.1186/s43163-026-01280-4. Indeksowany abstrakt i fragmenty wyników wydawcy; nie audytowano pełnych tabel. 20 mężczyzn amatorów i 20 zdrowych mężczyzn kontrolnych dopasowanych wiekiem i BMI. Po korekcie BH FDR wewnątrz domen niższe obustronne smooth pursuit gain i lewostronne optokinetic gain u bokserów. Nie wykazano istotnych różnic w vHIT, VEMP, globalnych wynikach SOT ani jakości snu. Wykluczono m.in. zgłaszane rozpoznane wstrząśnienie mózgu; nie wyklucza to niewykrytego urazu. Średnie doświadczenie 2,35 lat; porównanie ze zdrową grupą nieuprawiającą regularnie sportu, przekrojowe, małe n; brak dowodu przyczynowości i rozpoznawania urazu u osoby. Nie interpretować braku istotności jako równoważności, bezpieczeństwa kontaktu ani dopuszczenia do sparingu. Decyzja: priorytet dotychczasowych procedur bezpieczeństwa, przy nowych objawach wzrokowych, neurologicznych lub równowagi przerwać kontakt i uzyskać ocenę medyczną; nie tworzyć domowego testu dopuszczającego.
+
+### 85.1. Audyt wielokrotności QB-017 — wykonano
+
+Han, Xie, Zhang, García-Ramos (09.08.2026), https://doi.org/10.3390/jfmk11030310; pełny indeksowany tekst wyników i metod MDPI oraz odpowiedzi recenzentom. 28 mężczyzn, 14/grupę, 8 tygodni VBT vs PBT. Pięć prespecyfikowanych eksploracyjnych wyników bokserskich, brak jednego nadrzędnego wyniku. Autorzy raportują p interakcji grupa×czas bez formalnej korekty. Własna retrospektywna analiza wrażliwości: rodzina pięciu wyników tego raportu, Holm FWER 0,05, Bonferroni oraz BH FDR 0,05 jako dodatkowa ilustracja (założenia BH przy zależnościach niezweryfikowane). Dla RSP p<0,001 podstawiono konserwatywną górną granicę 0,001, nie wartość dokładną. Inne p zaokrąglone jak w publikacji. Nie odtworzono ANOVA bez danych indywidualnych, nie jest to plan pierwotny autorów; nie obejmuje pozostałych wyników z wcześniejszego raportu tej samej próby.
+
+| Wynik | VBT−PBT (zmiana) | 95% CI bez korekty | p raportowane | Holm | Bonferroni | BH |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| RSP | 7.21 | 3.56 do 10.86 | <0,001 | ≤0.005 | ≤0.005 | ≤0.00500 |
+| 10 s | 4.47 | 0.33 do 8.62 | 0.032 | 0.128 | 0.160 | 0.05375 |
+| LSP | 6.97 | 0.40 do 13.54 | 0.039 | 0.128 | 0.195 | 0.05375 |
+| 30 s | 5.05 | 0.14 do 9.96 | 0.043 | 0.128 | 0.215 | 0.05375 |
+| 60 s | -2.65 | -13.97 do 8.67 | 0.636 | 0.636 | 1.000 | 0.63600 |
+
+Cztery wyniki nominalnie p<0,05; po każdej z powyższych korekt pozostaje tylko RSP. Jednostki LSP/RSP to etykieta kg urządzenia NY-BX101, nie potwierdzone kgf/N. Wynik RSP jest sygnałem statystycznym, nie walidacją czujnika, praktycznego efektu ani transferu do walki. W przypadku 60 s nie wykazano przewagi ani równoważności; brak podstaw do ekstrapolacji na SRT. Nie zweryfikowano rzeczywistej dawki i osiągniętego VL. Wynik nie dowodzi nieskuteczności pozostałych miar ani VBT. Nie liczyć równoległego raportu ogólnych wyników tej samej próby jako niezależnej replikacji (DOI 10.3389/fphys.2025.1701045). Powtórzenie arytmetyki identyczne: true.
+
+### 85.2. Praktyczne priorytety
+
+Zachować dotychczasowe przygotowanie do półmaratonu, technikę i regenerację. Najpierw porównywalność istniejących zadań i jakość wykonania, następnie ewentualne potwierdzenie konkretnego ograniczenia i rozważenie zamiany bodźca po starcie, nie dokładania treningu. VBT pozostaje kandydatem badawczym dla krótkich zadań, bez nowego sprzętu, 1RM, progu VL lub automatycznej zmiany obciążenia. Nie wprowadzać BFR. Nie wykorzystywać testów wzrokowych do samodzielnej zgody na kontakt. Nowe publikacje nie uzasadniają zmiany planu 3.0, SRT, aplikacji ani widoczności. Brak danych CARLOS, brak indywidualnej walidacji.
+
+### 85.3. Reprodukcja arytmetyki
+
+```javascript
+function audit(){const rows=[["LSP",6.97,.40,13.54,.039],["RSP",7.21,3.56,10.86,.001],["10 s",4.47,.33,8.62,.032],["30 s",5.05,.14,9.96,.043],["60 s",-2.65,-13.97,8.67,.636]].map(([name,d,l,u,p])=>({name,d,l,u,p})).sort((a,b)=>a.p-b.p);let prev=0;return rows.map((r,i)=>{prev=Math.min(1,Math.max(prev,(rows.length-i)*r.p));return {...r,holm:prev,bonf:Math.min(1,5*r.p),bh:Math.min(1,...rows.slice(i).map((v,j)=>v.p*5/(i+j+1)))};});}
+console.log(audit());
+```
+
+Następny priorytet: audyt rzeczywistego transferu istniejących metod na zdolność utrzymania jakości techniki, porównanie opublikowanych wyników kontrolowanych badań bez sumowania nieporównywalnych miar i powtarzających się kohort. Parametry analizy wrażliwości wybrano samodzielnie.
