@@ -335,7 +335,7 @@ Przenieść i zweryfikować wcześniejsze analizy Mujiki, Danielsa, Jamesa, Miar
 
 Cel: określić, która składowa wykonania pogarsza się pierwsza i czy pomiar uzasadnia zmianę. Nie utożsamiać szybkości, liczby ciosów, siły uderzenia i skuteczności walki. Poniższe rekordy uzupełniają QB-001–008; stan weryfikacji podano przy każdym. Bez nowych obciążeń i zmian planu 3.0.
 
-- QB-009 — Sean Müller, Khaya Morris-Binelli, David Z. Hambrick, Brooke N. Macnamara (2024), metaanaliza temporal occlusion: 12 badań interwencyjnych, 25 wielkości efektu; duży efekt treningu antycypacji, także w zadaniach transferowych poza ekranem. Analizy publication bias nierozstrzygające; różne dyscypliny, brak ustalonej dawki dla boksu. Pełny tekst: https://doi.org/10.1007/s40279-024-02073-6. Adaptacja P: klipy zatrzymywane przed rozstrzygnięciem akcji, odpowiedź, pełny klip z informacją zwrotną. Oddzielny zestaw nowych klipów do oceny transferu; mierzyć trafność i czas odpowiedzi osobno, nie tylko szybkość. Dopiero potem ocena transferu w bezkontaktowym zadaniu partnerskim z trenerem. Nie obiecywać poprawy obrony w realnej walce. Niski koszt fizyczny; zgoda, legalne materiały, prywatność. Status: kandydat do przyszłego modułu, nie obowiązkowa sesja.
+- QB-009 — Sean Müller, Khaya Morris-Binelli, David Z. Hambrick, Brooke N. Macnamara (2024), metaanaliza temporal occlusion: 12 badań interwencyjnych, 25 wielkości efektu; duży efekt treningu antycypacji, także w zadaniach transferowych poza ekranem. Analizy publication bias nierozstrzygające; w 12 badaniach (248 uczestników) nie było boksu (ponowny audyt 15.12.2026, 89.1); brak ustalonej dawki dla boksu i dowodu równoważności transferu wideo i terenowego. Pełny tekst: https://doi.org/10.1007/s40279-024-02073-6. Adaptacja P: klipy zatrzymywane przed rozstrzygnięciem akcji, odpowiedź, pełny klip z informacją zwrotną. Oddzielny zestaw nowych klipów do oceny transferu; mierzyć trafność i czas odpowiedzi osobno, nie tylko szybkość. Dopiero potem ocena transferu w bezkontaktowym zadaniu partnerskim z trenerem. Nie obiecywać poprawy obrony w realnej walce. Niski koszt fizyczny; zgoda, legalne materiały, prywatność. Status: kandydat do przyszłego modułu, nie obowiązkowa sesja.
 - QB-010 — metaanaliza antycypacji w sportach walki (2022), 27 badań, 233 zestawy danych, eksperci kontra mniej zaawansowani: standaryzowane różnice trafności 1,51 (95% CI 1,15–1,87), czasu reakcji −0,91 (−1,08 do −0,73). Przewaga ekspertów wyraźniejsza w zadaniach bardziej podobnych do rzeczywistej walki. Obserwacyjne porównania nie dowodzą efektu programu. Abstrakt: https://pubmed.ncbi.nlm.nih.gov/36389534/. Decyzja: preferować specyficzne zadania zamiast ogólnych testów reakcji na kolor; nie uznawać samych milisekund za skuteczność obrony.
 - QB-011 — The Role of Lower Limb Kinetics in Boxing Punches and the Impact of Fatigue on Biomechanical Performance (12.12.2025), eksperyment wewnątrzosobniczy, 10 amatorów, sześć typów ciosu przed i po 9,5-min obwodzie nóg; platformy siłowe i czujnik ciosu. Średni spadek siły ciosów 4,26% (p=0,027); największe spadki w cross i lewym sierpie. Najsłabsze ciosy w obrębie zawodnika: −9,84%, najsilniejsze −4,63%. RFD zmieniała się różnie. Mała próba, doraźne sztuczne zmęczenie, nie dowód skuteczności treningu nóg ani efektu biegania na konkretną osobę. Abstrakt i strona artykułu: https://doi.org/10.3390/bioengineering12121355 ; https://pubmed.ncbi.nlm.nih.gov/41463652/. Decyzja: osobno analizować jab i prawy prosty w porównywalnych zadaniach, nie dokładać obwodu nóg.
 - QB-012 — Omcirk, Vetrovsky, Padecky, Malecek, Tufano (2023), walidacja Corner, Hykso, StrikeTec; 20 mężczyzn, porównanie z platformą siłową i Qualisys, trzy typy ciosu ręką tylną. Brak silnych korelacji wyników czujników z referencyjną siłą/prędkością; poszczególne wskaźniki umiarkowanie korelowały z prędkością, duże błędy. Badane wersje urządzeń nie reprezentują wszystkich przyszłych aktualizacji. Abstrakt/tekst: https://pmc.ncbi.nlm.nih.gov/articles/PMC10599804/. Decyzja: nie kupować na podstawie marketingu, nie nazywać akceleracji siłą ani mocy urządzenia mocą w watach bez walidacji.
@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–335
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–338
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -682,6 +682,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Specyficzność transferu, trening rotacyjny i efekty doraźne | 7, 17, 105, 187, 189, 298, 299, 330, 331 | oddzielać test trenowany, transfer, zmianę doraźną i trwałą; kontrolować selekcję uczestników |
 | Wytrzymałość bokserska, lokalna oksydacja i transfer interwałów | 1, 5, 16, 18, 19, 96, 97, 108, 332, 333 | oddzielać czas wysiłku, lokalną oksydację, regenerację tętna, liczbę ciosów i jakość rund; kontrolować wielokrotność |
 | Ekonomia techniki, kontekst rund i lokalne utlenowanie | 1, 100, 120, 193, 204–208, 332, 334, 335 | nie utożsamiać lokalnego sygnału ani kosztu podzielonego przez liczbę ciosów ze sprawnością mechaniczną; dopasować zadanie i jakość |
+| Reprezentatywność bodźców i odpowiedzi, transfer antycypacji, struktura trudności | 4, 9, 45, 118, 217, 219–221, 265, 296, 336–338 | rozdzielać trening, retencję i transfer; oceniać nowe bodźce i stały rozkład trudności bez zwiększania kontaktu |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4803,3 +4804,58 @@ console.log(audit());
 ```
 
 Decyzja: oddzielać ekonomię wykonania, koszt fizjologiczny i jakość techniki; nie premiować jednego ilorazu w oderwaniu od zadania. Następny priorytet: reprezentatywność zadań technicznych i transfer percepcyjno-decyzyjny, z wykorzystaniem istniejących danych, jeśli dostępne. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
+
+## 89. CARLOS — Representative Boxing Intelligence i Perceptual-Motor Integration (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne i interwencyjne z innych dyscyplin, ponowny audyt QB-009 oraz QB-045, odtworzenie opisowego rozkładu wyników VR i analiza wrażliwości na strukturę trudności. Nie nowa interwencja, indywidualna walidacja ani zmiana planu.
+
+- QB-336 — Ross A. Pinder, Keith Davids, Ian Renshaw, Duarte Araújo (2011), Representative learning design and functionality of research and practice in sport, https://doi.org/10.1123/jsep.33.1.146; PMID 21451175. Abstrakt i rekord instytucjonalny, tekst koncepcyjny, nie kontrolowane badanie boksu. Reprezentatywność dotyczy funkcji informacji i zachowania w zadaniu, nie samego wizualnego podobieństwa. Powiązać QB-004 i QB-220. Decyzja: opisywać zarówno bodziec, możliwą odpowiedź, kryterium wykonania, jak i ograniczenia zadania; nie zakładać przewagi całego podejścia ekologicznego.
+- QB-337 — Matt Dicks, Chris Button, Keith Davids (2010), Examination of gaze behaviors under in situ and video simulation task constraints reveals differences in information pickup for perception and action, https://doi.org/10.3758/APP.72.3.706; PMID 20348577. Abstrakt PubMed i rekord instytucjonalny. Pięć warunków oceny bramkarzy: dwa wideo, trzy in situ, różne formy odpowiedzi. Przy ograniczonych ruchach obserwowano inny rozkład czasu fiksacji niż podczas rzeczywistej próby przechwycenia piłki. Nie interwencja treningowa; nie audytowano pełnej liczebności, tabel ani danych. Nie przenosić lokalizacji spojrzenia na boks. Decyzja: zachować rozróżnienie między testem odpowiedzi słownej/przyciskiem a wykonaniem ruchowym.
+- QB-338 — Nicolas Milazzo, Damian Farrow, Jean F. Fournier (online 30.06.2016, tom sierpień), Effect of Implicit Perceptual-Motor Training on Decision-Making Skills and Underpinning Gaze Behavior in Combat Athletes, https://doi.org/10.1177/0031512516656816; PMID 27371637. Abstrakt i indeksowane fragmenty, pełne otwarcie PubMed zablokowane. 18 wysoko wytrenowanych juniorek karate, 3 grupy po 6, 12 sesji; trening percepcyjno-ruchowy, dopasowany trening ruchowy i kontrola. Autorzy raportują poprawę trafności decyzji w teście wideo w grupie percepcyjno-ruchowej względem obu pozostałych oraz zmianę sposobu patrzenia. Test na macie także wykonano, lecz dostępny abstrakt nie ustanawia przewagi w nim; bez pełnego tekstu nie rozstrzygać wyników transferu na macie, randomizacji, retencji ani korekt. Nie boks, nie dowód skuteczności w walce i nie ustalona dawka. Decyzja: kandydat metodologiczny, nie dodatkowe sesje.
+
+### 89.1. Audyt QB-009 — zakres dowodów
+
+Müller i wsp. (2024), https://doi.org/10.1007/s40279-024-02073-6. Pełny HTML, metody 2.1–2.3, wyniki 3.1–3.4. 12 badań, 25 wielkości efektu, 248 uczestników, 107 wysokiego poziomu. Wyszukiwanie do 19.12.2023. Lista 11 dyscyplin w metodach nie obejmuje boksu ani innych sportów walki. Cohen d to różnica zmian eksperyment–kontrola standaryzowana wspólnym SD początkowym, znak czasu reakcji odwrócono. Ogólny d=1,21 (95% CI 0,83–1,59; I² 64,97%); wideo d=1,26 (0,80–1,72), teren d=0,85 (0,40–1,30). Moderator Q(1)=1,55, p=0,211. Egger jednostronny p=0,018, trim-and-fill bez brakujących efektów; niepewność biasu. Brak istotnej różnicy moderatora nie dowodzi równoważności. Własne przybliżenie, wyłącznie warunkowo przy interpretacji Q jako kwadratu statystyki Walda dla jednego kontrastu: różnica d=0,41; SE≈0,3293; orientacyjny 95% CI −0,235 do 1,055. Oparto na zaokrąglonych raportowanych wartościach, nie odtworzono modelu ani kowariancji, nie jest to CI autorów. Nie wyznaczono marginesu równoważności. Uzupełniono rekord QB-009 informacją o braku badań boksu. Nie wnioskować o indywidualnym efekcie CARLOS.
+
+### 89.2. Audyt QB-045 — rzeczywiste dane zagregowane VR
+
+Limballe i wsp. (2024), https://doi.org/10.3389/fspor.2024.1430719; pełny HTML, metody 2.2 i 2.5, wyniki 3.1. 11 elitarnych bokserów, 180 prób na osobę, 20 powtarzanych sekwencji, trzy warunki widzenia, brak wyliczenia liczebności prób a priori. Powtarzane próby nie są niezależnymi zawodnikami. Skala porządkowa 0=niepowodzenie, 1=unik, 2=unik z odpowiedzią, bez oceny innych zachowań. Raportowane średnie prawdopodobieństwa kategorii 1 i 2, główny efekt typu sekwencji χ²(1)=21,44, p<0,0001; brak istotnego efektu warunku widzenia na wynik. Nie test równoważności ani trening rozmywania wzroku. Własne obliczenia z zaokrąglonych prawdopodobieństw: P0=1−P1−P2, P(≥1)=P1+P2, E(ocena)=P1+2P2, P(2|≥1)=P2/(P1+P2).
+
+| Typ sekwencji | P0 % | P1 % | P2 % | P(≥1) % | Średnia ocena 0–2 | P(2\|≥1) % |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| single | 50.1 | 25.5 | 24.4 | 49.9 | 0.743 | 48.90 |
+| double | 65.7 | 19.8 | 14.5 | 34.3 | 0.488 | 42.27 |
+
+Opisowa różnica E ocena −0,255 (−34,32% względem prostszej sekwencji); P(≥1) −15,6 pp. P(2|≥1) to iloraz zagregowanych prawdopodobieństw, nie średnia indywidualnych warunkowych wskaźników. Wynik oczekiwany 0–2 zależy od umownej punktacji; nie porównanie wyniku walki. Nie odtworzono modelu CLMM, CI kontrastów, kowariancji ani danych prób.
+
+### 89.3. Representative Mix Lab — wykonano
+
+Własna analiza wrażliwości wykorzystuje opublikowane prawdopodobieństwa z QB-045 jako stałe warunkowe charakterystyki w hipotetycznych sesjach. Zmieniany jest wyłącznie udział trudniejszego typu q. P(≥1)=0,499*(1−q)+0,343*q; E(ocena)=0,743*(1−q)+0,488*q. Nie dane kolejnych sesji i nie model uczenia zawodnika. Przy udziale 20% vs 80% P(≥1) 46,78%→37,42% (−9,36 pp), E(ocena) 0,692→0,539 (−0,153), przy niezmienionej charakterystyce warunkowej. Standaryzacja do q=0,5 daje w obu sesjach 42,10% i 0,6155, o ile oba typy mają obserwacje i warunki są porównywalne. Wagi przyjęto arbitralnie; nie zalecane proporcje treningu.
+
+| Udział trudniejszego typu % | P(≥1) % | Średnia ocena |
+| ---: | ---: | ---: |
+| 0 | 49.90 | 0.7430 |
+| 10 | 48.34 | 0.7175 |
+| 20 | 46.78 | 0.6920 |
+| 30 | 45.22 | 0.6665 |
+| 40 | 43.66 | 0.6410 |
+| 50 | 42.10 | 0.6155 |
+| 60 | 40.54 | 0.5900 |
+| 70 | 38.98 | 0.5645 |
+| 80 | 37.42 | 0.5390 |
+| 90 | 35.86 | 0.5135 |
+| 100 | 34.30 | 0.4880 |
+
+Powtórne obliczenia identyczne: true. Nie estymacja rzeczywistej zmiany ani predykcja transferu. Rozszerzenie Context Mix Lab 73.3: tutaj wejściem są rzeczywiste agregaty VR, nie przyjęte syntetyczne prawdopodobieństwa; wyniki mieszanek nadal hipotetyczne.
+
+### 89.4. Representative Transfer Gate — projekt
+
+Oddzielać wynik na znanych materiałach, nowych sekwencjach, retencję w czasie oraz transfer do porównywalnego bezkontaktowego zadania ruchowego pod nadzorem trenera. Materiały oceny niezależne od treningowych na poziomie źródłowej sekwencji, a nie tylko pojedynczych klatek; raportować także wyniki dla nowych kontekstów i form odpowiedzi. Stały z góry określony rozkład trudności do porównań, osobno wyniki w każdym typie i niepewność; brak wspólnego pokrycia → UNVERIFIED, nie imputować przewagi. Nie traktować wyniku wideo, VR ani prostych reakcji jako zgody na kontakt czy oceny neurologicznej. Nie wprowadzać rozmywania widzenia, dodatkowego sprzętu, sparingu ani sesji. Zachować priorytet obecnego przygotowania do półmaratonu. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak indywidualnych danych CARLOS.
+
+### 89.5. Reprodukcja arytmetyki
+```javascript
+function audit(){const rows=[{name:"single",d:.255,c:.244},{name:"double",d:.198,c:.145}].map(r=>({...r,fail:1-r.d-r.c,success:r.d+r.c,score:r.d+2*r.c,conditional:r.c/(r.d+r.c)}));const mix=Array.from({length:11},(_,i)=>({double:i/10,success:(1-i/10)*rows[0].success+i/10*rows[1].success,score:(1-i/10)*rows[0].score+i/10*rows[1].score}));const diff=1.26-.85,se=diff/Math.sqrt(1.55);return {rows,mix,diff,se,approxCI:[diff-1.96*se,diff+1.96*se],scoreDiff:rows[1].score-rows[0].score,relativeScore:rows[1].score/rows[0].score-1};}
+console.log(audit());
+```
+
+Następny priorytet: walidacja retencji i generalizacji do nowych bodźców przy rozłącznych zbiorach materiałów, bez zwiększania obciążenia zawodnika.
