@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–329
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–331
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -679,6 +679,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Integralność modelu, wersje algorytmów i warunkowe zatwierdzenie | 282–287, 320–325 | osobno weryfikować prefiks, stan, wersję, uprawnienie i generację; odróżniać test logiczny od trwałej transakcji |
 | Transakcje, konkurencyjny zapis i idempotencja odzyskiwania | 320–327 | wspólny commit stanu i audytu, kontrola generacji, rozpoznanie ponowienia oraz odrzucenie konfliktu identyfikatora |
 | Aktualizacja badań bokserskich, transfer VBT i bezpieczeństwo wzrokowo-ruchowe | 17, 174, 201, 328, 329 | odróżniać efekt doraźny od adaptacji, kontrolować wielokrotność wyników i nie traktować testów jako zgody na kontakt |
+| Specyficzność transferu, trening rotacyjny i efekty doraźne | 7, 17, 105, 187, 189, 298, 299, 330, 331 | oddzielać test trenowany, transfer, zmianę doraźną i trwałą; kontrolować selekcję uczestników |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4666,3 +4667,54 @@ console.log(audit());
 ```
 
 Następny priorytet: audyt rzeczywistego transferu istniejących metod na zdolność utrzymania jakości techniki, porównanie opublikowanych wyników kontrolowanych badań bez sumowania nieporównywalnych miar i powtarzających się kohort. Parametry analizy wrażliwości wybrano samodzielnie.
+
+## 86. CARLOS — Training Transfer Intelligence i Boxing Specificity Engine (15.12.2026)
+
+Zakres: dwa nowe rekordy, audyt agregatów opublikowanego badania QB-187 oraz analiza wrażliwości na brakujące wyniki. Nie nowa interwencja, indywidualna walidacja ani zmiana planu.
+
+- QB-330 — Atle H. Saeterbakken, Nicolay Stien, Gøran Paulsen, David G. Behm, Vidar Andersen, Tom Erik Jorung Solstad, Olaf Prieske (2.05.2025), Task Specificity of Dynamic Resistance Training and Its Transferability to Non-trained Isometric Muscle Strength: A Systematic Review with Meta-analysis, https://doi.org/10.1007/s40279-025-02225-2; PMID 40314751. Pełny HTML Springer, metody i wyniki. Główna analiza 43 badań, 1660 osób, 72 interwencje, po wykluczeniu części efektów odstających; większość badań nóg. SMD zmian wewnątrz grup (standaryzacja SD przed treningiem): dynamiczna 0,98 (95% CI 0,91–1,06; I² 67%), izometryczna 0,42 (0,35–0,49; I² 4%). W podgrupie wytrenowanych odpowiednio 0,75 i 0,29. Brak wymogu grupy kontrolnej, nie odtworzono modeli i zależności efektów. Iloraz 0,42/0,98 nie jest współczynnikiem transferu do boksu. Wykluczono m.in. VBT i BFR; brak bezpośredniego wyniku bokserskiego. Decyzja: nie uznawać poprawy ogólnej siły za dowód transferu.
+- QB-331 — Rangxi Jin, Muyun Huang, Wenjuan Yi, Mitchell J. Finlay, Chao Chen (18.07.2025), The acute effects of boxing-specific dumbbell activity on punch performance in male amateur boxers, https://doi.org/10.3389/fphys.2025.1607933; PMID 40756588. Pełny HTML Frontiers, metody i wyniki 4.2 oraz ograniczenia. 18 wytrenowanych mężczyzn, crossover, dwa rodzaje aktywacji z hantlem w trzech obciążeniach, pomiary przed i 4/8/12/16 min po. Brak warunku samej rozgrzewki; losowano i równoważono kolejność według metod. Pomiar StrikeTec; autorzy jawnie zastrzegają niedostateczną walidację siły i mocy, umiarkowane korelacje prędkości z odniesieniem. Tylny prosty: interakcja p=0,028; jab p=0,221. W sekcji 4.2 różnica końcowa między warunkami +1,31 m/s (g=1,07), a zmiana przed–po w DBT również +1,31 m/s (g=1,57), w DBP +0,87 m/s. Abstrakt miesza kontrast i efekt wewnątrz warunku; opisowa różnica zmian to +0,44 m/s, nie +1,31. Nie odtworzono porównania sparowanego, błędu ani korekty; brak danych źródłowych. Brak potwierdzenia trwałej adaptacji, utrzymania jakości rund i trafności w walce. Decyzja: nie dodawać uderzeń z hantlami, rzutów hantlami, nowych testów 5RM ani nowych rozgrzewek.
+
+### 86.1. Audyt QB-187 — Pinto i wsp. (2026)
+
+Źródło https://doi.org/10.3390/sports14050194; indeksowane tabele 6 i 8 MDPI/PMC (pełne otwarcie MDPI nieudane). Odtworzenie klasycznej jednoczynnikowej ANOVA na zmianach z n, średniej i SD, przy założeniu niezależności grup oraz wspólnej wariancji w teście. n=8 LOTG, 12 ROTG, 11 CG, N=31; df=(2,28). SSB=sum n_i*(mean_i-grand)^2, SSW=sum (n_i-1)*SD_i^2; F=(SSB/2)/(SSW/28). p=(1+F/14)^(-14) dla F(2,28). Omega squared=(SSB−2*MSE)/(SSB+SSW+MSE). Nie odtwarzano modeli powtarzanych pomiarów, korekt Tukeya, rang ani analizy indywidualnej.
+
+| Wynik | F publikacja | F przeliczone | p przeliczone | omega² przeliczone |
+| --- | ---: | ---: | ---: | ---: |
+| jab | 3.35 | 3.3450 | 0.049813 | 0.1314 |
+| cross | 3.66 | 3.6603 | 0.038710 | 0.1465 |
+| lead hook | 6.49 | 6.4937 | 0.004821 | 0.2617 |
+| rear hook | 13.73 | 13.7292 | 0.000070 | 0.4509 |
+| CMJ | 4.69 | 4.6957 | 0.017435 | 0.1925 |
+| HS | 4.83 | 4.8068 | 0.016046 | 0.1972 |
+| BP | 9.20 | 8.9679 | 0.000977 | 0.3395 |
+
+Cztery wyniki ciosów odtworzone blisko wartości raportowanych. Dla BP F=8,9679 vs 9,20, omega²=0,3395 vs 0,37; nie ustalono powodu rozbieżności (zaokrąglenia, procedura, błąd tabeli lub ekstrakcji), bez danych źródłowych nie rozstrzygać. Przeliczone p dla BP nadal <0,001. Dla wyciskania różnica ROTG−LOTG w zmianie = −9,80 w jednostkach tabeli; dla tylnego sierpa +5565 w jednostkach PowerKube opisanych jako W. Są to kontrasty opisowe, nie potwierdzenie przewagi parami; w publikacji dla BP nie wykazano istotnej przewagi LOTG nad ROTG w Tukeyu. Nie przeliczać skali PowerKube na rzeczywistą moc mechaniczną, nie porównywać bezpośrednio jednostek siły i ciosu.
+
+### 86.2. Attrition Sensitivity Lab — wykonano
+
+Randomizowano po 15 osób, ukończyło LOTG 8 (53,33%), ROTG 12 (80%), CG 11 (73,33%); odpływ 14/45=31,11%. W analizie wrażliwości tylnego sierpa przyjęto średnią zmianę brakujących osób ROTG = 9097−d, LOTG=3532+d (d>=0, arbitralny symetryczny scenariusz niekorzystny dla ROTG). Różnica hipotetycznych pełnych średnich randomizowanych grup = 5565−(3/15+7/15)*d. Nie imputacja rzeczywistych danych, nie ITT, nie CI, nie test istotności. 
+
+| d (jednostki urządzenia) | Hipotetyczna różnica ROTG−LOTG |
+| ---: | ---: |
+| 0.0 | 5565.00 |
+| 2000.0 | 4231.67 |
+| 4000.0 | 2898.33 |
+| 6000.0 | 1565.00 |
+| 8000.0 | 231.67 |
+| 8347.5 | 0.00 |
+| 10000.0 | -1101.67 |
+
+Punkt odwrócenia znaku przy d=8347,5. Nie oszacowano wiarygodnego zakresu d ani powodów braków dla każdej grupy; nie wnioskować, że odwrócenie jest prawdopodobne lub niemożliwe. To wrażliwość średniej, nie p ani dowód przyczynowy. Nie wykazano, że większy odpływ LOTG był skutkiem interwencji. Zachować rozdzielenie wyników uczestników kończących od populacji randomizowanej.
+
+### 86.3. Transfer Gate — praktyczne zastosowanie
+
+Rozdzielać pięć poziomów dowodów: zmiana ogólnej zdolności; zmiana w statycznym specyficznym teście; utrzymanie jakości w powtarzanym zadaniu; transfer do reprezentatywnego zadania decyzyjnego; trwały efekt i praktyczne znaczenie. Nie jest to walidowana skala i poziomy nie są automatycznym następstwem. QB-187 uzasadnia dalsze badania swoistości kierunku ruchu, nie przewagę dowolnego treningu rotacyjnego ani efekt w walce. QB-331 dotyczy odpowiedzi krótkotrwałej, nie długofalowego uczenia. Priorytet: istniejące zadania porównywalne i utrzymywanie jakości, bez dokładania obciążenia, kontaktu czy sprzętu. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian. Brak danych CARLOS i indywidualnej walidacji.
+
+### 86.4. Reprodukcja arytmetyki
+```javascript
+function audit(){const n=[8,12,11],N=31,rows=[["jab",[2399,2961,888],[1852,1582,2372],3.35],["cross",[2739,6952,2529],[4503,5031,3301],3.66],["lead hook",[4002,5911,-16],[5263,3671,3217],6.49],["rear hook",[3532,9097,774],[2930,4971,2978],13.73],["CMJ",[3.08,2.82,.01],[2.11,3.32,1.68],4.69],["HS",[4.45,3.88,.64],[2,3.88,2.44],4.83],["BP",[20.63,10.83,2.27],[7.89,12.4,5.64],9.2]];const tests=rows.map(([name,m,sd,reported])=>{const grand=m.reduce((s,v,i)=>s+n[i]*v,0)/N,ssb=m.reduce((s,v,i)=>s+n[i]*(v-grand)**2,0),ssw=sd.reduce((s,v,i)=>s+(n[i]-1)*v*v,0),F=ssb/2/(ssw/28);return {name,reported,F,p:(1+F/14)**-14,omega:(ssb-2*ssw/28)/(ssb+ssw+ssw/28),diff:m[1]-m[0]};});const shifts=[0,2000,4000,6000,8000,8347.5,10000].map(d=>({d,contrast:5565-(10/15)*d}));return {tests,retention:n.map(x=>x/15),shifts,threshold:5565/(10/15)};}
+console.log(audit());
+```
+
+Powtórne obliczenia identyczne: true. Następny priorytet: audyt kontrolowanych badań wytrzymałości bokserskiej i rozróżnienie transferu krótkiego testu od jakości dłuższych rund, bez powielania kohort.
