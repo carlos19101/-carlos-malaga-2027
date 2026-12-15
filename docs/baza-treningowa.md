@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–319
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–322
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -675,6 +675,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Kalibracja przy krótkiej historii, niepewność parametrów i błędna specyfikacja | 308–313 | uwzględniać estymację bazy, kontrolować ryzyko marginalne i warunkowe, walidować model zależności |
 | Uczenie online, drift i zachowanie odniesienia historycznego | 308–316 | osobno oceniać prognozy i wykrywanie zmiany, zachować zamrożoną bazę oraz historię wersji |
 | Łączna kalibracja dwóch baz, drift kontekstu i kwarantanna aktualizacji | 280, 285–287, 308–319 | kontrolować ryzyko wspólnego alarmu, nie przypisywać zmiany wyniku zdolności bez porównywalności, zamrażać przy nieznanym kontekście |
+| Odtwarzanie stanu, korekty wsteczne i zachowanie decyzji historycznych | 285–287, 314–322 | rozdzielać stan znany w czasie decyzji i stan przeliczony po korekcie; odrzucać niezgodne punkty kontrolne |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -4370,3 +4371,87 @@ console.log(audit());
 ```
 
 Decyzja: łączna kalibracja i kontrola pochodzenia to odrębne zadania; nie interpretować zgodności dwóch modeli jako dowodu rzeczywistej adaptacji. Kolejny priorytet: audytowalne odtworzenie i rollback po spóźnionej korekcie, kontrola stanu oraz wersji. Brak danych CARLOS uniemożliwia rzeczywistą walidację. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
+
+## 82. CARLOS — Self-Correction Intelligence i Model Recovery Engine (15.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, deterministyczny prototyp odtwarzania dwóch stanów CUSUM i adaptacyjnej bazy po korektach, odrzucanie niezgodnych punktów kontrolnych, testy wersji i dostępności czasowej. Nie wdrożenie aplikacji, nie walidacja zawodnika, nie automatyczne cofanie decyzji treningowych.
+
+- QB-320 — Martin Fowler (2005 i 2021), Retroactive Event, Event Sourcing oraz Bitemporal History, https://martinfowler.com/eaaDev/RetroactiveEvent.html ; https://martinfowler.com/eaaDev/EventSourcing.html ; https://martinfowler.com/articles/bitemporal-history.html. Opisy wzorców architektury (indeksowane fragmenty), nie recenzowane badanie sportowe. Odtwarzanie stanu z historii zdarzeń i odróżnienie czasu obowiązywania faktu od czasu jego poznania. Decyzja: korekta jako kolejne zdarzenie, nie podmiana przeszłości; odtwarzanie bez ponawiania skutków zewnętrznych. Nie zaimplementowano infrastruktury event sourcing.
+- QB-321 — Tyler Akidau i wsp. (2015), The Dataflow Model: A Practical Approach to Balancing Correctness, Latency, and Cost in Massive-Scale, Unbounded, Out-of-Order Data Processing, Proceedings of the VLDB Endowment 8:1792–1803; https://research.google/pubs/the-dataflow-model-a-practical-approach-to-balancing-correctness-latency-and-cost-in-massive-scale-unbounded-out-of-order-data-processing/. Rekord wydawcy instytucjonalnego i abstrakt; nie audytowano pełnej pracy. Rozdzielenie event time od processing time, aktualizacja wyników przy danych opóźnionych. Nie dowód skuteczności bokserskiej ani implementacja Dataflow. Decyzja: zapisać osobno czas pomiaru i dostępności, nie używać korekty przed jej dostępnością.
+- QB-322 — W3C (30.04.2013), Constraints of the PROV Data Model, https://www.w3.org/TR/2013/REC-prov-constraints-20130430/Overview.html ; https://www.w3.org/TR/prov-constraints/. Rekomendacja, uzupełnienie QB-285 (PROV-DM). Formalne warunki spójności opisów pochodzenia i kolejności zdarzeń; indeksowane fragmenty, nie pełny audyt normatywny. Nie certyfikuje danych ani autentyczności pochodzenia. Decyzja: jawnie sprawdzać chronologię, wersje, konflikty i zależności.
+
+### 82.1. Recovery Lab — prototyp
+
+Jeden syntetyczny strumień, t = całkowity numer pomiaru, avail = całkowity czas dostępności, rev = wersja od 1, value = skończona liczba w zakresie ±1000 lub null (jawne wycofanie pomiaru, nie zero). Wyłącznie dla widocznych wersji (avail≤at) walidacja formatu, t≤avail, kolejność wersji bez luk i ściśle rosnąca dostępność dla t. Identyczny duplikat jest ignorowany, konflikt tej samej wersji lub brak poprzedniej wersji powoduje wyjątek wymagający wstrzymania interpretacji. Najnowsza widoczna wersja na t, porządek po t, null zachowane w prefiksie, bez aktualizacji modelu. Minimalna kontrola pola avail dotyczy także wpisów przyszłych, więc nie twierdzić o odporności na wszystkie uszkodzone przyszłe wpisy. Nie przyjmować, że czas dostarczony przez źródło jest autentyczny.
+
+Model: b0=0, adaptacyjna baza b←b+0,2*(x−b); C=max(0,C+x−0,25), D=max(0,D+x−b−0,25). Umowne progi 3 i 2, po każdym ważnym pomiarze rejestrowane przekroczenie OR, nie wyłącznie pierwszy alarm. Pominięcie wycofanego pomiaru zamraża stan w jego kroku; model nie uwzględnia czasu między pomiarami. Parametry i początkowa baza celowo proste, nie kalibracja z etapu 81 ani progi SRT. Punkty kontrolne cp zawierają cut, dokładny kanoniczny prefiks i stan po tym prefiksie. Akceptacja tylko przy identycznym prefiksie z obecnego snapshotu, w przeciwnym razie pełne odtworzenie od początku; nie wyszukiwanie najlepszego wcześniejszego punktu. Zaufany punkt kontrolny został wygenerowany w tym samym procesie i tym samym kodem, nie weryfikowano autentyczności stanu ani wersji algorytmu, nie odporność na złośliwe dane. Brak trwałego magazynu, transakcji, uprawnień, wielu strumieni i skutków zewnętrznych.
+
+### 82.2. Testy deterministyczne — wykonano
+
+Sześć obserwacji [1,2,−1,3,2,−2]; każda bez korekty, z korektą x−3 lub wycofaniem. Wyczerpująca enumeracja 3^6 historii; oryginalne wersje dostępne t=1..6, korekty 11..16. Dwa snapshoty at=6 (wiedza przed korektami) i at=16 (po korektach). Porównano kanoniczny snapshot z bezpośrednio skonstruowanym skorygowanym wektorem, odtworzenie całego stanu, zachowanie starego snapshotu i stanu, odporność na odwrócenie kolejności i identyczne duplikaty. Siedem zaufanych punktów kontrolnych (cut=0..6), sprawdzenie zgodności odtworzenia z pełnym przebiegiem oraz przewidywanej akceptacji. Dodatkowo przyszły wpis, opóźniony pierwotny pomiar oraz siedem błędów formatu/wersji. 
+
+| Kontrola | Wynik |
+| --- | ---: |
+| Historie korekt | 729 |
+| Sprawdzenia logiczne | 14590 |
+| Zgodne punkty kontrolne | 1093 |
+| Odrzucone niezgodne punkty kontrolne | 4010 |
+| Rozbieżności | 0 |
+| Historie z inną listą przekroczeń | 725 |
+| Historie ze zmienionym pełnym stanem | 728 |
+| Odrzucone nieprawidłowe wpisy | 7 |
+
+Przykład: korekta drugiego wyniku z +2 na −1 dostępna w czasie 12. Baza b przed korektą 0.430976, C=3.5000, D=0.6549, przekroczenia [2,4,5,6]. Po pełnym odtworzeniu b=0.185216, C=2.2500, D=1.3361, przekroczenia [4,5]. Historyczny snapshot at=6 zachowany. Skorygowane przekroczenia to kontrfaktyczne obliczenie według ustalonego algorytmu, nie alarmy rzeczywiście wydane w przeszłości; nie ma w tym prototypie trwałego rejestru rzeczywiście wydanych prognoz. Częstości zmian wynikają z celowo silnych korekt, nie oszacowanie ryzyka rzeczywistych błędów. Powtórzenie identyczne: true. Odtwarzanie i odniesienie używają tej samej funkcji advance, więc test nie jest niezależnym dowodem poprawności modelu ani jego kalibracji.
+
+### 82.3. Recovery Gate — projekt dalszego wdrożenia
+
+Po zgłoszeniu błędu: zamrozić aktualizację, oznaczyć zakres dotkniętych pomiarów i decyzji, zachować pierwotne zapisy oraz dopisać wersje korekt. Odtworzyć osobny stan od zaufanego zgodnego punktu (lub początku), porównać przebieg, oznaczyć rezultaty jako przeliczone retrospektywnie i zachować rejestr oryginalnych prognoz oraz wersji kodu. Nie emitować nowych powiadomień ani wykonywać starych działań w trakcie replay. Wznowienie wyłącznie po ocenie pochodzenia, porównywalności i autoryzacji przez człowieka. W rzeczywistej architekturze potrzebne są podpisy lub kontrolowane hasze, wersjonowanie parametrów, atomowe zatwierdzenie, rozdzielenie uprawnień oraz testy odporności i prywatności; nie zrealizowano ich tutaj. Nie usuwać prawnie wymaganych korekt/usunięć danych pod pretekstem niezmienności logu. Nie zmieniać planu 3.0, kryteriów SRT, aplikacji, widoczności ani obciążeń. Bez rzeczywistych danych CARLOS nie ma indywidualnej walidacji.
+
+### 82.4. Reprodukcja
+```javascript
+function audit(){
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const initial=()=>({b:0,c:0,d:0,alarms:[],used:0});
+function advance(s,e){if(e.value===null)return s;const x=e.value,r=x-s.b,c=Math.max(0,s.c+x-.25),d=Math.max(0,s.d+r-.25);return {b:s.b+.2*r,c,d,alarms:c>3||d>2?[...s.alarms,e.t]:s.alarms,used:s.used+1};}
+function snapshot(log,at){
+if(!Number.isSafeInteger(at)||at<0||!Array.isArray(log))throw Error("format");
+const groups=new Map();
+for(const e of log){
+ if(!e||!Number.isSafeInteger(e.avail)||e.avail<0)throw Error("availability");
+ if(e.avail>at)continue;
+ if(!Number.isSafeInteger(e.t)||e.t<1||e.t>e.avail||!Number.isSafeInteger(e.rev)||e.rev<1||!(e.value===null||typeof e.value==="number"&&Number.isFinite(e.value)&&Math.abs(e.value)<=1000))throw Error("format");
+ const row={t:e.t,rev:e.rev,avail:e.avail,value:e.value};
+ if(!groups.has(e.t))groups.set(e.t,new Map());
+ const g=groups.get(e.t);if(g.has(e.rev)&&!equal(g.get(e.rev),row))throw Error("conflict");g.set(e.rev,row);
+}
+return [...groups.values()].map(g=>{const a=[...g.values()].sort((x,y)=>x.rev-y.rev);for(let i=0;i<a.length;i++){if(a[i].rev!==i+1||(i&&a[i].avail<=a[i-1].avail))throw Error("revision");}return a.at(-1);}).sort((x,y)=>x.t-y.t);
+}
+function replay(rows,cp=null){
+ let state=initial(),start=0,accepted=false;
+ if(cp&&equal(rows.filter(e=>e.t<=cp.cut),cp.prefix)){state=cp.state;start=cp.cut;accepted=true;}
+ for(const e of rows)if(e.t>start)state=advance(state,e);
+ return {state,accepted};
+}
+const original=[1,2,-1,3,2,-2].map((value,i)=>({t:i+1,rev:1,avail:i+1,value}));
+const old=snapshot(original,6),oldState=replay(old).state;
+const cps=Array.from({length:7},(_,cut)=>({cut,prefix:old.filter(e=>e.t<=cut),state:replay(old.filter(e=>e.t<=cut)).state}));
+let histories=0,checks=0,accepted=0,rejected=0,errors=0,changedAlarm=0,naiveDifferent=0;
+function check(b){checks++;if(!b)errors++;}
+for(let k=0;k<3**6;k++){
+ const log=original.slice(),clean=original.slice();
+ for(let i=0;i<6;i++){const mode=Math.floor(k/3**i)%3;if(mode){const e={t:i+1,rev:2,avail:11+i,value:mode===1?original[i].value-3:null};log.push(e);clean[i]=e;}}
+ histories++;const rows=snapshot(log,16),correct=replay(clean).state;
+ check(equal(rows,clean));check(equal(replay(rows).state,correct));check(equal(snapshot(log,6),old));check(equal(replay(snapshot(log,6)).state,oldState));check(equal(snapshot([...log].reverse(),16),rows));check(equal(snapshot([...log,...log],16),rows));
+ if(!equal(oldState.alarms,correct.alarms))changedAlarm++;
+ if(!equal(oldState,correct))naiveDifferent++;
+ for(const cp of cps){const r=replay(rows,cp);check(equal(r.state,correct));const expected=clean.slice(0,cp.cut).every(e=>e.rev===1);check(r.accepted===expected);if(r.accepted)accepted++;else rejected++;}
+}
+const extra=[{t:7,rev:1,avail:17,value:2}];check(equal(snapshot([...original,...extra],16),old));
+const late=[...original.filter(e=>e.t!==3),{t:3,rev:1,avail:12,value:-1}];check(snapshot(late,6).length===5);check(equal(replay(snapshot(late,16)).state,oldState));
+let invalid=0;for(const e of [{...original[0],value:9},{t:1,rev:3,avail:10,value:1},{t:1,rev:2,avail:1,value:2},{t:1,rev:2,avail:10,value:NaN},{t:12,rev:1,avail:10,value:2},{t:1,rev:0,avail:10,value:2},{t:1,rev:2,avail:10,value:"2"}]){let caught=false;try{snapshot([...original,e],16);}catch{caught=true;}check(caught);invalid++;}
+return {histories,checks,accepted,rejected,errors,changedAlarm,naiveDifferent,invalid,oldState,example:replay(snapshot([...original,{t:2,rev:2,avail:12,value:-1}],16)).state};
+}
+console.log(audit());
+```
+
+Decyzja: rozdzielać historyczną wiedzę, aktualny stan po korekcie oraz faktycznie wykonane działania. Kolejny priorytet: niezależny audyt integralności punktu kontrolnego, wersji algorytmu, konfliktów wielostrumieniowych i atomowości wznowienia.
