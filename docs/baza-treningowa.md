@@ -6769,3 +6769,139 @@ function audit106(F){
 }
 console.log(audit106(F));
 ```
+
+## 107. CARLOS — Validation Engineering P0: Rest State & Observation Completeness Intelligence (16.12.2026)
+
+Zakres: izolowany adapter zamknięcia dnia dla sRPE, odróżnienie planu, wykonania, odpoczynku i braków. Punkt wyjścia blob 6df325bf420910e38cbfbc9fc06fdd44fb2eb518, 366 rekordów, 106 rozdziałów, 6771 linii. Bez nowych publikacji (wykorzystano istniejące QB-242–244 i 359), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Odczyt main.jsx (0bcf20dec80774c882031e7715efaa0f38e7a3cb), weeklySnapshot.js (fcaf4d4cc3efeeaeffe723c96b696f0199f8ba18), loadMap.js (763cc39ec7724f0486c229e8a14233ed6e3b4400). Mapowania verifierTrainingRecords i weeklySnapshotRecords nie przekazują logStatus, mimo obecności aliasu w schema. rollingWindow liczy daysWithData z datowanych wierszy i availabilityDays z rozpiętości, nie z dowodu kompletności. Funkcje aktywności różnią się semantyką: weeklySnapshot uwzględnia kategorię, loadMap dodatnie metryki. Nie wnioskować z braku aktywności o odpoczynku. Nie uruchomiono pełnej aplikacji.
+
+### 107.1. Kontrakt zamknięcia dnia
+
+Zakres to wyłącznie suma obciążeń sesyjnych sRPE, nie całkowity stres fizjologiczny, ruch codzienny ani regeneracja. Dzień może mieć status closed-rest (jawne poświadczenie braku sesji w zakresie, brak zaakceptowanych sesji), closed-active (jawne poświadczenie kompletnej listy kanonicznych ID zgodnej z zaakceptowanym podzbiorem), open-recorded (obserwacje bez zamknięcia), open-empty (brak obserwacji i zamknięcia), unverified (poświadczenie bez wymaganej etykiety dowodu lub zakresu) albo conflict. Plan odpoczynku i pominięta pojedyncza sesja nie stanowią dowodu braku innych treningów; w teście pozostają poza wejściem zamknięcia. Brak planu także nie znaczy brak treningu. Nie utożsamiać potwierdzonego wykonania jednej sesji z kompletnym dniem. Własne założenie testowe: etykieta attested i scope=session-srpe są umownymi poświadczeniami, nie autoryzacją lub zweryfikowanym dowodem; plan nie jest przetwarzany przez funkcję. Nie nakładać obowiązku codziennego potwierdzania na zawodnika.
+
+Prototyp 106 rozszerzono w izolacji o acceptedEvidence (kanoniczny ID, dzień, AU) dla zaakceptowanego okna. Nie nadpisano istniejącego kodu. Adapter closeDays dostaje 28 kolejnych dni, jawne poświadczenia zamknięcia oraz wynik prototypu. Rozbieżna lista ID, potwierdzony odpoczynek ze zarejestrowaną sesją, wielokrotne poświadczenia bez rozstrzygnięcia i wadliwy upstream blokują wynik zamkniętego zakresu. Przy blokadzie upstream closedDays=null, lokalne statusy są tylko diagnostyką; nie traktować ich jako potwierdzenia zamknięcia. Liczba lokalnie zamkniętych dni przy konflikcie w innym dniu nie oznacza kompletności. Wartość observed zachowuje sumę zaobserwowaną przez 106, również null dla braku sesji. Wartość total istnieje wyłącznie przy pełnym zamknięciu zakresu i poprawnym upstream. Nie uzupełniamy otwartych dni zerami. Przy całym zakresie potwierdzonego odpoczynku total=0 AU i ratio=null, nie ocena zerowego stresu. Przy potwierdzonym dodatnim wcześniejszym obciążeniu i całkowicie zamkniętych ostatnich 7 dniach bez sesji ratio=0; przy zerowym mianowniku ratio=null. Iloraz obliczany odrębnie dla zamkniętego zakresu, nie odblokowanie oryginalnego kandydata produkcyjnego; żadnej autoryzacji treningowej.
+
+### 107.2. Testy — wykonano
+
+26 środkowych dni z syntetycznym potwierdzeniem odpoczynku; pierwszy (19.11.2026, część 21-dniowa) i ostatni (16.12.2026, część 7-dniowa) przyjmują każdy 12 wariantów: odpoczynek, zamknięta aktywność 300 AU, otwarta aktywność, brak wpisu, plan odpoczynku, pominięcie planu, konflikt odpoczynku z aktywnością, brak deklarowanej sesji, wadliwe sRPE, brak atestacji, błędne ID, powtórzone poświadczenie. 12×12 konfiguracji. Plan i pominięcie są kontrolami negatywnymi; nie są przekazywane jako dowód, nie jest to test parsera planu. Sprawdzono stan, oba skrajne dni, total/ratio, liczbę zamkniętych dni, brak autoryzacji oraz odwrócenie kolejności sesji i poświadczeń. Pięć dodatkowych przypadków oraz kontrola regresji 106 (która uruchamia 104). Suma 300 AU i pełna lista ID przyjęte samodzielnie.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 144 |
+| Zamknięty zakres | 4 |
+| Częściowy zakres | 45 |
+| Blokada | 95 |
+| Zamknięty zakres z ilorazem 0 | 1 |
+| Zamknięty zakres z niezdefiniowanym ilorazem | 2 |
+| Nowe złożone asercje | 870 |
+| Rozbieżności | 0 |
+| Powtórzone asercje 106 / 104 | 1982 / 2357 |
+
+Powtórne obliczenia identyczne: true. Nie jest to empiryczna częstość braków lub blokad. Regresja dotyczy niezmienionego adaptera 106, nie pełnych testów nowej integracji produkcyjnej.
+
+| Pierwszy dzień | Ostatni dzień | Dokładna suma zakresu AU | Iloraz zamkniętego zakresu | Kandydat 106 |
+| --- | --- | ---: | ---: | ---: |
+| rest | rest | 0 | null | null |
+| rest | active | 300 | null | null |
+| active | rest | 300 | 0 | 0 |
+| active | active | 600 | 3 | 3 |
+
+### 107.3. Ograniczenia i decyzja
+
+Adapter nie implementuje rzeczywistej kompletności źródeł, zaufania, zamknięcia czasowego dnia, rewizji poświadczeń, statusów sesji planowanych/odwołanych w pełnym mapperze, nieaktywnych wierszy, pełnego schematu ani obsługi częściowych danych. Nie dopuszczać zamknięcia dzisiejszego dnia na podstawie porannego braku aktywności. Badanie posługuje się zakończonymi hipotetycznymi dniami, nawet jeśli dzisiejsza data jest datą testu. Fałszywa atestacja nadal może dać fałszywe zamknięcie; nie zbadano mechanizmu dowodu lub korekt. Powtórzone identyczne poświadczenia celowo blokują przed wdrożeniem wersjonowania, mogą powodować nadmiarową blokadę. Brak weryfikacji stref czasowych, rzeczywistych danych CARLOS, integracji E2E i indywidualnej skuteczności. Pierwsze uruchomienie skryptu zostało przerwane błędem składni generatora tekstu, przed obliczeniami i zapisem. Nie wprowadzać nowych wymagań monitorowania. Następny etap 108: wersjonowanie poświadczeń zamknięcia, odcięcie as-of oraz ponowne otwarcie dnia po opóźnionym wpisie. Produkcja, plan 3.0 i SRT pozostają bez zmian.
+
+### 107.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 107 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić poniższy kod. Nie używać new Function dla niezweryfikowanego kodu produkcyjnego.
+
+```javascript
+function build107(F){
+ const code=F["docs/baza-treningowa.md"].slice(F["docs/baza-treningowa.md"].indexOf("## 106.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit106\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {build106,audit106};")();
+ const prior=lib.build106(F).next;
+ let src=prior.pipeline.toString();
+ for(const [a,b] of [["const accepted=[],history=[];","const accepted=[],history=[],acceptedEvidence=[];"],["for(const group of groups.values())","for(const [canonical,group] of groups)"],["accepted.push(record);","accepted.push(record);acceptedEvidence.push({id:canonical,day:v.date,au:v.srpe});"],["trainingAuthorization:false,evidence","trainingAuthorization:false,acceptedEvidence,evidence"]]){
+ if(src.split(a).length!==2)throw Error("marker "+a);src=src.replace(a,b);}
+ return {deps:prior.setup(F),pipeline:new Function("return ("+src+");")(),prior,regression:()=>lib.audit106(F)};
+}
+function closeDays(days,claims,upstream){
+ const out=[],byDay=new Map(),observed=new Map(),seen=new Set();let malformed=false;
+ const validId=x=>typeof x==="string"&&x.length>0;
+ if(!Array.isArray(days)||days.length!==28||new Set(days).size!==28||days.some((day,i)=>typeof day!=="string"||!Number.isFinite(Date.parse(day+"T00:00:00Z"))||new Date(Date.parse(day+"T00:00:00Z")).toISOString().slice(0,10)!==day||(i&&Date.parse(day+"T00:00:00Z")-Date.parse(days[i-1]+"T00:00:00Z")!==86400000))||!Array.isArray(claims)||!Array.isArray(upstream?.acceptedEvidence))return {state:"invalid-input",total:null,ratio:null,trainingAuthorization:false};
+ const allowed=new Set(days);
+ for(const c of claims){
+ if(!c||!allowed.has(c.day)||!["rest","active"].includes(c.kind)||!Array.isArray(c.ids)||c.ids.some(x=>!validId(x))||new Set(c.ids).size!==c.ids.length){malformed=true;continue;}
+ if(!byDay.has(c.day))byDay.set(c.day,[]);
+ byDay.get(c.day).push(c);
+ }
+ for(const r of upstream.acceptedEvidence){
+ if(!r||!allowed.has(r.day)||!validId(r.id)||!Number.isFinite(r.au)||r.au<0||seen.has(r.id)){malformed=true;continue;}
+ seen.add(r.id);if(!observed.has(r.day))observed.set(r.day,[]);observed.get(r.day).push(r);
+ }
+ for(const day of days){
+ const records=observed.get(day)||[],list=byDay.get(day)||[],ids=records.map(r=>r.id).sort(),sum=records.reduce((a,r)=>a+r.au,0);
+ let state=records.length?"open-recorded":"open-empty",exact=null;
+ if(!Number.isFinite(sum)){malformed=true;state="conflict";}
+ else if(list.length>1)state="conflict";
+ else if(list.length===1){const c=list[0];
+ if(c.evidence!=="attested"||c.scope!=="session-srpe")state="unverified";
+ else if(c.kind==="rest"){if(c.ids.length||ids.length)state="conflict";else{state="closed-rest";exact=0;}}
+ else if(!ids.length||JSON.stringify(ids)!==JSON.stringify(c.ids.slice().sort()))state="conflict";
+ else {state="closed-active";exact=sum;}
+ }
+ out.push({day,state,observed:records.length?sum:null,exact});
+ }
+ const qualityBlocked=malformed||!["candidate-only","not-computable"].includes(upstream.state);
+ const conflicts=out.filter(x=>x.state==="conflict").length;
+ const closed=out.filter(x=>x.exact!==null).length;
+ const complete=!qualityBlocked&&!conflicts&&closed===28;
+ const acute=complete?out.slice(-7).reduce((a,r)=>a+r.exact,0):null,chronic=complete?out.slice(0,21).reduce((a,r)=>a+r.exact,0):null;
+ const finite=complete&&Number.isFinite(acute)&&Number.isFinite(chronic)&&Number.isFinite(acute+chronic)&&(!chronic||Number.isFinite(3*acute/chronic));
+ return {state:qualityBlocked||conflicts||complete&&!finite?"blocked":complete?"closed-scope":"partial",closedDays:qualityBlocked?null:closed,conflicts,observed:upstream.observedSrpe,total:finite?acute+chronic:null,acute:finite?acute:null,chronic:finite?chronic:null,ratio:finite&&chronic>0?3*acute/chronic:null,days:out,trainingAuthorization:false};
+}
+function audit107(F){
+ const {pipeline,deps,prior,regression}=build107(F),today="2026-12-16",days=Array.from({length:28},(_,i)=>new Date(Date.parse(today+"T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const base=(id,day,delta={})=>({Date:day,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300",...delta});
+ const claim=(day,kind,ids=[],delta={})=>({day,kind,ids,evidence:"attested",scope:"session-srpe",...delta});
+ const reg=new Map(["a","b"].map(id=>[JSON.stringify(["manual",id]),id]));
+ const variants=[
+ ["rest",(d,id)=>({rows:[],claims:[claim(d,"rest")]}),"closed-rest",0,false],
+ ["active",(d,id)=>({rows:[base(id,d)],claims:[claim(d,"active",[id])]}),"closed-active",300,false],
+ ["active-open",(d,id)=>({rows:[base(id,d)],claims:[]}),"open-recorded",null,false],
+ ["unknown",(d,id)=>({rows:[],claims:[]}),"open-empty",null,false],
+ ["planned-rest",(d,id)=>({rows:[],claims:[],plan:{day:d,status:"planned-rest"}}),"open-empty",null,false],
+ ["skipped",(d,id)=>({rows:[],claims:[],plan:{day:d,status:"skipped"}}),"open-empty",null,false],
+ ["rest-conflict",(d,id)=>({rows:[base(id,d)],claims:[claim(d,"rest")]}),"conflict",null,false],
+ ["missing-active",(d,id)=>({rows:[],claims:[claim(d,"active",[id])]}),"conflict",null,false],
+ ["invalid-measurement",(d,id)=>({rows:[base(id,d,{sRPE:"30"})],claims:[claim(d,"active",[id])]}),"conflict",null,true],
+ ["unattested",(d,id)=>({rows:[],claims:[claim(d,"rest",[],{evidence:"unknown"})]}),"unverified",null,false],
+ ["wrong-id",(d,id)=>({rows:[base(id,d)],claims:[claim(d,"active",["other"])]}),"conflict",null,false],
+ ["duplicate-claim",(d,id)=>({rows:[],claims:[claim(d,"rest"),claim(d,"rest")]}),"conflict",null,false]
+ ];
+ let cases=0,checks=0,errors=0,complete=0,partial=0,blocked=0,zeroRatio=0,undefinedRatio=0;const ck=x=>{checks++;if(!x)errors++;};const examples=[];
+ const fixed=days.slice(1,-1).map(d=>claim(d,"rest"));
+ for(const [na,fa,sa,va,ba] of variants)for(const [nb,fb,sb,vb,bb] of variants){
+ const a=fa(days[0],"a"),b=fb(days[27],"b"),rows=[...a.rows,...b.rows],claims=[...fixed,...a.claims,...b.claims];
+ const p=pipeline(rows,today,reg,"available",deps),r=closeDays(days,claims,p);
+ const want=ba||bb||sa==="conflict"||sb==="conflict"?"blocked":va!==null&&vb!==null?"closed-scope":"partial";
+ ck(r.state===want);ck(r.days[0].state===sa&&r.days[27].state===sb);
+ ck(r.total===(want==="closed-scope"?va+vb:null)&&r.ratio===(want==="closed-scope"&&va>0?3*vb/va:null));
+ ck(r.closedDays===(ba||bb?null:26+ +(va!==null)+ +(vb!==null)));
+ ck(r.trainingAuthorization===false);
+ ck(JSON.stringify(r)===JSON.stringify(closeDays(days,claims.slice().reverse(),pipeline(rows.slice().reverse(),today,reg,"available",deps))));
+ if(want==="closed-scope"){complete++;zeroRatio+=+(r.ratio===0);undefinedRatio+=+(r.ratio===null);examples.push({old:na,newer:nb,total:r.total,ratio:r.ratio,legacy:p.candidateRatio});}else if(want==="blocked")blocked++;else partial++;
+ cases++;
+ }
+ const none=pipeline([],today,reg,"available",deps),allRest=days.map(d=>claim(d,"rest"));
+ const unavailable=pipeline([],today,reg,"unavailable",deps),extra=[
+ ["unavailable",closeDays(days,allRest,unavailable),"blocked",null],
+ ["no-claims",closeDays(days,[],none),"partial",null],
+ ["bad-scope",closeDays(days,allRest.map(c=>({...c,scope:"planned"})),none),"partial",null],
+ ["all-rest",closeDays(days,allRest,none),"closed-scope",0],
+ ["duplicate-days",closeDays([...days.slice(0,27),days[26]],allRest,none),"invalid-input",null]
+ ];
+ for(const [name,r,state,total] of extra)ck(r.state===state&&r.total===total&&r.ratio===null&&r.trainingAuthorization===false);
+ const baseline=regression();ck(baseline.errors===0&&baseline.checks===1982&&baseline.regression.errors===0&&baseline.regression.checks===2357);
+ return {cases,checks,errors,complete,partial,blocked,zeroRatio,undefinedRatio,examples,extra:extra.map(([name,r])=>({name,state:r.state,total:r.total})),regression:{checks:baseline.checks,errors:baseline.errors,prior:baseline.regression}};
+}
+console.log(audit107(F));
+```
