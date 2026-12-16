@@ -6905,3 +6905,147 @@ function audit107(F){
 }
 console.log(audit107(F));
 ```
+
+## 108. CARLOS — Validation Engineering P0: Dynamic Day Closure & Delayed Observation Intelligence (16.12.2026)
+
+Zakres: odtworzenie prototypu 107, izolowana kontrola wersji obserwacji i poświadczeń zamknięcia dnia z odcięciem as-of, ponowne otwarcie po zmianie danych. Punkt wyjścia blob 2202ee4c209296e89be11bbb27a95b4d16042d12, 366 rekordów, 107 rozdziałów, 6907 linii. Bez nowych publikacji (wykorzystano QB-354, 366 i wcześniejsze etapy), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 108.1. Kontrakt temporalny
+
+Oddzielić datę sesji i czas dostępności wersji. Odcinać wersje późniejsze niż cut, zanim rozstrzygamy ich zawartość; brak poprawnego czasu dostępności blokuje również rekonstrukcję wcześniejszą. Wersje od 1 bez luk, rosnący czas dostępności, identyczne kopie wersji idempotentne (normalizacja kolejności płaskich kluczy wiersza i listy ID); sprzeczne wersje blokują. Obserwacje grupowane według pary source/id; wycofanie usuwa aktywną obserwację z danego snapshotu, nie historię. Stały syntetyczny rejestr z 106/107, nie wersjonowano go równocześnie. Ścisłe UTC do sekund, daty etykietowane kalendarzem Europe/Warsaw. Poświadczenie closed dopiero gdy jego lokalna data dostępności jest późniejsza od poświadczanego dnia. To ograniczenie badawcze, a nie potwierdzenie prawdziwego wykonania czy czasu przyjęcia danych. Nie zamykać dnia rano ani na podstawie planu.
+
+Każda widoczna rewizja obserwacji aktualizuje watermark zarówno starego, jak i nowego dnia (także wycofanie). Jeśli poświadczenie nie jest ściśle późniejsze niż ostatnia zmiana, przestaje być podstawą zamknięcia: reopened, brak exact total. Równe czasy traktowane konserwatywnie jako nierozstrzygnięte. Wymagać nowego poświadczenia, nie zamykać automatycznie po korekcie lub usunięciu sesji. Nawet przy niezmienionym ID i tej samej sumie zmiana widocznej wersji powoduje ponowne otwarcie. Rewizja poświadczenia revoked pozostawia dzień otwarty. Pozostałe warunki 107 zachowane: aktywne zamknięcie wymaga zgodności listy kanonicznych ID z zaakceptowanymi obserwacjami, upstream blocked ma pierwszeństwo, brak kompletności nie daje zera, trainingAuthorization=false.
+
+### 108.2. Testy — wykonano
+
+28 dni od 19.11 do 16.12.2026 w syntetycznym zakończonym okresie. Dla każdej pozycji: wszystkie dni zadeklarowane rest 17.12 00:00 UTC, opóźniona sesja 300 AU o 01:00, nowe poświadczenie o 02:00, korekta do 360 AU o 03:00, nowe poświadczenie o 04:00, wycofanie o 05:00, ponowne poświadczenie odpoczynku o 06:00. Daty 17.12 to hipotetyczne czasy testu, nie faktyczne zdarzenia CARLOS. Siedem odcięć dla każdej pozycji, 196 konfiguracji. Sześć asercji na konfigurację (stan, suma/iloraz, liczba dni, lista reopened, brak autoryzacji i odwrócenie/duplikacja historii). Dodatkowe przypadki: granice północy lokalnej, brak czasu, luka, konflikt wersji, przyszły konflikt, wycofanie zamknięcia, błędna lista ID, jednakowy czas, przeniesienie dnia i błędny sRPE. Oczekiwane wartości pochodzą z jawnej sekwencji eksperymentu, nie z danych rzeczywistych.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 196 |
+| Zamknięty zakres | 112 |
+| Częściowy zakres po ponownym otwarciu | 84 |
+| Dodatkowe scenariusze | 13 |
+| Nowe złożone asercje | 1191 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 107 / 106 / 104 | 870 / 1982 / 2357 |
+
+Powtórne obliczenia identyczne: true. Nie sumować powtórzonych testów jako nowych. Scenariusze sztuczne bez wag probabilistycznych, nie częstość błędów. Regresja dotyczy niezmienionych wcześniejszych prototypów.
+
+Przykład ostatniego dnia:
+
+| Odcięcie 17.12.2026 | Stan | Zamknięte dni | Suma zakresu AU | Iloraz |
+| --- | --- | ---: | ---: | ---: |
+| 0:00 UTC | closed-scope | 28 | 0 | null |
+| 1:00 UTC | partial | 27 | null | null |
+| 2:00 UTC | closed-scope | 28 | 300 | null |
+| 3:00 UTC | partial | 27 | null | null |
+| 4:00 UTC | closed-scope | 28 | 360 | null |
+| 5:00 UTC | partial | 27 | null | null |
+| 6:00 UTC | closed-scope | 28 | 0 | null |
+
+Wcześniejszy stan przy tym samym cut pozostaje odtwarzalny mimo później dostępnych wersji. Nie zapisywano faktycznej historii wydanych decyzji. Zero mianownika nie daje ilorazu. Wycofanie nie oznacza potwierdzenia odpoczynku — dopiero nowe poświadczenie pozwala warunkowo odtworzyć zero.
+
+### 108.3. Ograniczenia i decyzja
+
+Prototyp nie implementuje zaufanego zegara, autentyczności etykiety attested, praw dostępu, wersjonowania globalnego rejestru, pełnej walidacji schematu zdarzeń ani wielu źródeł. Walidacja date dotyczy prostych syntetycznych wierszy; aliasy pozostawiono do upstream. Watermark dotyczy jawnego Date, nie wszystkich możliwych konfliktów aliasów czy zmian rejestru. Nie obsługiwano sesji przekraczających północ, utraty surowych nagłówków, powiązania wersji z konkretnym dowodem zewnętrznym ani zmian strefy zawodnika. Test północy w grudniu, nie pełne testy DST. Dokładna równość sygnatur zależy od wąskiego schematu, brak ogólnej kanonizacji i ograniczeń zasobów. Poświadczenie zawiera listę ID, nie kryptograficzne powiązanie z konkretnymi wersjami danych; jeśli czas dostępności jest błędny, kontrola może zawieść. Parametry i politykę przyjęto samodzielnie, nie wprowadzać obowiązku poświadczania dni. Nie analizowano danych CARLOS, nie potwierdzono indywidualnej skuteczności ani gotowości produkcyjnej. Kolejny priorytet 109: wspólne odcięcie wersji rejestru, obserwacji i poświadczeń, test zmian tożsamości bez zmiany surowej sesji oraz jawne powiązanie poświadczenia z wersją dowodu. Produkcja, plan 3.0, SRT i priorytet półmaratonu pozostają bez zmian.
+
+### 108.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 108 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function build108(F){
+ const code=F["docs/baza-treningowa.md"].slice(F["docs/baza-treningowa.md"].indexOf("## 107.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit107\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {build107,closeDays,audit107};")();
+ return {...lib,...lib.build107(F)};
+}
+function evaluate108(days,observations,closures,cut,reg,lib){
+ const fail=reason=>({state:"history-blocked",total:null,ratio:null,reason,trainingAuthorization:false});
+ const utc=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(Date.parse(x)).toISOString()===x.replace("Z",".000Z");
+ const dayOK=x=>typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)&&utc(x+"T00:00:00Z");
+ const fmt=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Warsaw",year:"numeric",month:"2-digit",day:"2-digit"});
+ const localDay=t=>{const p=Object.fromEntries(fmt.formatToParts(new Date(t)).map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`;};
+ const stable=x=>JSON.stringify(Object.fromEntries(Object.entries(x).sort(([a],[b])=>a<b?-1:a>b?1:0)));
+ if(!utc(cut)||!Array.isArray(days)||days.length!==28||days.some((x,i)=>!dayOK(x)||(i&&Date.parse(x)-Date.parse(days[i-1])!==86400000))||!Array.isArray(observations)||!Array.isArray(closures))return fail("input");
+ function versions(events,key,validate){
+ const groups=new Map();
+ for(const e of events){
+ if(!e||!utc(e.available))return null;
+ if(e.available>cut)continue;
+ if(!Number.isSafeInteger(e.rev)||e.rev<1||!validate(e))return null;
+ const k=key(e);if(!groups.has(k))groups.set(k,new Map());
+ const g=groups.get(k),sig=stable(e);if(g.has(e.rev)&&g.get(e.rev).sig!==sig)return null;g.set(e.rev,{e,sig});
+ }
+ const result=[];
+ for(const g of groups.values()){
+ const list=[...g.values()].map(x=>x.e).sort((a,b)=>a.rev-b.rev);
+ if(list.some((e,i)=>e.rev!==i+1||(i&&e.available<=list[i-1].available)))return null;result.push(list);
+ }
+ return result;
+ }
+ const scalarRow=r=>r&&typeof r==="object"&&!Array.isArray(r)&&Object.values(r).every(v=>v===null||typeof v==="string"||typeof v==="number"&&Number.isFinite(v));
+ // Flat, explicit synthetic event schema; row text is canonicalized for replay.
+ const obs=observations.map(e=>e&&e.row&&scalarRow(e.row)?{...e,row:Object.fromEntries(Object.entries(e.row).sort(([a],[b])=>a<b?-1:a>b?1:0))}:e);
+ const histories=versions(obs,e=>JSON.stringify([e.source,e.id]),e=>typeof e.source==="string"&&e.source!==""&&typeof e.id==="string"&&e.id!==""&&(e.status==="withdrawn"&&e.row===null||e.status==="recorded"&&scalarRow(e.row)&&e.row.Source===e.source&&e.row.Session_ID===e.id&&dayOK(e.row.Date)&&e.row.Date<=localDay(e.available)));
+ if(!histories)return fail("observation-history");
+ const changes=new Map(),rows=[];
+ for(const list of histories){
+ let prev=null;for(const e of list){for(const day of new Set([prev,e.row?.Date].filter(Boolean))){if(!changes.has(day)||changes.get(day)<e.available)changes.set(day,e.available);}prev=e.row?.Date??null;}
+ const last=list.at(-1);if(last.status==="recorded")rows.push(last.row);
+ }
+ const clean=closures.map(e=>e&&Array.isArray(e.ids)?{...e,ids:e.ids.slice().sort()}:e);
+ const closed=versions(clean,e=>e.day,e=>dayOK(e.day)&&days.includes(e.day)&&["closed","revoked"].includes(e.status)&&e.evidence==="attested"&&e.scope==="session-srpe"&&Array.isArray(e.ids)&&e.ids.every(x=>typeof x==="string"&&x!=="")&&new Set(e.ids).size===e.ids.length&&(e.status==="revoked"&&e.ids.length===0||e.status==="closed"&&["rest","active"].includes(e.kind)&&localDay(e.available)>e.day));
+ if(!closed)return fail("closure-history");
+ const claims=[],reopened=[];
+ for(const list of closed){
+ const e=list.at(-1);if(e.status==="revoked")continue;
+ if(changes.has(e.day)&&changes.get(e.day)>=e.available){reopened.push(e.day);continue;}
+ claims.push({day:e.day,kind:e.kind,ids:e.ids,evidence:e.evidence,scope:e.scope});
+ }
+ const p=lib.pipeline(rows,days.at(-1),reg,"available",lib.deps);
+ const r=lib.closeDays(days,claims,p);
+ return {state:r.state,total:r.total,ratio:r.ratio,closedDays:r.closedDays,reopened:reopened.sort(),trainingAuthorization:false};
+}
+function audit108(F){
+ const lib=build108(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const t=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`;
+ const reg=new Map([[JSON.stringify(["manual","a"]),"a"]]);
+ const close=(day,rev,available,kind="rest",ids=[],status="closed")=>({day,rev,available,kind,ids,status,evidence:"attested",scope:"session-srpe"});
+ const row=(day,rpe)=>({Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:String(rpe),sRPE:String(60*rpe)});
+ const obs=(day,rev,available,rpe,status="recorded")=>({source:"manual",id:"a",rev,available,status,row:status==="withdrawn"?null:row(day,rpe)});
+ const rest=days.map(day=>close(day,1,t(0)));
+ let checks=0,errors=0,cases=0,reopened=0,closed=0,partial=0;const ck=x=>{checks++;if(!x)errors++;};const examples=[];
+ for(const day of days){
+ const events=[obs(day,1,t(1),5),obs(day,2,t(3),6),obs(day,3,t(5),0,"withdrawn")];
+ const log=[...rest,close(day,2,t(2),"active",["a"]),close(day,3,t(4),"active",["a"]),close(day,4,t(6))];
+ for(let h=0;h<=6;h++){
+ const r=evaluate108(days,events,log,t(h),reg,lib),expect=[0,null,300,null,360,null,0][h],open=h%2===1,expectedRatio=!open&&expect>0&&days.indexOf(day)<21?0:null;
+ ck(r.state===(open?"partial":"closed-scope"));ck(r.total===expect&&r.ratio===expectedRatio);ck(r.closedDays===(open?27:28));ck(JSON.stringify(r.reopened)===(open?JSON.stringify([day]):"[]"));ck(r.trainingAuthorization===false);
+ ck(JSON.stringify(r)===JSON.stringify(evaluate108(days,events.concat(events).reverse(),log.concat(log).reverse(),t(h),reg,lib)));
+ if(open){reopened++;partial++;}else closed++;cases++;
+ if(day===days[27])examples.push({h,...r});
+ }
+ }
+ const day=days[27],one=obs(day,1,t(1),5);
+ const casesExtra=[
+ ["premature",[],[...rest.slice(0,-1),close(day,1,"2026-12-16T22:59:59Z")],t(0),"history-blocked",null],
+ ["local-midnight",[],[...rest.slice(0,-1),close(day,1,"2026-12-16T23:00:00Z")],t(0),"closed-scope",0],
+ ["before-midnight",[],rest,"2026-12-16T22:59:59Z","partial",null],
+ ["gap",[one,obs(day,3,t(3),6)],rest,t(3),"history-blocked",null],
+ ["same-version-conflict",[one,obs(day,1,t(1),6)],rest,t(1),"history-blocked",null],
+ ["unknown-time",[{...one,available:"?"}],rest,t(0),"history-blocked",null],
+ ["future-conflict",[one,obs(day,2,t(3),6),obs(day,2,t(3),7)],rest,t(1),"partial",null],
+ ["closure-conflict",[],[...rest,close(day,1,t(0),"active",["a"])],t(0),"history-blocked",null],
+ ["revoked",[],[...rest,close(day,2,t(2),"rest",[],"revoked")],t(2),"partial",null],
+ ["wrong-list",[one],[...rest,close(day,2,t(2),"active",["b"])],t(2),"blocked",null],
+ ["equal-clock",[one],[...rest,close(day,2,t(1),"active",["a"])],t(1),"partial",null],
+ ["moved-day",[obs(days[0],1,t(1),5),obs(day,2,t(3),5)],[...rest,close(days[0],2,t(2),"active",["a"])],t(3),"partial",null],
+ ["invalid-measurement",[{...one,row:{...one.row,sRPE:"30"}}],[...rest,close(day,2,t(2),"active",["a"])],t(2),"blocked",null]
+ ];
+ const extra=casesExtra.map(([name,ev,log,cut,state,total])=>{const r=evaluate108(days,ev,log,cut,reg,lib);ck(r.state===state&&r.total===total&&r.trainingAuthorization===false);if(name==="moved-day")ck(JSON.stringify(r.reopened)===JSON.stringify([days[0],day]));return {name,state:r.state,total:r.total};});
+ const baseline=lib.audit107(F);ck(baseline.errors===0&&baseline.checks===870&&baseline.regression.errors===0&&baseline.regression.prior.errors===0);
+ return {cases,checks,errors,reopened,closed,partial,examples,extra,regression:{checks:baseline.checks,errors:baseline.errors,prior:baseline.regression}};
+}
+console.log(audit108(F));
+```
