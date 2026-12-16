@@ -7321,3 +7321,110 @@ function audit110(F){
 }
 console.log(audit110(F));
 ```
+
+## 111. CARLOS — Validation Engineering P0: Graph Intelligence & Dependency Optimization (16.12.2026)
+
+Zakres: niezależny wzorzec grafowy, generatywny benchmark i indeks składowych dla bindingu 110. Punkt wyjścia blob 491c8dc94c1e7ec1927208d257d09a9a23e368e4, 366 rekordów, 110 rozdziałów, 7323 linie. Bez nowych publikacji (kontynuacja 105–110), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Odtworzono kod 110 i regresję wcześniejszych etapów. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 111.1. Indeks składowych
+
+Zachować semantykę 110: klucze [source,id] i target to odrębne przestrzenie wierzchołków, krawędzie wszystkich widocznych historycznych potwierdzeń, również wycofanych później. Indeks Union-Find z łączeniem według rozmiaru i kompresją ścieżki wyznacza składowe dla danego odcięcia. W osobnym przebiegu przypisać wszystkie widoczne wersje obserwacji i rejestru do składowych oraz indeksować składowe przez wszystkie historyczne dni obserwacji. Zapytanie dnia zwraca kanoniczny, deduplikowany i posortowany binding w dotychczasowym formacie qb110-v1. Nie zmieniono polityki unieważniania ani zakresu poświadczeń. Indeks budowany od nowa per cut; nie implementowano aktualizacji przyrostowych, cache między żądaniami ani walidacji wejścia. Przed użyciem wymagana pełna walidacja historii z 108–110, przy nieznanym zakresie konfliktu zachować globalną blokadę. Nie zastępować evaluate110 bez osobnego testu integracji i uzgodnienia.
+
+### 111.2. Benchmark generatywny — wykonano
+
+Trzy klucze źródłowe i trzy target, wszystkie 2^9=512 grafów historycznych. Każdy klucz może mieć kolejne przypisania do maksymalnie trzech target, potem wycofanie. Osiem kombinacji obecności obserwacji; obecny klucz ma dwie wersje z przesunięciem dnia. Trzy odcięcia (częściowa historia, wszystkie przypisania, wycofania) i cztery zapytania dni (w tym dzień bez obserwacji). Łącznie 512*8*3*4=49152 zapytań. Cztery asercje na zapytanie: identyczny tekst względem dependency110, niezmienność przy odwróceniu i powieleniu wejścia, zgodność zbioru osiągalnych kluczy z niezależnym domknięciem przechodnim macierzy 6×6 (Floyd–Warshall), zawieranie kluczy modelu latest-only w modelu historycznym. To niezależny wzorzec osiągalności, nie niezależny wzorzec serializacji ani walidacji zdarzeń. Zgodność tekstu testuje się względem dotychczasowej funkcji. Dodatkowo sześć asercji skali i jedna regresji. Parametry i kolejność zdarzeń przyjęto samodzielnie.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Grafy | 512 |
+| Zapytania | 49152 |
+| Nowe złożone asercje | 196615 |
+| Rozbieżności | 0 |
+| Zapytania z większym zbiorem historycznym niż latest-only | 10542 |
+| Dodatkowe klucze (suma po zapytaniach) | 14682 |
+| Ponownie wykonane asercje wcześniejszych prototypów 110/109/108/107/106/104 | 12149 |
+
+Powtórne obliczenia identyczne: true. Nie liczyć ponownej regresji jako nowych sprawdzeń. Regresja uruchamia niezmodyfikowane wcześniejsze prototypy, nie nowy indeks jako zamiennik evaluate110. Większy historyczny zbiór w 10542 zapytaniach (21.45%) nie jest dowodem zbędności kluczy: mogą chronić przed utratą śladu wcześniejszych przypisań. Model latest-only nie jest zamiennikiem bez dodatkowej analizy. Liczby są częstościami siatki syntetycznej, nie produkcyjnymi.
+
+### 111.3. Koszt grafu — wykonano
+
+Odwrócony łańcuch naprzemiennych kluczy i target, celowo niekorzystny dla iteracyjnego skanowania. Licznik oldScans obejmuje przeglądy wpisów rejestru przez pętlę osiągalności (odtworzenie mechanizmu 110), indexEdgeVisits obejmuje jeden przebieg łączenia składowych. Nie obejmują całkowitej pracy: filtrowania, grupowania, operacji find/union, sortowania, serializacji, alokacji, walidacji, pobierania danych. Grafy skali są sztucznymi zbiorami krawędzi, a nie poprawnym wersjonowanym rejestrem — dla części kluczy powielają numer rewizji. Testowany wyłącznie kernel grafowy. Porównano dokładny binding 110 i indeksu oraz liczbę osiągalnych kluczy. 
+
+| Krawędzie | Iteracyjne przeglądy | Przeglądy w fazie łączenia | Iloraz liczników |
+| ---: | ---: | ---: | ---: |
+| 64 | 4160 | 64 | 65 |
+| 256 | 65792 | 256 | 257 |
+| 1024 | 1049600 | 1024 | 1025 |
+
+Nie jest to benchmark czasu lub pamięci ani gwarancja przyspieszenia produkcji. Przy wielu zapytaniach dla tego samego cut indeks może ograniczyć powtarzanie pracy, ale koszt przygotowania i rozmiar wyników wymagają pomiaru. Zachować ścisłe powiązanie indeksu z pełnym stanem wejścia i regułami walidacji; nie wystarcza sam timestamp jako klucz cache.
+
+### 111.4. Ograniczenia i decyzja
+
+Nowy indeks tylko na poziomie funkcji bindingu; nie testowano jego wpięcia w cały evaluate110, błędnych danych jako wejścia indeksu, transakcyjności, autentyczności poświadczeń, wielu źródeł w głównej siatce, wszystkich kolejności rewizji, pamięci ani rzeczywistego czasu pracy. Wynik nie dowodzi minimalności grafu ani bezpieczeństwa usuwania starych krawędzi. Nie analizowano danych CARLOS, nie dodano obowiązków monitorowania. Następny etap 112: zintegrować indeks z prototypem evaluate110, testować równoważność całych wyników przy wielu odcięciach, sprawdzić klucze cache oraz pomiar kosztu i pamięci z ograniczeniami zasobów. Nie zmieniać polityki dowodowej dla samej optymalizacji. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 111.5. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 111 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function index111(obs,registry,cut){
+ const key=e=>JSON.stringify([e.source,e.id]),o=obs.filter(e=>e.available<=cut),g=registry.filter(e=>e.available<=cut),parent=new Map(),size=new Map();
+ let edgeVisits=0;
+ function root(x){if(!parent.has(x)){parent.set(x,x);size.set(x,1);}let r=x;while(parent.get(r)!==r)r=parent.get(r);while(x!==r){const p=parent.get(x);parent.set(x,r);x=p;}return r;}
+ function join(a,b){a=root(a);b=root(b);if(a===b)return;if(size.get(a)<size.get(b))[a,b]=[b,a];parent.set(b,a);size.set(a,size.get(a)+size.get(b));}
+ const K=e=>"k:"+key(e);
+ for(const e of g){edgeVisits++;if(e.status==="confirmed")join(K(e),"t:"+JSON.stringify(e.target));else root(K(e));}
+ for(const e of o)root(K(e));
+ const groups=new Map(),seeds=new Map();
+ function group(e){const r=root(K(e));if(!groups.has(r))groups.set(r,{o:[],g:[]});return groups.get(r);}
+ for(const e of o){group(e).o.push(JSON.stringify([e.source,e.id,e.rev,e.available,e.status,e.row===null?null:Object.entries(e.row).sort(([a],[b])=>a<b?-1:a>b?1:0)]));if(e.row?.Date){if(!seeds.has(e.row.Date))seeds.set(e.row.Date,new Set());seeds.get(e.row.Date).add(root(K(e)));}}
+ for(const e of g)group(e).g.push(JSON.stringify([e.source,e.id,e.rev,e.available,e.status,e.target,e.evidence]));
+ const unique=x=>[...new Set(x)].sort();
+ function binding(day){const gs=[...(seeds.get(day)||[])].map(r=>groups.get(r));return JSON.stringify(["qb110-v1","Europe/Warsaw","session-srpe",day,unique(gs.flatMap(x=>x.o)),unique(gs.flatMap(x=>x.g))]);}
+ return {binding,edgeVisits};
+}
+function audit111(F){
+ const doc=F["docs/baza-treningowa.md"],code=doc.slice(doc.indexOf("## 110.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit110\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {dependency110,build110,evaluate110,audit110};")();
+ const day=i=>`2026-12-${String(i+1).padStart(2,"0")}`,stamp=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`,keys=["a","b","c"];
+ const ob=(id,d,rev,h,status="recorded")=>({source:"manual",id,rev,available:stamp(h),status,row:status==="withdrawn"?null:{Date:d,Session_ID:id,Source:"manual",Type:"Run",Duration:"60",RPE:"5",sRPE:"300"}});
+ const cl=(id,target,rev,h,status="confirmed")=>({source:"manual",id,target,rev,available:stamp(h),status,evidence:"attested"});
+ let checks=0,errors=0,queries=0,historicalWider=0,extraKeys=0;const ck=x=>{checks++;if(!x)errors++;};
+ // Independent transitive closure on 6 fixed vertices, not union-find or fixed point edge scan.
+ function oracle(o,g,d,cut,latestOnly=false){
+ const vis=g.filter(e=>e.available<=cut),edges=latestOnly?keys.map(k=>vis.filter(e=>e.id===k).sort((a,b)=>b.rev-a.rev)[0]).filter(Boolean):vis;
+ const m=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>i===j));
+ for(const e of edges)if(e.status==="confirmed"){const a=keys.indexOf(e.id),b=3+Number(e.target.slice(1));m[a][b]=m[b][a]=true;}
+ for(let k=0;k<6;k++)for(let i=0;i<6;i++)for(let j=0;j<6;j++)m[i][j]=m[i][j]||(m[i][k]&&m[k][j]);
+ const seeds=o.filter(e=>e.available<=cut&&e.row?.Date===d).map(e=>keys.indexOf(e.id));
+ return keys.filter((_,i)=>seeds.some(s=>m[s][i]));
+ }
+ function included(token){const p=JSON.parse(token);return [...new Set([...p[4],...p[5]].map(x=>JSON.parse(x)[1]))].sort();}
+ for(let mask=0;mask<512;mask++){
+ const g=[];for(let i=0;i<3;i++){let rev=0;for(let j=0;j<3;j++)if(mask>>(3*i+j)&1)g.push(cl(keys[i],"T"+j,++rev,j+1));if(rev)g.push(cl(keys[i],null,++rev,4,"revoked"));}
+ for(let pattern=0;pattern<8;pattern++){
+ const o=keys.flatMap((id,i)=>pattern>>i&1?[ob(id,day(i),1,0),ob(id,day((i+1)%3),2,3)]:[]);
+ for(const h of [1,3,4]){
+ const cut=stamp(h),idx=index111(o,g,cut),rev=index111(o.concat(o).reverse(),g.concat(g).reverse(),cut);
+ for(let i=0;i<4;i++){const d=day(i),token=idx.binding(d),old=lib.dependency110(d,o,g,cut),expected=oracle(o,g,d,cut),latest=oracle(o,g,d,cut,true);queries++;
+ ck(token===old);ck(token===rev.binding(d));ck(JSON.stringify(included(token))===JSON.stringify(expected));ck(latest.every(k=>expected.includes(k)));
+ if(expected.length>latest.length){historicalWider++;extraKeys+=expected.length-latest.length;}
+ }
+ }
+ }
+ }
+ const scale=[];
+ for(const n of [32,128,512]){
+ const o=[ob("k0",day(0),1,0)],g=[];
+ for(let i=0;i<n;i++){g.push(cl("k"+i,"T"+i,1,1));g.push(cl("k"+(i+1),"T"+i,1,2));}g.reverse(); // graph-only synthetic edges, not revision-validated ledger
+ let scans=0,changed=true;const ks=new Set(["k0"]),ts=new Set();
+ while(changed){changed=false;for(const e of g){scans++;if(ks.has(e.id)&&!ts.has(e.target)){ts.add(e.target);changed=true;}if(ts.has(e.target)&&!ks.has(e.id)){ks.add(e.id);changed=true;}}}
+ const idx=index111(o,g,stamp(3));ck(idx.binding(day(0))===lib.dependency110(day(0),o,g,stamp(3)));ck(included(idx.binding(day(0))).length===n+1);
+ scale.push({links:g.length,oldScans:scans,indexEdgeVisits:idx.edgeVisits,ratio:scans/idx.edgeVisits});
+ }
+ // Execute exact prior benchmark independently of new graph-only checks.
+ const replay=lib.audit110(F);ck(replay.errors===0&&replay.checks===4561);
+ return {queries,checks,errors,historicalWider,extraKeys,scale,replay:{checks:replay.checks,errors:replay.errors,prior:replay.replay}};
+}
+console.log(audit111(F));
+```
