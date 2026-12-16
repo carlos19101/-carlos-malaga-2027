@@ -6446,3 +6446,125 @@ function audit(F){
 }
 console.log(audit(F));
 ```
+
+## 104. CARLOS — Validation Engineering P0: Unified Evidence Pipeline & Integration Validation (16.12.2026)
+
+Zakres: połączenie wybranych kontraktów badawczych 101–103, testy regresji przekazywania danych i konfliktów tożsamości w 28 dniach. Bez nowych publikacji, kodu produkcyjnego, prywatnego arkusza, zmiany planu 3.0, SRT lub widoczności. Punkt wyjścia blob 8cdd135d77a3cf358ddaef029ec293cc2c7879e0. Pobrano i sprawdzono src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334), src/schema.js (7ab87cf0a22fd067d10b2581dca6fe38776faf09), src/metrics.js (6a7c61bb1ec35279332d1bd4d35df1314c8d6845). Uruchomiono istniejący prototyp srpe-contract.mjs z etapu 101 wraz z oryginalnym computeLoad i zależnościami; resolver i metadane odtworzono na podstawie 102–103, nie zaimportowano ich jako samodzielnych modułów. Nie uruchomiono React, pełnego mappera, API, Vitest ani pełnego CI.
+
+### 104.1. Kontrakt badawczy
+
+Wąska domena: wyłącznie rekordy aktywnych sesji z prostą datą kalendarzową, jawny typ, źródło i tekstowy ID, czas trwania, RPE i sRPE. Godzina opcjonalna dla sumy dziennej; brak godziny nie upoważnia do wnioskowania o chronologii. Rozpatrywać wszystkie aliasy i zachować evidence, nie wybierać według kolejności. Rozróżniać brak, nieprawidłowość i konflikt. Ograniczony słownik typu; nie obsługuje odpoczynku, złożonych sesji, statusu wykonania, dat z offsetami. Źródło i ID wiązać wyłącznie przez umowną zaufaną mapę pary [source,id] na globalną tożsamość; rejestr jest wejściem syntetycznym, nie implementacją autoryzacji lub udowodnionej tożsamości. Nie deduplikować po samych metrykach. Brak lub nieznane ID/źródło w oknie blokuje kandydacki iloraz; suma obserwowana obejmuje jedynie zweryfikowane i niesprzeczne rekordy, nie całą dawkę. Grupy tożsamości tworzone przed filtrem okna: sprzeczne wartości, daty i metadane w grupie dotykającej okna blokują grupę nawet gdy kopia poza oknem. Identyczne kanoniczne krotki w potwierdzonej grupie liczone raz, różne potwierdzone ID liczone osobno. Nie obsługiwano wersji: nie wybierać najnowszego wiersza, konflikt zamiast niejawnej korekty. Nie umiejscowiony rekord blokuje interpretację. Wiersze poza oknem bez powiązania z grupą w oknie nie blokują; to świadomie ograniczona polityka testowa. Ocena kalibracji odbywa się na zaakceptowanych rekordach okna (nie pełnej historii jak w produkcji), więc nie gwarantuje zgodności dla historii zaczynającej się przed oknem. Nie traktować candidate-only jako decyzji; trainingAuthorization zawsze false, completeness not-established. Brak poświadczenia źródła blokuje; syntetyczne available nie dowodzi kompletności.
+
+### 104.2. Testy — wykonano
+
+Dwie stałe sesje 19.11 i 16.12.2026 po 300 AU. Trzecia sesja testowa umieszczana kolejno w każdym dniu okna (28 pozycji), 21 wariantów. Dla każdej konfiguracji sprawdzenie oczekiwanego stanu i ilorazu, liczby zaakceptowanych i sumy obserwowanej, niezmienności agregatu po odwróceniu rekordów i kolumn (bez surowej tablicy evidence) oraz braku autoryzacji treningowej. Oczekiwany iloraz analityczny 3*(300+300*n w ostatnich 7 dniach)/(300+300*n we wcześniejszych 21 dniach), przy n=1 lub 2 poprawnych dodatkowych sesjach. W przypadku blokady wyłącznie null. Pięć dodatkowych przypadków źródła i granic. Asercje złożone, nie liczba niezależnych testów klinicznych.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 588 |
+| Kandydacki iloraz | 196 |
+| Zablokowany iloraz | 392 |
+| Sprawdzenia (4 na konfigurację + 5 dodatkowych) | 2357 |
+| Rozbieżności względem oczekiwań | 0 |
+
+Powtórne obliczenia identyczne: true. Siatka nie reprezentuje prawdopodobieństwa błędu w realnym dzienniku. Poprawne kopie tej samej potwierdzonej sesji w jednym lub dwóch źródłach dają 300 AU, odrębne potwierdzone sesje 600 AU. Każdy z czternastu wariantów błędnych blokuje iloraz również we wcześniejszych 21 dniach. Dodatkowe przypadki:
+- source-unavailable: blocked, candidate=null, observed=600
+- empty: not-computable, candidate=null, observed=null
+- outside-unregistered: candidate-only, candidate=3, observed=600
+- outside-conflict: blocked, candidate=null, observed=300
+- future-unregistered: candidate-only, candidate=3, observed=600
+
+### 104.3. Ograniczenia i decyzja
+
+Prototyp nie jest pełną integracją produkcji ani pełnym kontraktem tożsamości. Nie sprawdza poprawności rejestru, autoryzacji, zmian wersji, kompletności dziennika, statusów wykonania, źródeł czasu, powtórzonych nagłówków utraconych przed mapowaniem, wszystkich historycznych formatów, ograniczeń zasobów ani numeryki dużych sum. Nie ma gwarancji zgodności dla wszystkich permutacji sum zmiennoprzecinkowych; użyto całkowitych obciążeń. Sygnały źródła i globalna tożsamość przyjęte samodzielnie. Nie testowano fałszywych powiązań w rejestrze, wielu wersji ani prawdziwych danych CARLOS. Prototyp może nadmiernie blokować (np. brak ID) i nie jest przeznaczony do obowiązkowego uzupełniania danych przez zawodnika. Następny priorytet: porównać zakres zgodności historycznej, politykę statusów i kalibracji z istniejącymi testami, sprawdzić wersjonowany rejestr tożsamości i jego błędy. Dopiero po uzgodnieniu realnego schematu oraz pełnych testach integracyjnych można rozważać osobno autoryzowaną zmianę produkcji.
+
+### 104.4. Reprodukcja
+
+Po pobraniu wskazanych blobów i dokumentu sprzed 104 do F (klucze pełnych ścieżek), odtworzyć poniższy kod w izolacji. new Function tylko dla przypiętych źródeł, nie mechanizm produkcyjny.
+
+```javascript
+function setup(F){
+ const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+ const p=new Function(strip(F["src/parse.js"])+"\nreturn {normalize,isNullish,parseDate,parseNumber};")();
+ const A=new Function("normalize",strip(F["src/schema.js"])+"\nreturn A;")(p.normalize);
+ const computeLoad=new Function("normalize","parseDate","parseNumber",strip(F["src/metrics.js"].split("export function computeVerifierMetrics")[0])+"\nreturn computeLoad;")(p.normalize,p.parseDate,p.parseNumber);
+ const c=F["docs/baza-treningowa.md"].split("#### srpe-contract.mjs")[1].split("```javascript")[1].split("\n```")[0];
+ const contract=new Function("isNullish","normalize","parseDate","computeLoad",strip(c)+"\nreturn {numberField,minutesField,validateSession,assessLoad};")(p.isNullish,p.normalize,p.parseDate,computeLoad);
+ return {p,A,contract};
+}
+function pipeline(rows,today,registry,sourceState,deps){
+ const {p,A,contract}=deps;
+ const ok=value=>({state:"valid",value}),bad=state=>({state,value:null}),missing=v=>v==null||typeof v==="string"&&p.isNullish(v);
+ const date=v=>{if(missing(v))return bad("missing");if(typeof v!=="string")return bad("invalid");const s=v.trim(),a=s.match(/^(\d{4})-(\d{2})-(\d{2})$/),b=s.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{2}|\d{4})$/);if(!a&&!b)return bad("invalid");const y=a?+a[1]:+b[4]+(b[4].length===2?2000:0),m=a?+a[2]:+b[3],dd=a?+a[3]:+b[1];const k=`${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;const t=Date.parse(k+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===k?ok(k):bad("invalid");};
+ const time=v=>{if(missing(v))return bad("missing");if(typeof v!=="string")return bad("invalid");const m=v.trim().match(/^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/);return m&&+m[1]<=23?ok(+m[1]*3600+ +m[2]*60+ +(m[3]||0)):bad("invalid");};
+ const kinds={run:"run",running:"run",bieg:"run",trailrun:"trailrun",virtualrun:"virtualrun",boks:"boxing",boxing:"boxing",strength:"strength","siła":"strength",sila:"strength",mobility:"mobility",mobilizacja:"mobility"};
+ const kind=v=>missing(v)?bad("missing"):typeof v==="string"&&Object.hasOwn(kinds,p.normalize(v))?ok(kinds[p.normalize(v)]):bad("invalid");
+ const opaque=v=>missing(v)?bad("missing"):typeof v==="string"&&v.trim().length<=128&&!/[\u0000-\u001f\u007f]/.test(v)?ok(v.trim()):bad("invalid");
+ function resolve(row,aliases,parse){const wanted=new Set(aliases.map(p.normalize)),evidence=Object.keys(row).filter(k=>wanted.has(p.normalize(k))).sort().map(key=>({key,raw:row[key],...parse(row[key])})),valid=evidence.filter(e=>e.state==="valid"),invalid=evidence.filter(e=>!["valid","missing"].includes(e.state)),values=new Set(valid.map(e=>e.value));const state=values.size>1||valid.length&&invalid.length?"conflict":invalid.length?"invalid":valid.length?"valid":"missing";return {state,value:state==="valid"?valid[0].value:null,evidence};}
+ const end=date(today);if(end.state!=="valid"||!Array.isArray(rows)||!(registry instanceof Map))return {state:"invalid-input",candidateRatio:null};
+ const endMs=Date.parse(end.value+"T00:00:00Z"),inside=v=>v!==null&&Date.parse(v+"T00:00:00Z")>=endMs-27*86400000&&v<=end.value;
+ const fields=[["date","date",date],["time","logTime",time],["type","logType",kind],["id","logSessionId",opaque],["source","logSource",opaque],["duration","logDuration",contract.minutesField],["rpe","logRpe",contract.numberField],["srpe","logSrpe",contract.numberField]];
+ const groups=new Map(),issues=[],evidence=[];let duplicates=0;
+ for(const raw of rows){
+  if(!raw||typeof raw!=="object"||Array.isArray(raw)){issues.push("invalid-row");continue;}
+  const f=Object.fromEntries(fields.map(([k,a,fn])=>[k,resolve(raw,A[a],fn)]));const v=Object.fromEntries(fields.map(([k])=>[k,f[k].value]));evidence.push(f);
+  const errors=fields.map(([k])=>k).filter(k=>f[k].state!=="valid"&&!(k==="time"&&f[k].state==="missing"));
+  const relevant=f.date.state!=="valid"||inside(v.date);
+  const key=f.source.state==="valid"&&f.id.state==="valid"?JSON.stringify([v.source,v.id]):null;
+  const canonical=key===null?null:registry.get(key);
+  if(errors.length){if(relevant)issues.push(...errors.map(k=>k+":"+f[k].state));}
+  if(!canonical){if(relevant)issues.push("identity:unverified");continue;}
+  if(!groups.has(canonical))groups.set(canonical,[]);
+  groups.get(canonical).push({v,f,errors});
+ }
+ const accepted=[];
+ for(const group of groups.values()){
+  const relevant=group.some(r=>r.f.date.state!=="valid"||inside(r.v.date));
+  if(!relevant)continue;
+  const sig=r=>JSON.stringify([r.v.date,r.v.time,r.v.type,r.v.duration,r.v.rpe,r.v.srpe]);
+  if(group.some(r=>r.errors.length)||new Set(group.map(sig)).size!==1){issues.push("identity:conflict");continue;}
+  const v=group[0].v,record={date:v.date,type:v.type,duration:v.duration,rpe:v.rpe,srpe:v.srpe};
+  if(!contract.validateSession(record).valid){issues.push("load:invalid");continue;}
+  duplicates+=group.length-1;accepted.push(record);
+ }
+ if(sourceState!=="available")issues.push("source:"+sourceState);
+ // Only verified in-window records. Calibration is intentionally based on those records.
+ const result=contract.assessLoad(accepted,end.value,{sourceState});
+ const candidateRatio=issues.length===0?result.candidateRatio:null;
+ return {state:issues.length?"blocked":candidateRatio===null?"not-computable":"candidate-only",candidateRatio,observedSrpe:result.full.observedSrpe,accepted:accepted.length,duplicates,issues:[...new Set(issues)].sort(),completeness:"not-established",trainingAuthorization:false,evidence};
+}
+function audit(deps){
+ const today="2026-12-16",base=(id,date)=>({Date:date,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"});
+ const old=base("old","2026-11-19"),recent=base("recent",today);
+ const registry=new Map([["old","old"],["recent","recent"],["extra","extra"],["second","second"]].map(([a,b])=>[JSON.stringify(["manual",a]),b]));
+ registry.set(JSON.stringify(["device","X"]),"extra");
+ const variants=[
+ ["normal",r=>[r],false,1],["blank-alias",r=>[{...r,Duration_text:""}],false,1],["equivalent",r=>[{...r,Duration_text:"1:00:00",Data:r.Date,Czas:"9:00:00"}],false,1],["missing-time",r=>[{...r,Time:""}],false,1],
+ ["duplicate",r=>[r,{...r}],false,1],["distinct",r=>[r,{...r,Session_ID:"second"}],false,2],["verified-cross-source",r=>[r,{...r,Source:"device",Session_ID:"X"}],false,1],
+ ["conflicting-duration",r=>[{...r,Duration_text:"30"}],true,0],["rpe-junk",r=>[{...r,RPE:"5abc"}],true,0],["rpe-range",r=>[{...r,RPE:"11",sRPE:"660"}],true,0],["srpe-inconsistent",r=>[{...r,sRPE:"30"}],true,0],["missing-srpe",r=>[{...r,sRPE:""}],true,0],
+ ["date-conflict",r=>[{...r,Data:"2026-11-18"}],true,0],["bad-date",r=>[{...r,Date:r.Date+"junk"}],true,0],["time-conflict",r=>[{...r,Czas:"10:00"}],true,0],["type-conflict",r=>[{...r,Activity:"Boks"}],true,0],["missing-id",r=>[{...r,Session_ID:""}],true,0],["unknown-id",r=>[{...r,Session_ID:"unregistered"}],true,0],["unknown-source",r=>[{...r,Source:"unknown"}],true,0],["conflicting-copy",r=>[r,{...r,RPE:"6",sRPE:"360"}],true,0],["outside-copy",r=>[r,{...r,Date:"2026-11-18"}],true,0]
+ ];
+ let checks=0,errors=0,cases=0;const ck=x=>{checks++;if(!x)errors++;};const counts={blocked:0,"candidate-only":0,"not-computable":0};const stripEvidence=({evidence,...r})=>r;
+ for(let offset=0;offset<28;offset++){
+ const day=new Date(Date.parse(today+"T00:00:00Z")-offset*86400000).toISOString().slice(0,10);
+ for(const [name,make,blocked,n] of variants){
+ const input=[old,recent,...make(base("extra",day))],r=pipeline(input,today,registry,"available",deps),rev=pipeline(input.slice().reverse().map(v=>Object.fromEntries(Object.entries(v).reverse())),today,registry,"available",deps);
+ const expected=3*(300+(offset<=6?300*n:0))/(300+(offset>=7?300*n:0));
+ ck(r.state===(blocked?"blocked":"candidate-only")&&(blocked?r.candidateRatio===null:Math.abs(r.candidateRatio-expected)<1e-10));
+ ck(r.accepted===2+n&&r.observedSrpe===600+300*n);
+ ck(JSON.stringify(stripEvidence(r))===JSON.stringify(stripEvidence(rev)));
+ ck(r.trainingAuthorization===false&&r.completeness==="not-established");
+ counts[r.state]++;cases++;
+ }}
+ const extra=[
+ ["source-unavailable",[old,recent],"unavailable","blocked",null],
+ ["empty",[],"available","not-computable",null],
+ ["outside-unregistered",[old,recent,base("unknown","2026-11-18")],"available","candidate-only",3],
+ ["outside-conflict",[old,recent,{...recent,Date:"2026-11-18"}],"available","blocked",null],
+ ["future-unregistered",[old,recent,base("unknown","2026-12-17")],"available","candidate-only",3]
+ ];
+ const extraResults=extra.map(([name,rows,source,state,ratio])=>{const r=pipeline(rows,today,registry,source,deps);ck(r.state===state&&r.candidateRatio===ratio);return {name,...stripEvidence(r)};});
+ return {cases,checks,errors,counts,extraResults};
+}
+console.log(audit(setup(F)));
+```
