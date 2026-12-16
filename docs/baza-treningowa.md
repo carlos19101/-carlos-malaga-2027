@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–355
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–358
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -689,6 +689,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Spójność oceny wykonania, walidacja sRPE i kompletność | 134–136, 182–186, 350–351 | jeden kontrakt danych obciążenia, rozdzielać pokrycie rekordów i rzeczywistą frekwencję; nie sumować niezweryfikowanych duplikatów |
 | Wspólna walidacja wykonania, parser i testy kontraktu | 283, 320–327, 350–353 | porównać rzeczywiste funkcje, odróżniać błędny format od braku, kontrolować tożsamość i wersję przed agregacją |
 | Cykl życia sesji, chronologia i reprezentacja danych | 285–287, 320–327, 350–355 | rozstrzygać wersje przed filtrem okresu, zachowywać surowe wartości oraz czas dostępności; odróżniać przestrzeń ID od rzeczywistej tożsamości sesji |
+| Tożsamość wieloźródłowa i uzgadnianie sesji | 320–327, 350–358 | oddzielać kandydaturę od potwierdzonego powiązania; zachować niepewność i semantykę pomiaru, nie wymuszać połączeń |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5345,3 +5346,66 @@ console.log(audit());
 ```
 
 Decyzja: nie używać aktualizacji stanu do automatycznej zmiany obciążeń. Najpierw rozstrzygnąć tożsamość i wersję na moment oceny, następnie okno i jakość; zachować surowe dane oraz historycznie wydane decyzje. Kolejny priorytet: rozstrzyganie tożsamości między źródłami bez usuwania rzeczywistych odrębnych sesji, kontrola stref i granic okresu, w oparciu o istniejące kontrakty importu. Brak indywidualnej walidacji CARLOS.
+
+## 96. CARLOS — Multi-Source Fusion Intelligence i Session Reconciliation Engine (16.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne i jeden rekord dokumentacji technicznej, audyt kontraktów importu oraz dokładna enumeracja problemu dopasowania dwudzielnego. Bez odczytu prywatnego arkusza, surowych tras, rzeczywistego importu, zmiany kodu produkcyjnego, planu 3.0, SRT i widoczności.
+
+- QB-356 — Ivan P. Fellegi, Alan B. Sunter (1969), A Theory for Record Linkage, Journal of the American Statistical Association 64(328):1183–1210, https://doi.org/10.1080/01621459.1969.10501049. Abstrakt wydawcy i indeksowane fragmenty. Rozróżnienie link, non-link i possible link, formalizacja decyzji w obliczu błędów dopasowania. Nie implementowano oryginalnego modelu probabilistycznego, nie szacowano m/u ani poziomów błędów z danych CARLOS. Decyzja: pozostawiać niejednoznaczne pary do wyjaśnienia, nie wymuszać decyzji binarnej.
+- QB-357 — Mauricio Sadinle (2017), Bayesian Estimation of Bipartite Matchings for Record Linkage, Journal of the American Statistical Association 112(518):600–612, https://doi.org/10.1080/01621459.2016.1148612; https://arxiv.org/abs/1601.06630. Abstrakt i rekord wydawcy. Modelowanie dopasowań dwudzielnych jako całości, nie niezależnych decyzji dla każdej pary; uwzględnienie zależności narzuconych przez przypisanie jeden-do-jednego. Nie odtworzono modelu Bayesowskiego, rozkładu a posteriori ani funkcji straty autorów. Założenie jeden-do-jednego wymaga osobnego sprawdzenia dla importów sesji; części sesji, złączone aktywności i duplikaty w ramach źródła mogą je naruszać.
+- QB-358 — Strava API v3, https://developers.strava.com/docs/reference/ oraz https://developers.strava.com/docs/changelog/ (odczyt 16.12.2026). Dokumentacja HTML, nie badanie walidacyjne. Oddzielne moving_time, elapsed_time i start_date_local; changelog opisuje maskowanie godzin startu (00:00:01) w polach start_date i start_date_local w określonych warunkach prywatności oraz preferencję sport_type nad starszym type. Nie sprawdzano rzeczywistych odpowiedzi API ani ustawień użytkownika. Decyzja: nie traktować zamaskowanego czasu jako rzeczywistej chwili, nie porównywać różnych definicji czasu i nie wnioskować o aktualnym zachowaniu aplikacji wyłącznie z dokumentacji dostawcy.
+
+### 96.1. Audyt kontraktów Quantum Boxing
+
+Odczyt docs/strava-running-import-v1.md (f916460a6a61c942dfc9366c236e981fd62990f8), docs/tcx-import.md (13a2c17c2781760873e0920e1da5922e15d09c3e), docs/tcx-methodology.md (eb7893dd04b600074f85c1b7eb440096c782553c). Dokumentacja Strava: deterministyczne Session_ID strava-{activityId}, jawna zgoda użytkownika, ponowny odczyt aktywności przez serwer, preferowany elapsed_time, moving_time jako jawnie opisany substytut, brak automatycznego łączenia dwóch wpisów biegowych z tej samej daty pod różnymi ID. Ochrona zatrzymuje również rzeczywiście odrębne biegi tego samego dnia; nie jest to dowód błędu, lecz świadomie konserwatywna blokada. Import TCX uzupełnia istniejący wiersz po dokładnym ID i nie tworzy sesji bez ID. Dokumentacja v1–v3 wskazuje, że hash koperty nie jest trwałym polem arkusza; dokumentacja v4 opisuje zapis SHA-256 w analysis w HR_Target_Stages_JSON. Nie uogólniać jednego kontraktu na wszystkie wersje. Serwer nie potwierdza samodzielnie autentyczności lokalnie analizowanego pliku bez oryginału. Google Sheets read-then-append/write nie gwarantuje atomowości między instancjami. Nie uruchamiano implementacji ani testów API w tym etapie.
+
+Rozdzielić tożsamość rekordu, tożsamość rzeczywistej sesji i zgodność pojedynczych metryk. Czas HR_Analyzed_Duration_s mierzy pokrycie prawidłowymi interwałami i może różnić się od elapsed_time i moving_time nawet w tej samej sesji. Różne wartości nie muszą oznaczać różnych treningów. Zgodne wartości nie dowodzą identyczności. Nie uśredniać bez sprawdzenia jednostki, semantyki, źródła i wersji. Brak lub zamaskowana godzina nie może być automatycznie uznana za zgodność ani wykluczenie.
+
+### 96.2. Bipartite Reconciliation Lab — wykonano
+
+Dwa źródła A i B, każde trzy odrębne rekordy, wewnątrz źródeł zakładamy brak duplikatów. Dziewięć możliwych krawędzi kandydackich między źródłami, 2^9=512 grafów. Każde dopuszczalne rzeczywiste dopasowanie jest podzbiorem krawędzi kandydackich, z ograniczeniem jeden-do-jednego. Brak obowiązku łączenia jakiejkolwiek pary. Dla całego grafu 3×3 istnieją 34 dopasowania, włączając puste. Jeżeli M oznacza maksymalną liczbę rozłącznych krawędzi, a T nieznaną liczbę prawdziwych par, liczba rzeczywistych sesji wynosi 6−T. Warunkowo mieści się w [6−M,6]. Oba końce osiągalne w tych założeniach (maksymalne i puste dopasowanie); nie przedział ufności. Nie wynika z tego zakres obciążenia sRPE — wymaga polityki wyboru wartości i pokrycia danych.
+
+| Maksimum par | Liczba grafów | Możliwa liczba sesji |
+| ---: | ---: | --- |
+| 0 | 1 | 6–6 |
+| 1 | 33 | 5–6 |
+| 2 | 231 | 4–6 |
+| 3 | 247 | 3–6 |
+
+| Kontrola | Wynik |
+| --- | ---: |
+| Grafy | 512 |
+| Dopuszczalne pary (graf, hipotetyczna prawda) | 5504 |
+| Sprawdzenia granic, osiągalności i zawierania dopasowania | 6528 |
+| Rozbieżności | 0 |
+| Grafy z wieloma maksymalnymi dopasowaniami | 298 |
+| Grafy z dokładnie jednym maksymalnym dopasowaniem (w tym pusty) | 214 |
+| Grafy, gdzie zachłanny wybór w kolejności indeksów nie osiąga maksimum | 95 |
+| Hipotetyczne światy, gdzie wymuszenie pierwszego maksimum zawiera choć jedną fałszywą parę | 4992 |
+| Światy z co najmniej jedną izolowaną krawędzią | 840 |
+| Światy z izolowaną krawędzią, gdzie jej automatyczne połączenie daje co najmniej jedną fałszywą parę | 456 |
+
+Nie ważono światów prawdopodobieństwami. Liczby nie są częstością błędów w praktyce ani oceną metod Fellegi–Sunter lub Sadinle. Wybór maksimum jest kontrprzykładem heurystyki, nie proponowaną metodą. Nawet jedyna izolowana krawędź może być fałszywa, ponieważ w modelu dopuszczalne jest puste dopasowanie. Przykład A1–B1, A1–B2, A2–B1: wybór A1–B1 uniemożliwia dwie pozostałe pary; maksimum 2, ale nadal nie dowodzi ich prawdziwości. W przypadku utraty prawdziwej krawędzi na etapie generowania kandydatów dolna granica może być zawyżona. Założenie bez duplikatów wewnętrznych i jeden-do-jednego nie obejmuje dzielonych/łączonych nagrań ani błędnej identyfikacji użytkownika. Nie używano metryk rzeczywistych aktywności ani progów podobieństwa. Powtórzenie identyczne: true.
+
+### 96.3. Reconciliation Gate — projekt
+
+Najpierw rozstrzygać wersje w każdym źródle (95), sprawdzić semantykę i kompletność, następnie generować kandydatów; jawnie rozróżnić potwierdzone powiązanie, odrębność potwierdzoną i status nierozstrzygnięty. Brak krawędzi przy niepełnych danych nie dowodzi odrębności. Potwierdzone powiązanie wymaga wiarygodnego identyfikatora wspólnego lub zweryfikowanej decyzji człowieka; nie samego wyniku podobieństwa. Zachować identyfikatory źródłowe i historię uzgodnień z możliwością cofnięcia. Nie sumować dwóch niejednoznacznych źródeł jako pewnej dawki, nie usuwać surowych rekordów; oznaczyć zakres lub brak rozstrzygnięcia. Liczba sesji i wybór metryk to odrębne problemy. Nie proponować obchodzenia obecnej blokady importu. Nie kopiować tras do repozytorium i nie rozszerzać monitorowania. Plan 3.0, SRT, kod aplikacji i widoczność pozostają bez zmian. Brak indywidualnej walidacji.
+
+### 96.4. Reprodukcja arytmetyki
+
+```javascript
+function audit(){
+const edges=Array.from({length:9},(_,i)=>[Math.floor(i/3),i%3]);
+const matchings=[];for(let mask=0;mask<512;mask++){const es=edges.filter((_,i)=>mask>>i&1);if(new Set(es.map(e=>e[0])).size===es.length&&new Set(es.map(e=>e[1])).size===es.length)matchings.push({mask,n:es.length});}
+let checks=0,errors=0,worlds=0,ambiguous=0,uniqueMax=0,uniqueNonempty=0,falseWorlds=0,isolatedFalse=0,isolatedWorlds=0,greedySuboptimal=0;const ck=x=>{checks++;if(!x)errors++;};const distribution=[0,0,0,0];
+for(let g=0;g<512;g++){const feasible=matchings.filter(m=>(m.mask&g)===m.mask);const max=Math.max(...feasible.map(m=>m.n));distribution[max]++;const best=feasible.filter(m=>m.n===max);if(best.length===1){uniqueMax++;if(max)uniqueNonempty++;}else ambiguous++;
+const chosen=best[0];let usedA=0,usedB=0,greedy=0,isolated=0;for(let i=0;i<9;i++)if(g>>i&1){const [a,b]=edges[i];if(!(usedA>>a&1)&&!(usedB>>b&1)){greedy++;usedA|=1<<a;usedB|=1<<b;}if(edges.filter(([x,y],j)=>(g>>j&1)&&(x===a||y===b)).length===1)isolated|=1<<i;}
+if(greedy<max)greedySuboptimal++;
+for(const truth of feasible){worlds++;const actual=6-truth.n;ck(actual>=6-max&&actual<=6);if(chosen.mask&~truth.mask)falseWorlds++;if(isolated){isolatedWorlds++;if(isolated&~truth.mask)isolatedFalse++;}}
+ck(feasible.some(t=>6-t.n===6-max)&&feasible.some(t=>6-t.n===6));ck((chosen.mask&g)===chosen.mask);
+}
+return {graphs:512,matchings:matchings.length,worlds,checks,errors,distribution,ambiguous,uniqueMax,uniqueNonempty,falseWorlds,isolatedWorlds,isolatedFalse,greedySuboptimal};}
+console.log(audit());
+```
+
+Następny priorytet: sprawdzenie konsekwencji błędnego dopasowania dla sum i niepewności obciążeń, z jawnym rozróżnieniem wartości całej sesji, czasu ruchu i czasu pokrytego pomiarem. Przed wdrożeniem potrzebne wiarygodne kontrakty źródłowe i testy integracyjne, nie dodatkowe sesje treningowe.
