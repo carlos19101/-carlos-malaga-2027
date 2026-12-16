@@ -7428,3 +7428,121 @@ function audit111(F){
 }
 console.log(audit111(F));
 ```
+
+## 112. CARLOS — Validation Engineering P0: Indexed Evidence Pipeline & Computational Reliability (16.12.2026)
+
+Zakres: izolowane wpięcie indeksu 111 do evaluate110, test równoważności wyników, cache per wywołanie, limit liczby indeksów i pomiar kosztu. Punkt wyjścia blob ab7b1446e30de76ac47c86756a1a7fb0d61f6eb3, 366 rekordów, 111 rozdziałów, 7430 linii. Bez nowych publikacji (kontynuacja 110–111), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 112.1. Kontrakt cache
+
+Po zachowaniu bramek walidacji historii i rejestru z 110, utworzyć Map odcięcie→index111 lokalnie w jednym synchronicznym wywołaniu, przy stałych wejściach obs/registry. Wyszukania aktualnego cut oraz odcięć poświadczeń i sekundy wcześniejszej używają tego samego indeksu, jeżeli chwile są identyczne. Polityka LRU: trafienie przenosi wpis na koniec kolejności, przekroczenie limitu usuwa najstarszy użyty wpis. Domyślny limit 8, badawczy zakres 1–32. Nie zwracać cache na zewnątrz; nie utrzymywać między wywołaniami. Timestamp nie jest bezpiecznym kluczem dla cache współdzielonego między zestawami danych. Nie zmieniono formatu bindingu qb110-v1, bramek jakości, zasad historycznych zależności, kompletności ani trainingAuthorization. Założenie synchroniczności i niezmienności wejść w trakcie pojedynczego wywołania, bez nietypowych getterów/proxy. Walidacja limitu nie jest limitem pamięci ani maksymalnego rozmiaru danych.
+
+### 112.2. Testy — wykonano
+
+Odtworzono benchmark 110 z funkcją porównującą dokładny pełny JSON wyniku 110 z 112 dla limitów 8 i 1. Uwzględniono początkowe, zmienione, powielone, odwrócone i ponownie poświadczone historie, konflikty i granice. Dodatkowo cztery kolejne wywołania o identycznym cut, ale różnej zawartości: 300 AU z aktualnym dowodem, skorygowane 360 AU ze starym dowodem (null), 360 AU z aktualnym dowodem, ponowny pierwotny zestaw (300). To izolacja obliczeń, nie uprawnienie do nadpisania już wydanej historii. Osobny przypadek 28 różnych chwil poświadczenia, limit 8 i rzeczywiste usuwanie wpisów. Ponownie wykonano benchmark grafowy 111 wraz z jego wcześniejszą regresją; nie liczyć jako nowych testów.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Porównania całych wyników | 3041 |
+| Nowe złożone asercje | 6087 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 110 z nowym adapterem | 4561 |
+| Ponownie wykonane asercje grafowe 111 | 196615 |
+| Trafienia cache 8 w porównaniach | 246157 |
+| Braki cache / budowy indeksu | 9117 |
+| Udział trafień | 96.43% |
+| Maksymalna liczba indeksów w głównych porównaniach | 4 |
+
+Powtórne obliczenia deterministycznych wyników identyczne: true. Osobny test LRU: 57 budów, 27 trafień, 49 usunięć wpisu, maksimum 8 indeksów, zachowany wynik 300 AU. Współczynnik trafień nie jest stosunkiem czasu wykonania. Wyniki są syntetyczne, bez wag probabilistycznych.
+
+### 112.3. Pomiar kosztu w izolowanym JS
+
+Osobne pełne obliczenia 110 i 112, 28 dni, 28/112/448 odrębnych sesji i tyle samo wpisów rejestru, wszystkie po 300 AU. Dwa wywołania rozgrzewkowe i kontrola równości, potem pięć par pomiarów po trzy wywołania, naprzemienna kolejność. Date.now, mediana łącznego czasu trzech wywołań, rozdzielczość zegara i środowisko narzędziowe nie są kontrolowane jak laboratorium. Wyniki poniżej dotyczą tej konkretnej sesji wykonania, nie gwarancji wydajności produkcji. Liczba znaków bindingów jest mierzalnym rozmiarem tekstowej reprezentacji, nie zużyciem pamięci sterty.
+
+| Sesje | 110 mediana ms / 3 | 112 mediana ms / 3 | Znaki bindingów 28 dni |
+| ---: | ---: | ---: | ---: |
+| 28 | 36 | 27 | 10656 |
+| 112 | 135 | 101 | 37752 |
+| 448 | 536 | 432 | 147288 |
+
+Surowe pary czasów [110,112] w ms: [{"sessions":28,"trials":[[35,27],[33,26],[36,28],[37,30],[36,27]]},{"sessions":112,"trials":[[141,111],[135,122],[153,101],[135,93],[130,93]]},{"sessions":448,"trials":[[644,426],[536,448],[495,459],[513,432],[586,402]]}]. Pomiar zależny od runtime i obciążenia, nie jest częścią deterministycznego wyniku regresji. Brak pomiaru heap/RSS i piku alokacji: środowisko izolowanego JS nie udostępnia wiarygodnego profilera pamięci. Limit wpisów nie ogranicza rozmiaru pojedynczego indeksu.
+
+### 112.4. Ograniczenia i decyzja
+
+Nowy adapter nie jest zmianą aplikacji produkcyjnej. Cache per wywołanie nie obejmuje współbieżności, wieloprocesowego cache ani transakcyjnych snapshotów. Nie testowano mutacji wejścia w trakcie wywołania ani wszystkich typów zdarzeń i źródeł. Testy równoważności nie dowodzą poprawności wspólnego algorytmu względem rzeczywistej tożsamości sesji. Parametry i limity przyjęto samodzielnie. Nie analizowano prywatnych danych CARLOS, nie dodano obowiązków monitorowania. Następny etap 113: ograniczenia rozmiaru wejścia i dowodu, budżety zasobów, bezpieczne przerwanie obliczenia zamiast zwracania niepełnej wartości; sprawdzić, czy przekroczenie limitów nigdy nie prowadzi do fałszywego zamknięcia. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 112.5. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 112 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function build112(F){
+ const doc=F["docs/baza-treningowa.md"],extract=n=>doc.slice(doc.indexOf("## "+n+".")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit\d+\(F\)\);/,"");
+ const old=new Function(extract(110)+"\nreturn {build110,dependency110,evaluate110,audit110};")();
+ const idx=new Function(extract(111)+"\nreturn {index111,audit111};")();
+ return {...old,...idx};
+}
+function evaluate112(days,obs,registry,closures,cut,b,index111,limit=8,stats={}){
+ const r=b.b.resolve(registry,cut);
+ if(r.state!=="resolved-claims")return {state:"registry-blocked",total:null,ratio:null,trainingAuthorization:false};
+ const check=b.b.old(days,obs,[],cut,r.map,b.b.lib);
+ if(check.state==="history-blocked")return check;
+ // Synchronous call-local cache only; never shared between input snapshots.
+ if(!Number.isSafeInteger(limit)||limit<1||limit>32)throw Error("research cache limit");
+ const cache=new Map();
+ function at(t,day){
+  let i=cache.get(t);
+  if(i){stats.hits=(stats.hits||0)+1;cache.delete(t);}
+  else {stats.misses=(stats.misses||0)+1;i=index111(obs,registry,t);stats.edgeVisits=(stats.edgeVisits||0)+i.edgeVisits;}
+  cache.set(t,i);
+  if(cache.size>limit){cache.delete(cache.keys().next().value);stats.evictions=(stats.evictions||0)+1;}
+  stats.peak=Math.max(stats.peak||0,cache.size);
+  return i.binding(day);
+ }
+ const binding=day=>at(cut,day);
+ const valid=e=>{const before=new Date(Date.parse(e.available)-1000).toISOString().replace(".000Z","Z");return e.binding===at(e.available,e.day)&&e.binding===at(before,e.day);};
+ return b.patched(days,obs,closures,cut,r.map,b.b.lib,binding,valid);
+}
+function audit112(F){
+ const l=build112(F),b=l.build110(F);
+ let comparisons=0,errors=0,checks=0;const stats={};const ck=x=>{checks++;if(!x)errors++;};
+ const compare=(days,o,g,c,t,b)=>{const expected=l.evaluate110(days,o,g,c,t,b),a=evaluate112(days,o,g,c,t,b,l.index111,8,stats),small=evaluate112(days,o,g,c,t,b,l.index111,1);comparisons++;ck(JSON.stringify(a)===JSON.stringify(expected));ck(JSON.stringify(a)===JSON.stringify(small));return a;};
+ const runner=new Function("build110","dependency110","evaluate110","return ("+l.audit110.toString()+");")(l.build110,l.dependency110,compare);
+ const regression=runner(F);ck(regression.errors===0&&regression.checks===4561);
+ const days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const t=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`,day=days[27];
+ const obs={source:"manual",id:"a",rev:1,available:t(0),status:"recorded",row:{Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300"}};
+ const reg={source:"manual",id:"a",rev:1,available:t(0),status:"confirmed",target:"A",evidence:"attested"};
+ const closures=days.map(d=>({day:d,rev:1,available:t(1),kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:l.dependency110(d,[obs],[reg],t(1))}));
+ const amended={...obs,row:{...obs.row,RPE:"6",sRPE:"360"}},revised=closures.map(e=>({...e,binding:l.dependency110(e.day,[amended],[reg],t(1))}));
+ const a=compare(days,[obs],[reg],closures,t(2),b),c=compare(days,[amended],[reg],closures,t(2),b),e=compare(days,[amended],[reg],revised,t(2),b),again=compare(days,[obs],[reg],closures,t(2),b);
+ ck(a.state==="closed-scope"&&a.total===300&&c.state==="partial"&&c.total===null&&e.state==="closed-scope"&&e.total===360&&JSON.stringify(a)===JSON.stringify(again));
+ const varied=days.map((d,i)=>{const available=new Date(Date.parse(t(1))+i*60000).toISOString().replace(".000Z","Z");return {...closures[i],available,binding:l.dependency110(d,[obs],[reg],available)};});
+ const vstats={},v=evaluate112(days,[obs],[reg],varied,t(2),b,l.index111,8,vstats);
+ ck(JSON.stringify(v)===JSON.stringify(l.evaluate110(days,[obs],[reg],varied,t(2),b)));ck(vstats.peak===8&&vstats.evictions>0&&v.total===300);
+ const graph=l.audit111(F);ck(graph.errors===0&&graph.checks===196615);
+ return {comparisons,checks,errors,stats,varied:vstats,regression:regression.checks,graph:graph.checks,sameCut:[a.total,c.total,e.total,again.total]};
+}
+function cost112(F){
+ const l=build112(F),b=l.build110(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10)),cut="2026-12-17T02:00:00Z",available="2026-12-17T00:00:00Z",issued="2026-12-17T01:00:00Z";
+ const out=[];
+ for(const n of [28,112,448]){
+ const obs=Array.from({length:n},(_,i)=>({source:"manual",id:"s"+i,rev:1,available,status:"recorded",row:{Date:days[i%28],Time:"09:00",Type:"Run",Session_ID:"s"+i,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"}}));
+ const registry=obs.map(e=>({source:e.source,id:e.id,rev:1,available,status:"confirmed",target:e.id,evidence:"attested"}));
+ const closures=days.map(day=>({day,rev:1,available:issued,kind:"active",ids:obs.filter(e=>e.row.Date===day).map(e=>e.id),status:"closed",evidence:"attested",scope:"session-srpe",binding:l.dependency110(day,obs,registry,issued)}));
+ const old=()=>l.evaluate110(days,obs,registry,closures,cut,b),next=()=>evaluate112(days,obs,registry,closures,cut,b,l.index111);
+ const a=old(),c=next();if(JSON.stringify(a)!==JSON.stringify(c)||a.total!==n*300)throw Error("cost equality");
+ const trials=[];let sink=0;
+ for(let j=0;j<5;j++){
+ const pair=j%2===0?[old,next]:[next,old],timings=[];
+ for(const fn of pair){const start=Date.now();for(let i=0;i<3;i++)sink+=fn().total;timings.push(Date.now()-start);}
+ trials.push(j%2===0?timings:timings.reverse());
+ }
+ const median=x=>x.slice().sort((a,b)=>a-b)[2];
+ out.push({sessions:n,oldMs:median(trials.map(x=>x[0])),indexedMs:median(trials.map(x=>x[1])),trials,bindingChars:closures.reduce((a,e)=>a+e.binding.length,0),sink});
+ }
+ return out;
+}
+console.log(audit112(F));
+console.log(cost112(F));
+```
