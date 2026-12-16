@@ -6681,3 +6681,91 @@ function audit105(F){
 }
 console.log(audit105(F));
 ```
+
+## 106. CARLOS — Validation Engineering P0: Calibration, Coverage & Window Quality (16.12.2026)
+
+Zakres: odtworzenie i izolowana modyfikacja prototypu 104 dla rozdzielenia rozpiętości historii od sumy okna. Punkt wyjścia blob eb6938cded0bdcc97deef8892cce9b42f5bd2263, 366 rekordów, 105 rozdziałów, 6683 linii. Ponownie wykonano dokładny benchmark 105 (311 asercji bez rozbieżności) i jego replay 104 (2357). Nie dodano publikacji, nie odczytano prywatnego arkusza, nie zmieniono produkcji, planu 3.0, SRT ani widoczności. Przypięte źródła parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnego CI.
+
+### 106.1. Kontrakt adaptera
+
+Utrzymać dotychczasowe bramki 104 dla grup dotykających okna. Oddzielić grupy w całości wcześniejsze niż początek okna 28 dni: mogą stanowić dowód rozpiętości historii tylko jeśli umownie potwierdzona tożsamość, wszystkie pola zgodne i poprawna arytmetyka sesji. Zidentyfikowane przed filtrowaniem, sprzeczność w grupie dotykającej okna nadal blokuje. Poprawne grupy historyczne przekazać do istniejącego assessLoad wyłącznie celem zachowania jego definicji kalibracji; oryginalne funkcje filtrują sumę według dat, stąd nie wchodzą do sumy 28 dni ani ilorazu. Nie używać przyszłych rekordów do kalibracji. Osobne wyjścia historyCount, calibrationDays, windowQuality, completeness i trainingAuthorization. windowQuality oznacza ocenę zaakceptowanego podzbioru przez kontrakt 101; nie nadrzędną ocenę wszystkich surowych danych. Nadrzędny stan blocked i issues mają pierwszeństwo. Kalibracja 28/28 nadal nie jest dowodem kompletności lub gotowości. Brak danych historycznych nie oznacza braku treningów.
+
+### 106.2. Testy — wykonano
+
+Dwie stałe poprawne sesje 09.12 i 16.12 po 300 AU, starszy rekord przesuwany od 28 do 57 dni wstecz. Jedenaście wariantów dla każdej z 30 dat: poprawny, potwierdzona kopia, nieznane ID, wadliwa arytmetyka, konflikt aliasów, sprzeczna grupa historyczna, przyszła data, konflikt grupy przez granicę okna, niedostępne źródło, nieumiejscowiony rekord i wadliwy rekord w oknie. Dodatkowy test granicy offset=27. Porównanie z niezmienionym pipeline 104; w głównej siatce pierwotny kandydat zawsze null. Oczekiwane wartości po zmianie wynikają bezpośrednio z dwóch stałych sesji oraz warunków bramki. Sprawdzono stan, iloraz, historyCount, sumę obserwowaną, odwrócenie kolejności, brak autoryzacji i kalibrację. Pierwsze wykonanie dało 211 niezgodnych asercji: błędnie oczekiwano liczbowej kalibracji zamiast istniejącego formatu tekstowego 28/28 i 8/28. Poprawiono wzorzec testu, nie adapter. 
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 330 |
+| Przywrócony wyłącznie kandydacki iloraz (poprawna historia lub jej kopia) | 60 |
+| Nadal zablokowany | 120 |
+| Nadal nieobliczalny | 150 |
+| Nowe asercje (w tym granica i kontrola regresji) | 1982 |
+| Rozbieżności po poprawieniu wzorca | 0 |
+| Ponownie wykonane asercje 104 na zmodyfikowanym prototypie | 2357 |
+| Rozbieżności regresji 104 | 0 |
+
+Powtórne obliczenia identyczne: true. Nie sumować powtórzonych asercji jako nowych. Dla poprawnej wcześniejszej sesji: historyCount=1, kalibracja 28/28, suma 600 AU, iloraz 3; dla granicy 19.11: historyCount=0, suma 900 AU, iloraz 1,5. Brak lub wadliwość historii pozostawia 8 dni rozpiętości od 09.12 do 16.12, iloraz null. W przypadku nieznanej daty albo sprzeczności z grupą w oknie stan blocked, niezależnie od innych danych. Nie jest to ocena częstości fałszywych blokad w rzeczywistym dzienniku.
+
+### 106.3. Ograniczenia i decyzja
+
+Adapter jest eksperymentalną zmianą tekstową zapisanego prototypu, nie patch produkcji. Nie obejmuje jawnie potwierdzonego odpoczynku, pełnej historii nieaktywnych wierszy, autentyczności rejestru, wersji danych i wszystkich formatów dat. Zachowuje konserwatywny wymóg potwierdzenia tożsamości historycznej, choć produkcyjna rozpiętość może opierać się na samym wierszu. Nie przywraca pełnej zgodności historycznej i może nadal nadmiernie blokować. Własne założenia: wszystkie sesje 60 min/RPE5/sRPE300, syntetyczny rejestr i status źródła, ścisły wybór historii. Żaden kandydacki iloraz nie jest zgodą na progresję. Priorytet 107: projekt jawnego stanu odpoczynku i kompletności (odróżnić potwierdzony odpoczynek, brak wpisu, plan i wykonanie), z testami nieautoryzowanego wypełniania braków. Produkcja, plan 3.0 i SRT pozostają bez zmian.
+
+### 106.4. Reprodukcja
+
+Po odczytaniu dokumentu przed etapem 106 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, odtworzyć:
+```javascript
+function build106(F){
+ const code=F["docs/baza-treningowa.md"].split("### 104.4. Reprodukcja")[1].match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit\(setup\(F\)\)\);/,"");
+ const old=new Function(code+"\nreturn {setup,pipeline,audit};")();
+ const replacements=[
+ ["const accepted=[];","const accepted=[],history=[];"],
+ ['if(!relevant)continue;',`if(!relevant){
+   const sig=r=>JSON.stringify([r.v.date,r.v.time,r.v.type,r.v.duration,r.v.rpe,r.v.srpe]);
+   if(group.some(r=>r.errors.length)||new Set(group.map(sig)).size!==1)continue;
+   const v=group[0].v;
+   if(Date.parse(v.date+"T00:00:00Z")>=endMs-27*86400000)continue;
+   const record={date:v.date,type:v.type,duration:v.duration,rpe:v.rpe,srpe:v.srpe};
+   if(contract.validateSession(record).valid)history.push(record);
+   continue;
+  }`],
+ ["contract.assessLoad(accepted,end.value,{sourceState})","contract.assessLoad([...history,...accepted],end.value,{sourceState})"],
+ ['completeness:"not-established",trainingAuthorization:false,evidence','historyCount:history.length,calibrationDays:result.calibrationDays,windowQuality:result.full.state,completeness:"not-established",trainingAuthorization:false,evidence']
+ ];
+ let revised=code;for(const [a,b] of replacements){if(revised.split(a).length!==2)throw Error("patch marker "+a);revised=revised.replace(a,b);}
+ const next=new Function(revised+"\nreturn {setup,pipeline,audit};")();
+ return {old,next};
+}
+function audit106(F){
+ const {old,next}=build106(F),deps=next.setup(F),today="2026-12-16",base=(id,date)=>({Date:date,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"});
+ const fixed=[base("b","2026-12-09"),base("c",today)],reg=new Map(["a","b","c"].map(i=>[JSON.stringify(["manual",i]),i]));
+ let checks=0,errors=0,cases=0,recovered=0,blocked=0,notComputable=0;const ck=x=>{checks++;if(!x)errors++;};const brief=({evidence,...r})=>r;
+ for(let offset=28;offset<=57;offset++){
+ const day=new Date(Date.parse(today+"T00:00:00Z")-offset*86400000).toISOString().slice(0,10),r=base("a",day);
+ const variants=[
+ ["verified",[r],"available","candidate-only",3,1,600],
+ ["duplicate",[r,{...r}],"available","candidate-only",3,1,600],
+ ["unregistered",[{...r,Session_ID:"unknown"}],"available","not-computable",null,0,600],
+ ["bad-load",[{...r,sRPE:"30"}],"available","not-computable",null,0,600],
+ ["alias-conflict",[{...r,Duration_text:"30"}],"available","not-computable",null,0,600],
+ ["historical-conflict",[r,{...r,RPE:"6",sRPE:"360"}],"available","not-computable",null,0,600],
+ ["future",[base("a","2026-12-17")],"available","not-computable",null,0,600],
+ ["cross-window-conflict",[base("c",day)],"available","blocked",null,0,300],
+ ["source-unavailable",[r],"unavailable","blocked",null,1,600],
+ ["unplaced",[{...r,Date:"invalid"}],"available","blocked",null,0,600],
+ ["bad-window",[r,{...base("a",today),RPE:"11",sRPE:"660"}],"available","blocked",null,0,600]
+ ];
+ for(const [name,extra,source,state,ratio,n,sum] of variants){
+ const rows=[...fixed,...extra],a=next.pipeline(rows,today,reg,source,deps),b=old.pipeline(rows,today,reg,source,deps);
+ ck(a.state===state&&a.candidateRatio===ratio);ck(a.historyCount===n&&a.observedSrpe===sum);
+ ck(JSON.stringify(brief(a))===JSON.stringify(brief(next.pipeline(rows.slice().reverse().map(v=>Object.fromEntries(Object.entries(v).reverse())),today,reg,source,deps))));
+ ck(a.completeness==="not-established"&&a.trainingAuthorization===false);ck(b.candidateRatio===null);
+ if(state==="candidate-only"){recovered++;ck(a.calibrationDays==="28/28");}else if(state==="blocked"){blocked++;ck(a.candidateRatio===null);}else{notComputable++;ck(a.calibrationDays==="8/28");}
+ cases++;
+ }}
+ const boundary=next.pipeline([...fixed,base("a","2026-11-19")],today,reg,"available",deps);ck(boundary.candidateRatio===1.5&&boundary.observedSrpe===900&&boundary.historyCount===0&&boundary.calibrationDays==="28/28");
+ const regression=next.audit(deps);ck(regression.errors===0&&regression.checks===2357);
+ return {cases,checks,errors,recovered,blocked,notComputable,boundary:brief(boundary),regression:{checks:regression.checks,errors:regression.errors}};
+}
+console.log(audit106(F));
+```
