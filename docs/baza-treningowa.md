@@ -6568,3 +6568,116 @@ function audit(deps){
 }
 console.log(audit(setup(F)));
 ```
+
+## 105. CARLOS — Validation Engineering P0: Identity Registry Reliability & Historical Compatibility (16.12.2026)
+
+Zakres: ponowne wykonanie etapu 104, testy błędnej tożsamości mimo zgodnych metryk, wersjonowany prototyp rejestru powiązań i zgodność kalibracji. Punkt wyjścia blob 3a7ba8f4c46aa483fd32b892540ad197e3986337, 366 rekordów, 104 rozdziały, 6570 linii. Bez nowych publikacji, danych prywatnych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js i metrics.js jak w 104. Ponownie wykonano dokładny blok reprodukcji 104 (2357 asercji, 0 rozbieżności); nie uruchamiano Vitest ani pełnej aplikacji.
+
+### 105.1. Błędne powiązanie mimo poprawnych danych
+
+Cztery syntetyczne rekordy po 300 AU, dwa 19.11 i dwa 16.12. Każda para może reprezentować jedną lub dwie rzeczywiste sesje (ukryta prawda eksperymentu). Rejestr w każdym okresie niezależnie przypisuje wspólny ID, dwa odrębne ID, brak przypisania drugiego rekordu lub wycofanie przypisania. 2×2×4×4=64 konfiguracje, bez wag probabilistycznych. Uruchomiono istniejący pipeline 104 z nowym rejestrem rozstrzygniętym na moment oceny. Poprawna arytmetyka względem deklarowanej tożsamości nie jest dowodem poprawnej tożsamości. Wzorzec obciążenia dla prawdy syntetycznej to 300 razy rzeczywista liczba sesji w danym okresie, iloraz 3 razy stosunek liczby sesji w okresie nowszym do starszego.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje | 64 |
+| Blokada z powodu braku/wycofania przypisania | 48 |
+| Obliczony kandydacki iloraz | 16 |
+| Spośród obliczonych: błędne sumy co najmniej jednego okresu względem ukrytej prawdy | 12 |
+| Spośród obliczonych: błędny iloraz względem ukrytej prawdy | 10 |
+| Błędna suma co najmniej jednego okresu mimo zgodnego ilorazu | 2 |
+
+Nie są to częstości błędów w rzeczywistych danych. Przykład: dwa odrębne treningi po 300 AU w każdym okresie błędnie połączone w jedną sesję w każdym okresie. Iloraz pozostaje 3, ale obie sumy są zaniżone o połowę. Nie można wykryć takiego błędu na podstawie zgodności ilorazu. Prototyp nie rozpoznaje fałszywego potwierdzenia, jeśli nie ma niezależnego dowodu; test celowo ujawnia tę granicę, nie ogłasza jej rozwiązania.
+
+### 105.2. Wersjonowanie rejestru
+
+Badawczy rejestr roszczeń o tożsamość: (source,id), rev, available, status, target, evidence. Wąski format identyfikatorów ASCII, pełny czas UTC do sekund; rewizje od 1 bez luk, rosnący czas dostępności, identyczne kopie wersji ignorowane, sprzeczność blokuje. Najpierw odcięcie według czasu dostępności, potem kontrola i rozstrzygnięcie wersji, następnie przekazanie mapy do 104. Status revoked usuwa przypisanie, nie usuwa sesji. Znacznik attested jest wyłącznie warunkiem składniowym syntetycznego modelu, NIE uwierzytelnieniem źródła. Nieznany czas dostępności blokuje także rekonstrukcję wcześniejszą. Nie rozstrzyga globalnej poprawności target ani fałszywej atestacji. Wszelkie błędy rejestru blokują w tym prototypie kandydata globalnie; wymaga to oceny nadmiarowych blokad przed wdrożeniem.
+
+| Scenariusz | Stan | Iloraz |
+| --- | --- | ---: |
+| initial | candidate-only | 3 |
+| before-correction | candidate-only | 3 |
+| after-correction | candidate-only | 6 |
+| revoked | blocked | null |
+| future-revocation | candidate-only | 3 |
+| duplicate-revision | candidate-only | 6 |
+| conflicting-revision | registry-blocked | null |
+| gap | registry-blocked | null |
+| same-time | registry-blocked | null |
+| unattested | registry-blocked | null |
+| unknown-availability | registry-blocked | null |
+| future-untrusted | candidate-only | 3 |
+| bad-calendar | registry-blocked | null |
+
+Korekta powiązania drugiej nowszej sesji: historyczny kandydat 3, po korekcie 6, mimo że rekordy treningowe nie zmieniły się. To rewizja wiedzy o tożsamości, nie dowód zmiany wykonania. Niezależny, zaufany czas przyjęcia danych i historia wydanych wyników nadal wymagane.
+
+### 105.3. Zgodność historycznej kalibracji
+
+Oryginalny kontrakt 101 zachowuje rozpiętość historii poprzez przekazanie także wcześniejszych rekordów do computeLoad; 104 filtruje je przed assessLoad. Trzy poprawne i odrębne rekordy po 300 AU: jeden w dniu 09.12, jeden 16.12 i najstarszy przesuwany kolejno od 27 do 57 dni wstecz od 16.12. 31 scenariuszy. Dla offsetu 27 oba prototypy: iloraz 1,5, suma 900 AU. Dla pozostałych 30: kontrakt 101 zwraca 3 i 28/28 kalibracji, 104 zwraca null, mimo że oba podają 600 AU obserwowane w oknie. Nie jest to dowód błędu decyzji produkcyjnej ani zalecenie odblokowania. To celowo zidentyfikowana niezgodność polityki rozpiętości. Proponowane rozdzielenie: niezależny dowód historycznej rozpiętości od poprawnej sumy 28 dni, nie dodawać obciążenia spoza okna do licznika lub mianownika. Brak uzasadnienia traktowania rozpiętości jako kompletności. Nie zaimplementowano jeszcze zmiany kalibracji.
+
+### 105.4. Wynik i ograniczenia
+
+Nowe sprawdzenia: 311, rozbieżności względem określonych oczekiwań: 0, powtórzenie identyczne: true. Obejmują m.in. celowe potwierdzenie istniejącej słabości, nie wszystkie asercje są testami naprawy. 64 konfiguracje tożsamości (3 asercje każda), 13 scenariuszy historii (2 każda), 31 kalibracji (3 każda). Nie liczyć ponownego wykonania 104 jako nowych testów. Własne założenia: wszystkie sesje mają 300 AU, prawda syntetyczna, rejestr i chwile odcięcia, polityka atestacji i blokady. Nie używano prywatnych danych ani prawdziwego rejestru. Nie zbadano wielu źródeł, autoryzacji, wiarygodności dowodu, korekt wstecznego czasu przyjęcia, zmian globalnego target, niejednoznacznych identyfikatorów źródła, ograniczeń zasobów ani pełnej zgodności historycznych formatów. Prototyp nie jest gotowy do wdrożenia. Nie ma autoryzacji decyzji treningowej. Następny konkretny krok 106: rozdzielić kalibrację, jakość i pokrycie na osobne stany w izolowanym adapterze oraz sprawdzić fałszywe blokady bez osłabiania kontroli jakości; opracować kryteria akceptacji dowodu tożsamości, bez udawania że atestacja tekstowa jest zaufaniem. Produkcja, plan 3.0 i SRT pozostają bez zmian.
+
+### 105.5. Reprodukcja
+
+Po wczytaniu przypiętych źródeł i dokumentu sprzed 105 do F (pełne ścieżki jak 104), uruchomić:
+
+```javascript
+function load104(F){const code=F["docs/baza-treningowa.md"].slice(F["docs/baza-treningowa.md"].indexOf("### 104.4. Reprodukcja")).match(/^```javascript\n([\s\S]*?)^```$/m)[1].replace(/console\.log\(audit\(setup\(F\)\)\);/,"return {setup,pipeline,audit};");return new Function(code)();}
+function resolveRegistry(log,cut){
+ const stamp=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace("Z",".000Z");
+ const token=s=>typeof s==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(s);
+ if(!Array.isArray(log)||!stamp(cut))return {state:"invalid-input",map:new Map(),issues:["input"]};
+ const groups=new Map(),issues=[];
+ for(const e of log){
+  if(!e||!stamp(e.available)){issues.push("availability");continue;}
+  if(e.available>cut)continue;
+  if(!token(e.source)||!token(e.id)||!Number.isSafeInteger(e.rev)||e.rev<1||!["confirmed","revoked"].includes(e.status)||(e.status==="confirmed"?!token(e.target):e.target!==null)||e.evidence!=="attested"){issues.push("claim");continue;}
+  const k=JSON.stringify([e.source,e.id]),sig=JSON.stringify([e.available,e.status,e.target,e.evidence]);
+  if(!groups.has(k))groups.set(k,new Map());const g=groups.get(k);if(!g.has(e.rev))g.set(e.rev,new Map());g.get(e.rev).set(sig,e);
+ }
+ const map=new Map();
+ for(const [k,g] of groups){let prev=null,bad=false;const revs=[...g.entries()].sort((a,b)=>a[0]-b[0]);for(let i=0;i<revs.length;i++){const [n,v]=revs[i];if(n!==i+1||v.size!==1){bad=true;break;}const e=v.values().next().value;if(prev&&prev.available>=e.available){bad=true;break;}prev=e;}if(bad){issues.push("history:"+k);continue;}if(prev.status==="confirmed")map.set(k,prev.target);}
+ return {state:issues.length?"blocked":"resolved-claims",map,issues:[...new Set(issues)].sort()};
+}
+function audit105(F){
+ const lib=load104(F),deps=lib.setup(F),today="2026-12-16",early="2026-12-15T12:00:00Z",late="2026-12-16T12:00:00Z",before="2026-12-14T12:00:00Z",after="2026-12-16T10:00:00Z",key=id=>JSON.stringify(["manual",id]);
+ const base=(id,date)=>({Date:date,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"});
+ const claim=(id,target,rev=1,available=before,status="confirmed")=>({source:"manual",id,target,rev,available,status,evidence:"attested"});
+ const run=(rows,log,cut)=>{const r=resolveRegistry(log,cut);if(r.state!=="resolved-claims")return {state:"registry-blocked",candidateRatio:null};const x=lib.pipeline(rows,today,r.map,"available",deps);return {state:x.state,candidateRatio:x.candidateRatio,observed:x.observedSrpe,accepted:x.accepted,authorization:x.trainingAuthorization};};
+ let checks=0,errors=0,cases=0,blocked=0,computed=0,wrongRatio=0,wrongTotals=0,masked=0;const ck=x=>{checks++;if(!x)errors++;};
+ const rows=[base("a1","2026-11-19"),base("a2","2026-11-19"),base("b1",today),base("b2",today)];
+ for(const truthA of [1,2])for(const truthB of [1,2])for(const ma of ["merge","split","missing","revoked"])for(const mb of ["merge","split","missing","revoked"]){
+ const log=[];for(const [prefix,mode] of [["a",ma],["b",mb]]){log.push(claim(prefix+"1",prefix+"1"));if(mode!=="missing")log.push(claim(prefix+"2",mode==="merge"?prefix+"1":prefix+"2"));if(mode==="revoked")log.push(claim(prefix+"2",null,2,after,"revoked"));}
+ const r=run(rows,log,late),rev=run(rows.slice().reverse(),log.concat(log).reverse(),late),shouldBlock=[ma,mb].some(m=>m==="missing"||m==="revoked");cases++;
+ ck(JSON.stringify(r)===JSON.stringify(rev));ck(r.authorization===false);
+ if(shouldBlock){blocked++;ck(r.state==="blocked"&&r.candidateRatio===null);continue;}
+ computed++;const na=ma==="merge"?1:2,nb=mb==="merge"?1:2;ck(r.state==="candidate-only"&&r.candidateRatio===3*nb/na&&r.observed===300*(na+nb));const wrongR=r.candidateRatio!==3*truthB/truthA,wrongT=na!==truthA||nb!==truthB;wrongRatio+=+wrongR;wrongTotals+=+wrongT;masked+=+(wrongT&&!wrongR);
+ }
+ const simple=[base("a1","2026-11-19"),base("b1",today),base("b2",today)],initial=[claim("a1","a1"),claim("b1","b1"),claim("b2","b1")],correction=claim("b2","b2",2,after);
+ const scenarios=[
+ ["initial",initial,late,"candidate-only",3],
+ ["before-correction",[...initial,correction],early,"candidate-only",3],
+ ["after-correction",[...initial,correction],late,"candidate-only",6],
+ ["revoked",[...initial,claim("b2",null,2,after,"revoked")],late,"blocked",null],
+ ["future-revocation",[...initial,claim("b2",null,2,after,"revoked")],early,"candidate-only",3],
+ ["duplicate-revision",[...initial,correction,correction],late,"candidate-only",6],
+ ["conflicting-revision",[...initial,correction,claim("b2","b1",2,after)],late,"registry-blocked",null],
+ ["gap",[...initial,{...correction,rev:3}],late,"registry-blocked",null],
+ ["same-time",[...initial,{...correction,available:before}],late,"registry-blocked",null],
+ ["unattested",[...initial,{...correction,evidence:"unknown"}],late,"registry-blocked",null],
+ ["unknown-availability",[...initial,{...correction,available:"?"}],early,"registry-blocked",null],
+ ["future-untrusted",[...initial,{...correction,evidence:"unknown"}],early,"candidate-only",3],
+ ["bad-calendar",[...initial,{...correction,available:"2026-02-30T00:00:00Z"}],early,"registry-blocked",null]
+ ];
+ const history=scenarios.map(([name,log,cut,state,ratio])=>{const r=run(simple,log,cut);ck(r.state===state&&r.candidateRatio===ratio);ck(JSON.stringify(r)===JSON.stringify(run(simple,log.slice().reverse(),cut)));return {name,state:r.state,ratio:r.candidateRatio};});
+ const compatibility=[];for(let offset=27;offset<=57;offset++){
+ const day=new Date(Date.parse(today+"T00:00:00Z")-offset*86400000).toISOString().slice(0,10),r=[base("a",day),base("b","2026-12-09"),base("c",today)],reg=new Map(["a","b","c"].map(i=>[key(i),i]));
+ const p=lib.pipeline(r,today,reg,"available",deps),legacy=deps.contract.assessLoad(r.map(x=>({date:x.Date,type:"run",duration:60,rpe:5,srpe:300})),today);
+ ck(legacy.candidateRatio===(offset===27?1.5:3));ck(p.candidateRatio===(offset===27?1.5:null));ck(p.observedSrpe===legacy.full.observedSrpe);
+ compatibility.push({offset,old:legacy.candidateRatio,newer:p.candidateRatio,observed:p.observedSrpe});
+ }
+ return {cases,checks,errors,blocked,computed,wrongRatio,wrongTotals,masked,history,compatibility,replay104:lib.audit(deps).checks};
+}
+console.log(audit105(F));
+```
