@@ -7049,3 +7049,138 @@ function audit108(F){
 }
 console.log(audit108(F));
 ```
+
+## 109. CARLOS — Validation Engineering P0: Unified Temporal Evidence & Snapshot Integrity (16.12.2026)
+
+Zakres: wspólne odcięcie as-of rejestru tożsamości, obserwacji i poświadczeń, wersjonowany dowód zamknięcia. Punkt wyjścia blob 7694718dae2d609c1767305a666d263a4210fe3f, 366 rekordów, 108 rozdziałów, 7051 linii. Bez nowych publikacji (QB-354, 356–357, 366 oraz etapy 105–108), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Odtworzono kod 105 i 108 z dokumentacji i ponownie uruchomiono regresję 108 wraz z wcześniejszymi testami. Nie uruchomiono aplikacji ani pełnego CI.
+
+### 109.1. Kontrakt dowodu
+
+Wcześniejszy evaluate108 używał stałej mapy rejestru. Nawet przy dostarczeniu mapy aktualnej na cut nie sprawdzał, czy od czasu poświadczenia nastąpiła rewizja rejestru, jeżeli lista globalnych ID nadal pasowała. Nowy prototyp najpierw rozstrzyga rejestr na ten sam cut za pomocą resolveRegistry z 105. Następnie waliduje historię obserwacji z 108. Poświadczenie closed wymaga binding: kanonicznego tekstowego zapisu wszystkich widocznych wersji obserwacji i rejestru, z deduplikacją identycznych projekcji, stabilnym sortowaniem pól i wpisów, etykietą wersji qb109-v1, strefy i zakresu. Binding musi odpowiadać stanowi przy wydaniu poświadczenia i stanowi przy cut; nie można poświadczyć przyszłych danych. Równoczesna zmiana rejestru i poświadczenia jest nierozstrzygnięta, podobnie jak dotychczasowa kontrola czasu obserwacji. Brak binding jest błędem kontraktu, niezgodność oznacza ponowne otwarcie. Zachować konflikt oryginalnych wersji poświadczeń, bez zastępowania różnych wadliwych bindingów wspólnym znacznikiem. Nie obliczać ilorazu zamkniętego zakresu po utracie aktualności dowodu. Nie utożsamiać zgodności tekstowej z autentycznością, podpisem kryptograficznym, zaufanym zegarem lub rzeczywistą kompletnością.
+
+Własna konserwatywna polityka: binding globalny dla wszystkich obserwacji i rejestru dostarczonych do funkcji, nie tylko konkretnego dnia. Zmiana nawet niepowiązanego ID powoduje utratę aktualności wszystkich wcześniejszych zamknięć. To świadomy koszt bezpieczeństwa w ograniczonym prototypie; nie wdrażać takiej globalnej blokady bez oceny skutków. Nie wymagać od CARLOS ponownego ręcznego poświadczania dni. Nie zbadano spójności współbieżnego pobierania danych ze źródeł; wspólny cut nie gwarantuje transakcyjnego snapshotu.
+
+### 109.2. Testy — wykonano
+
+Dla każdego z 28 dni dwie obserwacje o identycznych metrykach (po 300 AU), początkowo jeden globalny ID A. Siedem hipotetycznych odcięć 17.12.2026: 01:00 poświadczenie A; 02:00 podział A/B; 03:00 nowe poświadczenie; 04:00 zamiana przypisań A/B przy identycznej liście i sumie; 05:00 ponowne poświadczenie; 06:00 rewizja bez zmiany przypisania; 07:00 ponowne poświadczenie. Sześć asercji na konfigurację, w tym odwrócenie i duplikacja wszystkich historii. Porównano z oryginalnym 108, któremu przekazano aktualną mapę rejestru. To kontrolowane przyszłe czasy testu, nie faktyczne zdarzenia. Wartości i politykę ustalono samodzielnie.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 196 |
+| Zamknięty zakres | 112 |
+| Ponownie otwarty zakres | 84 |
+| Spośród ponownie otwartych: nieaktualne zamknięcie utrzymane przez 108 | 56 |
+| Dodatkowe przypadki | 11 |
+| Nowe złożone asercje | 1188 |
+| Rozbieżności | 0 |
+| Ponowne asercje 108 / 107 / 106 / 104 | 1191 / 870 / 1982 / 2357 |
+
+Powtórne obliczenia identyczne: true. Nie liczyć ponownej regresji jako nowych testów. Pierwszy wariant demonstratora miał 1186 asercji bez rozbieżności; przed zapisem zmieniono sprawdzanie bindingu, aby nie scalać konfliktów wadliwych poświadczeń, wymagać jawnego bindingu i rozstrzygać równe czasy konserwatywnie. Dodano dwa przypadki. Liczby nie są częstością błędów w praktyce.
+
+| Odcięcie UTC | Stan 108 | Suma 108 AU | Stan 109 | Suma 109 AU |
+| --- | --- | ---: | --- | ---: |
+| 1:00 | closed-scope | 300 | closed-scope | 300 |
+| 2:00 | blocked | null | partial | null |
+| 3:00 | closed-scope | 600 | closed-scope | 600 |
+| 4:00 | closed-scope | 600 | partial | null |
+| 5:00 | closed-scope | 600 | closed-scope | 600 |
+| 6:00 | closed-scope | 600 | partial | null |
+| 7:00 | closed-scope | 600 | closed-scope | 600 |
+
+Dodatkowe przypadki:
+- bad-binding: partial, suma=null
+- future-binding: partial, suma=null
+- missing-binding: history-blocked, suma=null
+- revoked-registry: blocked, suma=null
+- registry-conflict: registry-blocked, suma=null
+- future-conflict: closed-scope, suma=300
+- unknown-time: registry-blocked, suma=null
+- late-observation: partial, suma=null
+- irrelevant-registry: partial, suma=null
+- equal-registry-clock: partial, suma=null
+- conflicting-invalid-bindings: history-blocked, suma=null
+
+### 109.3. Ograniczenia i decyzja
+
+Nie jest to implementacja kryptograficzna ani transakcyjna, nie zapewnia autentyczności poświadczeń lub niezmienności danych poza modelem. Binding jest pełnym tekstem, może być duży, obejmuje wąski schemat i projekcje wybranych pól. Nie przechowywać w nim prywatnych danych bez odrębnej architektury bezpieczeństwa. Brak ogólnej kanonizacji, limitów zasobów, wiarygodnego identyfikatora wersji kodu, wielowalutowych/strefowych kontraktów i niezależnej weryfikacji zaufania. Nie rozstrzygnięto zmian rejestru w wielu źródłach ani fałszywych deklaracji. Nie zapisano rzeczywistej historii wydanych decyzji. Jedynie warunkowa zgodność modelu, trainingAuthorization=false. Priorytet 110: lokalizować zależności dowodów i unieważniać wyłącznie powiązane dni, przy zachowaniu bezpieczeństwa konfliktów przez granice okresu; porównać z globalnym prototypem, udokumentować ryzyko niedostatecznego unieważniania. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 109.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 109 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić poniższy kod w izolacji:
+
+```javascript
+function build109(F){
+ const doc=F["docs/baza-treningowa.md"];
+ const extract=n=>doc.slice(doc.indexOf("## "+n+".")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit\d+\(F\)\);/,"");
+ const lib=new Function(extract(108)+"\nreturn {build108,evaluate108,audit108};")();
+ const reg=new Function(extract(105)+"\nreturn resolveRegistry;")();
+ let src=lib.evaluate108.toString();
+ const replacements=[
+ ['cut,reg,lib){','cut,reg,lib,binding,validBinding){'],
+ ['if(changes.has(e.day)&&changes.get(e.day)>=e.available)','if(!validBinding(e)||e.binding!==binding||changes.has(e.day)&&changes.get(e.day)>=e.available)'],
+ ['e.scope==="session-srpe"&&Array.isArray(e.ids)','e.scope==="session-srpe"&&(e.status==="revoked"||typeof e.binding==="string")&&Array.isArray(e.ids)']
+ ];
+ for(const [a,b] of replacements){if(src.split(a).length!==2)throw Error("marker "+a);src=src.replace(a,b);}
+ return {lib:lib.build108(F),old:lib.evaluate108,patched:new Function("return ("+src+");")(),resolve:reg,replay:()=>lib.audit108(F)};
+}
+function binding109(obs,registry,cut){
+ // Only for the restricted, validated synthetic schemas; not a cryptographic signature.
+ const orderedRow=r=>r===null?null:Object.entries(r).sort(([a],[b])=>a<b?-1:a>b?1:0);
+ const uniqueSorted=rows=>[...new Set(rows.map(x=>JSON.stringify(x)))].sort();
+ return JSON.stringify(["qb109-v1","Europe/Warsaw","session-srpe",
+ uniqueSorted(obs.filter(e=>e.available<=cut).map(e=>[e.source,e.id,e.rev,e.available,e.status,orderedRow(e.row)])),
+ uniqueSorted(registry.filter(e=>e.available<=cut).map(e=>[e.source,e.id,e.rev,e.available,e.status,e.target,e.evidence]))]);
+}
+function evaluate109(days,obs,registry,closures,cut,b){
+ const r=b.resolve(registry,cut);
+ if(r.state!=="resolved-claims")return {state:"registry-blocked",total:null,ratio:null,trainingAuthorization:false};
+ const check=b.old(days,obs,[],cut,r.map,b.lib);
+ if(check.state==="history-blocked")return check;
+ const token=binding109(obs,registry,cut);
+ // A closure binds the evidence available when issued; equal registry clocks are unresolved.
+ const validBinding=e=>e.binding===binding109(obs,registry,e.available)&&!registry.some(x=>x.available===e.available);
+ return b.patched(days,obs,closures,cut,r.map,b.lib,token,validBinding);
+}
+function audit109(F){
+ const b=build109(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const t=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`;
+ const row=(id,day)=>({Date:day,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"});
+ const ob=(id,day)=>({source:"manual",id,rev:1,available:t(0),status:"recorded",row:row(id,day)});
+ const claim=(id,target,rev,h,status="confirmed")=>({source:"manual",id,target,rev,available:t(h),status,evidence:"attested"});
+ function closuresFor(obs,reg,day,ids,rev,h){const binding=binding109(obs,reg,t(h));return days.map(d=>({day:d,rev,available:t(h),kind:d===day?"active":"rest",ids:d===day?ids:[],status:"closed",evidence:"attested",scope:"session-srpe",binding}));}
+ let checks=0,errors=0,cases=0,closed=0,reopened=0,oldFalseClosed=0;const ck=x=>{checks++;if(!x)errors++;};const examples=[];
+ for(const day of days){
+ const obs=[ob("a",day),ob("b",day)];
+ const reg=[claim("a","A",1,0),claim("b","A",1,0),claim("b","B",2,2),claim("a","B",2,4),claim("b","A",3,4),claim("a","B",3,6)];
+ const log=[...closuresFor(obs,reg,day,["A"],1,1),...closuresFor(obs,reg,day,["A","B"],2,3),...closuresFor(obs,reg,day,["A","B"],3,5),...closuresFor(obs,reg,day,["A","B"],4,7)];
+ for(let h=1;h<=7;h++){
+ const r=evaluate109(days,obs,reg,log,t(h),b),fresh=h%2===1,expected=fresh?(h===1?300:600):null;
+ ck(r.state===(fresh?"closed-scope":"partial"));ck(r.total===expected);ck(r.closedDays===(fresh?28:0));ck(r.trainingAuthorization===false);ck(r.reopened.length===(fresh?0:28));
+ ck(JSON.stringify(r)===JSON.stringify(evaluate109(days,obs.concat(obs).reverse(),reg.concat(reg).reverse(),log.concat(log).reverse(),t(h),b)));
+ const old=b.old(days,obs,log,t(h),b.resolve(reg,t(h)).map,b.lib);
+ if(!fresh&&old.state==="closed-scope")oldFalseClosed++;
+ if(fresh)closed++;else reopened++;cases++;
+ if(day===days[27])examples.push({h,state:r.state,total:r.total,old:old.state,oldTotal:old.total});
+ }
+ }
+ const day=days[27],obs=[ob("a",day),ob("b",day)],reg=[claim("a","A",1,0),claim("b","A",1,0)],log=closuresFor(obs,reg,day,["A"],1,1);
+ const future=[...reg,claim("b","B",2,2)];
+ const extra=[
+ ["bad-binding",obs,reg,log.map(e=>({...e,binding:"wrong"})),t(1),"partial",null],
+ ["future-binding",obs,future,log.map(e=>({...e,binding:binding109(obs,future,t(2))})),t(2),"partial",null],
+ ["missing-binding",obs,reg,log.map(({binding,...e})=>e),t(1),"history-blocked",null],
+ ["revoked-registry",obs,[...reg,claim("b",null,2,2,"revoked")],log,t(2),"blocked",null],
+ ["registry-conflict",obs,[...reg,claim("b","B",2,2),claim("b","C",2,2)],log,t(2),"registry-blocked",null],
+ ["future-conflict",obs,[...reg,claim("b","B",2,2),claim("b","C",2,2)],log,t(1),"closed-scope",300],
+ ["unknown-time",obs,[...reg,{...claim("b","B",2,2),available:"?"}],log,t(1),"registry-blocked",null],
+ ["late-observation", [...obs,{...obs[0],rev:2,available:t(2)}],reg,log,t(2),"partial",null],
+ ["irrelevant-registry",obs,[...reg,claim("other","C",1,2)],log,t(2),"partial",null],
+ ["equal-registry-clock",obs,future,[...log,...closuresFor(obs,future,day,["A","B"],2,2)],t(2),"partial",null],
+ ["conflicting-invalid-bindings",obs,reg,[...log.map(e=>({...e,binding:"wrong"})),{...log[0],binding:"different"}],t(1),"history-blocked",null]
+ ];
+ const extraResults=extra.map(([name,o,g,l,c,state,total])=>{const r=evaluate109(days,o,g,l,c,b);ck(r.state===state&&r.total===total&&r.trainingAuthorization===false);return {name,state:r.state,total:r.total};});
+ const replay=b.replay();ck(replay.errors===0&&replay.checks===1191);
+ return {cases,checks,errors,closed,reopened,oldFalseClosed,examples,extra:extraResults,replay:{checks:replay.checks,errors:replay.errors,prior:replay.regression}};
+}
+console.log(audit109(F));
+```
