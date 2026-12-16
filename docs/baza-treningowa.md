@@ -7546,3 +7546,133 @@ function cost112(F){
 console.log(audit112(F));
 console.log(cost112(F));
 ```
+
+## 113. CARLOS — Validation Engineering P0: Resource Budget & Computational Safety Intelligence (16.12.2026)
+
+Zakres: izolowana bramka budżetu przed evaluate112 i podczas budowy indeksów oraz generowania bindingów. Punkt wyjścia blob 7e1200c4679d3f3c4363e738e97cff26057712af, 366 rekordów, 112 rozdziałów, 7548 linii. Bez nowych publikacji (kontynuacja 110–112), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 113.1. Budżet badawczy
+
+Przed walidacją 112 sprawdzić liczbę zdarzeń wszystkich trzech historii (także przyszłych, ponieważ są już wejściem), płaską strukturę obiektów z jednym dozwolonym poziomem row i tablicą ids, liczbę pól, długości tekstów, liczbę ID i sumę jednostek znakowych. Limity testowe: 2048 zdarzeń, 2 000 000 jednostek znakowych (długości kluczy i tekstów UTF-16, 32 jednostki za skalary nietekstowe), 200 000 znaków pojedynczego tekstu, 64 pola na obiekt, 512 ID na poświadczenie. W trakcie obliczenia: 64 budowy indeksów, 100 000 jednostek skanowania (liczba obserwacji i wpisów rejestru przy każdej budowie), 256 wywołań bindingu, 1 000 000 łącznych znaków bindingów i 200 000 znaków jednego bindingu, cache 8. Liczniki wewnętrzne odrębne od przekazywanej telemetrii. Konfigurowalne nieujemne bezpieczne liczby całkowite, cache 1–32. To arbitralne limity eksperymentu, nie dobrane limity produkcyjne. Nie przyjmować konfiguracji od niezaufanego klienta.
+
+Przekroczenie budżetu: resource-blocked z powodem i total=null, ratio=null, closedDays=null, trainingAuthorization=false. Nie zwracać pośrednich sum, nie obcinać listy zdarzeń lub tekstu poświadczenia, nie imputować zera. Błędna struktura wejścia lub konfiguracji: invalid-input. Inne wyjątki propagowane (nie deklarować pełnej odporności na błędy runtime). Poprawne wejście przechodzi do niezmienionych reguł 112. Cache lokalny dla pojedynczego wywołania. Nie jest to ogranicznik rzeczywistej pamięci lub czasu: rozmiar tokenu sprawdzany po jego utworzeniu, scanUnits nie mierzy wszystkich operacji, preflight nie ogranicza uprzedniego parsowania/transportu. Zabezpieczenia na poziomie procesu, pamięci i timeout pozostają osobnym zadaniem.
+
+### 113.2. Testy — wykonano
+
+Jedna poprawna sesja 300 AU przesuwana po 28 dniach. Dla każdej pozycji sześć budżetów licznikowych testowano z limitem o jeden niższym od rzeczywistego zużycia, równym zużyciu i o jeden większym; cztery dalsze testy zbyt małego limitu tekstu, pól, ID i pojedynczego bindingu. Porównanie całego JSON wyniku z 112, brak częściowej sumy przy blokadzie, ponowienie po przerwaniu. Łącznie 28*(6*3+4)=616 konfiguracji głównych. Osiem przypadków dodatkowych (w tym pełny odpoczynek, przerwanie pod koniec, przyszły wpis, wadliwe obiekty i konfiguracja), dodatkowa próba z wstępnie zaniżonym licznikiem telemetrii i regresja 112. Pierwszy wariant miał 681 asercji bez rozbieżności; przed zapisem oddzielono liczniki wykonania od telemetrii i dodano asercję odporności na początkowe ujemne wartości licznika.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 616 |
+| Blokady budżetu | 280 |
+| Wyniki identyczne z 112 | 336 |
+| Nowe złożone asercje | 682 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 112 | 6087 |
+| W ramach regresji: asercje grafowe 111 | 196615 |
+| W ramach regresji: asercje 110 z adapterem 112 | 4561 |
+
+Powtórne obliczenia identyczne: true. Nie liczyć ponownej regresji jako nowych sprawdzeń; regresja 112 nie testuje wszystkich starych przypadków poprzez nową bramkę 113. W siatce po 28 blokad dla każdego z dziesięciu ograniczeń. Liczby syntetyczne, bez wag probabilistycznych.
+
+| Dodatkowy przypadek | Stan | Powód | Suma AU |
+| --- | --- | --- | ---: |
+| all-rest | closed-scope | — | 0 |
+| all-rest-limited | resource-blocked | builds | null |
+| future-counted | resource-blocked | events | null |
+| bad-record | invalid-input | record | null |
+| nested | invalid-input | scalar | null |
+| bad-config | invalid-input | budget-config | null |
+| unknown-config | invalid-input | budget-config | null |
+| late-budget | resource-blocked | bindingCalls | null |
+
+Wstępnie ujemne liczniki telemetrii: resource-blocked; nie mają wpływu na wewnętrzny budżet. Brak wyniku przy 83 dozwolonych wywołaniach bindingu zamiast potrzebnych 84, nawet gdy rzeczywiste obciążenie w hipotetycznym zamkniętym zakresie wynosi 0 AU.
+
+### 113.3. Ograniczenia i decyzja
+
+Adapter nie chroni przed dowolnymi złośliwymi obiektami, getterami, proxy, mutacją wejścia, niekontrolowaną konfiguracją lub telemetrią, awarią alokacji, zawieszeniem procesu, błędami poza bramką i przekroczeniem limitu na etapie odbioru danych. Licznik znaków nie jest licznikiem bajtów, pamięci sterty, czasu CPU ani wszystkich operacji. Nie zbadano wieloprocesowych obliczeń, maksymalnego rozmiaru złożonych grafów ani prawdziwej dystrybucji historii. Zliczanie przyszłych zdarzeń może zablokować nawet rekonstrukcję wcześniejszą: to ograniczenie dostępności, nie zmiana wcześniejszej wiedzy; nie nadpisywać wcześniej wydanych wyników. Nie wprowadzano automatycznych ponowień, monitorowania ani obowiązków zawodnika. Parametry przyjęto samodzielnie. Nie analizowano danych CARLOS. Priorytet 114: budżety zasobów przed alokacją dowodu, rozróżnienie limitów transportu, serializacji, grafu i czasu wykonania oraz testy skrajnych historii na poprawnie wersjonowanych danych. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 113.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 113 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function build113(F){
+ const doc=F["docs/baza-treningowa.md"],code=doc.slice(doc.indexOf("## 112.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\((audit112|cost112)\(F\)\);/g,"");
+ const lib=new Function(code+"\nreturn {build112,evaluate112,audit112};")(),l=lib.build112(F);
+ return {...l,b:l.build110(F),evaluate112:lib.evaluate112,replay:()=>lib.audit112(F)};
+}
+function evaluate113(days,obs,registry,closures,cut,b,overrides={},stats={}){
+ const defaults={events:2048,chars:2000000,stringChars:200000,fields:64,ids:512,builds:64,scanUnits:100000,bindingCalls:256,bindingChars:1000000,oneBinding:200000,cache:8};
+ const lim={...defaults,...overrides},budget=Symbol("budget"),invalid=Symbol("invalid"),used={};
+ let reason=null;
+ const stop=(r,kind=budget)=>{reason=r;throw kind;};
+ const fail=state=>({state,reason,total:null,ratio:null,closedDays:null,trainingAuthorization:false});
+ const add=(k,n)=>{used[k]=(used[k]||0)+n;stats[k]=used[k];if(used[k]>lim[k])stop(k);};
+ function text(v){if(v.length>lim.stringChars)stop("stringChars");add("chars",v.length);}
+ function scalar(v){if(typeof v==="string")text(v);else if(v===null||typeof v==="boolean"||typeof v==="number"&&Number.isFinite(v))add("chars",32);else stop("scalar",invalid);}
+ function record(v,kind){
+  if(v===null||typeof v!=="object"||Array.isArray(v)||![Object.prototype,null].includes(Object.getPrototypeOf(v)))stop("record",invalid);
+  const keys=Object.keys(v);if(keys.length>lim.fields)stop("fields");
+  for(const k of keys){text(k);const x=v[k];
+   if(kind==="obs"&&k==="row"&&x!==null)record(x,"row");
+   else if(kind==="closure"&&k==="ids"){if(!Array.isArray(x))stop("ids",invalid);if(x.length>lim.ids)stop("ids");for(const id of x)scalar(id);}
+   else scalar(x);
+  }
+ }
+ try{
+  for(const k of Object.keys(overrides))if(!Object.hasOwn(defaults,k))stop("budget-config",invalid);
+  if(Object.keys(lim).some(k=>!Number.isSafeInteger(lim[k])||lim[k]<0)||lim.cache<1||lim.cache>32)stop("budget-config",invalid);
+  if(!Array.isArray(days)||days.length!==28||![obs,registry,closures].every(Array.isArray)||typeof cut!=="string")stop("input",invalid);
+  add("events",obs.length+registry.length+closures.length);
+  for(const day of days){if(typeof day!=="string")stop("day",invalid);text(day);}text(cut);
+  for(const [list,kind] of [[obs,"obs"],[registry,"reg"],[closures,"closure"]])for(const e of list)record(e,kind);
+  const guardedIndex=(o,g,t)=>{
+   add("builds",1);add("scanUnits",o.length+g.length);
+   const idx=b.index111(o,g,t);
+   return {...idx,binding(day){add("bindingCalls",1);const token=idx.binding(day);if(token.length>lim.oneBinding)stop("oneBinding");add("bindingChars",token.length);return token;}};
+  };
+  return b.evaluate112(days,obs,registry,closures,cut,b.b,guardedIndex,lim.cache);
+ }catch(e){if(e===budget)return fail("resource-blocked");if(e===invalid)return fail("invalid-input");throw e;}
+}
+function audit113(F){
+ const b=build113(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const t=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`;
+ let cases=0,checks=0,errors=0,blocked=0,accepted=0,failures=[];const counts={};
+ const ck=(ok,label)=>{checks++;if(!ok){errors++;if(failures.length<10)failures.push(label);}};
+ const run=(o,g,c,budget={},stats={})=>evaluate113(days,o,g,c,t(2),b,budget,stats);
+ for(const day of days){
+  const o=[{source:"manual",id:"a",rev:1,available:t(0),status:"recorded",row:{Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300"}}];
+  const g=[{source:"manual",id:"a",rev:1,available:t(0),status:"confirmed",target:"A",evidence:"attested"}];
+  const c=days.map(d=>({day:d,rev:1,available:t(1),kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:b.dependency110(d,o,g,t(1))}));
+  const stats={},r=run(o,g,c,{},stats),expected=b.evaluate112(days,o,g,c,t(2),b.b,b.index111);
+  ck(JSON.stringify(r)===JSON.stringify(expected)&&r.total===300,"baseline");
+  for(const k of ["events","chars","builds","scanUnits","bindingCalls","bindingChars"]){
+   for(const delta of [-1,0,1]){
+    const a=run(o,g,c,{[k]:stats[k]+delta});cases++;
+    if(delta<0){blocked++;counts[k]=(counts[k]||0)+1;ck(a.state==="resource-blocked"&&a.reason===k&&a.total===null&&a.ratio===null&&a.closedDays===null&&a.trainingAuthorization===false,k+" below");}
+    else {accepted++;ck(JSON.stringify(a)===JSON.stringify(expected),k+" enough");}
+   }
+  }
+  for(const [k,v] of [["stringChars",1],["fields",5],["ids",0],["oneBinding",1]]){
+   const a=run(o,g,c,{[k]:v});cases++;blocked++;counts[k]=(counts[k]||0)+1;ck(a.state==="resource-blocked"&&a.reason===k&&a.total===null&&a.ratio===null&&a.trainingAuthorization===false,k);
+  }
+  ck(JSON.stringify(run(o,g,c))===JSON.stringify(expected),"retry");
+ }
+ const rest=days.map(day=>({day,rev:1,available:t(1),kind:"rest",ids:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:b.dependency110(day,[],[],t(1))}));
+ const extras=[
+ ["all-rest",[],[],rest,{},"closed-scope",0],
+ ["all-rest-limited",[],[],rest,{builds:0},"resource-blocked",null],
+ ["future-counted",[{available:t(3)}],[],rest,{events:28},"resource-blocked",null],
+ ["bad-record",[null],[],rest,{},"invalid-input",null],
+ ["nested",[{extra:{x:1}}],[],rest,{},"invalid-input",null],
+ ["bad-config",[],[],rest,{cache:0},"invalid-input",null],
+ ["unknown-config",[],[],rest,{other:1},"invalid-input",null],
+ ["late-budget",[],[],rest,{bindingCalls:83},"resource-blocked",null]
+ ];
+ const extra=extras.map(([name,o,g,c,lim,state,total])=>{const r=run(o,g,c,lim);ck(r.state===state&&r.total===total&&r.ratio===null&&r.trainingAuthorization===false,name);return {name,state:r.state,reason:r.reason??null,total:r.total};});
+ const tampered={builds:-100,events:-100};const a=run([],[],rest,{builds:0},tampered);ck(a.state==="resource-blocked"&&a.reason==="builds"&&a.total===null,"external-counter");
+ const replay=b.replay();ck(replay.errors===0&&replay.checks===6087,"replay");
+ return {cases,checks,errors,blocked,accepted,counts,failures,extra,externalCounter:a.state,replay:{checks:replay.checks,errors:replay.errors,graph:replay.graph,regression:replay.regression}};
+}
+console.log(audit113(F));
+```
