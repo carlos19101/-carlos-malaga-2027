@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–364
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–366
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -692,6 +692,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Tożsamość wieloźródłowa i uzgadnianie sesji | 320–327, 350–358 | oddzielać kandydaturę od potwierdzonego powiązania; zachować niepewność i semantykę pomiaru, nie wymuszać połączeń |
 | Granice obciążenia przy niepewnej tożsamości i brakach | 243, 350–361 | rozdzielać zakres warunkowy od CI, liczbę par od ich wagi; nie imputować nieznanych sesji i nie wydawać zgody na progresję |
 | Propagacja niepewności i porównania okien | 162, 243, 350–364 | zachować wspólne zmienne, rozróżniać definicje ilorazu i zerowy mianownik; pokrycie historii nie oznacza kompletności |
+| Wspólna wykonalność porównań i korekty historyczne | 320–322, 354–366 | optymalizować różnicę w jednym świecie danych, rozdzielać zmianę okresu od rewizji wiedzy; zachować stan wydany |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5565,3 +5566,104 @@ for(const v of [rows,[rows[0],{...rows[1],srpe:null}],[{...rows[0],srpe:null},ro
 ```
 
 Następny priorytet: wspólne zbiory wykonalnych dopasowań i wartości między oknami (zamiast niezależnej optymalizacji każdej sumy), audyt skutków korekt dla porównań historycznych. Bez zmian produkcji.
+
+## 99. CARLOS — Joint Evidence Intelligence i Consistent Historical Reconstruction (16.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne, wspólny model niepewnej tożsamości, wartości i przynależności do okresów, przykład dekompozycji zmian historycznych. Bez odczytu prywatnego arkusza, zmiany kodu produkcyjnego, planu 3.0, SRT i widoczności.
+
+- QB-365 — Rina Dechter (2003), Constraint Processing, Morgan Kaufmann, ISBN 9781558608900, https://ics.uci.edu/~dechter/books/about.html ; https://www.sciencedirect.com/book/monograph/9781558608900/constraint-processing. Opis autorski, wydawcy i spis treści; nie audyt pełnej monografii. Ograniczenia, propagacja, przeszukiwanie i optymalizacja w skończonych dziedzinach. Nie implementowano algorytmów autorki ani solvera CSP. Decyzja: oceniać wspólne konfiguracje wartości i przynależności sesji, nie składać niezależnych ekstremów jako jednej wykonalnej historii.
+- QB-366 — Richard T. Snodgrass (1999; wydanie cytowane również jako 2000), Developing Time-Oriented Database Applications in SQL, https://shop.elsevier.com/books/developing-time-oriented-database-applications-in-sql/snodgrass/978-0-08-050422-3 ; https://www2.cs.arizona.edu/~rts/publications.html. Opis wydawcy, bibliografia autorska i spis treści. Valid time i transaction time, tabele bitemporalne. Nie analizowano pełnej książki ani nie implementowano SQL/Temporal; uzupełnia QB-320–322 i 354. Decyzja: zachowywać poprzednio wydany wynik i wersję reguły oddzielnie od przeliczonej historii.
+
+### 99.1. Joint Evidence Gate — model
+
+Rozszerzenie etapów 96–98: dwa źródła po dwa rekordy, brak wewnętrznych duplikatów, dopasowanie jeden-do-jednego, wszystkie prawdziwe pary wśród kandydatów, obowiązkowe pary wiarygodnie potwierdzone. Każdy rekord ma twardy nieujemny przedział obciążenia [l,h] i zbiór możliwych kategorii przynależności: 1 = tylko wcześniejszy okres, 2 = tylko późniejszy, 3 = oba. Zakłada się że wszystkie rekordy należą do unii okresów. Kategorie są wspólnymi wartościami dla połączonej pary; połączenie wymaga niepustego przecięcia przedziałów oraz kategorii. Zakłada się tę samą definicję obciążenia, wersję danych i wkład w oba okresy. Dla każdej dopuszczalnej konfiguracji par tworzymy grupy (unikalne sesje). W obrębie grupy wybieramy jedną wartość i kategorię; różne grupy są niezależne warunkowo od dopasowania. Dla wcześniejszej sumy, późniejszej sumy i różnicy stosujemy odpowiednio współczynniki (1,0,1), (0,1,1), (−1,+1,0) dla kategorii 1/2/3. Ekstrema iloczynu współczynnika i wartości na końcach przedziałów; po wybraniu dopasowania sumujemy ekstrema grup, następnie min/max po wszystkich wykonalnych dopasowaniach. Nie zakłada się, że wszystkie wartości między ekstremami są osiągalne, ani że trzy zwrócone zakresy tworzą dowolnie łączalny iloczyn kartezjański. Nie przedział ufności.
+
+### 99.2. Joint Evidence Lab — wykonano
+
+Cztery typy domen: [1,1] tylko wcześniej, [1,2] tylko później, [1,2] oba, [1,2] jedna z kategorii tylko wcześniej lub tylko później. 256 konfiguracji czterech rekordów, 16 grafów i wszystkie rozłączne podzbiory obowiązkowych krawędzi. Wzorzec enumeruje przypisania wartości i kategorii każdemu rekordowi osobno, sprawdza ich równość dla połączonych par, usuwa drugi rekord pary i liczy obie sumy oraz różnicę. Używa tej samej jawnej listy siedmiu dopasowań 2×2 co algorytm, dlatego niezależność dotyczy obliczenia wartości, nie generowania dopasowań. Asercja zgodności trzech zakresów lub niewykonalności na konfigurację; dodatkowo dla wykonalnych przypadków kontrola zawierania dokładnej różnicy w niezależnie odjętych granicach.
+
+| Parametr | Wynik |
+| --- | ---: |
+| Konfiguracje | 14336 |
+| Niewykonalne | 5632 |
+| Wykonalne | 8704 |
+| Realizacje (z powtórzeniami pomiędzy konfiguracjami) | 189936 |
+| Asercje | 23040 |
+| Rozbieżności | 0 |
+| Wykonalne przypadki o szerszym zakresie przy niezależnym odejmowaniu | 5000 |
+| Utrata rozstrzygnięcia znaku lub równości | 952 |
+
+Powtórne obliczenia identyczne: true. Siatka arbitralna, nie estymacja częstości błędów. Kierunek: up gdy min>0, down gdy max<0, equal tylko [0,0], inaczej unknown. Nie jest to ocena adaptacji ani decyzja treningowa. Niewykonalność oznacza niespójność modelu i założeń, nie dowód fałszywej tożsamości.
+
+Przykład: A1=100 tylko wcześniej, B1=300 tylko później, A2 i B2 po [400,1000] w obu okresach. Jedyna kandydacka para A2–B2, opcjonalna. Wyniki:
+
+| Powiązanie wspólnych rekordów | Wcześniej AU | Później AU | Różnica AU |
+| --- | --- | --- | --- |
+| Nieznane | 500–2100 | 700–2300 | 200–200 |
+| Potwierdzone | 500–1100 | 700–1300 | 200–200 |
+| Wykluczone | 900–2100 | 1100–2300 | 200–200 |
+
+Niezależne odjęcie w scenariuszu nieznanym: −1400 do +1800 AU; wspólna optymalizacja +200 AU. Nie wiadomo ile wspólnych sesji istnieje, ale ich wkłady się anulują w różnicy. Przykład nie dotyczy korekt między wersjami, które mogą zmienić wkład.
+
+### 99.3. Historyczna rekonstrukcja — rozdzielenie okresu i rewizji
+
+Dla dokładnych sum i niezmienionej definicji metryki: O=wcześniejszy wynik wydany przy ówczesnej wiedzy; R=ten sam okres przeliczony przy obecnej wiedzy; N=późniejszy okres przy obecnej wiedzy. N−O=(N−R)+(R−O). Hipotetyczny przykład O=300, R=450, N=500 AU: obserwowana różnica 200 = 50 zmiany porównywanych okresów przy aktualnym stanie wiedzy +150 rewizji wcześniejszego wyniku. Nie nazywać pierwszej części prawdziwą zmianą bez weryfikacji kompletności danych; druga może obejmować opóźniony import, wycofanie lub korektę. Przy zakresach należy utrzymywać wspólne konfiguracje także dla R i N, oraz O jeżeli był niepewny. Nie dodawać niezależnych ekstremów obu składników jako dokładnego zakresu. Nie rozwiązano optymalizacji wielowersyjnej, nie wykonywano rekonstrukcji rzeczywistych decyzji; przykład wyłącznie arytmetyczny. Zachować wydane decyzje oraz wersje reguł, nie nadpisywać ich nowymi wnioskami.
+
+### 99.4. Ograniczenia i decyzja
+
+Prototyp ma sztywno zakodowane 2×2, skończone domeny, trzy kategorie, brak walidacji wejścia, nie obejmuje sesji poza unią okresów, więcej niż dwóch źródeł, częściowych nagrań, zależnych wartości między odrębnymi sesjami, wersji zmieniających wkład, czasu dostępności ani rzeczywistej kompletności. Nie obsługuje dzielenia przez niepewny mianownik w tym wspólnym modelu. Nie jest solverem produkcyjnym. Nie testowano poprawności w aplikacji ani danych CARLOS. Zachować plan 3.0, SRT, priorytet półmaratonu, brak dodatkowego monitorowania; status rozstrzygalnego znaku nie upoważnia do progresji.
+
+### 99.5. Reprodukcja arytmetyki
+
+```javascript
+function joint(records,graph,forced){
+ const E=[[0,2],[0,3],[1,2],[1,3]],M=[0,1,2,4,8,6,9];
+ const out=Array.from({length:3},()=>[Infinity,-Infinity]);
+ let feasible=0;
+ for(const t of M.filter(x=>(x&graph)===x&&(x&forced)===forced)){
+  const pairs=E.filter((_,i)=>t>>i&1),used=new Set(pairs.flat()),groups=[...pairs,...records.map((_,i)=>i).filter(i=>!used.has(i)).map(i=>[i])];
+  const sums=[[0,0],[0,0],[0,0]];let ok=true;
+  for(const g of groups){
+   const l=Math.max(...g.map(i=>records[i].l)),h=Math.min(...g.map(i=>records[i].h)),cats=[1,2,3].filter(c=>g.every(i=>records[i].cats.includes(c)));
+   if(l>h||!cats.length){ok=false;break;}
+   for(let k=0;k<3;k++){
+    const vals=cats.flatMap(c=>{const w=k===0?+(!!(c&1)):k===1?+(!!(c&2)):+(!!(c&2))-(+(!!(c&1)));return [w*l,w*h]});
+    sums[k][0]+=Math.min(...vals);sums[k][1]+=Math.max(...vals);
+   }
+  }
+  if(!ok)continue;feasible++;
+  for(let k=0;k<3;k++){out[k][0]=Math.min(out[k][0],sums[k][0]);out[k][1]=Math.max(out[k][1],sums[k][1]);}
+ }
+ return feasible?out:null;
+}
+function audit(){
+ const D=[{l:1,h:1,cats:[1]},{l:1,h:2,cats:[2]},{l:1,h:2,cats:[3]},{l:1,h:2,cats:[1,2]}],M=[0,1,2,4,8,6,9],E=[[0,2],[0,3],[1,2],[1,3]];
+ let cases=0,checks=0,errors=0,worlds=0,infeasible=0,wider=0,lost=0;const ck=x=>{checks++;if(!x)errors++;};const sign=([l,h])=>l>0?"up":h<0?"down":l===0&&h===0?"equal":"unknown";
+ for(let p=0;p<256;p++){
+  const r=Array.from({length:4},(_,i)=>D[p>>2*i&3]),ds=r.map(v=>v.cats.flatMap(c=>Array.from({length:v.h-v.l+1},(_,i)=>[c,v.l+i])));
+  const assignments=[];for(const a of ds[0])for(const b of ds[1])for(const c of ds[2])for(const d of ds[3])assignments.push([a,b,c,d]);
+  for(let graph=0;graph<16;graph++)for(const forced of M.filter(x=>(x&graph)===x)){
+   const oracle=Array.from({length:3},()=>[Infinity,-Infinity]);let n=0;
+   for(const t of M.filter(x=>(x&graph)===x&&(x&forced)===forced)){
+    const pairs=E.filter((_,i)=>t>>i&1);
+    for(const z of assignments){
+     if(pairs.some(([i,j])=>z[i][0]!==z[j][0]||z[i][1]!==z[j][1]))continue;
+     const drop=new Set(pairs.map(e=>e[1]));let old=0,newer=0;
+     for(let i=0;i<4;i++)if(!drop.has(i)){if(z[i][0]&1)old+=z[i][1];if(z[i][0]&2)newer+=z[i][1];}
+     [old,newer,newer-old].forEach((v,k)=>{oracle[k][0]=Math.min(oracle[k][0],v);oracle[k][1]=Math.max(oracle[k][1],v);});n++;worlds++;
+    }
+   }
+   cases++;const a=joint(r,graph,forced);ck(JSON.stringify(a)===JSON.stringify(n?oracle:null));
+   if(!n){infeasible++;continue;}
+   const naive=[a[1][0]-a[0][1],a[1][1]-a[0][0]];ck(naive[0]<=a[2][0]&&naive[1]>=a[2][1]);wider+=+(naive[1]-naive[0]>a[2][1]-a[2][0]);lost+=+(sign(a[2])!=="unknown"&&sign(naive)==="unknown");
+  }
+ }
+ const r=[{l:100,h:100,cats:[1]},{l:400,h:1000,cats:[3]},{l:300,h:300,cats:[2]},{l:400,h:1000,cats:[3]}];
+ const example=[joint(r,8,0),joint(r,8,8),joint(r,0,0)];
+ const history={issued:300,restated:450,current:500};history.apparent=history.current-history.issued;history.period=history.current-history.restated;history.revision=history.restated-history.issued;
+ return {cases,checks,errors,worlds,infeasible,wider,lost,example,history};
+}
+console.log(audit());
+```
+
+Następny priorytet: etap 100 — konsolidacja dowodów, mapa gotowości wdrożeniowej i lista priorytetowych luk do zamknięcia; oddzielić wykonane testy izolowane od pełnej walidacji i zredukować dublowanie mechanizmów. Nie zmieniać produkcji bez osobnego uzgodnienia.
