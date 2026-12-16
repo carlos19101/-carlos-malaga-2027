@@ -7793,3 +7793,133 @@ function audit114(F){
 }
 console.log(audit114(F));
 ```
+
+## 115. CARLOS — Validation Engineering P0: Transport Boundary & Bounded UTF-8 Ingress (16.12.2026)
+
+Zakres: izolowany adapter przed parsowaniem JSON i prototypem 114. Punkt wyjścia blob 7a7641dde0565cf8b85467bd7bb630e0dbca906b, 366 rekordów, 114 rozdziałów, 7795 linii. Bez nowych publikacji, danych prywatnych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 115.1. Kontrakt wejścia
+
+Przyjąć wyłącznie już dostarczone tablice fragmentów Uint8Array, jawny sygnał complete i opcjonalną deklarowaną długość. Domyślne eksperymentalne limity: 2 000 000 bajtów, 1024 fragmenty, 2 000 000 jednostek UTF-16 po dekodowaniu, głębokość struktury JSON 12, 100 000 znaków strukturalnych poza napisami. Sprawdzić sumę długości przed dekodowaniem, nie sklejać binarnych fragmentów. Nie dekodować ani parsować nieukończonego wejścia. Rozróżnić resource-blocked (limity), input-rejected (wadliwy kontrakt, kodowanie, JSON, koperta) i snapshot-incomplete (brak końca lub krótsza od deklarowanej długość). Każdy z tych stanów ma total=null, ratio=null, closedDays=null, trainingAuthorization=false. Po odrzuceniu niczego nie publikować jako kompletny wynik. Sygnał complete i deklarowana długość to założenia adaptera, nie potwierdzenie kompletności źródeł.
+
+W izolowanym JS brak TextDecoder/TextEncoder; demonstrator ścisłego dekodowania UTF-8 utrzymuje stan między fragmentami, odrzuca nadmiarowe kodowania, surogaty, wartości >U+10FFFF, nieprawidłowe kontynuacje i urwane sekwencje. BOM świadomie odrzucony. Limit jednostek UTF-16 sprawdzany przed dodaniem punktu kodowego do napisu; fragmenty tekstowe składane dopiero na końcu. Skan struktury przed JSON.parse odróżnia znaki wewnątrz napisów i escape, nie jest kompletnym parserem. Po parsowaniu wymagana koperta days,obs,registry,closures,cut; walidacja merytoryczna i dotychczasowe budżety należą do 114. Nie przyjmować limitów ani funkcji ewaluacji z niezaufanego wejścia. W produkcji preferować standardowy, audytowany dekoder z fatal=true, rzeczywiste limity odbioru i ścisły schemat, nie wdrażać automatycznie demonstratora.
+
+### 115.2. Testy — wykonano
+
+Wzorzec poprawnych bajtów: encodeURIComponent, 13 atomów (ASCII, wielobajtowe Unicode, emoji, znaki kontrolne i graniczne), wszystkie pary i wszystkie podziały na dwa fragmenty. Dodatkowo 15 celowo wadliwych sekwencji UTF-8 we wszystkich podziałach. Cztery poprawnie wersjonowane historie 1/8/32/128 rewizji jednej sesji 300 AU, porównanie wyniku adaptera z bezpośrednim 114. Dla każdej trzy limity wejściowe w punktach -1/0/+1, sprawdzenie braku parsowania i ewaluacji przy blokadzie. Sprawdzono brak EOF, krótsze wejście, ponowienie i dodatkowe przypadki struktury, deklarowanej długości, kodowania oraz koperty. Test cytowanych znaków strukturalnych z atrapą ewaluatora dotyczy tylko bramki transportowej.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Poprawne podziały UTF-8 | 871 |
+| Wadliwe podziały UTF-8 | 53 |
+| Konfiguracje graniczne budżetu | 36 |
+| Nowe złożone asercje | 997 |
+| Rozbieżności | 0 |
+
+Powtórne obliczenia identyczne: true. Nie uruchomiono pełnego audit114; testowano jego rzeczywisty adapter w czterech poprawnie wersjonowanych historiach. Liczby syntetyczne, nie częstość błędów w praktyce.
+
+| Rewizje | Bajty całej koperty UTF-8 | Jednostki UTF-16 |
+| ---: | ---: | ---: |
+| 1 | 7827 | 7815 |
+| 8 | 13868 | 13772 |
+| 32 | 34716 | 34332 |
+| 128 | 118312 | 116776 |
+
+| Przypadek | Stan | Powód | Wywołania JSON.parse |
+| --- | --- | --- | ---: |
+| malformed | input-rejected | json | 0 |
+| invalid-json | input-rejected | json | 1 |
+| bom | input-rejected | bom | 0 |
+| utf8 | input-rejected | utf8 | 0 |
+| depth | resource-blocked | depth | 0 |
+| structural | resource-blocked | structural | 0 |
+| short | snapshot-incomplete | transport-incomplete | 0 |
+| long | input-rejected | length-mismatch | 0 |
+| declared | resource-blocked | declared-bytes | 0 |
+| envelope | input-rejected | envelope | 1 |
+| open | snapshot-incomplete | transport-incomplete | 0 |
+
+### 115.3. Ograniczenia i decyzja
+
+Adapter przyjmuje już zaalokowane fragmenty; nie ogranicza rzeczywistego odbioru sieciowego, dekompresji, RAM ani czasu CPU. Nie ma gwarancji kompletności snapshotu na podstawie EOF; brak zaufanego poświadczenia źródła i integralności transportu. JSON.parse domyślnie akceptuje powtórzone klucze i może utracić wcześniejszą wartość; skan strukturalny nie kontroluje powtórzeń ani pełnej gramatyki, nie jest walidatorem schematu. Nie testowano mutacji, złośliwych obiektów, pełnego repertuaru Unicode, rzeczywistych danych CARLOS ani infrastruktury. Parametry i politykę przyjęto samodzielnie. Priorytet 116: ścisła kontrola powtórzonych kluczy (także równoważnych po escape Unicode), kontrola kompletności koperty i pełna walidacja schematu przed utratą dowodów w JSON.parse. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 115.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 115 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function decode115(chunks,maxChars){
+ let need=0,cp=0,min=0,count=0,part="",parts=[];
+ const emit=x=>{count+=x>65535?2:1;if(count>maxChars)throw Error("decoded-limit");part+=String.fromCodePoint(x);if(part.length>=4096){parts.push(part);part="";}};
+ for(const chunk of chunks)for(const x of chunk){
+  if(need){if((x&192)!==128)throw Error("utf8");cp=cp*64+(x&63);if(--need===0){if(cp<min||cp>0x10ffff||cp>=0xd800&&cp<=0xdfff)throw Error("utf8");emit(cp);}}
+  else if(x<128)emit(x);
+  else if(x>=194&&x<=223){need=1;cp=x&31;min=128;}
+  else if(x>=224&&x<=239){need=2;cp=x&15;min=2048;}
+  else if(x>=240&&x<=244){need=3;cp=x&7;min=65536;}
+  else throw Error("utf8");
+ }
+ if(need)throw Error("utf8");
+ parts.push(part);return parts.join("");
+}
+function ingress115(chunks,complete,expectedBytes,evaluate,limits={},stats={}){
+ const defaults={bytes:2000000,chunks:1024,decodedChars:2000000,depth:12,structural:100000};
+ const lim={...defaults,...limits};
+ const fail=(state,reason)=>({state,reason,total:null,ratio:null,closedDays:null,trainingAuthorization:false});
+ stats.decodeCalls=0;stats.parseCalls=0;stats.evaluateCalls=0;
+ if(Object.keys(limits).some(k=>!Object.hasOwn(defaults,k))||Object.values(lim).some(n=>!Number.isSafeInteger(n)||n<0)||typeof complete!=="boolean"||expectedBytes!==null&&(!Number.isSafeInteger(expectedBytes)||expectedBytes<0)||!Array.isArray(chunks))return fail("input-rejected","contract");
+ if(chunks.length>lim.chunks)return fail("resource-blocked","chunks");
+ if(expectedBytes!==null&&expectedBytes>lim.bytes)return fail("resource-blocked","declared-bytes");
+ let bytes=0;
+ for(const c of chunks){if(!(c instanceof Uint8Array))return fail("input-rejected","chunk-type");bytes+=c.byteLength;if(bytes>lim.bytes)return fail("resource-blocked","bytes");}
+ if(expectedBytes!==null&&bytes>expectedBytes)return fail("input-rejected","length-mismatch");
+ if(!complete||expectedBytes!==null&&bytes<expectedBytes)return fail("snapshot-incomplete","transport-incomplete");
+ let s;try{stats.decodeCalls++;s=decode115(chunks,lim.decodedChars);}catch(e){if(e.message==="decoded-limit")return fail("resource-blocked","decodedChars");if(e.message==="utf8")return fail("input-rejected","utf8");throw e;}
+ if(s.charCodeAt(0)===0xfeff)return fail("input-rejected","bom");
+ let quoted=false,escape=false,depth=0,structural=0;
+ for(const x of s){
+  if(quoted){if(escape)escape=false;else if(x==="\\")escape=true;else if(x==='"')quoted=false;continue;}
+  if(x==='"'){quoted=true;continue;}
+  if("{}[],:".includes(x)&&++structural>lim.structural)return fail("resource-blocked","structural");
+  if(x==="{"||x==="["){if(++depth>lim.depth)return fail("resource-blocked","depth");}
+  if(x==="}"||x==="]"){if(--depth<0)return fail("input-rejected","json");}
+ }
+ if(quoted||depth!==0)return fail("input-rejected","json");
+ let p;try{stats.parseCalls++;p=JSON.parse(s);}catch(e){if(e instanceof SyntaxError)return fail("input-rejected","json");throw e;}
+ if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).sort().join(",")!=="closures,cut,days,obs,registry"||![p.days,p.obs,p.registry,p.closures].every(Array.isArray)||typeof p.cut!=="string")return fail("input-rejected","envelope");
+ stats.evaluateCalls++;return evaluate(p);
+}
+function audit115(F){
+ const doc=F["docs/baza-treningowa.md"],code=doc.slice(doc.indexOf("## 114.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit114\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {build114,audit114};")(),b=lib.build114(F);
+ const encode=s=>Uint8Array.from(encodeURIComponent(s).match(/%[0-9A-F]{2}|./g)?.map(x=>x[0]==="%"?parseInt(x.slice(1),16):x.charCodeAt(0))||[]);
+ let checks=0,errors=0,splitCases=0,budgetCases=0,invalidCases=0;const failures=[],ck=(x,label)=>{checks++;if(!x){errors++;if(failures.length<15)failures.push(label);}};
+ const atoms=["","a","ą","€","😀","\u0000","\n",'"',"\\","\u2028","\ud7ff","\ue000","\udbff\udfff"];
+ for(const x of atoms)for(const y of atoms){const s=x+y,v=encode(s);for(let i=0;i<=v.length;i++){ck(decode115([v.slice(0,i),v.slice(i)],100)===s,"split");splitCases++;}}
+ const bad=[[128],[192,128],[193,191],[194],[194,65],[224,128,128],[237,160,128],[237,191,191],[240,128,128,128],[244,144,128,128],[245,128,128,128],[255],[226,130],[240,159,152],[224,160,65]];
+ for(const arr of bad){const v=Uint8Array.from(arr);for(let i=0;i<=v.length;i++){let err=false;try{decode115([v.slice(0,i),v.slice(i)],100);}catch(e){err=e.message==="utf8";}ck(err,"bad-utf8");invalidCases++;}}
+ const days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const cut="2026-12-17T02:00:00Z",available="2026-12-17T00:00:00Z",issued="2026-12-17T01:00:00Z",scales=[];
+ const evalP=p=>b.evaluate(p.days,p.obs,p.registry,p.closures,p.cut,b);
+ for(const n of [1,8,32,128]){
+ const obs=[],registry=[],day=days[27];for(let i=0;i<n;i++){const a=new Date(Date.parse(available)+i*1000).toISOString().replace(".000Z","Z");obs.push({source:"manual",id:"a",rev:i+1,available:a,status:"recorded",row:{Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300",Note:'Żółć 😀 "\\\n'+i}});registry.push({source:"manual",id:"a",rev:i+1,available:a,status:"confirmed",target:"A",evidence:"attested"});}
+ const closures=days.map(d=>({day:d,rev:1,available:issued,kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:b.dependency110(d,obs,registry,issued)}));
+ const p={days,obs,registry,closures,cut},s=JSON.stringify(p),v=encode(s),expected=evalP(p),chunks=[v.slice(0,1),v.slice(1,Math.floor(v.length/2)),v.slice(Math.floor(v.length/2))];
+ ck(expected.total===300,"baseline");
+ for(const [k,value] of [["bytes",v.length],["decodedChars",s.length],["chunks",chunks.length]])for(const delta of [-1,0,1]){
+ const m={},r=ingress115(chunks,true,null,evalP,{[k]:value+delta},m);budgetCases++;
+ ck(delta<0?r.state==="resource-blocked"&&r.total===null&&r.ratio===null&&r.trainingAuthorization===false&&m.parseCalls===0&&m.evaluateCalls===0:JSON.stringify(r)===JSON.stringify(expected)&&m.parseCalls===1&&m.evaluateCalls===1,k);
+ }
+ const stats={},r=ingress115(chunks,false,v.length,evalP,{},stats);ck(r.state==="snapshot-incomplete"&&stats.decodeCalls===0&&stats.parseCalls===0&&stats.evaluateCalls===0,"eof");
+ const truncated=ingress115([v.slice(0,-1)],true,v.length,evalP,{},{});ck(truncated.state==="snapshot-incomplete"&&truncated.total===null,"truncated");
+ const retry=ingress115(chunks,true,v.length,evalP,{},{});ck(JSON.stringify(retry)===JSON.stringify(expected),"retry");
+ scales.push({revisions:n,bytes:v.length,chars:s.length});
+ }
+ const extras=[["malformed",encode("{"),true,null,{},"input-rejected","json"],["invalid-json",encode("{x}"),true,null,{},"input-rejected","json"],["bom",encode("\ufeff{}"),true,null,{},"input-rejected","bom"],["utf8",Uint8Array.from([0xed,0xa0,0x80]),true,null,{},"input-rejected","utf8"],["depth",encode("[[[[]]]]"),true,null,{depth:3},"resource-blocked","depth"],["structural",encode("[1,2,3]"),true,null,{structural:3},"resource-blocked","structural"],["short",encode("{}"),true,3,{},"snapshot-incomplete","transport-incomplete"],["long",encode("{}"),true,1,{},"input-rejected","length-mismatch"],["declared",encode("{}"),false,10,{bytes:5},"resource-blocked","declared-bytes"],["envelope",encode("{}"),true,null,{},"input-rejected","envelope"],["open",encode("{}"),false,null,{},"snapshot-incomplete","transport-incomplete"]];
+ const results=extras.map(([name,v,complete,expected,lim,state,reason])=>{const m={},r=ingress115([v],complete,expected,evalP,lim,m);ck(r.state===state&&r.reason===reason&&r.total===null&&r.ratio===null&&r.trainingAuthorization===false&&m.evaluateCalls===0,name);if(name!=="envelope"&&name!=="invalid-json")ck(m.parseCalls===0,name+" no parse");return {name,state:r.state,reason:r.reason,parseCalls:m.parseCalls};});
+ // braces and escapes inside strings must not contribute to depth or structural counters.
+ const p='{"days":[],"obs":[],"registry":[],"closures":[],"cut":"[{\\\"}]:,"}',m={};const z=ingress115([encode(p)],true,null,()=>({state:"test-only"}),{depth:2},m);ck(z.state==="test-only"&&m.evaluateCalls===1,"quoted-structure");
+ return {checks,errors,failures,splitCases,invalidCases,budgetCases,scales,results};
+}
+console.log(audit115(F));
+```
