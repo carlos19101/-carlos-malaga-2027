@@ -6255,3 +6255,106 @@ export function inventory(s) {
 }
 if(process.argv[2])console.log(JSON.stringify(inventory(fs.readFileSync(process.argv[2],'utf8')),null,2));
 ```
+
+## 102. CARLOS — Validation Engineering P0: Raw Data Validation & Alias Integrity (16.12.2026)
+
+Zakres: izolowane testy konfliktów surowych aliasów czasu, RPE i sRPE przed kontraktem etapu 101. Zweryfikowany punkt wyjścia: blob dokumentu 0efe46988c8998022f8ddd2816e57ec6d8df03a1, 366 rekordów, 101 sekcji, 6257 linii. Etap 101 raportuje 96 testów istniejących i 357 nowych zakończonych bez niepowodzeń; nie uruchamiano ponownie Vitest w tym etapie. Nie dodano publikacji. Nie odczytano prywatnego arkusza, nie zmieniono kodu produkcyjnego, planu 3.0, SRT, priorytetu półmaratonu ani widoczności.
+
+### 102.1. Audyt granicy wejścia
+
+Odczyt src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334), src/schema.js (7ab87cf0a22fd067d10b2581dca6fe38776faf09), src/appDataApi.js (1d369b39fc00fc722b05623ef232b92ca4c00cc0), src/metrics.js (6a7c61bb1ec35279332d1bd4d35df1314c8d6845), src/main.jsx (0bcf20dec80774c882031e7715efaa0f38e7a3cb). W rowsFromValuesTable kontrolowane są powtórzone nagłówki po obcięciu białych znaków i lowerCase, natomiast nie pełne kolizje normalize ani odrębne aliasy tej samej wielkości. sheetContractError kontroluje obecność wymaganych pól w nagłówkach pierwszego wiersza, nie zgodność wartości wszystkich aliasów. exactKey wybiera pierwszy klucz obiektu spełniający przynależność do zbioru aliasów; kolejność listy A nie narzuca priorytetu. exactValue zwraca pusty fallback, jeśli pierwszy klucz pusty, nawet gdy inny alias ma wartość. Normalizacja nazwy pola nie jest normalizacją jego wartości. Funkcje verifierTrainingRecords i weeklySnapshotRecords używają v/exactValue; resolveLogSession może dodatkowo korzystać z pozycyjnego fallback Object.values(row)[2]. Nie testowano tego fallbacku tutaj. Nie wykazano obecności kolizji w rzeczywistych nagłówkach lub przechodzenia ich przez całą ścieżkę serwerową.
+
+### 102.2. Prototyp rozstrzygania aliasów
+
+Zebrać wszystkie pasujące klucze i surowe wartości przed utratą informacji, uporządkować klucze deterministycznie i zastosować istniejące badawcze numberField/minutesField z etapu 101. Zgodne wartości po parsowaniu (dokładna równość liczbowych reprezentacji JS) -> valid, wszystkie braki -> missing, niepoprawne bez poprawnej wartości -> invalid, sprzeczne poprawne lub poprawna z niepoprawną -> conflict. Pusty alias obok poprawnego dopuszcza poprawną wartość, lecz zachowuje dowód pustego pola; to jawnie proponowana polityka, nie potwierdzenie hierarchii źródeł. Nie używa się tolerancji 1 AU do uzgadniania dwóch kolumn. Status valid na tym poziomie dotyczy składni i zgodności aliasów, a nie zakresu RPE/sRPE, poprawności sesji czy pochodzenia. Przykładowo zgodne RPE 11 przechodzi ten krok, ale nie powinno przejść walidatora 101. Nie naprawiać arkusza i nie zapisywać wartości z prototypu.
+
+### 102.3. Testy — wykonano
+
+Uruchomiono wybrane oryginalne funkcje (adapter import/export z etapów 94/98, bez pełnego ESM) oraz oryginalny prototyp 101 odczytany z bloku srpe-contract.mjs. Testowano rowsFromValuesTable i exactValue, a następnie badawczy parser 101 i nowy resolver. Dwie kolumny na pole: Duration/Duration_text, RPE/RPÉ, sRPE/sRPÉ (te ostatnie są syntetycznym sprawdzianem kolizji po normalize, nie deklaracją faktycznych nazw kolumn). Dla kombinacji dwóch pustych pól sam konwerter tabeli usuwa pusty wiersz; w trzech takich przypadkach użyto bezpośrednio obiektu z dwoma pustymi polami, by zweryfikować zachowanie resolvera. 8×8 + 7×7 + 7×7 = 162 kombinacje; dwie asercje na konfigurację (oczekiwany stan/wartość i niezmienność po odwróceniu kolumn). Wzorzec to ręcznie przypisane znaczenia reprezentacji wejściowych i tabela zasad, nie niezależny dowód poprawności parsera. Powtórzenie całego benchmarku identyczne: true.
+
+| Pole | Konfiguracje | Różny tekst wybrany przez exactValue | Różny stan lub wartość po parserze etapu 101 |
+| --- | ---: | ---: | ---: |
+| logDuration | 64 | 56 | 44 |
+| logRpe | 49 | 42 | 40 |
+| logSrpe | 49 | 42 | 40 |
+| Razem | 162 | 140 | 124 |
+
+| Stan resolvera | Liczba konfiguracji |
+| --- | ---: |
+| valid | 64 |
+| missing | 3 |
+| invalid | 9 |
+| conflict | 86 |
+
+324 asercje, 0 rozbieżności. Nie częstość problemu w praktyce. Następnie sześć opisowych scenariuszy przekazano do assessLoad etapu 101, z referencyjną starszą sesją 19.11.2026 i nowszą 16.12.2026, obie 60 min, RPE 5, sRPE 300 przed modyfikacją. Porównanie dotyczy starego wyboru aliasu + nowego prototypu 101 (nie oryginalnej decyzji produkcyjnej) oraz wyboru przez nowy resolver + ten sam kontrakt. Nie uruchomiono całego mappera i React.
+
+| Scenariusz | Kandydat po wyborze pierwszego aliasu | Po odwróceniu | Stan resolvera | Kandydat po resolverze |
+| --- | ---: | ---: | --- | ---: |
+| equivalent | 3 | 3 | valid | 3 |
+| conflict | 3 | null | conflict | null |
+| missing-first | null | 3 | valid | 3 |
+| invalid-first | null | 3 | conflict | null |
+| both-missing | null | null | missing | null |
+| both-invalid | null | null | invalid | null |
+
+Sześć scenariuszy opisowych nie zostało doliczonych do 324 asercji. Żaden wynik nie jest zgodą na decyzję treningową.
+
+### 102.4. Pozostałe warunki P0
+
+Nie wdrażać prototypu jako gotowego adaptera: dotyczy trzech pól liczbowych, nie rozstrzyga kolizji dat, godzin, typu i ID ani statusu źródła. Nie obsługuje utraty zduplikowanych kluczy przed konwersją obiektu, pełnej schematycznej walidacji tabel, ograniczeń zasobów, bezpiecznej reprezentacji nietypowych obiektów ani wszystkich reprezentacji liczb; nie badano zgodności historycznych nagłówków na prywatnych danych. Dokładna równość JS może dać fałszywy konflikt lub zlać wartości po zaokrągleniu; przed wdrożeniem określić reprezentację kanoniczną i dopuszczalne jednostki. Różne kolumny mogą mieć odmienną semantykę czasu (nie wolno ich łączyć automatycznie). Następny konkretny krok: analogiczna jawna kontrola dat, godzin, rodzaju, identyfikatora Session_ID i źródła; odrzucenie pozycyjnego fallbacku tylko po ocenie zgodności historycznej; przeniesienie dowodów surowych i tożsamości do obu mapperów, bez automatycznego deduplikowania po podobieństwie. Osobno pełny test ścieżki API, mapowania, agregacji i konsumentów decyzji. Nie potwierdzono indywidualnej walidacji CARLOS. Plan 3.0 i SRT pozostają bez zmian.
+
+### 102.5. Reprodukcja
+
+Po pobraniu wskazanych blobów i dokumentu sprzed etapu 102 do F (klucze pełnych ścieżek), poniższy kod odtwarza izolowane obliczenia; new Function wyłącznie do kontrolowanego odtwarzania przypiętych źródeł, nie mechanizm produkcyjny.
+
+```javascript
+function setup(F){
+const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+const p=new Function(strip(F["src/parse.js"])+"\nreturn {normalize,isNullish,parseDate,parseNumber,exactValue,datedRowsError};")();
+const sch=new Function("normalize",strip(F["src/schema.js"])+"\nreturn {A,sheetContractError};")(p.normalize);
+const api=new Function("datedRowsError","isNullish","A","sheetContractError",strip(F["src/appDataApi.js"])+"\nreturn rowsFromValuesTable;")(p.datedRowsError,p.isNullish,sch.A,sch.sheetContractError);
+const computeLoad=new Function("normalize","parseDate","parseNumber",strip(F["src/metrics.js"].split("export function computeVerifierMetrics")[0])+"\nreturn computeLoad;")(p.normalize,p.parseDate,p.parseNumber);
+const c=F["docs/baza-treningowa.md"].split("#### srpe-contract.mjs")[1].split("```javascript")[1].split("\n```")[0];
+const contract=new Function("isNullish","normalize","parseDate","computeLoad",strip(c)+"\nreturn {numberField,minutesField,validateSession,assessLoad};")(p.isNullish,p.normalize,p.parseDate,computeLoad);
+return {p,sch,api,contract};
+}
+const {p,sch,api,contract}=setup(F);
+function resolve(row,aliases,parse,normalize){
+ const names=new Set(aliases.map(normalize));
+ const evidence=Object.keys(row).filter(k=>names.has(normalize(k))).sort().map(key=>({key,raw:row[key],...parse(row[key])}));
+ const valid=evidence.filter(e=>e.state==="valid"),invalid=evidence.filter(e=>e.state!=="valid"&&e.state!=="missing"),unique=new Set(valid.map(e=>e.value));
+ const state=unique.size>1||valid.length&&invalid.length?"conflict":invalid.length?"invalid":valid.length?"valid":"missing";
+ return {state,value:state==="valid"?valid[0].value:null,evidence};
+}
+function audit(){
+const specs=[
+ ["logDuration",["Duration","Duration_text"],contract.minutesField,[[60,60],["60,0",60],["60:00",60],["1:00:00",60],["30",30],["",null],["60abc","bad"],["0",0]]],
+ ["logRpe",["RPE","RPÉ"],contract.numberField,[[5,5],["5,0",5],["7,5",7.5],["",null],["5abc","bad"],["11",11],["0",0]]],
+ ["logSrpe",["sRPE","sRPÉ"],contract.numberField,[[300,300],["300,0",300],["30",30],["",null],["300abc","bad"],["-10",-10],["0",0]]]
+];
+let cases=0,checks=0,errors=0,orderChanged=0,originalStateChanged=0;const ck=x=>{checks++;if(!x)errors++;};const counts={valid:0,missing:0,invalid:0,conflict:0},perField={};
+for(const [field,headers,parse,values] of specs){
+const stats={cases:0,orderChanged:0,stateChanged:0};
+for(const a of values)for(const b of values){
+const row=api([headers,[a[0],b[0]]])[0],fallback={[headers[0]]:a[0],[headers[1]]:b[0]},r=row??fallback;const reverse=api([[...headers].reverse(),[b[0],a[0]]])[0]??Object.fromEntries(Object.entries(fallback).reverse());
+const result=resolve(r,sch.A[field],parse,p.normalize),rev=resolve(reverse,sch.A[field],parse,p.normalize);
+const tags=[a[1],b[1]],nums=tags.filter(x=>typeof x==="number"),bad=tags.includes("bad"),expected=new Set(nums).size>1||nums.length&&bad?"conflict":bad?"invalid":nums.length?"valid":"missing";
+ck(result.state===expected&&result.value===(expected==="valid"?nums[0]:null));
+ck(JSON.stringify(result)===JSON.stringify(rev));counts[result.state]++;cases++;stats.cases++;
+const orig=p.exactValue(r,sch.A[field],""),orig2=p.exactValue(reverse,sch.A[field],"");if(orig!==orig2){orderChanged++;stats.orderChanged++;}
+const q=parse(orig),q2=parse(orig2);if(q.state!==q2.state||q.value!==q2.value){originalStateChanged++;stats.stateChanged++;}
+}
+perField[field]=stats;
+}
+const old={date:"2026-11-19",type:"run",duration:60,rpe:5,srpe:300},base={Date:"2026-12-16",Type:"run",RPE:5,sRPE:300};
+const samples=[["equivalent","60:00","1:00:00"],["conflict","60","30"],["missing-first","","60"],["invalid-first","60abc","60"],["both-missing","",""],["both-invalid","60abc","oops"]];
+const results=samples.map(([name,a,b])=>{
+const raw=api([["Date","Type","RPE","sRPE","Duration","Duration_text"],[base.Date,base.Type,5,300,a,b]])[0];const rev=Object.fromEntries(Object.entries(raw).reverse());
+const original=[raw,rev].map(x=>contract.assessLoad([old,{date:base.Date,type:base.Type,duration:p.exactValue(x,sch.A.logDuration),rpe:5,srpe:300}],"2026-12-16").candidateRatio);
+const resolved=resolve(raw,sch.A.logDuration,contract.minutesField,p.normalize);
+const candidate=resolved.state==="valid"?contract.assessLoad([old,{date:base.Date,type:base.Type,duration:resolved.value,rpe:5,srpe:300}],"2026-12-16").candidateRatio:null;
+return {name,original,state:resolved.state,candidate};
+});
+return {cases,checks,errors,orderChanged,originalStateChanged,counts,perField,results};}
+console.log(audit());
+```
