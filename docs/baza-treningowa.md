@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–349
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–351
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -686,6 +686,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Retencja techniki, transfer i rozłączność materiałów | 9, 116–119, 217, 268–270, 336–341 | oddzielać wynik końcowy od zachowanego przyrostu, grupować źródłowe sekwencje i nie mylić zapamiętania z generalizacją |
 | Minimalna praktyka podtrzymująca i rozkład dawki | 29–31, 116–119, 225, 339–346 | oddzielać rozstaw prób od rozstawu sesji, przyrost od podtrzymania, koszt od częstotliwości; nie wyznaczać dawki indywidualnej bez danych |
 | Konkurencyjne cele, interferencja i wykonalność planu | 24–26, 30, 144, 148, 151–154, 347–349 | rozróżniać przyrost i podtrzymanie, kontrolować ciężkie dni po rzeczywistym wykonaniu i odstępy czasowe; nie utożsamiać nieistotności z równoważnością |
+| Spójność oceny wykonania, walidacja sRPE i kompletność | 134–136, 182–186, 350–351 | jeden kontrakt danych obciążenia, rozdzielać pokrycie rekordów i rzeczywistą frekwencję; nie sumować niezweryfikowanych duplikatów |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5073,3 +5074,57 @@ Priorytet bezpieczeństwa i aktualnych reguł dnia, potem główny cel, dopiero 
 function audit(){const rows=[["Schumann siła maks.",-.06,-.20,.09],["Schumann moc",-.28,-.48,-.08],["Schumann hipertrofia",-.01,-.16,.18],["Huiberts nogi M",-.43,-.64,-.22],["Huiberts nogi K",.08,-.34,.49],["Huiberts moc M",-.27,-.55,.01],["Huiberts moc K",-.52,-.98,-.06]].map(([name,g,l,u])=>({name,g,l,u,compatible:[.1,.2,.3,.5].map(m=>l> -m)}));const cases=[];for(let mon=0;mon<=1;mon++)for(let tue=0;tue<=1;tue++)for(let thu=0;thu<=1;thu++){const group=tue+thu;for(const wed of group?[0,1]:[1]){const count=2+mon+tue+thu+wed;cases.push({mon,tue,thu,wed,count,excess:Math.max(0,count-3)});}}const gaps=[];for(const mon of [6,12,18,21])for(const wed of [6,12,18,21])gaps.push({mon,wed,hours:48+wed-mon,passes:wed>=mon});return {rows,cases,over:cases.filter(x=>x.excess>0).length,gaps,under48:gaps.filter(x=>!x.passes).length};}
 console.log(audit());
 ```
+
+## 93. CARLOS — Execution Evidence Intelligence i Load Data Consistency (16.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne, audyt kodu odczytanego z main i dokumentacji, reprodukcja warunków jakości na syntetycznych wierszach. Etap 92 pojawił się w repozytorium pomiędzy odczytem i próbą zapisu; kontrola SHA zatrzymała zapis przed nadpisaniem, ponowny odczyt potwierdził rekordy QB-347–349. Nie używano prywatnych danych treningowych, nie zmieniano kodu, planu, SRT ani widoczności.
+
+- QB-350 — Carl Foster i wsp. (2001), A new approach to monitoring exercise training, https://pubmed.ncbi.nlm.nih.gov/11708692/. Indeksowany abstrakt (pełne otwarcie PubMed zablokowane). Metoda subiektywnej oceny całej sesji i czasu, porównana z metodą opartą na tętnie w wysiłkach rowerowych i koszykówce. Nie audytowano pełnej próby i tabel. Zbieżność metod nie oznacza identycznych wartości ani równoważności obciążeń różnych modalności. Decyzja: jawny iloczyn czasu i RPE, zachować jednostkę, nie przeliczać na kalorie lub ryzyko urazu.
+- QB-351 — Monoem Haddad, Georgios Stylianides, Leo Djaoui, Alexandre Dellal, Karim Chamari (2.11.2017), Session-RPE Method for Training Load Monitoring: Validity, Ecological Usefulness, and Influencing Factors, https://doi.org/10.3389/fnins.2017.00612; PMID 29163016. Abstrakt i indeksowane fragmenty HTML. Przegląd literatury anglojęzycznej, 36 prac oceniających trafność i rzetelność zmodyfikowanej metody CR10; wspiera użyteczność w różnych sportach i wskazuje czynniki wpływające na RPE. Nie wyznacza indywidualnej bezpiecznej dawki, progu ciężkiego dnia ani równoważności kosztu biegania i boksu. Powiązać QB-134–136, 182–186. Decyzja: arytmetyczna poprawność zapisu to konieczny, ale niewystarczający warunek interpretacji.
+
+### 93.1. Audyt istniejącej implementacji
+
+Odczyt docs/execution-source-checks.md (066ffc99e7d1796f2c4f9adc6177edc5e5519e12), docs/training-feedback.md, docs/weekly-feedback-v1.md, src/weeklySnapshot.js (fcaf4d4cc3efeeaeffe723c96b696f0199f8ba18), src/loadMap.js (763cc39ec7724f0486c229e8a14233ed6e3b4400) i fragmentów src/main.jsx (verifierTrainingRecords, weeklySnapshotRecords, Dashboard). Pozytywy: oddzielne planowane i zapisane wykonanie, konflikty celu blokują Execution, brak TCX nie usuwa zapisanych faktów, feedback nie tworzy brakującej sesji, weeklySnapshot weryfikuje dodatni czas, RPE 1–10, nieujemny zapis sRPE i tolerancję 1 jednostki względem duration×RPE. Dokumentacja przyznaje brak gwarancji atomowości zapisu Sheets i rozdziela pokrycie wśród zapisów od całkowitej frekwencji.
+
+Luka A: loadMap.internalQuality na aktywnych wierszach kontroluje RPE=0 przy dodatnim czasie/dystansie, brak RPE i brak sRPE; nie sprawdza pełnego zakresu RPE, dodatniego czasu, ujemnego sRPE ani zgodności iloczynu. Suma obejmuje aktywne wiersze z zapisanym sRPE, także niespójne. Dashboard uzależnia blokadę loadRatio m.in. od loadMap.internal.state28==='unreliable', więc rozbieżność kontraktu zasługuje na weryfikację integracyjną. Nie dowód błędnej decyzji produkcyjnej ani rzeczywistej obecności wadliwego wiersza; nie audytowano wszystkich wcześniejszych i późniejszych bramek.
+
+Luka B: oba mapowania w main.jsx nie przekazują Session_ID do tych agregatorów, a obydwa agregatory sumują wiersze bez własnej deduplikacji. Dla dwóch identycznych aktywnych wierszy o 60 min, RPE 5 i sRPE 300 suma wyniosłaby 600 zamiast 300, jeśli reprezentują tę samą sesję. Nie wiadomo, czy duplikat może przejść wcześniejsze etapy importu i normalizacji; dwa podobne treningi mogą też być rzeczywiście odrębnymi sesjami, nie usuwać po samym podobieństwie. Osobny przypadek: weeklySnapshot klasyfikuje trailrun/virtualrun jako bieg, a loadMap rozpoznaje tylko bieg/run/running; różnica istotna tylko jeśli mapper przekazuje takie typy. Nie testowano realnego importu ani pełnego przebiegu aplikacji.
+
+### 93.2. Contract Consistency Lab — wykonano
+
+Reprodukcja dwóch predykatów dla pojedynczego aktywnego znormalizowanego wiersza z dodatnim czasem, nie uruchomienie modułów produkcyjnych ani test parsera. Czas 30/60, RPE null/−1/0/1/5/10/11, sRPE null/−10/0/30/60/150/300/600/601. Wszystkie 126 kombinacji bez wag probabilistycznych.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Mapa: ready | 80 |
+| Podsumowanie: ready | 7 |
+| Mapa ready, podsumowanie odrzuca | 73 |
+| Podsumowanie ready, mapa odrzuca | 0 |
+
+| Minuty | RPE | Zapis sRPE | Mapa ready | Podsumowanie ready |
+| ---: | ---: | ---: | --- | --- |
+| 60 | 5 | 300 | tak | tak |
+| 60 | 5 | 30 | tak | nie |
+| 60 | 11 | 660 | tak | nie |
+| 60 | 5 | -10 | tak | nie |
+| 60 | 5 | brak | nie | nie |
+
+Powtórne obliczenia identyczne: true. Siatka celowo obejmuje błędne zapisy; odsetki nie są częstością problemu w Training Log. Wniosek: kontrakty nie są równoważne nawet przy identycznym dodatnim czasie. Tolerancja ±1 jest istniejącą regułą aplikacji, nie normą naukową. Pełny audyt kodu, uruchomienie oryginalnych modułów i testy integracyjne pozostają do wykonania przed zmianą produkcji.
+
+### 93.3. Evidence Gate — projekt poprawki (bez implementacji)
+
+Wspólny walidator sRPE dla wszystkich agregacji; oddzielne liczniki braków, wartości nieprawidłowych i niespójności; zachować surowy zapis i nie naprawiać go po cichu. Przekazywać zweryfikowany identyfikator sesji, raportować konflikt wersji i nie sumować niejednoznacznych duplikatów jako pewnego wykonania; nie utożsamiać braku wpisu z odpoczynkiem. Przy niepełnym pokryciu raportować sumę obserwowaną i zakres braków zamiast pełnej dawki; nie wydawać zgody na progresję z samego sRPE. Wspólny słownik typów i spójna strefa datowania, testy na rzeczywistych modułach przed wdrożeniem. Nie zwiększać obowiązków monitorowania. Nie odczytano prywatnego arkusza ani nie potwierdzono indywidualnych obciążeń. Plan 3.0, SRT, aplikacja, widoczność pozostają bez zmian.
+
+### 93.4. Reprodukcja
+```javascript
+function audit(){
+const rows=[];for(const minutes of [30,60])for(const rpe of [null,-1,0,1,5,10,11])for(const srpe of [null,-10,0,30,60,150,300,600,601]){
+const map=rpe!==0&&rpe!==null&&srpe!==null;
+const weekly=rpe!==null&&rpe>=1&&rpe<=10&&srpe!==null&&srpe>=0&&Math.abs(srpe-minutes*rpe)<=1;
+rows.push({minutes,rpe,srpe,map,weekly});}
+const examples=[{minutes:60,rpe:5,srpe:300},{minutes:60,rpe:5,srpe:30},{minutes:60,rpe:11,srpe:660},{minutes:60,rpe:5,srpe:-10},{minutes:60,rpe:5,srpe:null}].map(x=>({...x,map:x.rpe!==0&&x.rpe!==null&&x.srpe!==null,weekly:x.rpe>=1&&x.rpe<=10&&x.srpe!==null&&x.srpe>=0&&Math.abs(x.srpe-x.minutes*x.rpe)<=1}));
+return {n:rows.length,map:rows.filter(r=>r.map).length,weekly:rows.filter(r=>r.weekly).length,mapOnly:rows.filter(r=>r.map&&!r.weekly).length,weeklyOnly:rows.filter(r=>r.weekly&&!r.map).length,examples};}
+console.log(audit());
+```
+
+Następny priorytet: ujednolicenie kontraktu w prototypie badawczym oraz niezależne testy oryginalnych modułów, przed jakąkolwiek decyzją o wdrożeniu.
