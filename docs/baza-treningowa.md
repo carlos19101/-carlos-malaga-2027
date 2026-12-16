@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–351
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–353
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -687,6 +687,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Minimalna praktyka podtrzymująca i rozkład dawki | 29–31, 116–119, 225, 339–346 | oddzielać rozstaw prób od rozstawu sesji, przyrost od podtrzymania, koszt od częstotliwości; nie wyznaczać dawki indywidualnej bez danych |
 | Konkurencyjne cele, interferencja i wykonalność planu | 24–26, 30, 144, 148, 151–154, 347–349 | rozróżniać przyrost i podtrzymanie, kontrolować ciężkie dni po rzeczywistym wykonaniu i odstępy czasowe; nie utożsamiać nieistotności z równoważnością |
 | Spójność oceny wykonania, walidacja sRPE i kompletność | 134–136, 182–186, 350–351 | jeden kontrakt danych obciążenia, rozdzielać pokrycie rekordów i rzeczywistą frekwencję; nie sumować niezweryfikowanych duplikatów |
+| Wspólna walidacja wykonania, parser i testy kontraktu | 283, 320–327, 350–353 | porównać rzeczywiste funkcje, odróżniać błędny format od braku, kontrolować tożsamość i wersję przed agregacją |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5128,3 +5129,104 @@ console.log(audit());
 ```
 
 Następny priorytet: ujednolicenie kontraktu w prototypie badawczym oraz niezależne testy oryginalnych modułów, przed jakąkolwiek decyzją o wdrożeniu.
+
+## 94. CARLOS — Unified Training Intelligence i Evidence Validation Engine (16.12.2026)
+
+Zakres: dwa nowe rekordy metodologiczne, wykonanie funkcji pobranych z repozytorium i odrębny prototyp badawczy. Bez zmian w kodzie produkcyjnym, planie 3.0, SRT, widoczności. Nie odczytano prywatnego arkusza.
+
+- QB-352 — Koen Claessen, John Hughes (2000), QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs, https://doi.org/10.1145/351240.351266; https://research.chalmers.se/en/publication/?id=237427. Abstrakt i rekord uczelni. Jawne właściwości programu i generatory danych testowych; uzupełnia QB-283. Nie badanie sportowe ani gwarancja kompletności testów. W tym etapie deterministyczna enumeracja, nie używano QuickCheck ani losowania. Decyzja: testować kontrakt, nie tylko pojedyncze przykłady.
+- QB-353 — Richard Y. Wang, Diane M. Strong (1996), Beyond Accuracy: What Data Quality Means to Data Consumers, https://doi.org/10.1080/07421222.1996.11518099; https://www.jmis-web.org/articles/1002. Abstrakt wydawcy i indeksowane fragmenty. Jakość obejmuje m.in. odpowiedniość do kontekstu, reprezentację i dostępność, nie wyłącznie poprawność liczby. Nie badanie boksu. Decyzja: arytmetyczna spójność sRPE nie potwierdza pełnego wykonania ani gotowości.
+
+### 94.1. Uruchomienie oryginalnych funkcji — wykonano
+
+Pobrano src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334), src/loadMap.js (763cc39ec7724f0486c229e8a14233ed6e3b4400), src/weeklySnapshot.js (fcaf4d4cc3efeeaeffe723c96b696f0199f8ba18). Uruchomiono w izolowanym środowisku JavaScript: usunięto jedynie deklaracje import oraz słowo export, przekazano oryginalne funkcje zależności jako parametry. Nie uruchomiono React, pełnego importera, adaptera arkusza, produkcji ani pełnego zestawu testów repozytorium. Now=16.12.2026 godz. 12 czasu lokalnego środowiska; dane syntetyczne. Powtórzenie identyczne.
+
+Siatka etapu 93 (126 kombinacji czasu, RPE i sRPE) na aktywnych wierszach typu run, km=5: loadMap ready 80, weeklySnapshot ready 7, rozbieżność 73, odwrotna rozbieżność 0. Potwierdzenie wcześniejszego odtworzenia predykatów na oryginalnych funkcjach, nie wskaźnik częstości błędów w produkcji.
+
+| Scenariusz | Stan mapy / tygodnia | sRPE mapa / tydzień |
+| --- | --- | --- |
+| 60 min, RPE 5, sRPE 300 | ready / ready | 300 / 300 |
+| Identyczny wiersz dwukrotnie | ready / ready | 600 / 600 |
+| Dwa różne ID, identyczne metryki | ready / ready | 600 / 600 |
+| Ten sam ID, sRPE 300 i 360 (odpowiednie RPE) | ready / ready | 660 / 660 |
+| Brak czasu | ready / unreliable | 300 / null |
+| RPE jako 5abc | ready / ready | 300 / 300 |
+| Data 2026-12-16garbage | ready / ready | 300 / 300 |
+| Data 2026-12-16 23:00 przy now=12:00 | ready / ready | 300 / 300 |
+| Pusty zbiór | missing / missing | 0 / null |
+| Poprawny i drugi wiersz bez sRPE | unreliable / unreliable | 300 / 300 |
+
+Dla trailrun mapa liczy 0 biegów, tygodniowy 1. Parser parseNumber("1e2")=12 (usuwa literę), parseNumber("5abc")=5, parseSessionMinutes("1:30")=1,5 min. Ostatnie jest zgodne z istniejącą konwencją mm:ss, ale wymaga jawnego formatu źródła. Dopuszczenie przyszłej godziny w bieżącym dniu wynika z okna dni kalendarzowych, nie dowód obecności takich wpisów. Sumowanie powtórzonych wierszy nie dowodzi że duplikat przechodzi wcześniejsze warstwy aplikacji. Nie ustalono skutku dla decyzji produkcyjnej.
+
+Reprodukcja oryginalnych funkcji: po pobraniu wskazanych blobów do zmiennych files (klucze parse.js, loadMap.js, weeklySnapshot.js), użyć poniższego adaptera i siatki. Adapter wyłącznie do kontrolowanego odtworzenia zaufanych, sprawdzonych wersji; nie mechanizm wykonywania dowolnego kodu w aplikacji.
+
+```javascript
+const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+const p=new Function(strip(files["parse.js"])+"\nreturn {normalize,parseDate,parseNumber};")();
+const m=new Function("normalize","parseDate","parseNumber",strip(files["loadMap.js"])+"\nreturn {computeLoadMap,parseSessionMinutes};")(p.normalize,p.parseDate,p.parseNumber);
+const w=new Function("normalize","parseDate","parseNumber","parseSessionMinutes",strip(files["weeklySnapshot.js"])+"\nreturn computeWeeklySnapshot;")(p.normalize,p.parseDate,p.parseNumber,m.parseSessionMinutes);
+const now=new Date(2026,11,16,12),base={date:"2026-12-16",type:"run",km:5,duration:60,rpe:5,srpe:300,id:"A"};
+let n=0,mapReady=0,weeklyReady=0,disagree=0;
+for(const duration of [30,60])for(const rpe of [null,-1,0,1,5,10,11])for(const srpe of [null,-10,0,30,60,150,300,600,601]){
+ const rows=[{...base,duration,rpe,srpe}],a=m.computeLoadMap(rows,now).internal.state==="ready",b=w(rows,now).internal.state==="ready";
+ n++;mapReady+=+a;weeklyReady+=+b;disagree+=+(a!==b);
+}
+console.log({n,mapReady,weeklyReady,disagree});
+```
+
+### 94.2. Unified Evidence Prototype — wykonano
+
+Celowo ograniczony format: zaufany identyfikator id, dzień YYYY-MM-DD, liczby skończone lub pełny zapis dziesiętny z kropką/przecinkiem, jawna lista typów, czas już w minutach. Nie obsługuje pełnej składni źródłowej, zegarów, stref czasowych, wersji i autoryzacji. Grupowanie po ID w obrębie okna siedmiu dni, identyczność kanonicznych pól, sprzeczne grupy wyłączone. Zachowanie stanu missing dla braku danych, partial dla części zapisów i ready-recorded wyłącznie dla poprawnych dostępnych rekordów. Flaga conflict nie autoryzuje decyzji nawet gdy suma innych wierszy jest dostępna.
+
+520 sprawdzeń (126×4 +16 dodatkowych), 0 rozbieżności, 7 zaakceptowanych pojedynczych kombinacji z 126. Powtórzenie identyczne: true. Testowano predykat, identyczne powtórzenie, konflikt zmienionego sRPE oraz odwrócenie dwóch sprzecznych wierszy. Nie dowód odporności na wszystkie permutacje i błędy.
+
+| Scenariusz | Stan prototypu | Suma obserwowana |
+| --- | --- | ---: |
+| normal | ready-recorded | 300 |
+| duplicate | ready-recorded | 300 |
+| twoIds | ready-recorded | 600 |
+| conflict | conflict | null |
+| trail | ready-recorded | 300 |
+| noDuration | unusable | null |
+| badRpe | unusable | null |
+| badDate | conflict | null |
+| sameDayFuture | conflict | null |
+| empty | missing | null |
+| partial | partial | 300 |
+| missingId | conflict | null |
+| future | missing | null |
+| invalidCalendar | conflict | null |
+| exponent | unusable | null |
+| decimal | ready-recorded | 300 |
+
+Ograniczenia konkretne: num sprowadza błędny format i brak do null, przez co różne niepoprawne zapisy mogą zostać uznane za identyczne; typy nieznane także zlewają się do null. Grupowanie po odfiltrowaniu okna nie wykrywa sprzecznej wersji tego samego ID poza oknem. Prototyp odrzuca wszystkie daty z godziną, nie rozstrzyga rzeczywistej kolejności i nie sprawdza poprawności argumentu now. Brak kontroli przepełnienia sumy i ograniczeń zasobów, wejścia niebędącego tablicą poprawnych obiektów, pełnego słownika kategorii oraz niezależnej walidacji źródła i czasu. Nie wdrażać jako zamiennika parsera. Zachować surowe wartości oraz odrębne przyczyny błędów, tożsamość i wersje sprawdzić przed filtracją, uzgodnić formaty z rzeczywistym schematem. Status ready-recorded nie oznacza pełnej frekwencji, bezpieczeństwa ani gotowości do zwiększenia obciążenia.
+
+### 94.3. Reprodukcja prototypu
+```javascript
+function prototype(rows,now="2026-12-16"){
+ const num=x=>typeof x==="number"&&Number.isFinite(x)?x:typeof x==="string"&&/^[+-]?\d+(?:[.,]\d+)?$/.test(x.trim())&&Number.isFinite(Number(x.trim().replace(",",".")))?Number(x.trim().replace(",",".")):null;
+ const date=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+"T00:00:00Z"))&&new Date(x+"T00:00:00Z").toISOString().slice(0,10)===x?x:null;
+ const types={run:"run",running:"run",bieg:"run",trailrun:"run",virtualrun:"run",boxing:"boxing",boks:"boxing",strength:"strength","siła":"strength",mobility:"mobility"};
+ const groups=new Map();let malformed=0,outside=0;
+ for(const r of rows){const day=date(r.date),id=typeof r.id==="string"?r.id.trim():"";if(!day||!id){malformed++;continue;}if(day>now||Date.parse(now)-Date.parse(day)>6*86400000){outside++;continue;}
+ const type=Object.hasOwn(types,r.type)?types[r.type]:null;
+ const v={day,type,duration:num(r.duration),rpe:num(r.rpe),srpe:num(r.srpe),km:num(r.km)};
+ const key=JSON.stringify(v);if(!groups.has(id))groups.set(id,new Map());const g=groups.get(id);g.set(key,{...v,count:(g.get(key)?.count??0)+1});}
+ let conflicts=0,duplicates=0,valid=0,invalid=0,total=0,runs=0;
+ for(const g of groups.values()){if(g.size!==1){conflicts++;continue;}const r=g.values().next().value;duplicates+=r.count-1; if(r.type==="run")runs++;
+ if(r.type&&r.duration>0&&r.rpe!==null&&r.rpe>=1&&r.rpe<=10&&r.srpe!==null&&r.srpe>=0&&Math.abs(r.srpe-r.duration*r.rpe)<=1){valid++;total+=r.srpe;}else invalid++;}
+ return {state:conflicts||malformed?"conflict":invalid?(valid?"partial":"unusable"):valid?"ready-recorded":"missing",sum:valid?total:null,valid,invalid,conflicts,duplicates,malformed,outside,runs};
+}
+function test(){
+const base={id:"A",date:"2026-12-16",type:"run",duration:60,rpe:5,srpe:300,km:5};let checks=0,errors=0,accepted=0;
+const ck=x=>{checks++;if(!x)errors++;};
+for(const duration of [30,60])for(const rpe of [null,-1,0,1,5,10,11])for(const srpe of [null,-10,0,30,60,150,300,600,601]){const r={...base,duration,rpe,srpe},o=prototype([r]);const expected=rpe!==null&&rpe>=1&&rpe<=10&&srpe!==null&&srpe>=0&&Math.abs(srpe-duration*rpe)<=1;accepted+=+(o.state==="ready-recorded");ck((o.state==="ready-recorded")===expected);const d=prototype([r,r]);ck(d.sum===o.sum&&d.valid===o.valid&&d.duplicates===1);const c={...r,srpe:srpe===null?300:srpe+20};ck(prototype([r,c]).conflicts===1);ck(JSON.stringify(prototype([r,c]))===JSON.stringify(prototype([c,r])));}
+const samples={normal:[base],duplicate:[base,base],twoIds:[base,{...base,id:"B"}],conflict:[base,{...base,rpe:6,srpe:360}],trail:[{...base,type:"trailrun"}],noDuration:[{...base,duration:null}],badRpe:[{...base,rpe:"5abc"}],badDate:[{...base,date:"2026-12-16garbage"}],sameDayFuture:[{...base,date:"2026-12-16 23:00"}],empty:[],partial:[base,{...base,id:"B",srpe:null}],missingId:[{...base,id:""}],future:[{...base,date:"2026-12-17"}],invalidCalendar:[{...base,date:"2026-02-30"}],exponent:[{...base,rpe:"1e2"}],decimal:[{...base,rpe:"5,0"}]};
+const results=Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,prototype(v)]));
+for(const [k,state,sum] of [["normal","ready-recorded",300],["duplicate","ready-recorded",300],["twoIds","ready-recorded",600],["conflict","conflict",null],["trail","ready-recorded",300],["noDuration","unusable",null],["badRpe","unusable",null],["badDate","conflict",null],["sameDayFuture","conflict",null],["empty","missing",null],["partial","partial",300],["missingId","conflict",null],["future","missing",null],["invalidCalendar","conflict",null],["exponent","unusable",null],["decimal","ready-recorded",300]])ck(results[k].state===state&&results[k].sum===sum);
+return {checks,errors,accepted,results};
+}
+console.log(test());
+```
+
+Decyzja: nie zmieniać produkcji bez audytu mapowania i testów integracyjnych; nie dodawać obowiązków monitorowania. Kolejny priorytet: kontrola kontraktu surowych danych, wersjonowania tożsamości przed oknem czasowym oraz zachowania rozróżnienia brak/nieprawidłowość, z wykorzystaniem istniejącej dokumentacji. Brak indywidualnej walidacji CARLOS.
