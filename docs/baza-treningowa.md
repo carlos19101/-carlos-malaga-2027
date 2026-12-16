@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–346
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–349
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -685,6 +685,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Reprezentatywność bodźców i odpowiedzi, transfer antycypacji, struktura trudności | 4, 9, 45, 118, 217, 219–221, 265, 296, 336–338 | rozdzielać trening, retencję i transfer; oceniać nowe bodźce i stały rozkład trudności bez zwiększania kontaktu |
 | Retencja techniki, transfer i rozłączność materiałów | 9, 116–119, 217, 268–270, 336–341 | oddzielać wynik końcowy od zachowanego przyrostu, grupować źródłowe sekwencje i nie mylić zapamiętania z generalizacją |
 | Minimalna praktyka podtrzymująca i rozkład dawki | 29–31, 116–119, 225, 339–346 | oddzielać rozstaw prób od rozstawu sesji, przyrost od podtrzymania, koszt od częstotliwości; nie wyznaczać dawki indywidualnej bez danych |
+| Konkurencyjne cele, interferencja i wykonalność planu | 24–26, 30, 144, 148, 151–154, 347–349 | rozróżniać przyrost i podtrzymanie, kontrolować ciężkie dni po rzeczywistym wykonaniu i odstępy czasowe; nie utożsamiać nieistotności z równoważnością |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5011,3 +5012,64 @@ console.log(audit());
 ```
 
 Powtórne obliczenia identyczne: true. Następny priorytet: audyt rzeczywistej wykonalności istniejącej praktyki i kosztu konkurencyjnych celów; nie zwiększać złożoności bez wartości sportowej.
+
+## 92. CARLOS — Concurrent Training Intelligence i Recovery Budget Optimization (16.12.2026)
+
+Zakres: trzy nowe rekordy, analiza wrażliwości na granicę akceptowalnej utraty przyrostu oraz audyt spójności deklarowanych ograniczeń planu 3.0 (docs/plan.md, blob 8cb727625041f8984bd9fce731545fa724824f5e). Nie aktualizacja planu, nie ocena wykonanych sesji, nie diagnoza indywidualna.
+
+- QB-347 — Raven O. Huiberts, Rob C. I. Wüst, Stephan van der Zwaard (online 17.10.2023, tom 2024), Concurrent Strength and Endurance Training: A Systematic Review and Meta-Analysis on the Impact of Sex and Training Status, https://doi.org/10.1007/s40279-023-01943-9; PMID 37847373. Pełny HTML, metody i wyniki 3.4–3.5. 59 badań, 1346 uczestników ogółem; dla poszczególnych wyników mniejsze podzbiory. Porównanie CT z samą siłą dla siły/mocy, z samą wytrzymałością dla VO2max. Siła nóg u mężczyzn SMD −0,43 (95% CI −0,64 do −0,22), kobiet 0,08 (−0,34 do 0,49), moderator p=0,03. Dla mocy odpowiednio −0,27 (−0,55 do 0,01) i −0,52 (−0,98 do −0,06), moderator p=0,37. Nie wykazano moderacji siły/mocy przez status wytrenowania w analizach z dostępnymi danymi; niedoreprezentowani wysoko wytrenowani. Istotność w jednej podgrupie a brak w drugiej nie dowodzi różnicy między nimi. Nakładanie badań z QB-024/025, nie niezależne potwierdzenie; nie audytowano pełnej macierzy. Decyzja: chronić jakość pracy nóg i mocy, nie przypisywać populacyjnych efektów CARLOS.
+- QB-348 — Miguel Gomes, Afonso Fitas, Paulo Santos, Pedro Pezarat-Correia, Goncalo V Mendonca (13.06.2025 online), Effects of concurrent training on maximal and explosive strength in trained individuals: Insights from the load-velocity relationship, https://doi.org/10.1080/02640414.2025.2518827; PMID 40512632. Abstrakt PubMed, 30 wytrenowanych mężczyzn randomizowanych do trzech grup, 11 tygodni, 3 sesje/tydz.; trening łączony siła przed 30 min biegu, fazy siły maksymalnej i eksplozywnej. Autorzy opisują różny przebieg zmian 1RM i CMJ w fazach oraz ograniczenie przyrostów w treningu łączonym. Nie audytowano pełnych kontrastów międzygrupowych, CI, dawki i realizacji; nie wyprowadzać interakcji z samych różnic istotności wewnątrz grup. Nie porównano innych odstępów, nie bokserzy. Decyzja: rozdzielać doraźną jakość sesji od długoterminowej adaptacji; nie uznawać kolejności siła-bieg za gwarancję eliminacji interferencji.
+- QB-349 — Steffen Held i wsp. (28.02.2026 online, tom czerwiec), Maximizing Adaptations in Concurrent Training: An Umbrella Review of Meta-analyses, https://doi.org/10.1007/s40279-026-02401-y; PMID 41762427. Abstrakt, 17 metaanaliz, 144 badań i 1492 uczestników według autorów; wyszukiwanie do 28.02.2025. CT vs sama wytrzymałość: siła SMD 0,59, p<0,001; CT vs sama siła: wydolność tlenowa SMD 0,77, p=0,02. Autorzy opisują porównywalne wyniki siły, mocy i hipertrofii vs sama siła; brak formalnego dowodu równoważności z abstraktu. Niejasny opis wpływu kolejności w abstrakcie (brak istotnego efektu kolejności, a zarazem raportowane SMD 1,69 p<0,001 dla siły w określonym wariancie); nie interpretować jako bezpośredniej przewagi jednej kolejności bez pełnej analizy. Dane elitarnych sportowców skąpe. Przegląd nadrzędny obejmuje wcześniejsze metaanalizy; nie sumować ich liczebności jako niezależnych osób. Decyzja: trening łączony może być uzasadniony wieloma celami; nie dowód optymalności konkretnego harmonogramu.
+
+### 92.1. Audyt praktycznej niepewności — wykonano
+
+Na podstawie QB-024 i QB-347, orientacyjny test wrażliwości: czy dolna granica raportowanego 95% CI jest ściśle większa od −m dla arbitralnego m=0,1/0,2/0,3/0,5 SMD? To retrospektywna ilustracja wykluczania średniej straty przyrostu w skali standaryzowanej, nie formalne badanie non-inferiority, nie próg praktycznej istotności, nie gwarancja dla jednostki. Korzystamy z zaokrąglonych granic, równość traktujemy zachowawczo jako brak potwierdzenia. Nie porównywać różnych populacji jako niezależnego testu.
+
+| Wynik | SMD | 95% CI | m=0,1 | m=0,2 | m=0,3 | m=0,5 |
+| --- | ---: | --- | --- | --- | --- | --- |
+| Schumann siła maks. | -0.06 | -0.20 do 0.09 | nie | nie | tak | tak |
+| Schumann moc | -0.28 | -0.48 do -0.08 | nie | nie | nie | tak |
+| Schumann hipertrofia | -0.01 | -0.16 do 0.18 | nie | tak | tak | tak |
+| Huiberts nogi M | -0.43 | -0.64 do -0.22 | nie | nie | nie | nie |
+| Huiberts nogi K | 0.08 | -0.34 do 0.49 | nie | nie | nie | tak |
+| Huiberts moc M | -0.27 | -0.55 do 0.01 | nie | nie | nie | nie |
+| Huiberts moc K | -0.52 | -0.98 do -0.06 | nie | nie | nie | nie |
+
+Dla m=0,2 tylko hipertrofia w QB-024 przechodzi ten warunek, mimo że średnie oszacowania siły maksymalnej i kilku innych wyników są bliskie zera. Nie oznacza to, że pozostałe efekty są niekorzystne; oznacza brak podstaw do wykluczenia określonej wielkości straty przyrostu. Ograniczony przyrost względem samej siły nie jest równoznaczny ze spadkiem siły względem poziomu wyjściowego.
+
+### 92.2. Audyt wykonalności istniejących reguł
+
+Plan 3.0: priorytet półmaraton 7.03.2027, cel bokserski 8 kontrolowanych rund, maksymalnie 3 ciężkie dni; środa, sobota, niedziela jako nominalnie ciężkie; poniedziałek siła A i spokojny bieg, wtorek/czwartek boks grupowy, środa siła B co najmniej 6 h po biegu, piątek domyślnie wolny. Reguła ograniczania soboty przed długim biegiem i niedzieli po teście; brak ciężkiej pracy nóg w 48 h przed środą i niedzielą. W razie przekroczenia limitów boksu grupowego przewidziana skrócona środa. To plan, nie wykonanie; nie odczytano prywatnego dziennika ani aktualnych wyników. Reguły klasyfikacji ciężkiego dnia nie zastępujemy nowym progiem.
+
+Kontrprzykład logiczny: sobota i niedziela pozostają ciężkie, piątek lekki/wolny. Poniedziałek, wtorek i czwartek mogą być ciężkie lub nie. Jeśli oba dni grupowe są lekkie, środa ciężka; jeśli co najmniej jeden ciężki, rozpatrujemy obie możliwości klasyfikacji skróconej środy (0/1). Nie jest to zalecenie do skracania ani zmiany sesji. Enumeracja 14 kombinacji, 11 przekracza limit trzech dni; liczebności nie są prawdopodobieństwami.
+
+| Pon ciężki | Wt ciężki | Czw ciężki | Śr ciężka po ewentualnej korekcie | Razem ciężkich | Nadmiar ponad 3 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 1 | 3 | 0 |
+| 0 | 0 | 1 | 0 | 3 | 0 |
+| 0 | 0 | 1 | 1 | 4 | 1 |
+| 0 | 1 | 0 | 0 | 3 | 0 |
+| 0 | 1 | 0 | 1 | 4 | 1 |
+| 0 | 1 | 1 | 0 | 4 | 1 |
+| 0 | 1 | 1 | 1 | 5 | 2 |
+| 1 | 0 | 0 | 1 | 4 | 1 |
+| 1 | 0 | 1 | 0 | 4 | 1 |
+| 1 | 0 | 1 | 1 | 5 | 2 |
+| 1 | 1 | 0 | 0 | 4 | 1 |
+| 1 | 1 | 0 | 1 | 5 | 2 |
+| 1 | 1 | 1 | 0 | 5 | 2 |
+| 1 | 1 | 1 | 1 | 6 | 3 |
+
+Jeżeli wtorek i czwartek są ciężkie, nawet całkowite usunięcie ciężkiego charakteru środy pozostawia cztery ciężkie dni przy ciężkim weekendzie. Nie wystarczy zatem skrócić środy; potrzebna ocena całego tygodnia przez trenera, bez nadrabiania sesji. Jeśli w rzeczywistości weekend nie jest ciężki, wynik zmienia się. Nie rozstrzygamy klasyfikacji z nazw sesji ani z planowanych wartości.
+
+Odstęp 48 h między ciężką pracą nóg w poniedziałek a środowym biegiem zależy od godziny zakończenia i rozpoczęcia. Hipotetyczne godziny 6,12,18,21 dla końca pracy w poniedziałek i początku biegu w środę: 16 kombinacji, 6 poniżej 48 h. Przykład poniedziałek 18:00 → środa 06:00 = 36 h. Nie faktyczne godziny CARLOS ani dowód naruszenia planu. Kontrola: rzeczywisty odstęp zamiast samych nazw dni, jeżeli praca nóg była ciężka. Brak danych → UNVERIFIED. Powtórzenie obliczeń identyczne: true.
+
+### 92.3. Recovery Budget Gate — praktyczne decyzje
+
+Priorytet bezpieczeństwa i aktualnych reguł dnia, potem główny cel, dopiero potem podtrzymanie pozostałych zdolności. Nie zwiększać obciążenia na podstawie samego wyniku populacyjnego. Klasyfikować dzień na podstawie rzeczywistej realizacji wszystkich sesji, nie liczyć podwójnego dnia jako automatycznie dwóch ciężkich dni, ale nie ignorować kosztu sumarycznego. W razie konfliktu planu, nieznanych odstępów lub niepewnej klasyfikacji: zgłosić do oceny, nie automatycznie dodawać/odrabiać jednostek. Rozdzielać utrzymanie od maksymalizacji postępu. Bez aktualnych indywidualnych danych nie potwierdzono wykonalności ani indywidualnego budżetu regeneracji. Nie wyznaczono nowych progów obciążenia, nie zmieniono planu 3.0, SRT, aplikacji ani widoczności. Następny priorytet: audyt rzeczywistych danych wykonania, jeżeli zostaną udostępnione, lub analiza metod oceny obciążenia wielosesyjnego.
+
+### 92.4. Reprodukcja arytmetyki
+```javascript
+function audit(){const rows=[["Schumann siła maks.",-.06,-.20,.09],["Schumann moc",-.28,-.48,-.08],["Schumann hipertrofia",-.01,-.16,.18],["Huiberts nogi M",-.43,-.64,-.22],["Huiberts nogi K",.08,-.34,.49],["Huiberts moc M",-.27,-.55,.01],["Huiberts moc K",-.52,-.98,-.06]].map(([name,g,l,u])=>({name,g,l,u,compatible:[.1,.2,.3,.5].map(m=>l> -m)}));const cases=[];for(let mon=0;mon<=1;mon++)for(let tue=0;tue<=1;tue++)for(let thu=0;thu<=1;thu++){const group=tue+thu;for(const wed of group?[0,1]:[1]){const count=2+mon+tue+thu+wed;cases.push({mon,tue,thu,wed,count,excess:Math.max(0,count-3)});}}const gaps=[];for(const mon of [6,12,18,21])for(const wed of [6,12,18,21])gaps.push({mon,wed,hours:48+wed-mon,passes:wed>=mon});return {rows,cases,over:cases.filter(x=>x.excess>0).length,gaps,under48:gaps.filter(x=>!x.passes).length};}
+console.log(audit());
+```
