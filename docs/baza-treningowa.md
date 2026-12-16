@@ -7184,3 +7184,140 @@ function audit109(F){
 }
 console.log(audit109(F));
 ```
+
+## 110. CARLOS — Validation Engineering P0: Dependency-Aware Evidence Invalidation (16.12.2026)
+
+Zakres: lokalizacja zależności poświadczeń 109 i zachowanie zabezpieczeń konfliktów między dniami oraz granicami okna. Punkt wyjścia blob 483dc866096ec9b2bb8caa39e8bf1fb14e87778d, 366 rekordów, 109 rozdziałów, 7186 linii. Bez nowych publikacji (wykorzystano wcześniejsze QB-354, 356–357, 365–366), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Odtworzono kod 109 i poprzednie prototypy. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 110.1. Kontrakt lokalnych zależności
+
+Dla dnia d i wspólnego cut: wybrać wszystkie widoczne historyczne obserwacje z jawnym Date=d, zebrać ich klucze [source,id]. Zbudować dwudzielny graf kluczy i globalnych target z wszystkich widocznych wersji potwierdzonych przypisań (również dawnych, później wycofanych). Rozszerzać zbiór kluczy i target do punktu stałego. Do bindingu dnia włączyć wszystkie widoczne wersje obserwacji i rejestru należące do osiągalnych kluczy, również spoza 28-dniowego okna; odrębna etykieta qb110-v1, dzień, zakres i strefa. Nie ograniczać analizy do aktualnego target lub aktualnej daty. Nowa krawędź może połączyć wcześniej odrębne komponenty; nawet klucz bez obserwacji może być mostem. Dawne połączenie nadal stanowi zależność — konserwatywny nadmiar, nie minimalny graf przyczynowy. Zmiana klucza bez powiązania z d nie zmienia lokalnego bindingu. Poświadczenie musi być zgodne ze stanem przy wydaniu, sekundę wcześniej (nierozstrzygnięte równoczesne zmiany w domenie dowodu) oraz przy cut. Wąska rozdzielczość sekundowa jak w 108–109. Zależności ustalane niezależnie dla każdego odcięcia, nie na podstawie przyszłych wpisów.
+
+Zachować globalną walidację struktury historii i rejestru (brak czasu, konflikt wersji itp.), kontrolę watermark obserwacji z 108, grupowanie przed oknem z 104/106, upstream quality i listę kanonicznych ID z 107. Nie lokalizować błędu, którego zakres nie jest znany. Jeżeli jakikolwiek dzień potrzebny do zamkniętego zakresu traci aktualność, nadal nie zwracać dokładnej sumy całego zakresu, choć inne poświadczenia mogą pozostać aktualne. trainingAuthorization=false.
+
+### 110.2. Testy — wykonano
+
+W każdym z 28×27=756 uporządkowanych wyborów dwóch różnych dni dwie odrębne poprawne sesje po 300 AU. Początkowy stan zamknięty. Zmiana wersji rejestru pierwszej sesji przy tym samym target; porównanie globalnego 109 z lokalnym 110; następnie ponowne poświadczenie tylko dnia zmienionego. Sześć asercji na konfigurację (stan początkowy, dokładny zestaw lokalnego unieważnienia, globalne unieważnienie, odwrócenie/duplikacja historii, odzyskanie zakresu i brak autoryzacji). Syntetyczne odcięcia 17.12.2026, nie faktyczne zdarzenia. Własne założenia dotyczą niezależności sesji i poprawności poświadczeń w modelu.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje główne | 756 |
+| Globalnie ponownie otwarte dni (suma po konfiguracjach) | 21168 |
+| Lokalnie ponownie otwarte dni | 756 |
+| Zachowane niepowiązane zamknięcia | 20412 |
+| Redukcja ponownych otwarć w siatce niezależnych sesji | 96.43% |
+| Dodatkowe przypadki | 13 |
+| Nowe złożone asercje | 4561 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 109/108/107/106/104 | 7588 |
+
+Powtórne obliczenia identyczne: true. Regresja uruchamia wcześniejsze, niezmodyfikowane prototypy. Nie liczyć jej jako nowych testów; liczby nie są częstością produkcyjną. Globalne i lokalne poświadczenia tworzone według własnych kontraktów, nie migracja istniejących poświadczeń. Przywrócenie zakresu po jednym ponownym poświadczeniu dotyczy wszystkich 756 przypadków głównej siatki.
+
+| Dodatkowy scenariusz | Stan | Ponownie otwarte dni | Suma AU |
+| --- | --- | --- | ---: |
+| unrelated-registry | closed-scope | brak | 600 |
+| new-day | partial | 2026-11-29 | null |
+| merge-conflict | blocked | 2026-11-19, 2026-12-16 | null |
+| bridge-no-observation | partial | 2026-11-19, 2026-12-16 | null |
+| outside-connected | blocked | 2026-11-19 | null |
+| outside-independent | closed-scope | brak | 600 |
+| moved-day | partial | 2026-11-19, 2026-12-16 | null |
+| withdrawal | partial | 2026-11-19 | null |
+| same-target-revision | partial | 2026-12-16 | null |
+| revocation | blocked | 2026-12-16 | null |
+| registry-conflict | registry-blocked | n/d | null |
+| future-conflict | closed-scope | brak | 600 |
+| unknown-time | registry-blocked | n/d | null |
+
+W dodatkowych przypadkach, dla których oczekiwano niezamkniętego zakresu, liczba niesłusznie zwróconych closed-scope: 0. Nie jest to dowód ogólnej poprawności. Konflikt połączenia dwóch sesji z różnych dat lub z sesją sprzed okna nadal blokuje zakres. Nowy niezależny rekord sprzed okna nie unieważnia dni zakresu, a niepowiązany wpis rejestru nie wymaga ponownego poświadczenia. Historyczny most A–C–B unieważnia oba dni, nawet gdy C nie ma zapisanej obserwacji.
+
+### 110.3. Ograniczenia i decyzja
+
+Prototyp nie jest gotowy do wdrożenia. Model zależności korzysta tylko z jawnego pola Date i zdarzeń rejestru; nie obejmuje wszystkich aliasów, pełnej historii zmiany stref, połączeń poza dostarczonym zbiorem, częściowych sesji ani innych metryk. Nie wyznaczono minimalnego bezpiecznego grafu; historyczne połączenia mogą nadmiernie powiększać komponent. Nie sprawdzono skali, wydajności i pamięci, autentyczności poświadczeń, zaufanego zegara, transakcyjności i kompletności źródeł. Binding pełnotekstowy, nie skrót kryptograficzny; nie stosować do prywatnych danych bez projektu bezpieczeństwa. Testy nie stanowią dowodu braku niedostatecznego unieważniania przy nowych klasach zmian. Nie dodawać obowiązków monitorowania. Następny etap 111: niezależny wzorzec grafowy i testy generatywne wielu historycznych połączeń, pomiar nadmiarowych zależności oraz kosztu algorytmu; wyznaczyć granice lokalizacji i rozważyć indeks zależności. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 110.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 110 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function build110(F){
+ const doc=F["docs/baza-treningowa.md"],code=doc.slice(doc.indexOf("## 109.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit109\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {build109,binding109,evaluate109,audit109};")(),b=lib.build109(F);
+ let src=b.patched.toString();
+ const marker="e.binding!==binding";if(src.split(marker).length!==2)throw Error("marker");src=src.replace(marker,"e.binding!==binding(e.day)");
+ return {b,global:lib.evaluate109,globalBinding:lib.binding109,patched:new Function("return ("+src+");")(),replay:()=>lib.audit109(F)};
+}
+function dependency110(day,obs,registry,cut){
+ const o=obs.filter(e=>e.available<=cut),g=registry.filter(e=>e.available<=cut);
+ const key=e=>JSON.stringify([e.source,e.id]);
+ const keys=new Set(o.filter(e=>e.row?.Date===day).map(key)),targets=new Set();
+ // Union of all visible historical links: conservative, including revoked and former links.
+ let changed=true;
+ while(changed){changed=false;for(const e of g){if(e.status!=="confirmed")continue;const k=key(e);
+ if(keys.has(k)&&!targets.has(e.target)){targets.add(e.target);changed=true;}
+ if(targets.has(e.target)&&!keys.has(k)){keys.add(k);changed=true;}
+ }}
+ const canonical=x=>[...new Set(x.map(v=>JSON.stringify(v)))].sort();
+ const row=r=>r===null?null:Object.entries(r).sort(([a],[b])=>a<b?-1:a>b?1:0);
+ return JSON.stringify(["qb110-v1","Europe/Warsaw","session-srpe",day,
+ canonical(o.filter(e=>keys.has(key(e))).map(e=>[e.source,e.id,e.rev,e.available,e.status,row(e.row)])),
+ canonical(g.filter(e=>keys.has(key(e))).map(e=>[e.source,e.id,e.rev,e.available,e.status,e.target,e.evidence]))]);
+}
+function evaluate110(days,obs,registry,closures,cut,b){
+ const r=b.b.resolve(registry,cut);
+ if(r.state!=="resolved-claims")return {state:"registry-blocked",total:null,ratio:null,trainingAuthorization:false};
+ const check=b.b.old(days,obs,[],cut,r.map,b.b.lib);
+ if(check.state==="history-blocked")return check;
+ const binding=day=>dependency110(day,obs,registry,cut);
+ const valid=e=>{const before=new Date(Date.parse(e.available)-1000).toISOString().replace(".000Z","Z");
+ return e.binding===dependency110(e.day,obs,registry,e.available)&&e.binding===dependency110(e.day,obs,registry,before);};
+ return b.patched(days,obs,closures,cut,r.map,b.b.lib,binding,valid);
+}
+function audit110(F){
+ const b=build110(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const t=h=>`2026-12-17T${String(h).padStart(2,"0")}:00:00Z`;
+ const row=(id,day)=>({Date:day,Time:"09:00",Type:"Run",Session_ID:id,Source:"manual",Duration:"60",RPE:"5",sRPE:"300"});
+ const ob=(id,day,rev=1,h=0,status="recorded")=>({source:"manual",id,rev,available:t(h),status,row:status==="withdrawn"?null:row(id,day)});
+ const cl=(id,target,rev=1,h=0,status="confirmed")=>({source:"manual",id,target,rev,available:t(h),status,evidence:"attested"});
+ function closures(o,g,kindIds,h,rev=1,global=false,subset=days){return subset.map(day=>({day,rev,available:t(h),kind:kindIds[day]?.length?"active":"rest",ids:kindIds[day]||[],status:"closed",evidence:"attested",scope:"session-srpe",binding:global?b.globalBinding(o,g,t(h)):dependency110(day,o,g,t(h))}));}
+ let checks=0,errors=0,cases=0,localReopened=0,globalReopened=0,unrelatedPreserved=0,unsafeFull=0;const failures=[];const ck=(x,label)=>{checks++;if(!x){errors++;if(failures.length<15)failures.push(label);}};
+ for(const day of days)for(const other of days.filter(x=>x!==day)){
+ const o=[ob("a",day),ob("b",other)],g=[cl("a","A"),cl("b","B"),cl("a","A",2,2)];
+ const ids={[day]:["A"],[other]:["B"]},l=closures(o,g,ids,1),gg=closures(o,g,ids,1,1,true);
+ const initial=evaluate110(days,o,g,l,t(1),b),local=evaluate110(days,o,g,l,t(2),b),global=b.global(days,o,g,gg,t(2),b.b);
+ ck(initial.state==="closed-scope"&&initial.total===600,"initial");
+ ck(local.state==="partial"&&local.total===null&&local.closedDays===27&&JSON.stringify(local.reopened)===JSON.stringify([day]),"local");
+ ck(global.state==="partial"&&global.closedDays===0&&global.reopened.length===28,"global");
+ ck(JSON.stringify(local)===JSON.stringify(evaluate110(days,o.concat(o).reverse(),g.concat(g).reverse(),l.concat(l).reverse(),t(2),b)),"order");
+ const repaired=evaluate110(days,o,g,[...l,...closures(o,g,ids,3,2,false,[day])],t(3),b);
+ ck(repaired.state==="closed-scope"&&repaired.total===600&&repaired.closedDays===28,"repair");
+ ck(local.trainingAuthorization===false&&repaired.trainingAuthorization===false,"authorization");
+ localReopened+=local.reopened.length;globalReopened+=global.reopened.length;unrelatedPreserved+=local.closedDays;cases++;
+ }
+ const a=days[0],z=days[27],o=[ob("a",a),ob("b",z)],g=[cl("a","A"),cl("b","B")],ids={[a]:["A"],[z]:["B"]},l=closures(o,g,ids,1);
+ const outside="2026-11-18";
+ const scenarios=[
+ ["unrelated-registry",o,[...g,cl("c","C",1,2)],"closed-scope",[],600],
+ ["new-day", [...o,ob("c",days[10],1,2)],[...g,cl("c","C",1,2)],"partial",[days[10]],null],
+ ["merge-conflict",o,[...g,cl("b","A",2,2)],"blocked",[a,z],null],
+ ["bridge-no-observation",o,[...g,cl("c","A",1,2),cl("c","B",2,3)],"partial",[a,z],null],
+ ["outside-connected", [...o,ob("c",outside,1,2)],[...g,cl("c","A",1,2)],"blocked",[a],null],
+ ["outside-independent", [...o,ob("c",outside,1,2)],[...g,cl("c","C",1,2)],"closed-scope",[],600],
+ ["moved-day",[...o,ob("a",z,2,2)],g,"partial",[a,z],null],
+ ["withdrawal",[...o,ob("a",a,2,2,"withdrawn")],g,"partial",[a],null],
+ ["same-target-revision",o,[...g,cl("b","B",2,2)],"partial",[z],null],
+ ["revocation",o,[...g,cl("b",null,2,2,"revoked")],"blocked",[z],null],
+ ["registry-conflict",o,[...g,cl("b","B",2,2),cl("b","C",2,2)],"registry-blocked",null,null],
+ ["future-conflict",o,[...g,cl("b","B",2,4),cl("b","C",2,4)],"closed-scope",[],600],
+ ["unknown-time",o,[...g,{...cl("b","B",2,2),available:"?"}],"registry-blocked",null,null]
+ ];
+ const extra=scenarios.map(([name,oo,gg,state,reopened,total])=>{const r=evaluate110(days,oo,gg,l,t(3),b);
+ ck(r.state===state&&r.total===total&&r.trainingAuthorization===false,name+" state");
+ if(reopened!==null)ck(JSON.stringify(r.reopened)===JSON.stringify(reopened),name+" reopened");
+ if(state!=="closed-scope"&&r.state==="closed-scope")unsafeFull++;
+ return {name,state:r.state,reopened:r.reopened??null,total:r.total};});
+ const replay=b.replay();ck(replay.errors===0&&replay.checks===1188,"replay");
+ return {cases,checks,errors,failures,localReopened,globalReopened,unrelatedPreserved,unsafeFull,extra,replay:{checks:replay.checks,errors:replay.errors,prior:replay.replay}};
+}
+console.log(audit110(F));
+```
