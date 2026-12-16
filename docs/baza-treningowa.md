@@ -1,6 +1,6 @@
 # Baza treningowa — trenerzy, zawodnicy i protokoły
 
-Stan: 14.12.2026 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
+Stan: 16.12.2026 — konsolidacja etapu 100 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
 
 ## Standard dokumentowania
 
@@ -5667,3 +5667,77 @@ console.log(audit());
 ```
 
 Następny priorytet: etap 100 — konsolidacja dowodów, mapa gotowości wdrożeniowej i lista priorytetowych luk do zamknięcia; oddzielić wykonane testy izolowane od pełnej walidacji i zredukować dublowanie mechanizmów. Nie zmieniać produkcji bez osobnego uzgodnienia.
+
+## 100. CARLOS — Quantum Boxing Master Intelligence: Consolidation & Validation 4.0 (16.12.2026)
+
+Zakres: audyt struktury wszystkich 366 definicji, synteza wcześniejszych badań i testów, odczyt istniejących testów repozytorium i nowy test złożenia funkcji obciążenia z bramką Dashboard. Celowo bez nowych rekordów bibliograficznych: wartość etapu wynika z konsolidacji, a nie liczby publikacji. Nazwa 4.0 oznacza architekturę badawczą, nie nową wersję planu treningowego lub aplikacji. Bez odczytu prywatnego arkusza, zmiany planu 3.0, kryteriów SRT, kodu produkcyjnego i widoczności. Zaktualizowano nieaktualną datę nagłówka dokumentu z 14.12 na 16.12; nie oznacza to ponownego potwierdzenia aktualności każdej publikacji i każdego sztabu.
+
+### 100.1. Audyt struktury
+
+Wersja przed konsolidacją: blob 40f957505162470e050a85403dfbcd9bd4cda7cc. Kontrola identyfikatorów, wierszy indeksu i tekstowych URL; 366 definicji, 366 unikalnych ID, 92 tematów, 628 przypisań rekord–temat, 156 rekordów w więcej niż jednym temacie, 0 bez URL, 0 brakujących ID i 0 osieroconych pozycji indeksu, 99 rozdziałów bez luk. Dwa identyczne tekstowe URL współdzielone przez różne definicje: QB-081/181 (jawna dyskusja interpretacji korelacji między oceniającymi) oraz QB-113/291 (wcześniejsze przywołanie badania kobiet Niu, potem osobny opis). Zachować odnośniki, nie liczyć jako niezależnych replikacji. Nie przeprowadzono globalnego ponownego wyszukiwania publikacji, normalizacji wszystkich DOI/PMID, audytu każdej kohorty ani formalnego GRADE/RoB. URL mogą nie działać; 366 rekordów nie oznacza 366 unikalnych niezależnych prób. Pokrycie indeksu nie jest jakością dowodów.
+
+### 100.2. Konsolidacja architektury 4.0 — sześć obszarów, bez mnożenia silników
+
+| Obszar | Etapy do ponownego wykorzystania | Stan dowodów / wdrożenia | Następna czynność |
+| --- | --- | --- | --- |
+| Bezpieczeństwo i zgodność z planem | 12–17, 35–36, 70, 92 | istniejące zasady planu, badawcza bramka, brak indywidualnej walidacji nowych reguł | nie zmieniać dawek, kontaktu ani priorytetu półmaratonu |
+| Dane i pochodzenie | 69, 82–84, 93–96 | rzeczywiste funkcje zidentyfikowane, izolowane testy, prototypy wersjonowania i uzgadniania; brak integracji | P0: wspólny kontrakt i regresja między modułami |
+| Pomiar i porównania | 39, 60, 75–79, 97–99 | badania rzetelności i matematyczne prototypy, brak indywidualnej oceny błędu i ogólnego solvera | P1: jawne stany braków i zależności, potem integracja |
+| Technika i transfer | 41–49, 61–64, 71–74, 85–90 | publikacje bezpośrednio bokserskie oraz pośrednie, ograniczenia urządzeń, małych prób i transferu | używać istniejących bezkontaktowych zadań, nie dokładać testów |
+| Dawkowanie i regeneracja | 31–34, 43–44, 87–88, 91–92 | literatura grupowa, brak indywidualnej minimalnej dawki i skutku treningu łączonego | zachować plan; ewentualna zmiana dopiero na podstawie wiarygodnej diagnozy |
+| Modele i decyzje | 51–59, 65–68, 70, 80–81 | publiczne zbiory i syntetyczne benchmarki, nie zwalidowany cyfrowy bliźniak CARLOS | P2: porównanie do prostej bazy i odrębna autoryzacja przed oceną shadow/prospektywną |
+
+To mapa dowodów i luk, nie skala punktowa dojrzałości. Nie sumować asercji z wielu etapów jako dowodu bezpieczeństwa ani liczyć pojedynczego artykułu wielokrotnie przy syntezie. Architektura zastępuje namnażanie nazw modułów na poziomie dokumentacji, nie usuwa kodu.
+
+### 100.3. Priorytet P0 — audyt kontraktów rzeczywistych funkcji
+
+Odczyt src/main.jsx (0bcf20dec80774c882031e7715efaa0f38e7a3cb), src/metrics.js (6a7c61bb1ec35279332d1bd4d35df1314c8d6845), src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334), src/loadMap.js (763cc39ec7724f0486c229e8a14233ed6e3b4400), src/weeklySnapshot.js (fcaf4d4cc3efeeaeffe723c96b696f0199f8ba18). Dashboard przekazuje loadForDecision do dalszych funkcji, warunek bramki to loadMap.internal.state28==='unreliable', wtedy loadRatio=null. Odczyt src/loadMap.test.js (f30dec67a76d1533c6ed86910993cf8b8c9fc54a; 10 deklaracji it), weeklySnapshot.test.js (d81950ed6c05efd60beda9ffab75523c1cfcb619; 16), metrics.test.js (e4329a6f7ae5209c5c68dc84d61d073b8e2451e5; 34). Istnieją testy dla RPE 0, braków, niespójnego sRPE w tygodniowym, rozłącznych okien, DST i rozpiętości historii. Odczytano nazwy testów, nie uruchomiono zestawu Vitest, nie potwierdzono aktualnej skuteczności CI. Kalibracja rozpiętości historii to zamierzony kontrakt, nie automatycznie błąd do zmiany.
+
+Uruchomiono oryginalne funkcje z adapterami import/export jak 94 i 98, na dwóch syntetycznych wierszach (19.11 i 16.12.2026, 60 min, RPE 5, sRPE 300, 5 km, typ run), zmieniając późniejszy wiersz. Zastosowano wyrażenie bramki z main.jsx bez React i bez wykonania całego łańcucha dalszych decyzji. Osiem przypadków, powtórzenie identyczne.
+
+| Scenariusz | computeLoad | state28 mapy | Stan tygodniowy | Iloraz po bramce |
+| --- | ---: | --- | --- | ---: |
+| Poprawny | 3 | ready | ready | 3 |
+| Brak sRPE | 0 | unreliable | unreliable | null |
+| RPE 11, sRPE 660 | 6,6 | ready | unreliable | 6,6 |
+| Niespójne sRPE 30 | 0,3 | ready | unreliable | 0,3 |
+| sRPE −10 | −0,1 | ready | unreliable | −0,1 |
+| Brak duration i minutes | 3 | ready | unreliable | 3 |
+| RPE 5abc | 3 | ready | ready | 3 |
+| RPE 0, sRPE 0 | 0 | unreliable | unreliable | null |
+
+Cztery scenariusze z ilorazem nie-null i odrzuceniem przez tygodniowy; dodatkowo zły format RPE przepuszcza wspólny parser. To test złożenia funkcji i odtworzonego pojedynczego warunku Dashboard, nie test integracyjny React, importera, autoryzacji lub rzeczywistej decyzji. Nie potwierdzono przechodzenia wadliwych danych przez upstream, nie badano skutków dla konkretnej rekomendacji. Wniosek: istnieje precyzyjnie zdefiniowany kandydat na poprawkę spójności i test regresji. Nie zastępować całego loadMap prototypami 94–99, nie zmieniać reguł treningowych.
+
+### 100.4. Kryteria kolejnego etapu wdrożeniowego — propozycja, nie wykonane testy
+
+P0: ustalić kontrakt wejścia i historycznych formatów, zachować poprawne ułamkowe RPE i istniejącą tolerancję zaokrąglenia, rozdzielić brak i błędny format. Dla aktywnych wierszy z nieprawidłowym sRPE wspólny stan jakości ma być niegotowy niezależnie od agregatora; pełna 28-dniowa rozpiętość nie zastępuje jakości. Przypadki z tabeli jako regresja, ponadto błędy w starszych 21 dniach, poprawne dane graniczne, brak źródła, rzeczywiste mapowanie, duplikaty z potwierdzonym ID i brak ID. Zachować rozłączne okna i odrębne osie obciążenia. Nie zastępować braków liczbą ani odrzucać poprawnych danych tylko dlatego, że są historyczne. Przed zmianą produkcji: osobna zgoda, testy integracyjne, pełne CI i przegląd skutków dla planu/SRT, możliwość wycofania. P1: dopiero po stabilnym kontrakcie rozważyć uzgadnianie tożsamości i wspólne granice; P2: dopiero po weryfikacji jakości i dostępności danych ocena wartości predykcyjnej. Nie tworzyć nowych obowiązków monitorowania.
+
+Warunki utrzymane z etapów 70, 92: priorytet półmaratonu, kontrolowane rundy według obowiązującego planu, brak dodawania sesji, sprzętu, kontaktu i autonomicznego sterowania. Zmiana sRPE nie jest sama w sobie dowodem poprawy formy, ryzyka urazu ani zgody na progresję. Brak danych indywidualnych CARLOS wyklucza deklarację personalnej walidacji.
+
+### 100.5. Reprodukcja audytu
+
+```javascript
+function inventory(s){
+const l=s.split(/\r?\n/),rec=l.filter(x=>/^- QB-\d{3} —/.test(x)),ids=rec.map(x=>+x.match(/QB-(\d{3})/)[1]),links=new Map(),idx=new Map();let topics=0;
+for(const x of rec){const id=x.match(/QB-\d{3}/)[0];for(const u of new Set((x.match(/https?:\/\/[^\s;,)<>]+/g)||[]).map(u=>u.replace(/[.]+$/,"")))){if(!links.has(u))links.set(u,[]);links.get(u).push(id);}}
+const a=l.findIndex(x=>x.startsWith("### 18.1.")),b=l.findIndex((x,i)=>i>a&&x.startsWith("### 18.2."));
+for(const line of l.slice(a,b)){if(!line.startsWith("|"))continue;const ms=[...(line.split("|")[2]??"").matchAll(/(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?/g)];if(ms.length)topics++;for(const m of ms)for(let j=+m[1];j<=+(m[2]||m[1]);j++)idx.set(j,(idx.get(j)||0)+1);}
+const sections=l.filter(x=>/^## \d+\./.test(x)).map(x=>+x.match(/^## (\d+)/)[1]);return {records:rec.length,unique:new Set(ids).size,missing:Array.from({length:Math.max(...ids)},(_,i)=>i+1).filter(i=>!ids.includes(i)||!idx.has(i)),orphans:[...idx.keys()].filter(x=>!ids.includes(x)),topics,indexMemberships:[...idx.values()].reduce((a,b)=>a+b,0),multipleIndex:[...idx.values()].filter(x=>x>1).length,noUrl:rec.filter(x=>!/https?:\/\//.test(x)).length,shared:[...links].filter(([u,v])=>v.length>1),sections:sections.length,sectionGaps:Array.from({length:Math.max(...sections)},(_,i)=>i+1).filter(i=>!sections.includes(i))};}
+console.log(inventory(s)); // s = przypięty blob przed etapem 100
+```
+
+Dla audytu bramki po pobraniu wskazanych źródeł do files:
+```javascript
+const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+const p=new Function(strip(files["parse.js"])+"\nreturn {normalize,parseDate,parseNumber};")();
+const m=new Function("normalize","parseDate","parseNumber",strip(files["loadMap.js"])+"\nreturn {computeLoadMap,parseSessionMinutes};")(p.normalize,p.parseDate,p.parseNumber);
+const w=new Function("normalize","parseDate","parseNumber","parseSessionMinutes",strip(files["weeklySnapshot.js"])+"\nreturn computeWeeklySnapshot;")(p.normalize,p.parseDate,p.parseNumber,m.parseSessionMinutes);
+const f=new Function("normalize","parseDate","parseNumber",strip(files["metrics.js"].split("export function computeVerifierMetrics")[0])+"\nreturn computeLoad;")(p.normalize,p.parseDate,p.parseNumber);
+const now=new Date(2026,11,16,12),base={date:"2026-12-16",type:"run",km:5,duration:60,minutes:60,rpe:5,srpe:300},old={...base,date:"2026-11-19"};
+for(const delta of [{},{srpe:null},{rpe:11,srpe:660},{srpe:30},{srpe:-10},{duration:null,minutes:null},{rpe:"5abc"},{rpe:0,srpe:0}]){
+ const rows=[old,{...base,...delta}],a=f(rows,now),b=m.computeLoadMap(rows,now),c=w(rows,now);
+ console.log({raw:a.loadRatio,map:b.internal.state28,weekly:c.internal.state,shown:b.internal.state28==="unreliable"?null:a.loadRatio});
+}
+```
+
+Następny priorytet: etap 101 — przygotować nieprodukcyjny kontrakt i testy regresji P0 na istniejących funkcjach, z uwzględnieniem rzeczywistych formatów danych i obecnych testów. Nie dodawać nowych modułów ani modyfikować produkcji bez uzgodnienia.
