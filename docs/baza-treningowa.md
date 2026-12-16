@@ -8078,3 +8078,144 @@ function audit116(F){
 }
 console.log(audit116(F));
 ```
+
+## 117. CARLOS — Validation Engineering P0: Schema Compatibility & Migration Intelligence (16.12.2026)
+
+Zakres: wersjonowana koperta i izolowany profil migracji historycznych nazw i dat na podstawie aliasów rzeczywistego kodu schema.js oraz formatów parse.js. Punkt wyjścia blob 3a5bba8d91d9281b3360c57880abfa076cf57471, 366 rekordów, 116 rozdziałów, 8080 linii. Bez nowych publikacji, danych prywatnych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 116. Odczyt main.jsx potwierdza, że istniejące mapowania obciążeń nie przekazują statusu sesji. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 117.1. Kontrakt wersji i migracji
+
+Nowa koperta badawcza ma dokładnie profile i payload. Jawne profile qb-strict-116 oraz qb-legacy-row-117; nie zgadywać wersji. Nieobsługiwany profil -> schema-unsupported, brak wersji lub nadmiarowe pola -> input-rejected. Zachować limity transportu 115, ścisły skaner 116 przed parsowaniem koperty, wąski profil liczbowy i dalszą walidację 116/114. To nowy eksperymentalny format, nie zmiana istniejącego wejścia 116.
+
+Migracja legacy dotyczy tylko kanonicznych Date, Source, Session_ID; wszystkie dostępne aliasy z kodu muszą jednoznacznie wskazywać tę samą poprawną wartość. Daty ISO lub pełne czterocyfrowe daty EU z jednolitym separatorem; odrzucić rok dwucyfrowy mimo jego obsługi w dawnym parserze, nie zgadywać stulecia. Nie usuwać aliasów, nie dopisywać brakujących identyfikatorów z samej koperty, nie pomijać konfliktów ani nieobsługiwanych pól jak Status. Kandydat jest nowym obiektem, wejście nie jest mutowane, lista zmian zawiera poprzednią i proponowaną wartość. Istniejące poświadczenia pozostają bez zmian. Zmiana nawet tylko formatu -> migration-required, total=null, ratio=null, trainingAuthorization=false, bez wywołania silnika. Bramka zwraca jedynie liczbę zmian, nie surowe prywatne wartości. Kandydat z plan117 nie jest autoryzowanym nowym zapisem; nie generować poświadczeń w migracji. Jeśli stary binding przypadkiem pasuje po odtworzeniu kanonicznej wartości, nadal wymagana jawna procedura migracji. Nie udowodniono prawdziwości nowego poświadczenia. Jeśli brak zmian i schemat ścisły jest spełniony, normalna ewaluacja z dotychczasowymi kontrolami jest dopuszczona.
+
+### 117.2. Testy — wykonano
+
+28 pozycji dnia, 12 wariantów na pozycję (kanoniczny, pięć migracji nazw/dat, sześć odrzuceń konfliktów/braków/statusu/roku dwucyfrowego). Kontrole niezmienności wejścia, poprawności propozycji, pozostawienia bindingów, braku ewaluacji przy migracji i odrzuceniu, wyniku 300 AU wyłącznie w kontrolowanej poprawnej kopercie. Dodatkowo syntetyczne nowe poświadczenia tworzone przez osobny kod testowy, nie funkcję migracji. Wzorzec składni: 11 atomów, pary 11x11, cztery warianty poprawnego JSON i celowo uszkodzonych struktur, porównanie scan116 z natywnym JSON.parse. To niezależna kontrola składni w wąskiej klasie, nie niezależny wzorzec duplikatów ani pełny parser. Cztery przypadki koperty oraz replay 116 wraz z jego wcześniejszą regresją.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje zgodności | 336 |
+| Propozycje migracji bez obliczenia obciążenia | 140 |
+| Odrzucone | 168 |
+| Zgodne bez migracji | 28 |
+| Kontrole składni różnicowej | 484 |
+| Nowe złożone asercje | 1945 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 116 | 458 |
+
+Powtórne obliczenia identyczne: true. Regresja 116 nie oznacza uruchomienia wszystkich poprzednich przypadków w nowym formacie 117. Liczby syntetyczne, bez wag probabilistycznych; nie mierzą częstości rzeczywistych formatów.
+
+| Przypadek koperty | Stan | Powód |
+| --- | --- | --- |
+| unknown | schema-unsupported | profile |
+| unversioned | input-rejected | version-envelope |
+| duplicate-version | input-rejected | duplicate-key |
+| extra-wrapper | input-rejected | version-envelope |
+
+### 117.3. Ograniczenia i decyzja
+
+Własne decyzje: jawna wersja, wąski profil legacy, czterocyfrowy rok, brak automatycznego zatwierdzania zmian. Nie jest to migracja prawdziwego dziennika ani pełny kontrakt produkcyjny. Kandydat zastępuje niekanoniczne pole Date w kopii; poprzednia wartość pozostaje w planie i pierwotnym wejściu, ale nie zaimplementowano trwałego archiwum, audytu autoryzacji lub atomowej publikacji. Nie migrowano wartości pomiarów, innych pól, statusów wykonania, czasu z datą, źródeł i aliasów spoza istniejącego słownika. Nie gwarantuje zachowania dawnych bindingów przy zmianie formatu. Nie traktować nowo wygenerowanego bindingu jako dowodu prawdziwości. Pierwsze zapytanie odczytu miało błąd składni skryptu; poprawiono przed pobraniem i testami. Nie analizowano prywatnych danych CARLOS, nie dodano obowiązków monitorowania. Priorytet 118: jawny audyt migracji i rozdzielenie dowodu oryginalnego od kanonicznego (bez odnowienia zaufania), testy ponownej migracji, śladu pochodzenia i starych poświadczeń. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 117.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 117 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 116 do F, uruchomić izolowany kod:
+
+```javascript
+function plan117(p,normalize,A,schema){
+ const fail=reason=>({reason}),obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+ const day=s=>{if(typeof s!=="string")return null;let m=s.match(/^(\d{4})-(\d\d)-(\d\d)$/),k=s;if(!m){m=s.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{4})$/);if(!m)return null;k=m[4]+"-"+m[3].padStart(2,"0")+"-"+m[1].padStart(2,"0");}const t=Date.parse(k+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===k?k:null;};
+ if(!obj(p)||!Array.isArray(p.obs))return fail("schema:envelope");
+ const changes=[],obs=[];
+ for(const [index,e] of p.obs.entries()){
+ if(!obj(e))return fail("schema:observation");
+ if(e.status!=="recorded"){obs.push(e);continue;}
+ if(!obj(e.row))return fail("schema:observation-row");
+ const r={...e.row};
+ for(const [field,aliases,parse] of [["Date",A.date,day],["Source",A.logSource,x=>typeof x==="string"?x:null],["Session_ID",A.logSessionId,x=>typeof x==="string"?x:null]]){
+ const names=new Set(aliases.map(normalize)),entries=Object.entries(e.row).filter(([k])=>names.has(normalize(k)));
+ if(!entries.length)return fail("migration-missing:"+field);
+ const vals=entries.map(([,v])=>parse(v));
+ if(vals.some(v=>v===null)||new Set(vals).size!==1)return fail("migration-conflict:"+field);
+ const v=vals[0];if(field==="Source"&&v!==e.source||field==="Session_ID"&&v!==e.id)return fail("migration-identity");
+ if(r[field]!==v){changes.push({index,field,operation:Object.hasOwn(r,field)?"replace":"add",previous:Object.hasOwn(r,field)?r[field]:null,next:v});r[field]=v;}
+ }
+ obs.push({...e,row:r});
+ }
+ const candidate={...p,obs};const issue=schema(candidate,normalize,A);
+ return issue?fail("schema:"+issue):{candidate,changes};
+}
+function build117(F){
+ const doc=F["docs/baza-treningowa.md"],extract=n=>doc.slice(doc.indexOf("## "+n+".")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit\d+\(F\)\);/,"");
+ const lib=new Function(extract(116)+"\nreturn {scan116,schema116,build116,audit116};")(),old=lib.build116(F);
+ const transport=new Function(extract(115)+"\nreturn {decode115,ingress115};")();
+ const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+ const normalize=new Function(strip(F["src/parse.js"])+"\nreturn normalize;")(),A=new Function("normalize",strip(F["src/schema.js"])+"\nreturn A;")(normalize);
+ let src=transport.ingress115.toString();
+ const marker="let p;try{stats.parseCalls++;p=JSON.parse(s);}";
+ if(src.split(marker).length!==2)throw Error("parse marker");
+ src=src.replace(marker,"const violation=scan116(s);if(violation)return fail(violation==='schema-depth'?'resource-blocked':'input-rejected',violation);"+marker);
+ const tail=src.indexOf(' if(!p||typeof p!==');if(tail<0)throw Error("tail marker");
+ src=src.slice(0,tail)+`
+ if(!p||typeof p!=="object"||Array.isArray(p)||Object.keys(p).length!==2||!Object.hasOwn(p,"profile")||!Object.hasOwn(p,"payload")||typeof p.profile!=="string")return fail("input-rejected","version-envelope");
+ if(!["qb-strict-116","qb-legacy-row-117"].includes(p.profile))return fail("schema-unsupported","profile");
+ if(p.profile==="qb-legacy-row-117"){const m=plan117(p.payload,normalize,A,schema116);if(m.reason)return fail("input-rejected",m.reason);if(m.changes.length)return {...fail("migration-required","fresh-evidence-required"),changes:m.changes.length};}
+ const issue=schema116(p.payload,normalize,A);if(issue)return fail("input-rejected","schema:"+issue);
+ stats.evaluateCalls++;return evaluate(p.payload);
+ }`;
+ return {old,scan:lib.scan116,schema:lib.schema116,normalize,A,ingress:new Function("decode115","scan116","schema116","plan117","normalize","A","return ("+src+");")(transport.decode115,lib.scan116,lib.schema116,plan117,normalize,A),replay:()=>lib.audit116(F)};
+}
+function audit117(F){
+ const b=build117(F),prior=b.old.prior,days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const cut="2026-12-17T02:00:00Z",available="2026-12-17T00:00:00Z",issued="2026-12-17T01:00:00Z";
+ const encode=s=>Uint8Array.from(encodeURIComponent(s).match(/%[0-9A-F]{2}|./g)?.map(x=>x[0]==="%"?parseInt(x.slice(1),16):x.charCodeAt(0))||[]);
+ const evalP=p=>prior.evaluate(p.days,p.obs,p.registry,p.closures,p.cut,prior);
+ let checks=0,errors=0,cases=0,migrations=0,rejected=0,passed=0,grammarCases=0;const failures=[],ck=(x,label)=>{checks++;if(!x){errors++;if(failures.length<12)failures.push(label);}};
+ const run=(profile,p,m={})=>{const v=encode(JSON.stringify({profile,payload:p}));return b.ingress([v],true,v.length,evalP,{},m);};
+ const isoEU=d=>d.slice(8)+"."+d.slice(5,7)+"."+d.slice(0,4);
+ for(const day of days){
+ const row={Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300"};
+ const obs=[{source:"manual",id:"a",rev:1,available,status:"recorded",row}],registry=[{source:"manual",id:"a",rev:1,available,status:"confirmed",target:"A",evidence:"attested"}];
+ const closuresFor=o=>days.map(d=>({day:d,rev:1,available:issued,kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:prior.dependency110(d,o,registry,issued)}));
+ const p={days,obs,registry,closures:closuresFor(obs),cut},base=run("qb-strict-116",p);
+ ck(base.state==="closed-scope"&&base.total===300&&JSON.stringify(base)===JSON.stringify(evalP(p)),"strict");
+ const {Date:date,Source:source,Session_ID:id,...other}=row;
+ const variants=[
+ ["canonical",row,"closed-scope",0],
+ ["polish-date",{...other,Data:isoEU(day),Source:source,Session_ID:id},"migration-required",1],
+ ["polish-source",{...other,Date:date,Zrodlo:source,Session_ID:id},"migration-required",1],
+ ["session-alias",{...other,Date:date,Source:source,"Session ID":id},"migration-required",1],
+ ["all-aliases",{...other,Data:isoEU(day),Zrodlo:source,"Session ID":id},"migration-required",3],
+ ["canonical-eu",{...row,Date:isoEU(day)},"migration-required",1],
+ ["conflicting-date",{...row,Data:"2026-01-01"},"input-rejected",null],
+ ["conflicting-source",{...row,Zrodlo:"device"},"input-rejected",null],
+ ["missing-id",{...other,Date:date,Source:source},"input-rejected",null],
+ ["two-digit-year",{...row,Date:isoEU(day).slice(0,-4)+"26"},"input-rejected",null],
+ ["status-planned",{...row,Status:"planned"},"input-rejected",null],
+ ["wrong-identity",{...row,Session_ID:"b"},"input-rejected",null]
+ ];
+ for(const [name,r,state,n] of variants){
+ const q={...p,obs:[{...obs[0],row:r}]},before=JSON.stringify(q),m={},a=run("qb-legacy-row-117",q,m),plan=plan117(q,b.normalize,b.A,b.schema);cases++;
+ ck(a.state===state&&a.trainingAuthorization===false,name+" state");ck(JSON.stringify(q)===before,name+" immutable");
+ if(state==="migration-required"){migrations++;ck(a.total===null&&a.ratio===null&&a.changes===n&&m.evaluateCalls===0,name+" gated");ck(plan.changes.length===n&&plan.candidate.obs[0].row.Date===day&&plan.candidate.obs[0].row.Source===source&&plan.candidate.obs[0].row.Session_ID===id&&JSON.stringify(plan.candidate.closures)===JSON.stringify(q.closures),name+" candidate");
+ // Original proof is retained, never regenerated by migration. In the replacement-only case it can already match the strict baseline.
+ const candidate=plan.candidate,oldResult=run("qb-strict-116",candidate);
+ ck(oldResult.state==="partial"||oldResult.state==="closed-scope"&&oldResult.total===300,name+" old binding");
+ const fresh={...candidate,closures:closuresFor(candidate.obs)},resolved=run("qb-strict-116",fresh);
+ ck(resolved.state==="closed-scope"&&resolved.total===300,name+" synthetic fresh proof");
+ }else if(state==="input-rejected"){rejected++;ck(a.total===null&&m.evaluateCalls===0&&typeof plan.reason==="string",name+" rejected");}else{passed++;ck(a.total===300&&m.evaluateCalls===1,name+" passed");}
+ }
+ }
+ // Differential syntax controls: independently generated JSON plus single-character suffix/prefix corruption.
+ const atoms=[null,true,false,0,-1,42,"","ą","😀",'{"a":1}',"a\\b\n"];
+ for(const x of atoms)for(const y of atoms){const s=JSON.stringify({a:x,b:[y,{c:x}]});for(const [v,valid] of [[s,true],[s+"!",false],["!"+s,false],[s.slice(0,-1),false]]){
+ let native=true;try{JSON.parse(v);}catch{native=false;}ck(native===valid&&(b.scan(v)===null)===native,"grammar");grammarCases++;
+ }}
+ const extra=[];
+ for(const [name,s,state] of [["unknown",JSON.stringify({profile:"qb-future",payload:{}}),"schema-unsupported"],["unversioned","{}","input-rejected"],["duplicate-version",'{"profile":"qb-strict-116","\\u0070rofile":"qb-legacy-row-117","payload":{}}',"input-rejected"],["extra-wrapper",JSON.stringify({profile:"qb-strict-116",payload:{},extra:1}),"input-rejected"]]){
+ const v=encode(s),m={},r=b.ingress([v],true,v.length,evalP,{},m);ck(r.state===state&&r.total===null&&m.evaluateCalls===0,name);extra.push({name,state:r.state,reason:r.reason});}
+ const replay=b.replay();ck(replay.errors===0&&replay.checks===458,"replay");
+ return {checks,errors,failures,cases,migrations,rejected,passed,grammarCases,extra,replay:replay.checks};
+}
+console.log(audit117(F));
+```
