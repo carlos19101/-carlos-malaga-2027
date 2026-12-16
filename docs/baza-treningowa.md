@@ -7676,3 +7676,120 @@ function audit113(F){
 }
 console.log(audit113(F));
 ```
+
+## 114. CARLOS — Validation Engineering P0: Pre-Allocation Safety & Extreme Data Validation (16.12.2026)
+
+Zakres: kontrola rozmiaru końcowego bindingu przed jego serializacją, rozróżnienie jednostek UTF-16 i bajtów UTF-8, testy skrajnych znaków i rosnących poprawnie wersjonowanych historii. Punkt wyjścia blob 5ac2404a3077c03f0b88434ac2d4c0782aaf031b, 366 rekordów, 113 rozdziałów, 7678 linii. Bez nowych publikacji (kontynuacja 110–113), prywatnych danych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 114.1. Kontrakt rozmiaru
+
+Format qb110-v1 to zagnieżdżone gęste tablice napisów, w tym uprzednio zserializowane projekcje zdarzeń. Funkcja size114 liczy dokładną długość końcowego JSON w jednostkach UTF-16 i bajtach UTF-8 bez materializowania końcowego napisu. Uwzględnia cudzysłowy, przecinki, nawiasy, sekwencje escape, znaki kontrolne, poprawne pary surogatów i pojedyncze surogaty kodowane przez współczesne well-formed JSON.stringify. Nie jest ogólnym serializatorem JSON ani walidatorem dowolnych obiektów. Używać wyłącznie dla wewnętrznie zbudowanego payloadu po walidacji dotychczasowego kontraktu. Zachować identyczny tekst dowodu, nie zmieniać polityki dowodowej.
+
+W indeksie 111 rozdzielono przygotowanie payloadu od końcowego JSON.stringify. Przed tym wywołaniem sprawdzić oneBinding, nowy oneBindingBytes (domyślnie 800 000), łączny bindingChars oraz nowy bindingBytes (domyślnie 4 000 000). Wartości eksperymentalne, nie limity produkcyjne. Pozostałe limity 113 i bramki 112 pozostają. Przekroczenie budżetu kończy wynik resource-blocked: total, ratio, closedDays=null, trainingAuthorization=false. Licznik serialized potwierdza wykonanie końcowej serializacji dopiero po przyjęciu budżetu. Telemetria nie jest licznikiem bezpieczeństwa. Kontrola dotyczy końcowego napisu, nie całej alokacji: wewnętrzne projekcje zdarzeń, tablice, sortowanie i deduplikacja są materializowane wcześniej. Nie gwarantuje granicy pamięci, czasu ani bezpiecznego wykonania przy dowolnie dużym wejściu.
+
+### 114.2. Testy — wykonano
+
+Wzorzec długości: rzeczywisty JSON.stringify(payload).length oraz liczba jednostek UTF-8 uzyskana niezależnie przez encodeURIComponent końcowego, poprawnie zserializowanego tekstu (każde %HH liczone jako bajt). 17 atomów tekstowych (pusty, ASCII, polska litera, euro, emoji, znaki kontrolne, cudzysłów, backslash, pojedyncze surogaty, separatory linii) w 17^3=4913 kombinacjach gęstych tablic napisów. Jedna złożona asercja na kombinację, sprawdzająca obie długości. Test obejmuje również konkatenację wysokiego i niskiego surogatu. To ograniczona siatka, nie pełne wyczerpanie wszystkich napisów Unicode.
+
+Cztery poprawnie wersjonowane historie 1/8/32/128 rewizji jednej obserwacji i rejestru (rosnący czas, ciągłe rewizje, jedna sesja 300 AU, notatka z Unicode i znakami wymagającymi escape); 28 poświadczeń. Porównanie całego wyniku z niezmienionym 113. Dla każdej historii cztery limity dowodów, granica -1/0/+1, czyli 48 konfiguracji. Dwie asercje na konfigurację: wynik i liczba końcowych serializacji. Blokada poniżej limitu ma zatrzymać serializację odrzuconego bindingu; równość limitowi i większy limit zachowują wynik 113. Dodatkowo odtworzono niezmieniony audit113 z jego regresjami. Parametry i scenariusze przyjęto samodzielnie.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje Unicode | 4913 |
+| Konfiguracje graniczne | 48 |
+| Kontrolowane blokady przed końcową serializacją | 16 |
+| Wyniki zgodne z 113 | 32 |
+| Nowe złożone asercje | 5014 |
+| Rozbieżności | 0 |
+| Ponownie wykonane asercje 113 | 682 |
+
+Powtórne obliczenia identyczne: true. Regresja 113 nie testuje wszystkich jego przypadków poprzez nowy adapter; nie liczyć jako nowych sprawdzeń. Nie analizowano prawdziwego obciążenia CARLOS.
+
+### 114.3. Rozrost dowodów
+
+| Rewizje na historię | Łączne zdarzenia | Maks. binding UTF-16 | Maks. binding UTF-8 (B) | Łączna serializacja UTF-16 | Łączna serializacja UTF-8 (B) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 30 | 410 | 416 | 6252 | 6270 |
+| 8 | 44 | 2860 | 2908 | 13602 | 13746 |
+| 32 | 92 | 11328 | 11520 | 39006 | 39582 |
+| 128 | 284 | 45302 | 46070 | 140928 | 143232 |
+
+W każdym przypadku 84 wywołania końcowej serializacji i wynik 300 AU przy pełnym zamknięciu zakresu w syntetycznym modelu; kolejne rewizje nie są dodatkowymi sesjami. Długość maksymalnego dowodu przy 128 rewizjach wynosi 45 302 jednostki UTF-16 i 46 070 bajtów UTF-8. To rozmiar reprezentacji, nie zużycie RAM ani transfer całego żądania. Licznik łączny uwzględnia powtórne generowanie dowodów na kolejnych odcięciach, nie unikalny rozmiar przechowywania. Nie mierzyć obciążenia fizjologicznego na podstawie rozmiaru historii.
+
+### 114.4. Ograniczenia i decyzja
+
+Nowe ograniczenia nie zabezpieczają transportu ani wcześniejszego parsowania JSON, nie mierzą realnego heap/RSS i CPU. Szacowanie długości samo wymaga przejścia po całym payloadzie; nie zastosowano wczesnego zatrzymania skanowania po przekroczeniu progu. Projekcje zdarzeń i payload już istnieją przed sprawdzeniem; nie gwarantować braku alokacji. Brak testów maksymalnej wielkości realnego rejestru, pełnej walidacji schematu, zmiany środowiska JavaScript, zaufania i autentyczności poświadczeń, awarii procesu oraz integracji produkcyjnej. Nie wprowadzano nowych obowiązków monitorowania. Kolejny priorytet 115: preflight bajtowy na granicy transportu, limity przed parsowaniem i materializacją projekcji, testy ograniczonego dekodowania oraz jawne rozróżnienie odrzuconego wejścia i braku kompletnego snapshotu. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 114.5. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 114 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function size114(x){
+ // Exact JSON lengths for dense arrays of strings only, including lone surrogates.
+ let chars=0,bytes=0;
+ function walk(v){
+ if(Array.isArray(v)){chars+=2;bytes+=2;for(let i=0;i<v.length;i++){if(i){chars++;bytes++;}walk(v[i]);}return;}
+ if(typeof v!=="string")throw Error("restricted payload");
+ chars+=2;bytes+=2;
+ for(let i=0;i<v.length;i++){
+ const c=v.charCodeAt(i);
+ if(c===34||c===92||[8,9,10,12,13].includes(c)){chars+=2;bytes+=2;}
+ else if(c<32){chars+=6;bytes+=6;}
+ else if(c>=0xd800&&c<=0xdbff&&i+1<v.length&&v.charCodeAt(i+1)>=0xdc00&&v.charCodeAt(i+1)<=0xdfff){chars+=2;bytes+=4;i++;}
+ else if(c>=0xd800&&c<=0xdfff){chars+=6;bytes+=6;}
+ else {chars++;bytes+=c<128?1:c<2048?2:3;}
+ }
+ }
+ walk(x);return {chars,bytes};
+}
+function build114(F){
+ const doc=F["docs/baza-treningowa.md"],code=doc.slice(doc.indexOf("## 113.")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit113\(F\)\);/,"");
+ const lib=new Function(code+"\nreturn {build113,evaluate113,audit113};")(),b=lib.build113(F);
+ let index=b.index111.toString();
+ const old='return JSON.stringify(["qb110-v1","Europe/Warsaw","session-srpe",day,unique(gs.flatMap(x=>x.o)),unique(gs.flatMap(x=>x.g))]);';
+ const next='const payload=["qb110-v1","Europe/Warsaw","session-srpe",day,unique(gs.flatMap(x=>x.o)),unique(gs.flatMap(x=>x.g))]; beforeSerialize(payload); const token=JSON.stringify(payload); afterSerialize(token);return token;';
+ if(index.split(old).length!==2)throw Error("index marker");
+ index=index.replace(old,next).replace("cut){","cut,beforeSerialize,afterSerialize){");
+ const index114=new Function("return ("+index+");")();
+ let src=lib.evaluate113.toString();
+ const replacements=[
+ ["oneBinding:200000,cache:8","oneBinding:200000,oneBindingBytes:800000,bindingBytes:4000000,cache:8"],
+ ['const idx=b.index111(o,g,t);','const idx=index114(o,g,t,payload=>{const z=size114(payload);if(z.chars>lim.oneBinding)stop("oneBinding");if(z.bytes>lim.oneBindingBytes)stop("oneBindingBytes");add("bindingChars",z.chars);add("bindingBytes",z.bytes);},token=>{stats.serialized=(stats.serialized||0)+1;});'],
+ ['const token=idx.binding(day);if(token.length>lim.oneBinding)stop("oneBinding");add("bindingChars",token.length);return token;','return idx.binding(day);']
+ ];
+ for(const [a,c] of replacements){if(src.split(a).length!==2)throw Error("budget marker");src=src.replace(a,c);}
+ return {...b,old:lib.evaluate113,evaluate:new Function("index114","size114","return ("+src+");")(index114,size114),replay113:()=>lib.audit113(F)};
+}
+function audit114(F){
+ const b=build114(F),days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const cut="2026-12-17T02:00:00Z",issued="2026-12-17T01:00:00Z",start=Date.parse("2026-12-17T00:00:00Z");
+ let checks=0,errors=0,unicodeCases=0,budgetCases=0,blocked=0,accepted=0;const failures=[],ck=(x,label)=>{checks++;if(!x){errors++;if(failures.length<10)failures.push(label);}};
+ const atoms=["","a","ą","€","😀","\u0000","\b","\t","\n","\f","\r",'"',"\\","\ud800","\udfff","\u2028","\u2029"];
+ for(const x of atoms)for(const y of atoms)for(const z of atoms){
+ const p=["qb110-v1",x,[x+y,y+z],[z,x+y+z]],s=JSON.stringify(p),n=size114(p),bytes=encodeURIComponent(s).replace(/%[0-9A-F]{2}/g,"x").length;
+ ck(n.chars===s.length&&n.bytes===bytes,"unicode");unicodeCases++;
+ }
+ const scales=[];
+ for(const n of [1,8,32,128]){
+ const day=days[27],obs=[],reg=[];
+ for(let i=0;i<n;i++){const available=new Date(start+i*1000).toISOString().replace(".000Z","Z");
+ obs.push({source:"manual",id:"a",rev:i+1,available,status:"recorded",row:{Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300",Note:'Żółć 😀 "\\\n'+i}});
+ reg.push({source:"manual",id:"a",rev:i+1,available,status:"confirmed",target:"A",evidence:"attested"});}
+ const c=days.map(d=>({day:d,rev:1,available:issued,kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:b.dependency110(d,obs,reg,issued)}));
+ const run=(lim={},stats={})=>b.evaluate(days,obs,reg,c,cut,b,lim,stats);
+ const stats={},r=run({},stats),old=b.old(days,obs,reg,c,cut,b);
+ ck(JSON.stringify(r)===JSON.stringify(old)&&r.total===300,"baseline");
+ const maxChars=Math.max(...c.map(e=>e.binding.length)),maxBytes=Math.max(...c.map(e=>encodeURIComponent(e.binding).replace(/%[0-9A-F]{2}/g,"x").length));
+ for(const [key,value] of [["oneBinding",maxChars],["oneBindingBytes",maxBytes],["bindingChars",stats.bindingChars],["bindingBytes",stats.bindingBytes]])for(const delta of [-1,0,1]){
+ const m={},a=run({[key]:value+delta},m);budgetCases++;
+ if(delta<0){blocked++;ck(a.state==="resource-blocked"&&a.reason===key&&a.total===null&&a.ratio===null&&a.closedDays===null&&a.trainingAuthorization===false,key+" blocked");ck(m.serialized===m.bindingCalls-1,key+" pre-allocation");}
+ else{accepted++;ck(JSON.stringify(a)===JSON.stringify(old),key+" pass");ck(m.serialized===m.bindingCalls,key+" count");}
+ }
+ scales.push({revisions:n,events:2*n+c.length,maxChars,maxBytes,bindingChars:stats.bindingChars,bindingBytes:stats.bindingBytes,serialized:stats.serialized});
+ }
+ const prior=b.replay113();ck(prior.errors===0&&prior.checks===682,"regression");
+ return {checks,errors,failures,unicodeCases,budgetCases,blocked,accepted,scales,replay:prior.checks};
+}
+console.log(audit114(F));
+```
