@@ -7923,3 +7923,158 @@ function audit115(F){
 }
 console.log(audit115(F));
 ```
+
+## 116. CARLOS — Validation Engineering P0: Strict Schema & Lossless Evidence Validation (16.12.2026)
+
+Zakres: izolowana kontrola powtórzonych kluczy i reprezentacji liczb przed materializacją całej koperty JSON oraz ścisły schemat transportowy przed ewaluacją 114. Punkt wyjścia blob 52d99de0eead0666d47e271ac6752659d97e7e66, 366 rekordów, 115 rozdziałów, 7925 linii. Bez nowych publikacji (kontynuacja etapów 102, 108–115), danych prywatnych, zmian produkcji, planu 3.0, SRT i widoczności. Przypięte parse.js, schema.js, metrics.js jak w 104. Nie uruchomiono pełnej aplikacji ani CI.
+
+### 116.1. Kontrakt badawczy
+
+Po bramkach transportu 115, przed JSON.parse całej koperty, przejść gramatykę JSON z osobnym Set kluczy dla każdego obiektu. Dekodować pojedyncze literały napisów przez JSON.parse i porównywać dokładne zdekodowane nazwy; odrzucić duplikaty również przy równoważnych escape Unicode. Nie scalać różnych nazw według NFC/NFD, wielkości liter lub normalizacji aliasów: odrębne RPE i RPÉ mają trafić do istniejącego resolvera konfliktów. Napisy zawierające JSON, w tym binding, pozostają napisami, bez rekurencyjnego parsowania ich treści. Nie dopuszczać pojedynczych niesparowanych surogatów. Wąski profil liczbowy: tylko kanoniczne dziesiętne liczby całkowite w bezpiecznym zakresie JS, bez -0, wykładnika i części ułamkowej. Wartości dziesiętne pomiarów mogą być tekstem; ich poprawność nadal rozstrzyga walidator domeny. Nie obiecywać pełnej arytmetyki dziesiętnej ani bezstratności wszystkich typów JSON. Odrzucenie 1.0 mimo poprawności w standardowym JSON to świadoma decyzja kontraktu, nie błąd składni JSON. Limit głębokości skanera 32 oprócz limitu 115 (domyślnie 12).
+
+Po zbudowaniu koperty weryfikować dokładny zestaw pól days/obs/registry/closures/cut i wszystkie struktury zdarzeń: wymagane i opcjonalne pola, daty, czas UTC do sekund, dodatni całkowity rev, zamknięte słowniki statusów, identyfikatory ASCII do 64 znaków zgodnie z 105. Obserwacja recorded ma wiersz z kanonicznym Date/Source/Session_ID zgodnym z kopertą; dozwolone skalary i rodziny aliasów z przypiętego schema.js dotyczące sRPE, daty, czasu, typu, źródła, ID i notatek. Nie zezwalać na nieobsługiwane pola (np. Status planu), nie traktować planned jako wykonania. Brak pomiaru lub konflikt różnych aliasów nadal rozstrzygany przez istniejący pipeline. Closure ma jawny zakres session-srpe, typ rest/active, unikalną listę ID, attested i przy closed tekstowy binding; sprawdzanie autentyczności nie jest częścią schematu. Walidacja kształtu również przyszłych zdarzeń jest warunkiem transportowym, więc wadliwy przyszły wpis może zablokować wcześniejszą rekonstrukcję; nie jest to dowód zmiany stanu wiedzy przy dawnym cut. Historia wersji, arytmetyka, jakość, poświadczenia i zależności nadal należą do 114 i wcześniejszych etapów. Odrzucenie input-rejected daje total=null, ratio=null, closedDays=null, trainingAuthorization=false.
+
+### 116.2. Testy — wykonano
+
+384 kombinacje powtórzonych kluczy (8 par zapisu, po dwa warianty każdej nazwy, 3 typy wartości, 4 konteksty zagnieżdżenia; część przypadków powtórzona przez identyczny zapis pustej nazwy), 22 kontrole poprawnych struktur z rozdzieleniem obiektów i różnych nazw, 12 przypadków wadliwej składni/profilu liczbowego/surogatów. 14 scenariuszy integracyjnych na pełnej kopercie poprawnie wersjonowanej sesji 300 AU z porównaniem 115. Dodatkowo wynik dla tekstowego RPE=5.5, sRPE=330 i odnowionych bindingów oraz powtórny benchmark 115. Parametry i wąski profil przyjęto samodzielnie.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje powtórzonych nazw | 384 |
+| Poprawne kontrole skanera | 22 |
+| Scenariusze integracyjne (14 + pomiar dziesiętny) | 15 |
+| Nowe złożone asercje | 458 |
+| Rozbieżności | 0 |
+| Przypadki z wynikiem 300 AU w 115 odrzucone przed parsowaniem koperty w 116 | 6 |
+| Ponownie wykonane asercje 115 | 997 |
+
+Powtórne obliczenia identyczne: true. Regresja 115 dotyczy jego niezmienionego adaptera, nie wszystkich testów przepuszczonych przez 116. Licznik parseCalls dotyczy wyłącznie parsowania całej koperty; skaner używa JSON.parse do pojedynczych napisów. Nie nazywać liczby sześciu przypadków częstością błędów w rzeczywistych danych; obejmuje także celowe ograniczenie formatu rev=1.0, które nie zmienia jego wartości matematycznej.
+
+| Scenariusz | Stan 115 | Stan 116 | Powód 116 | Parsowanie koperty / ewaluacja |
+| --- | --- | --- | --- | --- |
+| duplicate-rpe | closed-scope | input-rejected | duplicate-key | 0 / 0 |
+| duplicate-rev | closed-scope | input-rejected | number-lexeme | 0 / 0 |
+| duplicate-envelope | closed-scope | input-rejected | duplicate-key | 0 / 0 |
+| duplicate-registry | closed-scope | input-rejected | duplicate-key | 0 / 0 |
+| duplicate-closure | closed-scope | input-rejected | duplicate-key | 0 / 0 |
+| noncanonical-rev | closed-scope | input-rejected | number-lexeme | 0 / 0 |
+| unknown-field | partial | input-rejected | schema:observation-row | 1 / 0 |
+| future-bad-schema | closed-scope | input-rejected | schema:observation | 1 / 0 |
+| plan-status | partial | input-rejected | schema:observation-row | 1 / 0 |
+| wrong-identity | history-blocked | input-rejected | schema:observation-row | 1 / 0 |
+| missing-binding | history-blocked | input-rejected | schema:closure | 1 / 0 |
+| correct | closed-scope | closed-scope | — | 1 / 1 |
+| distinct-alias | blocked | blocked | — | 1 / 1 |
+| numeric-text | partial | partial | — | 1 / 1 |
+| decimal with fresh binding | nie porównano | closed-scope (330 AU) | — | 1 / 1 |
+
+Kontrprzykład: RPE=11, potem równoważny klucz zapisany jako escape Unicode z RPE=5. Stary parser pozostawia 5 i dopasowuje stary binding, zatem zwraca 300 AU. Nowy odrzuca zduplikowany klucz przed materializacją koperty. RPE i RPÉ są natomiast różnymi nazwami JSON i konflikt wartości 5/11 blokuje upstream. Zmiana tekstu 5 na 5.0 bez nowego bindingu pozostawia partial, a nowy binding dla poprawnych danych dziesiętnych pozwala obliczyć warunkową sumę.
+
+### 116.3. Ograniczenia i decyzja
+
+Nie jest to ogólny parser JSON ani pełny schemat rzeczywistego dziennika. Odrzucanie nieznanych pól, niekanonicznych liczb i przyszłych zdarzeń o wadliwym kształcie może powodować nadmiarowe blokady. Nie zachowano oryginalnego tekstu lub bajtów dokumentu po zaakceptowaniu; skaner zapobiega wybranym klasom utraty informacji, nie pełna bezstratna archiwizacja. Nie walidowano zaufania źródła, kompletności transmisji, wszystkich Unicode, gramatyki przez niezależny pełny parser, czasu i pamięci, realnych formatów, autoryzacji lub transakcyjności. Limity 115 nadal działają na już dostarczonych fragmentach. Brak prywatnych danych i pełnego CI. Nie dodawać obowiązków monitorowania. Dwie próby zapisu zatrzymała błędnie przepisana wartość SHA parse.js; poprawiono identyfikator na potwierdzony 4ee274f2414b5dfe1a7aa50950954e185c612334, bez zmiany kodu produkcyjnego. Priorytet 117: profil zgodności i testy migracyjne rzeczywistych schematów (na syntetycznych rekordach), porównanie wąskiej bramki z wersjonowanym kontraktem zgodności; niezależnie weryfikować skaner i odróżniać błąd formatu od nieobsługiwanej wersji. Produkcja, plan 3.0, SRT i priorytet półmaratonu bez zmian.
+
+### 116.4. Reprodukcja
+
+Po odczytaniu dokumentu sprzed 116 do F["docs/baza-treningowa.md"] i przypiętych źródeł z 104.1 do F, uruchomić izolowany kod:
+
+```javascript
+function scan116(s){
+ let i=0;
+ const err=r=>{throw new Error(r);},ws=()=>{while(i<s.length&&" \t\r\n".includes(s[i]))i++;};
+ function str(){
+ const start=i++;while(i<s.length){const c=s[i++];if(c==='"'){let v;try{v=JSON.parse(s.slice(start,i));}catch{err("json");}
+ for(let j=0;j<v.length;j++){const c=v.charCodeAt(j);if(c>=0xd800&&c<=0xdbff){const n=v.charCodeAt(++j);if(!(n>=0xdc00&&n<=0xdfff))err("surrogate");}else if(c>=0xdc00&&c<=0xdfff)err("surrogate");}return v;}
+ if(c==="\\"){i++;}else if(c.charCodeAt(0)<32)err("json");}err("json");
+ }
+ function value(depth){
+ ws();if(depth>32)err("schema-depth");const c=s[i];
+ if(c==='"'){str();return;}
+ if(c==="{"||c==="["){i++;ws();const obj=c==="{",end=obj?"}":"]",keys=new Set();if(s[i]===end){i++;return;}
+ while(true){ws();if(obj){if(s[i]!=='"')err("json");const k=str();if(keys.has(k))err("duplicate-key");keys.add(k);ws();if(s[i++]!==":")err("json");}
+ value(depth+1);ws();if(s[i]===end){i++;return;}if(s[i++]!==",")err("json");}
+ }
+ for(const word of ["true","false","null"]){if(s.startsWith(word,i)){i+=word.length;return;}}
+ if(c==="-"||c>="0"&&c<="9"){const start=i;while(i<s.length&&/[0-9eE+.\-]/.test(s[i]))i++;const t=s.slice(start,i);if(!/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/.test(t))err("json");if(!/^(0|-?[1-9]\d*)$/.test(t)||!Number.isSafeInteger(Number(t)))err("number-lexeme");return;}
+ err("json");
+ }
+ try{value(0);ws();return i===s.length?null:"json";}catch(e){if(["json","duplicate-key","surrogate","number-lexeme","schema-depth"].includes(e.message))return e.message;throw e;}
+}
+function schema116(p,normalize,A){
+ const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype;
+ const keys=(x,required,optional=[])=>obj(x)&&required.every(k=>Object.hasOwn(x,k))&&Object.keys(x).every(k=>required.includes(k)||optional.includes(k));
+ const stamp=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace("Z",".000Z");
+ const day=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s)&&stamp(s+"T00:00:00Z");
+ const token=x=>typeof x==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(x);
+ const rev=x=>Number.isSafeInteger(x)&&x>0;
+ const allowed=new Set(["date","logTime","logType","logDuration","logRpe","logSrpe","logSessionId","logSource","logNotes"].flatMap(k=>A[k]).map(normalize));allowed.add(normalize("Note"));
+ const scalar=x=>x===null||typeof x==="string"||Number.isSafeInteger(x);
+ if(!keys(p,["days","obs","registry","closures","cut"])||!stamp(p.cut)||!Array.isArray(p.days)||p.days.length!==28||p.days.some((d,i)=>!day(d)||(i>0&&Date.parse(d)-Date.parse(p.days[i-1])!==86400000))||![p.obs,p.registry,p.closures].every(Array.isArray))return "envelope";
+ for(const e of p.obs){
+ if(!keys(e,["source","id","rev","available","status","row"])||!token(e.source)||!token(e.id)||!rev(e.rev)||!stamp(e.available)||!["recorded","withdrawn"].includes(e.status))return "observation";
+ if(e.status==="withdrawn"){if(e.row!==null)return "observation-row";continue;}
+ const r=e.row;if(!obj(r)||!["Date","Source","Session_ID"].every(k=>Object.hasOwn(r,k))||!day(r.Date)||r.Source!==e.source||r.Session_ID!==e.id||Object.entries(r).some(([k,v])=>!allowed.has(normalize(k))||!scalar(v)))return "observation-row";
+ }
+ for(const e of p.registry)if(!keys(e,["source","id","rev","available","status","target","evidence"])||!token(e.source)||!token(e.id)||!rev(e.rev)||!stamp(e.available)||!["confirmed","revoked"].includes(e.status)||(e.status==="confirmed"?!token(e.target):e.target!==null)||e.evidence!=="attested")return "registry";
+ for(const e of p.closures)if(!keys(e,["day","rev","available","status","kind","ids","scope","evidence"],["binding"])||!p.days.includes(e.day)||!rev(e.rev)||!stamp(e.available)||!["closed","revoked"].includes(e.status)||!["active","rest"].includes(e.kind)||!Array.isArray(e.ids)||!e.ids.every(token)||new Set(e.ids).size!==e.ids.length||e.scope!=="session-srpe"||e.evidence!=="attested"||(e.status==="closed"?typeof e.binding!=="string"||e.kind==="rest"&&e.ids.length!==0||e.kind==="active"&&e.ids.length===0:e.ids.length!==0||Object.hasOwn(e,"binding")&&typeof e.binding!=="string"))return "closure";
+ return null;
+}
+function build116(F){
+ const doc=F["docs/baza-treningowa.md"],extract=n=>doc.slice(doc.indexOf("## "+n+".")).match(/^```javascript\n([\s\S]*?)^```\s*$/m)[1].replace(/console\.log\(audit\d+\(F\)\);/,"");
+ const lib=new Function(extract(115)+"\nreturn {decode115,ingress115,audit115};")();
+ const prior=new Function(extract(114)+"\nreturn {build114};")().build114(F);
+ const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+ const normalize=new Function(strip(F["src/parse.js"])+"\nreturn normalize;")();
+ const A=new Function("normalize",strip(F["src/schema.js"])+"\nreturn A;")(normalize);
+ let src=lib.ingress115.toString();
+ const replacements=[["let p;try{stats.parseCalls++;p=JSON.parse(s);}","const violation=scan116(s);if(violation)return fail(violation==='schema-depth'?'resource-blocked':'input-rejected',violation);let p;try{stats.parseCalls++;p=JSON.parse(s);}"],["stats.evaluateCalls++;return evaluate(p);","const issue=schema116(p,normalize,A);if(issue)return fail('input-rejected','schema:'+issue);stats.evaluateCalls++;return evaluate(p);"]];
+ for(const [a,b] of replacements){if(src.split(a).length!==2)throw Error("marker");src=src.replace(a,b);}
+ return {ingress:new Function("decode115","scan116","schema116","normalize","A","return ("+src+");")(lib.decode115,scan116,schema116,normalize,A),old:lib.ingress115,prior,replay:()=>lib.audit115(F)};
+}
+function audit116(F){
+ const b=build116(F),encode=s=>Uint8Array.from(encodeURIComponent(s).match(/%[0-9A-F]{2}|./g)?.map(x=>x[0]==="%"?parseInt(x.slice(1),16):x.charCodeAt(0))||[]);
+ let checks=0,errors=0,duplicateCases=0,cleanCases=0,unsafeLegacy=0;const failures=[],ck=(x,label)=>{checks++;if(!x){errors++;if(failures.length<12)failures.push(label);}};
+ const names=[['"a"','"\\u0061"'],['"RPE"','"\\u0052PE"'],['"ą"','"\\u0105"'],['"😀"','"\\ud83d\\ude00"'],['"\\\\"','"\\u005c"'],['"\\n"','"\\u000a"'],['"__proto__"','"\\u005f_proto__"'],['""','""']];
+ for(const [a,c] of names)for(const x of [a,c])for(const y of [a,c])for(const value of ["0","null",'{"x":1}'])for(const wrap of [s=>s,s=>'['+s+']',s=>'{"parent":'+s+'}',s=>'{"a":[0,'+s+']}']){
+ const s=wrap('{'+x+':1,'+y+':'+value+'}');ck(scan116(s)==="duplicate-key","duplicate");duplicateCases++;
+ }
+ for(const [a,c] of names)for(const wrap of [s=>'['+s+','+s+']',s=>'{"one":'+s+',"two":'+s+'}']){ck(scan116(wrap('{'+a+':1}'))===null,"separate objects");cleanCases++;}
+ for(const s of ['{"a":1,"A":2}','{"ą":1,"a\\u0328":2}','{"😀":1,"😁":2}','{"text":"{\\"a\\":1,\\"a\\":2}"}','[0,-1,9007199254740991,-9007199254740991]','["1.5","1e999","-0"]']){ck(scan116(s)===null,"clean");cleanCases++;}
+ const bad=[["[1.0]","number-lexeme"],["[1e0]","number-lexeme"],["[-0]","number-lexeme"],["[9007199254740993]","number-lexeme"],["[1e999]","number-lexeme"],["[1e-999]","number-lexeme"],["[01]","json"],['["\\ud800"]',"surrogate"],['{"\\udfff":0}',"surrogate"],['{"a":1,}',"json"],['[1,]',"json"],['{"a":true false}',"json"]];
+ for(const [s,r] of bad)ck(scan116(s)===r,"bad "+s);
+ const days=Array.from({length:28},(_,i)=>new Date(Date.parse("2026-12-16T00:00:00Z")-(27-i)*86400000).toISOString().slice(0,10));
+ const cut="2026-12-17T02:00:00Z",available="2026-12-17T00:00:00Z",issued="2026-12-17T01:00:00Z",day=days[27];
+ const obs=[{source:"manual",id:"a",rev:1,available,status:"recorded",row:{Date:day,Time:"09:00",Type:"Run",Session_ID:"a",Source:"manual",Duration:"60",RPE:"5",sRPE:"300",Note:"Żółć 😀"}}],registry=[{source:"manual",id:"a",rev:1,available,status:"confirmed",target:"A",evidence:"attested"}];
+ const closures=days.map(d=>({day:d,rev:1,available:issued,kind:d===day?"active":"rest",ids:d===day?["A"]:[],status:"closed",evidence:"attested",scope:"session-srpe",binding:b.prior.dependency110(d,obs,registry,issued)}));
+ const p={days,obs,registry,closures,cut},s=JSON.stringify(p),evalP=p=>b.prior.evaluate(p.days,p.obs,p.registry,p.closures,p.cut,b.prior);
+ const cases=[
+ ["duplicate-rpe",s.replace('"RPE":"5"','"RPE":"11","\\u0052PE":"5"'),"input-rejected","duplicate-key",true],
+ ["duplicate-rev",s.replace('"rev":1','"rev":9007199254740993,"rev":1'),"input-rejected","number-lexeme",true],
+ ["duplicate-envelope",s.replace('"obs":','"obs":[],"obs":'),"input-rejected","duplicate-key",true],
+ ["duplicate-registry",s.replace('"target":"A"','"target":"B","target":"A"'),"input-rejected","duplicate-key",true],
+ ["duplicate-closure",s.replace('"kind":"rest"','"kind":"active","kind":"rest"'),"input-rejected","duplicate-key",true],
+ ["noncanonical-rev",s.replace('"rev":1','"rev":1.0'),"input-rejected","number-lexeme",true],
+ ["unknown-field",s.replace('"Note":','"Mystery":"value","Note":'),"input-rejected","schema:observation-row",false],
+ ["future-bad-schema",JSON.stringify({...p,obs:[...obs,{available:"2026-12-18T00:00:00Z"}]}),"input-rejected","schema:observation",false],
+ ["plan-status",s.replace('"Type":"Run"','"Type":"Run","Status":"planned"'),"input-rejected","schema:observation-row",false],
+ ["wrong-identity",s.replace('"Session_ID":"a"','"Session_ID":"b"'),"input-rejected","schema:observation-row",false],
+ ["missing-binding",JSON.stringify({...p,closures:closures.map(({binding,...e})=>e)}),"input-rejected","schema:closure",false],
+ ["correct",s,"closed-scope",null,false],
+ ["distinct-alias",s.replace('"RPE":"5"','"RPE":"5","RPÉ":"11"'),"blocked",null,false],
+ ["numeric-text",s.replace('"RPE":"5"','"RPE":"5.0"'),"partial",null,false]
+ ];
+ const results=[];for(const [name,json,state,reason,priorPass] of cases){
+ const bytes=encode(json),m={},r=b.ingress([bytes],true,bytes.length,evalP,{},m),old=b.old([bytes],true,bytes.length,evalP,{},{});ck(r.state===state&&(reason===null||r.reason===reason),name+" state");
+ if(state==="input-rejected"){ck(r.total===null&&r.ratio===null&&r.trainingAuthorization===false&&m.evaluateCalls===0,name+" fail");if(reason==="duplicate-key"||reason==="number-lexeme")ck(m.parseCalls===0,name+" no parse");}
+ if(priorPass){ck(old.state==="closed-scope"&&old.total===300,name+" old");unsafeLegacy+=+(old.state==="closed-scope");}
+ if(name==="correct")ck(r.total===300&&JSON.stringify(r)===JSON.stringify(old),"correct sum");
+ results.push({name,state:r.state,reason:r.reason??null,old:old.state,oldTotal:old.total??null,parseCalls:m.parseCalls,evalCalls:m.evaluateCalls});
+ }
+ const decimal=[{...obs[0],row:{...obs[0].row,RPE:"5.5",sRPE:"330"}}],decimalClosures=closures.map(e=>({...e,binding:b.prior.dependency110(e.day,decimal,registry,issued)}));
+ const q={...p,obs:decimal,closures:decimalClosures},v=encode(JSON.stringify(q)),m={},r=b.ingress([v],true,v.length,evalP,{},m);
+ ck(r.state==="closed-scope"&&r.total===330&&r.trainingAuthorization===false&&m.evaluateCalls===1,"decimal string with fresh binding");
+ const prior=b.replay();ck(prior.errors===0&&prior.checks===997,"replay");
+ return {checks,errors,failures,duplicateCases,cleanCases,unsafeLegacy,results,replay:prior.checks,decimal:{state:r.state,total:r.total}};
+}
+console.log(audit116(F));
+```
