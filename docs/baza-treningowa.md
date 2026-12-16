@@ -6358,3 +6358,91 @@ return {name,original,state:resolved.state,candidate};
 return {cases,checks,errors,orderChanged,originalStateChanged,counts,perField,results};}
 console.log(audit());
 ```
+
+## 103. CARLOS — Validation Engineering P0: Session Identity & Metadata Validation (16.12.2026)
+
+Zakres: rozszerzenie izolowanego kontraktu aliasów na datę, godzinę, typ, identyfikator i źródło; audyt rzeczywistych funkcji rozpoznawania metadanych i uzgadniania Stravy. Punkt wyjścia: blob 7c28eee9fe30480fdae42942c096faea2fdec804, 366 rekordów, 102 sekcje, 6360 linii. Nie dodano publikacji, nie odczytano prywatnego arkusza, nie zmieniono kodu produkcyjnego, widoczności, planu 3.0 ani SRT.
+
+### 103.1. Audyt źródeł
+
+Pobrano src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334), src/schema.js (7ab87cf0a22fd067d10b2581dca6fe38776faf09), src/trainingLogTiming.js (257bc5333e0c18a12445856280d7d9ff051cfd2d), src/stravaReconcile.js (a1452fdee2b435b869864e70ef6cdebae0b58f0f). Odczytano także loadMap.js i weeklySnapshot.js (bloby z etapu 101) oraz nazwy testów trainingLogTiming.test.js i stravaReconcile.test.js, nie uruchomiono Vitest. Wykonano wybrane oryginalne funkcje przez usunięcie import/export i wstrzyknięcie zależności w izolowanym JS, bez uruchomienia React, importera serwerowego i API.
+
+Potwierdzono: resolveLogSession przy pustym Type zwraca trzecią wartość obiektu; przy przestawieniu Name i Duration zwrócił odpowiednio Boks oraz 60. parseDate akceptuje 2026-12-16junk (dopasowanie prefiksu) i 2026-12-16T09:05:99 (sekundy nieprzekazane do validLocalDate). parseTrainingLogTimestamp akceptuje uszkodzony tekst daty z poprawną godziną. Nie jest to stwierdzenie, że te dane przechodzą wszystkie warstwy aplikacji. Różne klasyfikacje typu w loadMap i weeklySnapshot udokumentowano już w 93–94; nie zmieniano kategorii produkcyjnych.
+
+### 103.2. Prototyp pól metadanych
+
+Zasada etapu 102: najpierw zebrać wszystkie pasujące aliasy, zachować surowe wartości, nie wybierać według kolejności. Date/Data: ścisła data bez godziny ISO lub polska/EU ze zgodnymi separatorami, rok dwucyfrowy 2000+, weryfikacja rzeczywistego dnia w UTC wyłącznie w celu sprawdzenia kalendarza; wynik jest etykietą dnia, nie chwilą UTC. Time/Czas: godzina lokalna 00:00–23:59:59, sekundy od początku nominalnej doby, nie znacznik czasu ani gwarancja kolejności w zmianie DST. Type/Activity: ograniczony słownik jawnych typów, nieznane wartości nie są zgadywane. TrailRun i VirtualRun odrębne podtypy. ID i źródło: nieprzezroczyste teksty z obcięciem skrajnych spacji, zachowaniem wielkości liter i zer wiodących; liczby odrzucone w tym eksperymencie, brak źródła nie jest potwierdzeniem tożsamości. Limit 128 znaków, sentinele braków i słownik to własne propozycje, nie zatwierdzony schemat źródła. Nie stosować do historycznych dat z godziną, innych języków ani identyfikatorów liczbowych bez jawnego adaptera.
+
+Zgodne sparsowane wartości dają valid, wszystkie braki missing, wadliwe bez poprawnej invalid, sprzeczne poprawne lub poprawna z wadliwą conflict. Puste pole obok poprawnego zachowane jako dowód, nie jest automatycznie błędem. Valid oznacza zgodność aliasów w tym ograniczonym kontrakcie, nie autentyczność źródła, gotowość sesji ani bezpieczeństwo. Nie ustalono zaufanych przestrzeni nazw ID. Nie należy traktować source różniącego się wielkością liter jako dowodu dwóch odrębnych źródeł; prototyp konserwatywnie pozostawia konflikt.
+
+### 103.3. Benchmark — wykonano
+
+Dla dwóch aliasów każdego pola enumerowano wszystkie pary 6×6, 6×6, 7×7, 7×7, 6×6; łącznie 206 konfiguracji bez wag probabilistycznych. Dwie asercje na konfigurację: stan/wartość względem jawnych etykiet i niezmienność po odwróceniu kluczy; pięć dodatkowych asercji charakterystyki funkcji i demonstratora reuse. 417 asercji, 0 rozbieżności, identyczne powtórzenie całego benchmarku: true. Porównanie zależności od kolejności dotyczy exactValue i zastosowania nowego parsera pola (nie oryginalnego mappera całego rekordu); exactValue rzutuje wartości na tekst, więc zachowanie liczbowego ID także zależy od warstwy. To liczba scenariuszy, nie częstość produkcyjna.
+
+| Pole | Konfiguracje | Zmiana interpretacji przy wyborze pierwszego aliasu | valid | conflict | invalid | missing |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| date | 36 | 26 | 11 | 16 | 8 | 1 |
+| logTime | 36 | 26 | 11 | 16 | 8 | 1 |
+| logType | 49 | 40 | 17 | 28 | 3 | 1 |
+| logSessionId | 49 | 38 | 17 | 28 | 3 | 1 |
+| logSource | 36 | 28 | 14 | 18 | 3 | 1 |
+| Razem | 206 | 158 | 70 | 106 | 25 | 5 |
+
+### 103.4. Strava — ochrona przed wielokrotnym dopasowaniem
+
+Dwie hipotetyczne aktywności Run o różnych ID 1 i 2, ten sam dzień, 5000 m i 1800 s, pojedyncza sesja manual-1 o tych samych parametrach. Oryginalna reconcileStravaActivities zwraca dwie pozycje matched wskazujące ten sam obiekt sesji. Badawczy guard flagReuse oznacza obie pozycje review-shared-candidate bez łączenia ani zapisu. Nie jest solverem dopasowań i nie rozstrzyga, czy to jedna sesja, dwie odrębne, podzielone nagranie czy błąd importu. W drugim teście aktywność Run z ID 1 i datą 16.12, sesja strava-1 z typem strength i datą 15.12: funkcja zwraca matched/source-id bez porównania metryk. Zgodne trwałe ID może prawidłowo zachować tożsamość mimo korekt metadanych, dlatego nie odrzucać takiego powiązania automatycznie; zachować jawne ostrzeżenie o rozbieżności i oddzielić tożsamość od jakości. Nie wykonywano importu ani zapisu Stravy. Obecne zabezpieczenia serwerowe pozostają poza audytem.
+
+### 103.5. Ograniczenia i następny krok
+
+Guard rozpoznaje wielokrotne wskazanie dokładnie tego samego obiektu w pojedynczym wyniku funkcji; nie wykrywa tego samego rzeczywistego ID w różnych obiektach, między przebiegami lub źródłami ani nie uwzględnia bezpośrednio potwierdzonego ID i priorytetu danych. Nie jest gotowy do wdrożenia. Prototyp metadanych nie rozwiązuje dat z offsetami, nieistniejących/podwójnych godzin DST, statusów sesji, aliasów poza odczytanym słownikiem, utraty nagłówków przed mapowaniem ani wersjonowania. Zachowanie całej tablicy dowodów nie oznacza poprawności sumowania, nie przeniesiono jeszcze tych pól przez oba pełne mappowania. Nie uruchomiono ścieżki React, pełnego CI/E2E, integracji API, prywatnych danych ani decyzji CARLOS. Parametry i zasady eksperymentu przyjęto samodzielnie.
+
+Priorytet 104: połączyć testy wejściowe etapów 101–103 w jeden adapter badawczy i sprawdzić, czy sprzeczna lub niezweryfikowana tożsamość w dowolnej części 28 dni nie daje nieuzasadnionej pewności ilorazu; kontrolować potwierdzone duplikaty z zachowaniem wersji i nie usuwać sesji po podobieństwie. Osobno polityka ostrzeżeń i braków ID, nie wymuszać dodatkowego monitorowania. Plan 3.0, SRT, priorytet półmaratonu i produkcja bez zmian.
+
+### 103.6. Reprodukcja
+
+Po pobraniu czterech przypiętych blobów do F (klucze ścieżek z 103.1), poniższy kod odtwarza izolowany benchmark. Adapter new Function wyłącznie dla przypiętych źródeł badawczych, nie rozwiązanie produkcyjne.
+
+```javascript
+function setup(F){
+ const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+ const p=new Function(strip(F["src/parse.js"])+"\nreturn {normalize,isNullish,parseDate,exactValue,resolveLogSession};")();
+ const sch=new Function("normalize",strip(F["src/schema.js"])+"\nreturn A;")(p.normalize);
+ const reconcile=new Function(strip(F["src/stravaReconcile.js"])+"\nreturn reconcileStravaActivities;")();
+ const timing=new Function("parseDate",strip(F["src/trainingLogTiming.js"])+"\nreturn parseTrainingLogTimestamp;")(p.parseDate);
+ return {p,sch,reconcile,timing};
+}
+function audit(F){
+ const {p,sch,reconcile,timing}=setup(F);
+ const ok=value=>({state:"valid",value}),bad=state=>({state,value:null}),missing=v=>v==null||typeof v==="string"&&p.isNullish(v);
+ const date=v=>{if(missing(v))return bad("missing");if(typeof v!=="string")return bad("invalid");const s=v.trim(),a=s.match(/^(\d{4})-(\d{2})-(\d{2})$/),b=s.match(/^(\d{1,2})([./-])(\d{1,2})\2(\d{2}|\d{4})$/);if(!a&&!b)return bad("invalid");const y=a?+a[1]:+b[4]+(b[4].length===2?2000:0),m=a?+a[2]:+b[3],d=a?+a[3]:+b[1];const k=`${String(y).padStart(4,"0")}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;const t=Date.parse(k+"T00:00:00Z");return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===k?ok(k):bad("invalid");};
+ const time=v=>{if(missing(v))return bad("missing");if(typeof v!=="string")return bad("invalid");const m=v.trim().match(/^(\d{1,2}):([0-5]\d)(?::([0-5]\d))?$/);return m&&+m[1]<=23?ok(+m[1]*3600+ +m[2]*60+ +(m[3]||0)):bad("invalid");};
+ const kinds={run:"run",running:"run",bieg:"run",trailrun:"trailrun",virtualrun:"virtualrun",boks:"boxing",boxing:"boxing",strength:"strength","siła":"strength",sila:"strength",mobility:"mobility",mobilizacja:"mobility",off:"rest",recovery:"rest","off / recovery":"rest"};
+ const kind=v=>missing(v)?bad("missing"):typeof v==="string"&&Object.hasOwn(kinds,p.normalize(v))?ok(kinds[p.normalize(v)]):bad("invalid");
+ const opaque=v=>missing(v)?bad("missing"):typeof v==="string"&&v.trim().length<=128&&!/[\u0000-\u001f\u007f]/.test(v)?ok(v.trim()):bad("invalid");
+ function resolve(row,aliases,parse){const wanted=new Set(aliases.map(p.normalize)),evidence=Object.keys(row).filter(k=>wanted.has(p.normalize(k))).sort().map(key=>({key,raw:row[key],...parse(row[key])})),valid=evidence.filter(e=>e.state==="valid"),invalid=evidence.filter(e=>e.state==="invalid"),values=new Set(valid.map(e=>e.value));const state=values.size>1||valid.length&&invalid.length?"conflict":invalid.length?"invalid":valid.length?"valid":"missing";return {state,value:state==="valid"?valid[0].value:null,evidence};}
+ const specs=[
+ ["date",["Date","Data"],date,[["2026-12-16","2026-12-16"],["16.12.26","2026-12-16"],["2026-11-18","2026-11-18"],["2026-12-16junk",false],["2026-02-30",false],["",null]]],
+ ["logTime",["Time","Czas"],time,[["9:05",32700],["09:05:00",32700],["09:05:01",32701],["24:00",false],["1:60",false],["",null]]],
+ ["logType",["Type","Activity"],kind,[["Run","run"],["Bieg","run"],["TrailRun","trailrun"],["Boks","boxing"],["Recovery","rest"],["unknown",false],["",null]]],
+ ["logSessionId",["Session_ID","Session ID"],opaque,[["001","001"],["1","1"],["ABC","ABC"],["abc","abc"],[" ABC ","ABC"],[1,false],["",null]]],
+ ["logSource",["Source","Zrodlo"],opaque,[["Garmin","Garmin"],["garmin","garmin"],["Strava","Strava"],[" Strava ","Strava"],["",null],[7,false]]]
+ ];
+ let checks=0,errors=0,cases=0,legacyChanged=0;const ck=v=>{checks++;if(!v)errors++;};const byField={};
+ for(const [field,headers,parse,vals] of specs){const stats={cases:0,legacyChanged:0,conflict:0,invalid:0,valid:0,missing:0};for(const [a,ta] of vals)for(const [b,tb] of vals){const row={[headers[0]]:a,[headers[1]]:b},rev=Object.fromEntries(Object.entries(row).reverse()),r=resolve(row,sch[field],parse),rr=resolve(rev,sch[field],parse);const values=[ta,tb].filter(x=>x!==null&&x!==false),bad=[ta,tb].includes(false),state=new Set(values).size>1||values.length&&bad?"conflict":bad?"invalid":values.length?"valid":"missing";ck(r.state===state&&r.value===(state==="valid"?values[0]:null));ck(JSON.stringify(r)===JSON.stringify(rr));stats.cases++;cases++;stats[r.state]++;const x=parse(p.exactValue(row,sch[field])),y=parse(p.exactValue(rev,sch[field]));if(x.state!==y.state||x.value!==y.value){legacyChanged++;stats.legacyChanged++;}}byField[field]=stats;}
+ const sample={Date:"2026-12-16",Time:"09:00",Name:"Boks",Type:"",Duration:"60",RPE:5,sRPE:300};const perm={Date:sample.Date,Time:sample.Time,Duration:sample.Duration,Name:sample.Name,Type:"",RPE:5,sRPE:300};const fallback=[p.resolveLogSession(sample,sch.logType),p.resolveLogSession(perm,sch.logType)];
+ const dateExample=[p.parseDate("2026-12-16junk")!==null,p.parseDate("2026-12-16T09:05:99")!==null,timing("2026-12-16junk","09:05")!==null];
+ const activity=id=>({id,sportType:"Run",startLocal:"2026-12-16T09:00:00",distanceMeters:5000,movingSeconds:1800});
+ const session={id:"manual-1",type:"run",date:"2026-12-16",distanceMeters:5000,durationSeconds:1800};
+ const shared=reconcile([activity(1),activity(2)],[session]);
+ const direct=reconcile([activity(1)],[{...session,id:"strava-1",date:"2026-12-15",type:"strength"}]);
+ function flagReuse(entries){const counts=new Map();for(const e of entries)if(e.state==="matched"&&e.session)counts.set(e.session,(counts.get(e.session)||0)+1);return entries.map(e=>e.state==="matched"&&counts.get(e.session)>1?"review-shared-candidate":e.state);}
+ const protectedShared=flagReuse(shared.entries);
+ ck(fallback[0]==="Boks"&&fallback[1]==="60");
+ ck(dateExample.every(Boolean));
+ ck(shared.entries.every(e=>e.state==="matched")&&shared.entries[0].session===shared.entries[1].session);
+ ck(protectedShared.every(x=>x==="review-shared-candidate"));
+ ck(direct.entries[0].state==="matched"&&direct.entries[0].match==="source-id");
+ return {cases,checks,errors,legacyChanged,byField,fallback,dateExample,shared:shared.entries.map(e=>({state:e.state,id:e.session?.id})),protectedShared,direct:direct.entries.map(e=>({state:e.state,match:e.match,sessionDate:e.session?.date,sessionType:e.session?.type}))};
+}
+console.log(audit(F));
+```
