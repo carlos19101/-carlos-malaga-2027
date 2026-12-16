@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–358
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–361
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -690,6 +690,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Wspólna walidacja wykonania, parser i testy kontraktu | 283, 320–327, 350–353 | porównać rzeczywiste funkcje, odróżniać błędny format od braku, kontrolować tożsamość i wersję przed agregacją |
 | Cykl życia sesji, chronologia i reprezentacja danych | 285–287, 320–327, 350–355 | rozstrzygać wersje przed filtrem okresu, zachowywać surowe wartości oraz czas dostępności; odróżniać przestrzeń ID od rzeczywistej tożsamości sesji |
 | Tożsamość wieloźródłowa i uzgadnianie sesji | 320–327, 350–358 | oddzielać kandydaturę od potwierdzonego powiązania; zachować niepewność i semantykę pomiaru, nie wymuszać połączeń |
+| Granice obciążenia przy niepewnej tożsamości i brakach | 243, 350–361 | rozdzielać zakres warunkowy od CI, liczbę par od ich wagi; nie imputować nieznanych sesji i nie wydawać zgody na progresję |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5409,3 +5410,78 @@ console.log(audit());
 ```
 
 Następny priorytet: sprawdzenie konsekwencji błędnego dopasowania dla sum i niepewności obciążeń, z jawnym rozróżnieniem wartości całej sesji, czasu ruchu i czasu pokrytego pomiarem. Przed wdrożeniem potrzebne wiarygodne kontrakty źródłowe i testy integracyjne, nie dodatkowe sesje treningowe.
+
+## 97. CARLOS — Load Uncertainty Intelligence i Robust Aggregation Engine (16.12.2026)
+
+Zakres: trzy rekordy metodologiczne, nowy model granic sumy dla niepewnego dopasowania sesji i przedziałowych wartości obciążenia. Kontynuacja 96. Nie odczytano prywatnego arkusza, nie zmieniono kodu aplikacji, planu 3.0, SRT ani widoczności.
+
+- QB-359 — Charles F. Manski (2005), Partial identification with missing data: concepts and findings, International Journal of Approximate Reasoning, https://www.sciencedirect.com/science/article/pii/S0888613X04001124; uzupełniająco monografia Partial Identification of Probability Distributions (2003), https://doi.org/10.1007/b97478. Abstrakt i rekord wydawcy. Częściowa identyfikacja przy brakach, zbiór wartości zgodnych z obserwacjami i założeniami zamiast wymuszania identyfikacji punktowej. Nie odtworzono modeli statystycznych ani wnioskowania populacyjnego autora. Powiązać QB-243; granice mogą być szerokie, nie dają rozkładu prawdopodobieństwa brakujących danych.
+- QB-360 — Harold W. Kuhn (1955), The Hungarian method for the assignment problem, Naval Research Logistics Quarterly 2:83–97, https://doi.org/10.1002/nav.3800020109; rekord bibliograficzny https://ideas.repec.org/a/wly/navlog/v2y1955i1-2p83-97.html. Nie analizowano pełnej publikacji PDF. Problem optymalizacji ważonych przypisań; nie implementowano algorytmu węgierskiego. Uzupełnienie QB-357. Decyzja: liczba połączeń i optymalizacja wartości obciążenia to różne cele, maksimum nie jest dowodem tożsamości.
+- QB-361 — JCGM 100:2008(E), Evaluation of measurement data — Guide to the expression of uncertainty in measurement, https://doi.org/10.59161/JCGM100-2008E; https://www.bipm.org/en/doi/10.59161/jcgm100-2008e. Abstrakt instytucjonalny, nie audyt pełnego przewodnika ani zastosowanie GUM do sRPE. Ogólne zasady wyrażania niepewności pomiaru. Rozdzielać niepewność pomiarową od zakresu logicznie możliwych wartości przy niepewnym dopasowaniu; nie określać poniższych granic jako 95% CI lub przedziału pokrycia.
+
+### 97.1. Warunkowy kontrakt obciążenia
+
+Dla znanego czasu D w minutach i brakującego RPE, jeżeli przyjmiemy poprawną domenę 1–10 dla wykonanej sesji, zakres D–10D AU. Nie jest to imputacja, nie próg fizjologiczny, nie rozkład prawdopodobieństwa. Przy nieznanym czasie brak skończonej górnej granicy bez dodatkowego uzasadnionego ograniczenia. Nie używać umownego limitu 24h z importera jako fizjologicznego oszacowania. Brak całej sesji nie jest tym samym co brak jej RPE. Wysokie pokrycie zapisów nie dowodzi kompletnej frekwencji. Model dotyczy sumy sesji reprezentowanych przez dostępne rekordy, nie wszystkich możliwych rzeczywistych treningów.
+
+Dwa źródła A/B, bez duplikatów wewnątrz źródła, każdy rekord reprezentuje jedną sesję, wszystkie prawdziwe powiązania są wśród kandydatów, dopasowanie jeden-do-jednego. Każdy rekord ma domknięty nieujemny przedział [l,u] dla tej samej wielkości obciążenia (nie różnych definicji czasu lub RPE). Dla połączonej pary jeden wspólny wynik należy do przecięcia przedziałów: [max(lA,lB),min(uA,uB)]. Puste przecięcie wyklucza parę wyłącznie warunkowo przy wiarygodnych twardych granicach i identycznej semantyce; jeśli potwierdzona para ma sprzeczne zakresy, kontrakt niespełniony, nie oznacza że sesje są różne. Nie stosować do miękkich CI ani różnych czasów elapsed/moving/HR coverage. Dodatkowe powiązania opcjonalne, potwierdzone wymuszone. Bez niezależnych ograniczeń na całkowitą dawkę, przy niezależnej dowolności wartości różnych sesji.
+
+Niech L=sum l_i, U=sum u_i. Złączenie pary obniża dolną sumę o min(lA,lB), górną o max(uA,uB). Po odjęciu oszczędności par obowiązkowych, dolna granica wymaga maksymalizacji sumy wag min(lA,lB) w pozostałym rozłącznym dopasowaniu. Górna osiągana bez dodatkowych połączeń (nieujemne wartości). To dokładne ekstrema w powyższym modelu, nie gwarancja że wszystkie wartości między nimi są możliwe, nie przedział ufności. Nie wnioskować o gotowości ani bezpieczeństwie z samego zakresu.
+
+### 97.2. Robust Aggregation Lab — wykonano
+
+W każdym źródle po dwa rekordy. Cztery typy przedziałów [1,1], [1,3], [2,3], [3,3] w jednostkach umownych. 4^4=256 konfiguracji, 16 grafów kandydatów i wszystkie rozłączne podzbiory krawędzi obowiązkowych. Niezależny wzorzec: bezpośrednio enumerować wszystkie dozwolone dopasowania i 3^4=81 przypisań wartości całkowitych; wymagać zgodności wartości połączonych rekordów, następnie liczyć sumę unikalnych sesji. Porównanie z algorytmem rekurencyjnego maksymalizowania wagi. W całkowitych przedziałach ekstrema są osiągalne przy wartościach całkowitych, zatem wzorzec obejmuje również ekstrema modelu ciągłego w tym zakresie. Nie losowano prawdopodobieństw, nie testowano danych osobowych.
+
+| Kontrola | Wynik |
+| --- | ---: |
+| Konfiguracje (przedziały, graf, obowiązkowe pary) | 14336 |
+| Sprawdzenia zgodności zakresu lub niewykonalności | 14336 |
+| Dopuszczalne światy (powiązania i wartości, z powtórzeniami między konfiguracjami) | 100976 |
+| Konfiguracje niewykonalne | 2944 |
+| Rozbieżności względem wzorca | 0 |
+| Wykonalne konfiguracje, gdzie nawet najlepsze dopasowanie o maksymalnej liczbie par daje za wysoką dolną granicę | 4 |
+
+Powtórne obliczenia identyczne: true. Niewykonalność w siatce wynika ze sprzecznych obowiązkowych powiązań i przedziałów, nie rzeczywistej częstości konfliktów. Jedna asercja na konfigurację. Nie jest to test wydajności i skalowania.
+
+### 97.3. Kontrprzykład znaczenia wagi
+
+A1/B1: [300,600], A2/B2: [60,600] AU; kandydaci A1–B1, A1–B2, A2–B1. Wszystkie cztery zakresy arbitralne, ale zgodne np. z 60 min i RPE 5–10 lub 1–10. Bez potwierdzonych par zakres 420–2400 AU (L=720, U=2400). Pojedyncza para A1–B1 obniża dolną granicę o 300, dwie krzyżowe jedynie o 120. Maksymalizacja liczby par dawałaby dolną granicę 600 zamiast 420. Przy obowiązkowej A1–B1 zakres 420–1800 AU; przy obowiązkowych dwóch krzyżowych 600–1200 AU. Zmiana założeń, nie zmiana obciążenia wykonanego przez zawodnika.
+
+### 97.4. Robust Evidence Gate — projekt
+
+Najpierw wersje i tożsamość, następnie semantyka i twarde granice, potem zakres warunkowy. Oddzielić brak możliwości obliczenia od sprzeczności oraz od szerokiego zakresu. Prototyp bounds zwraca null także przy części nieprawidłowych argumentów; nie rozróżnia ich od niewykonalności. W przyszłości wymagane osobne statusy, walidacja typów wejść przed odczytem długości, bezpieczne ograniczenie liczby wierzchołków także przy pustym źródle, maski bez przepełnienia 32-bitowego, kontrola wartości i zasobów. Obecny limit iloczynu n*m<=16 i końców 0..1e6 jest arbitralny, nie limit fizjologiczny. Rekurencja nie ma memoizacji, implementacja nie jest algorytmem węgierskim; nie gotowa do produkcji. Brak testów większych grafów, korelacji między różnymi sesjami, wielu źródeł, dopasowania częściowych sesji, nieograniczonych przedziałów i błędów generowania kandydatów. Nie wyznaczono pełnego budżetu rzeczywistych treningów CARLOS, nie dodano obowiązków monitorowania i nie zmieniono decyzji treningowych.
+
+### 97.5. Reprodukcja arytmetyki
+
+```javascript
+function bounds(a,b,mask,forced=0){
+ const n=a.length,m=b.length,all=[...a,...b];
+ if(!all.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isSafeInteger)&&x[0]>=0&&x[0]<=x[1]&&x[1]<=1000000)||n*m>16||!Number.isInteger(mask)||!Number.isInteger(forced)||mask<0||mask>=2**(n*m)||forced<0||(forced&mask)!==forced)return null;
+ const edges=[];let ua=0,ub=0,forcedLo=0,forcedHi=0;
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){let bit=1<<(i*m+j);if(!(mask&bit))continue;const l=Math.max(a[i][0],b[j][0]),h=Math.min(a[i][1],b[j][1]);if(l>h){if(forced&bit)return null;continue;}
+ const e={i,j,bit,l:Math.min(a[i][0],b[j][0]),h:Math.max(a[i][1],b[j][1])};
+ if(forced&bit){if((ua>>i&1)||(ub>>j&1))return null;ua|=1<<i;ub|=1<<j;forcedLo+=e.l;forcedHi+=e.h;}else edges.push(e);}
+ function dp(i,used){if(i===n)return 0;if(ua>>i&1)return dp(i+1,used);let best=dp(i+1,used);for(const e of edges)if(e.i===i&&!(used>>e.j&1))best=Math.max(best,e.l+dp(i+1,used|1<<e.j));return best;}
+ return [all.reduce((s,v)=>s+v[0],0)-forcedLo-dp(0,ub),all.reduce((s,v)=>s+v[1],0)-forcedHi];
+}
+function audit(){
+const I=[[1,1],[1,3],[2,3],[3,3]],E=[[0,0],[0,1],[1,0],[1,1]],M=[0,1,2,4,8,6,9];let cases=0,checks=0,errors=0,worlds=0,infeasible=0,cardinalityWorse=0;const ck=x=>{checks++;if(!x)errors++;};
+for(let p=0;p<256;p++){
+ const v=Array.from({length:4},(_,i)=>I[p>>2*i&3]),a=v.slice(0,2),b=v.slice(2);
+ for(let g=0;g<16;g++)for(const f of M.filter(x=>(x&g)===x)){
+ let lo=Infinity,hi=-Infinity,bestN=-1,cardLo=Infinity;
+ for(const t of M.filter(x=>(x&g)===x&&(x&f)===f)){
+ const pairs=E.filter((_,i)=>t>>i&1),k=pairs.length;
+ for(let code=0;code<81;code++){const x=Array.from({length:4},(_,i)=>1+Math.floor(code/3**i)%3);
+ if(x.some((z,i)=>z<v[i][0]||z>v[i][1])||pairs.some(([i,j])=>x[i]!==x[j+2]))continue;
+ const sum=x.reduce((s,z)=>s+z,0)-pairs.reduce((s,[i])=>s+x[i],0);worlds++;lo=Math.min(lo,sum);hi=Math.max(hi,sum);
+ if(k>bestN){bestN=k;cardLo=sum;}else if(k===bestN)cardLo=Math.min(cardLo,sum);
+ }}
+ const actual=bounds(a,b,g,f);cases++;if(lo===Infinity){infeasible++;ck(actual===null);}else{ck(actual!==null&&actual[0]===lo&&actual[1]===hi);if(cardLo>lo)cardinalityWorse++;}
+ }}
+ const example={unconfirmed:bounds([[300,600],[60,600]],[[300,600],[60,600]],7),confirmedHigh:bounds([[300,600],[60,600]],[[300,600],[60,600]],7,1),confirmedTwo:bounds([[300,600],[60,600]],[[300,600],[60,600]],7,6)};
+ return {cases,checks,errors,worlds,infeasible,cardinalityWorse,example};
+}
+console.log(audit());
+```
+
+Kolejny priorytet: propagacja warunkowych granic do porównań okresów i ochrony decyzji, szczególnie wspólne sesje w nakładających się oknach, bez ustanawiania nowych progów obciążenia.
