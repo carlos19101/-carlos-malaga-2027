@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–353
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–355
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -688,6 +688,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Konkurencyjne cele, interferencja i wykonalność planu | 24–26, 30, 144, 148, 151–154, 347–349 | rozróżniać przyrost i podtrzymanie, kontrolować ciężkie dni po rzeczywistym wykonaniu i odstępy czasowe; nie utożsamiać nieistotności z równoważnością |
 | Spójność oceny wykonania, walidacja sRPE i kompletność | 134–136, 182–186, 350–351 | jeden kontrakt danych obciążenia, rozdzielać pokrycie rekordów i rzeczywistą frekwencję; nie sumować niezweryfikowanych duplikatów |
 | Wspólna walidacja wykonania, parser i testy kontraktu | 283, 320–327, 350–353 | porównać rzeczywiste funkcje, odróżniać błędny format od braku, kontrolować tożsamość i wersję przed agregacją |
+| Cykl życia sesji, chronologia i reprezentacja danych | 285–287, 320–327, 350–355 | rozstrzygać wersje przed filtrem okresu, zachowywać surowe wartości oraz czas dostępności; odróżniać przestrzeń ID od rzeczywistej tożsamości sesji |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5230,3 +5231,117 @@ console.log(test());
 ```
 
 Decyzja: nie zmieniać produkcji bez audytu mapowania i testów integracyjnych; nie dodawać obowiązków monitorowania. Kolejny priorytet: kontrola kontraktu surowych danych, wersjonowania tożsamości przed oknem czasowym oraz zachowania rozróżnienia brak/nieprawidłowość, z wykorzystaniem istniejącej dokumentacji. Brak indywidualnej walidacji CARLOS.
+
+## 95. CARLOS — Data Provenance Intelligence i Session Lifecycle Engine (16.12.2026)
+
+Zakres: dwa nowe rekordy standardów technicznych, rozszerzenie izolowanego prototypu 94, kontrprzykład kolejności filtrowania i rozstrzygania wersji. Nie uruchomiono produkcji, nie odczytano prywatnego arkusza, nie zmieniono planu 3.0, SRT, kodu aplikacji ani widoczności.
+
+- QB-354 — IETF, RFC 3339 (lipiec 2002), Date and Time on the Internet: Timestamps, https://www.rfc-editor.org/rfc/rfc3339.html; uzupełnienie RFC 9557 (kwiecień 2024), Date and Time on the Internet: Timestamps with Additional Information, https://www.rfc-editor.org/rfc/rfc9557.html. Teksty HTML; standardy techniczne, nie badania boksu. Rozdzielenie chwili, przesunięcia UTC oraz informacji o strefie; rozszerzenie umożliwia reprezentowanie dodatkowych informacji. Decyzja: jawny kontrakt czasu źródła, dostępności i granic okresu, nie odczytywać lokalnego dnia z niezweryfikowanego tekstu. Prototyp przyjmuje wyłącznie wąski podzbiór znaczników UTC z sekundami, nie pełne RFC 3339/9557, nie obsługuje przesunięć i stref.
+- QB-355 — IETF, RFC 8259 (grudzień 2017), The JavaScript Object Notation (JSON) Data Interchange Format, https://www.rfc-editor.org/rfc/rfc8259.html; tekst HTML i errata https://www.rfc-editor.org/rfc/inline-errata/rfc8259.html. Standard składni i interoperacyjności, m.in. ograniczenia reprezentacji liczb; nie definiuje znaczenia domenowych wartości ani identyczności sesji. Decyzja: zachowywać surowe pola, nie utożsamiać null, nieprawidłowego tekstu i zera. Użycie JSON.stringify dla kontrolowanej krotki nie jest pełną kanonizacją RFC 8785 ani uwierzytelnieniem (QB-323). Własny kontrakt liczb całkowitych w tekście nie jest parserem ogólnego JSON.
+
+### 95.1. Session Lifecycle Gate — prototyp
+
+Klucz (source,id), dwie umowne przestrzenie A/B, ID alfanumeryczne; wersje od 1 bez luk, rosnący czas dostępności, czas zdarzenia nie późniejszy od dostępności. Widoczne wyłącznie wersje available<=cut. Gdy czasu dostępności nie można odczytać, globalny stan conflict, nawet jeśli suma pozostałych rekordów dostępna. Identyczność kontrolowanej krotki surowych pól przed parsowaniem, sprzeczne zapisy tej samej wersji blokują grupę, także gdy jeden leży poza oknem. Najpierw wybór najnowszej wersji, potem obsługa statusu withdrawn i filtr przedziału [lo,hi). Nie zastępować wadliwej najnowszej wersji wcześniejszą poprawną. Następnie odróżnić brak od wadliwego formatu i zakresu; suma wyłącznie poprawnych obserwacji, null gdy żadna. Przy konflikcie suma obserwowana nie jest zatwierdzonym obciążeniem. Jednostki testowe: całkowite minuty 1–1440, RPE 1–10, nieujemny zapis sRPE z tolerancją 1 (dotychczasowa konwencja aplikacji, nie norma naukowa). Parametry przyjęto samodzielnie.
+
+### 95.2. Lifecycle Lab — wykonano
+
+Cztery syntetyczne sesje po 60 minut, RPE 1,2,3,4, początkowa suma 600 AU. Każda w jednym z czterech wariantów: bez zmiany, zmiana daty na dzień poza oknem, wycofanie, uszkodzenie RPE w nowej wersji. 4^4=256 historii. Okno 10.12.2026 00:00 UTC do 17.12.2026 00:00 UTC (bez końca); wcześniejsze odcięcie 15.12 23:59:59 UTC, późniejsze 16.12 23:59:59 UTC, hipotetyczne czasy, nie faktyczne pomiary CARLOS. Porównanie sumy i liczników do wzorca konstruowanego bezpośrednio z wariantów, zachowanie historycznej sumy sprzed korekt oraz powtórzenie i odwrócenie kolejności całego dziennika. Kontrprzykład: ten sam silnik, ale wejście przefiltrowane po dacie zdarzenia przed rozstrzyganiem wersji. To nie uruchomienie aktualnej produkcji ani poprzedniego prototypu 94, lecz celowo wadliwa kolejność operacji.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Historie | 256 |
+| Sprawdzenia logiczne (3 na historię +15 dodatkowych) | 783 |
+| Rozbieżności względem oczekiwań | 0 |
+| Historie z błędną sumą przy filtrowaniu przed wyborem wersji | 175 |
+| Historie ze zmianą późniejszej sumy względem historycznej | 255 |
+
+175=256−3^4: dokładnie historie z co najmniej jedną zmianą daty poza okno. Maksymalne zawyżenie umowne 600 AU przy potraktowaniu null jako 0 WYŁĄCZNIE do opisu różnicy liczbowej w benchmarku: wszystkie cztery sesje przeniesione poza okres, prawidłowa suma null i 0 kwalifikujących się sesji, błędna 600. W aplikacji nie zamieniać null na 0. Nie jest to szacunek częstości błędów ani obciążenia zawodnika.
+
+| Scenariusz dodatkowy | Stan | Suma obserwowana |
+| --- | --- | ---: |
+| moved | missing | null |
+| withdrawn | missing | null |
+| conflictOutside | conflict | null |
+| invalidRaw | conflict | null |
+| missing | unusable | null |
+| invalid | unusable | null |
+| gap | conflict | null |
+| sameTime | conflict | null |
+| sourceNamespace | ready-recorded | 120 |
+| future | ready-recorded | 60 |
+| malformedAvailable | conflict | 60 |
+| badCalendar | conflict | null |
+| futureEvent | conflict | null |
+| partial | partial | 60 |
+
+Powtórne obliczenia identyczne: true. Odrębne przestrzenie identyfikatorów zapobiegają zlewaniu jednakowych ID różnych źródeł, lecz mogą podwójnie policzyć jedną realną sesję zaimportowaną z dwóch urządzeń. sourceNamespace 120 AU dotyczy założonych dwóch odrębnych sesji, nie dowodu odrębności. Brak uzgodnionego globalnego ID i mapy pochodzenia. Przy różnym surowym zapisie tej samej wartości (np. 05 vs 5) prototyp traktuje go jako konflikt, nie automatyczną zgodność; wymaga polityki normalizacji. Brak daty dostępności blokuje pewny wynik także historyczny, dlatego niezależny, zaufany znacznik przyjęcia danych jest konieczny przed pełną gwarancją rekonstrukcji. Nieznane pola poza krotką nie są kontrolowane; brak autoryzacji, trwałych transakcji, uwierzytelnienia pochodzenia, kontroli zasobów, bezpiecznego ograniczenia sumy i pełnej polityki korekt. Okno UTC nie jest tygodniem lokalnym Europe/Warsaw. Nie walidowano DST ani przesunięć, ani rzeczywistego importu. Wartości ułamkowe i historyczne formaty czasu nie są obsługiwane. 783 asercje nie stanowią dowodu ogólnej poprawności.
+
+### 95.3. Reprodukcja arytmetyki
+
+```javascript
+function engine(log,cut,lo,hi){
+ const stamp=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s.replace("Z",".000Z");
+ if(![cut,lo,hi].every(stamp)||lo>=hi||!Array.isArray(log))throw Error("contract");
+ const groups=new Map();let malformed=0;
+ for(const e of log){
+ if(!e||!stamp(e.available)){malformed++;continue;}
+ if(e.available>cut)continue;
+ if(!["A","B"].includes(e.source)||typeof e.id!=="string"||!/^[a-z0-9]{1,20}$/.test(e.id)||!Number.isSafeInteger(e.rev)||e.rev<1||!stamp(e.event)||e.event>e.available||!["active","withdrawn"].includes(e.status)||![e.minutes,e.rpe,e.srpe].every(x=>x===null||typeof x==="string"&&x.length<=32)){malformed++;continue;}
+ const key=e.source+":"+e.id,v=[e.rev,e.available,e.event,e.status,e.minutes,e.rpe,e.srpe],sig=JSON.stringify(v);
+ if(!groups.has(key))groups.set(key,new Map());const g=groups.get(key);
+ if(!g.has(e.rev))g.set(e.rev,new Map());g.get(e.rev).set(sig,e);
+ }
+ const num=x=>x===null||x.trim()===""?{kind:"missing"}:/^\d{1,5}$/.test(x)?{kind:"number",value:Number(x)}:{kind:"invalid"};
+ let conflicts=0,withdrawn=0,outside=0,missing=0,invalid=0,valid=0,total=0;
+ for(const g of groups.values()){
+ const revisions=[...g.entries()].sort((a,b)=>a[0]-b[0]);let prev=null,bad=false;
+ for(let i=0;i<revisions.length;i++){const [rev,versions]=revisions[i];if(rev!==i+1||versions.size!==1){bad=true;break;}const e=versions.values().next().value;if(prev&&prev.available>=e.available){bad=true;break;}prev=e;}
+ if(bad){conflicts++;continue;}const e=prev;if(e.status==="withdrawn"){withdrawn++;continue;}
+ if(e.event<lo||e.event>=hi){outside++;continue;}
+ const [m,r,s]=[e.minutes,e.rpe,e.srpe].map(num);
+ if([m,r,s].some(x=>x.kind==="invalid")){invalid++;continue;}
+ if([m,r,s].some(x=>x.kind==="missing")){missing++;continue;}
+ if(m.value<1||m.value>1440||r.value<1||r.value>10||Math.abs(m.value*r.value-s.value)>1){invalid++;continue;}
+ total+=s.value;valid++;
+ }
+ return {state:malformed||conflicts?"conflict":missing||invalid?(valid?"partial":"unusable"):valid?"ready-recorded":"missing",sum:valid?total:null,valid,missing,invalid,withdrawn,outside,conflicts,malformed};
+}
+function audit(){
+ const lo="2026-12-10T00:00:00Z",hi="2026-12-17T00:00:00Z",early="2026-12-15T23:59:59Z",late="2026-12-16T23:59:59Z";
+ const base=Array.from({length:4},(_,i)=>({source:"A",id:"s"+i,rev:1,available:"2026-12-13T10:00:00Z",event:"2026-12-12T10:00:00Z",status:"active",minutes:"60",rpe:String(i+1),srpe:String(60*(i+1))}));
+ let checks=0,errors=0,wrong=0,maxOver=0,changed=0;const ck=b=>{checks++;if(!b)errors++;};
+ for(let k=0;k<256;k++){
+ const log=base.slice();let sum=0,valid=0,invalid=0,withdrawn=0,outside=0;
+ for(let i=0;i<4;i++){const mode=(k>>2*i)&3;if(mode===0){sum+=60*(i+1);valid++;continue;}const e={...base[i],rev:2,available:"2026-12-16T10:00:00Z"};if(mode===1){e.event="2026-12-09T10:00:00Z";outside++;}if(mode===2){e.status="withdrawn";withdrawn++;}if(mode===3){e.rpe="bad";invalid++;}log.push(e);}
+ const o=engine(log,late,lo,hi),old=engine(log,early,lo,hi);
+ ck(o.sum===(valid?sum:null)&&o.valid===valid&&o.invalid===invalid&&o.withdrawn===withdrawn&&o.outside===outside);
+ ck(old.sum===600&&old.valid===4);
+ ck(JSON.stringify(o)===JSON.stringify(engine(log.concat(log).reverse(),late,lo,hi)));
+ const naive=engine(log.filter(e=>e.event>=lo&&e.event<hi),late,lo,hi);
+ if(naive.sum!==o.sum){wrong++;maxOver=Math.max(maxOver,(naive.sum??0)-(o.sum??0));}
+ if(o.sum!==old.sum)changed++;
+ }
+ const b=base[0],rev2={...b,rev:2,available:"2026-12-16T10:00:00Z"};
+ const samples={
+ moved:[b,{...rev2,event:"2026-12-09T10:00:00Z"}],
+ withdrawn:[b,{...rev2,status:"withdrawn"}],
+ conflictOutside:[b,{...rev2,event:"2026-12-09T10:00:00Z"},{...rev2,srpe:"61"}],
+ invalidRaw:[{...b,rpe:"bad"},{...b,rpe:"oops"}],
+ missing:[{...b,rpe:null}],invalid:[{...b,rpe:"5abc"}],
+ gap:[b,{...rev2,rev:3}],sameTime:[b,{...rev2,available:b.available}],
+ sourceNamespace:[b,{...b,source:"B"}],
+ future:[b,{...rev2,available:"2026-12-18T10:00:00Z",rpe:"bad"}],
+ malformedAvailable:[b,{...rev2,available:"bad"}],
+ badCalendar:[{...b,event:"2026-02-30T10:00:00Z"}],
+ futureEvent:[{...b,event:"2026-12-14T10:00:00Z"}],
+ partial:[b,{...base[1],rpe:null}]
+ };
+ const results=Object.fromEntries(Object.entries(samples).map(([k,v])=>[k,engine(v,late,lo,hi)]));
+ for(const [k,state,sum] of [["moved","missing",null],["withdrawn","missing",null],["conflictOutside","conflict",null],["invalidRaw","conflict",null],["missing","unusable",null],["invalid","unusable",null],["gap","conflict",null],["sameTime","conflict",null],["sourceNamespace","ready-recorded",120],["future","ready-recorded",60],["malformedAvailable","conflict",60],["badCalendar","conflict",null],["futureEvent","conflict",null],["partial","partial",60]])ck(results[k].state===state&&results[k].sum===sum);
+ ck(results.missing.missing===1&&results.invalid.invalid===1);
+ return {histories:256,checks,errors,wrong,maxOver,changed,results};
+}
+console.log(audit());
+```
+
+Decyzja: nie używać aktualizacji stanu do automatycznej zmiany obciążeń. Najpierw rozstrzygnąć tożsamość i wersję na moment oceny, następnie okno i jakość; zachować surowe dane oraz historycznie wydane decyzje. Kolejny priorytet: rozstrzyganie tożsamości między źródłami bez usuwania rzeczywistych odrębnych sesji, kontrola stref i granic okresu, w oparciu o istniejące kontrakty importu. Brak indywidualnej walidacji CARLOS.
