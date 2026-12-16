@@ -1,6 +1,6 @@
 # Baza treningowa — trenerzy, zawodnicy i protokoły
 
-Stan: 16.12.2026 — konsolidacja etapu 100 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
+Stan: 16.12.2026 — Validation Engineering P0, etap 101 (pierwotny stan 4.12.2026). Dokument badawczy, niezależny od [obowiązującego planu 3.0](plan.md). Nie stanowi aktualizacji treningu ani reguł aplikacji.
 
 ## Standard dokumentowania
 
@@ -5741,3 +5741,517 @@ for(const delta of [{},{srpe:null},{rpe:11,srpe:660},{srpe:30},{srpe:-10},{durat
 ```
 
 Następny priorytet: etap 101 — przygotować nieprodukcyjny kontrakt i testy regresji P0 na istniejących funkcjach, z uwzględnieniem rzeczywistych formatów danych i obecnych testów. Nie dodawać nowych modułów ani modyfikować produkcji bez uzgodnienia.
+
+
+## 101. CARLOS — Quantum Boxing Validation Engineering P0: wspólny kontrakt sRPE (16.12.2026)
+
+Status: wykonany izolowany prototyp i regresja; bez wdrożenia. Etap 101 nie istniał w odczytanym `main`, dlatego dodano nowy rozdział, zachowując etapy 1–100. Nie dodano rekordów bibliograficznych. Wyniki dotyczą poprawności przetwarzania danych, nie skuteczności treningu ani indywidualnej walidacji CARLOS. Plan 3.0, SRT, priorytet półmaratonu, kod produkcyjny, widoczność i dane prywatne pozostają poza zakresem zmiany.
+
+### 101.1. Zweryfikowany punkt odniesienia
+
+Odczyt `main`: commit `f079ea8e45a8c9f40838d0bef8b1b726611d6395`, tree `fa428c48998b723acf006ca7f8b25b9d6980c593`, dokument przed zmianą: blob `3a62cfd56c0d6e41973086b87b9822d7fdf21ea2` (948731 bajtów). Pobrano pełną zawartość pięciu wskazanych modułów, czterech plików ich testów oraz zależności. Czytano implementacje parserów, agregatorów, mapowania i bramki Dashboard, a nie tylko nazwy funkcji. Lokalne kopie 17 plików porównano bajtowo z SHA blobów Git; żaden test nie modyfikował tych kopii. Materiały rozmowy zawierały jedynie odwołania do niedostępnych treści; podstawą ustaleń był przypięty kod i dokument repozytorium.
+
+| Plik | SHA blobu źródłowego |
+| --- | --- |
+| `src/parse.js` | `4ee274f2414b5dfe1a7aa50950954e185c612334` |
+| `src/loadMap.js` | `763cc39ec7724f0486c229e8a14233ed6e3b4400` |
+| `src/weeklySnapshot.js` | `fcaf4d4cc3efeeaeffe723c96b696f0199f8ba18` |
+| `src/metrics.js` | `6a7c61bb1ec35279332d1bd4d35df1314c8d6845` |
+| `src/main.jsx` | `0bcf20dec80774c882031e7715efaa0f38e7a3cb` |
+| `src/parse.test.js` | `a92577016a4795af361984622fd96a2c4650bb58` |
+| `src/loadMap.test.js` | `f30dec67a76d1533c6ed86910993cf8b8c9fc54a` |
+| `src/weeklySnapshot.test.js` | `d81950ed6c05efd60beda9ffab75523c1cfcb619` |
+| `src/metrics.test.js` | `e4329a6f7ae5209c5c68dc84d61d073b8e2451e5` |
+| `src/schema.js` | `7ab87cf0a22fd067d10b2581dca6fe38776faf09` |
+| `src/trainingLogTiming.js` | `257bc5333e0c18a12445856280d7d9ff051cfd2d` |
+| `src/hrTargetStages.js` | `4de4f8866e27e964e22c268ab0d98019c3482b46` |
+| `src/stageAnalysis.js` | `4c9fe465a766730687db671be82683cde2b3df35` |
+| `src/sessionExecution.js` — odczyt; gałąź Execution nieuruchomiona w adapterze | `af3f4aff071adc23dd43e30bac3c83bc656de168` |
+| `package.json` | `2f88b4a77d897923a0c0d51b8d0f86800f865377` |
+| `package-lock.json` — odczyt; nie wykonano pełnego `npm ci` | `9840581962c2d13b3e511ca8c8e37fa03a36df9d` |
+
+Audyt dokumentu przed zmianą: **366 definicji, 366 unikalnych ID, 100 numerowanych sekcji bez luk i powtórzeń**. Indeks 18.1: 92 tematy, 628 przypisań rekord–temat, 156 rekordów w wielu tematach; 0 brakujących ID, 0 osieroconych pozycji, 0 definicji bez tekstowego URL. Indeks i definicje zachowano bez zmian; po dopisaniu etapu oczekiwane jest 101 kolejnych sekcji. Liczba rekordów nadal nie oznacza liczby niezależnych badań. Nie sprawdzano ponownie wszystkich publikacji ani działania ich URL.
+
+### 101.2. Co wykonano i co rzeczywiście mierzą testy
+
+Środowisko lokalne: Windows, Node.js `v24.24.0`, Vitest `4.1.11`, `TZ=Europe/Warsaw`. Oddzielny katalog badawczy i oddzielnie zainstalowany runner; brak edycji modułów repozytorium. Zależności runnera rozwiązywano w izolacji, nie odtwarzano pełnego środowiska produkcji z `package-lock.json`.
+
+| Uruchomiony zestaw | Testy zaliczone | Niepowodzenia |
+| --- | ---: | ---: |
+| Oryginalny `parse.test.js` | 36 | 0 |
+| Oryginalny `loadMap.test.js` | 10 | 0 |
+| Oryginalny `weeklySnapshot.test.js` | 16 | 0 |
+| Oryginalny `metrics.test.js` | 34 | 0 |
+| Nowy izolowany `regression.test.js` | 357 | 0 |
+| Razem w tym etapie | 453 | 0 |
+
+Oryginalne moduły JavaScript uruchomiono jako importy ESM, bez usuwania `import/export` i bez zastępowania ich implementacjami. Pliki istniejących testów pozostały niezmienione. Nowy zestaw ma 357 przypadków, w tym 280 kombinacji parametrów; nie są to 453 niezależne obserwacje sportowe ani dowód kompletności walidacji. Testy charakterystyki potwierdzają również znane wadliwe zachowanie oryginału, więc zielony wynik nie oznacza usunięcia błędów w produkcji.
+
+Z `main.jsx` wyodrębniono dokładne ciała `v`, `logTimestamp`, `isRunLogRow`, `verifierTrainingRecords`, `weeklySnapshotRecords` oraz wyrażenie bramki `loadForDecision`. Sprawdzono rzeczywiste mapowanie syntetycznego wiersza Boks z nagłówkami `Data`, `Czas`, `Activity`, `Duration_text`, `RPE`, `sRPE`, używając oryginalnego `schema.js` i parsera czasu. Gałąź `executionForLogRow` otrzymała atrapę rzucającą błąd; dla Boks nie została wywołana. Nie uruchomiono komponentu React, jego hooków, wykonywania planu ani końcowej decyzji trenerskiej. To izolowany test funkcji mapujących i wyrażenia bramki, nie pełny test integracyjny aplikacji.
+
+Nowe dane testowe są syntetyczne. Istniejące testy obejmują też historyczne przykłady już zapisane w repozytorium; nie pobierano aktualnych danych z prywatnego arkusza, Stravy ani API aplikacji.
+
+### 101.3. Kontrakt v0.1 — zaimplementowany tylko w prototypie
+
+1. **Wartość i przyczyna błędu osobno.** Parser zwraca `valid`, `missing` lub `invalid-format`; walidacja pola dodaje `invalid-range`, a walidacja sesji osobno wykrywa niespójność sRPE. Sentinele arkusza pozostają brakami. Brak sRPE nie jest wyliczany ani zapisywany jako czas×RPE; przechowuje się wartość zaobserwowaną i surowy rekord.
+2. **Historyczne jednostki czasu.** Liczby oznaczają minuty; `mm:ss` i `h:mm:ss` zachowują istniejącą semantykę. `1:30` oznacza **1,5 minuty**, nie 90 minut. Obsługiwane są ułamki dziesiętne, kropki/przecinki i jawny sufiks ` min`. `51:39` = 51,65 min; `1:40:40` z RPE `7,5` i sRPE `755` przechodzi walidację. Nie zgaduje się `1h30m`, zapisów `1/2` ani formatów o nieznanej jednostce.
+3. **Zakres i tolerancja.** Aktywna sesja wymaga czasu >0, skończonego RPE 1–10 (ułamki dozwolone), skończonego sRPE ≥0 oraz `abs(sRPE − minuty×RPE) ≤ 1 AU`. Prototyp dodaje wyłącznie osłonę numeryczną `1e-9 AU`; nie jest to nowa tolerancja fizjologiczna. Nie zaokrągla RPE do liczby całkowitej, czasu do pełnych minut ani nie zastępuje zapisanego sRPE iloczynem. Dziedziczy też dopuszczenie sRPE 0 dla bardzo krótkiego dodatniego czasu, jeśli mieści się w 1 AU — nie ustanawia arbitralnego minimalnego czasu treningu.
+4. **Fallback czasu jest jawną propozycją kontraktu.** Brak/nullish `duration` pozwala użyć `minutes`; błędny niepusty `duration` nie jest naprawiany drugim polem. Dwie poprawne, sprzeczne wartości czasu blokują sesję (próg porównania `1e-9` min). W oryginalnym Snapshot `duration ?? minutes` korzysta z fallback tylko przy null/undefined, nie przy pustym stringu. Prototyp rozszerza to na puste pole. Obecny mapper Dashboard wylicza `minutes` z tego samego `duration`, więc nie tworzy brakującego czasu; przypadek niezależnego `minutes` jest testem kontraktu modułów, nie dowodem takiego wiersza w produkcji.
+5. **Wspólna ocena 7 i 28 dni.** Jedna walidacja sesji zasila oba okna. Poprawne dostępne rekordy dają `ready-recorded`, brak aktywnych rekordów `missing`, a nieprawidłowości `unreliable`. Częściową sumę poprawnych zapisów można pokazać jako `observedSrpe`; nie jest zatwierdzonym obciążeniem. Gdy nie ma poprawnych aktywnych zapisów, suma jest `null`. Iloraz badawczy `candidateRatio` wymaga `ready-recorded` dla całych 28 dni oraz spełnienia dotychczasowej kalibracji `computeLoad`.
+6. **Kalendarz i kalibracja zachowane.** Bieżące dni to [D−6,D], poprzednie [D−27,D−7]; mianownik pozostaje sumą poprzednich 21 dni podzieloną przez 3. Rozpiętość 28 dni nadal może wynikać z dwóch zapisów na końcach okresu. To dostępna rozpiętość, nie potwierdzenie kompletnej frekwencji. Sprawdzono obie zmiany czasu Europe/Warsaw w 2026 r. Przyszłe dni są pomijane, przyszła godzina w tym samym dniu pozostaje zgodna z kalendarzowym kontraktem. To nie rekonstrukcja wiedzy dostępnej w konkretnej godzinie.
+7. **Braki źródła i daty są jawne.** Opcja `sourceState` inna niż `available` blokuje kandydacki iloraz; sam prototyp nie sprawdza połączenia ani świeżości źródła. Nieczytelny lub sprzeczny dzień aktywnej sesji blokuje pewność obu okien, bo nie można bezpiecznie ustalić jej przynależności. Obsługiwane są lokalne ISO-like i używane formaty polskie/EU; tekst z końcowym śmieciem lub offsetem/Z wymaga osobnego adaptera. Brak rozstrzygnięcia strefy nie jest automatycznie konwertowany na lokalny dzień.
+
+`ready-recorded` dotyczy tylko ocenionych rekordów i pól. Każdy wynik ma `identity: unchecked` oraz `completeness: not-established`. `candidateRatio` jest wynikiem eksperymentu, nie uprawnieniem do decyzji treningowej ani gotowością do wdrożenia.
+
+### 101.4. Wyniki regresji na oryginałach i prototypie
+
+Baza większości przykładów: dwie syntetyczne sesje 19.11 i 16.12.2026, 60 min, RPE 5, sRPE 300; oceniany dzień 16.12.2026. Pełna rozpiętość historii; referencyjny iloraz 3. Zmieniany jest nowszy rekord, chyba że podano inaczej. „Bramka” oznacza dokładne wyrażenie z `main.jsx`, bez React i bez dalszych reguł decyzji.
+
+| Przypadek | Mapa: state28 | Snapshot 7 dni | Iloraz po bramce oryginału | Kandydat prototypu |
+| --- | --- | --- | ---: | ---: |
+| Poprawna sesja | ready | ready | 3 | 3 |
+| Brak sRPE | unreliable | unreliable | null | null |
+| RPE 11, sRPE 660 | ready | unreliable | 6,6 | null |
+| Niespójne sRPE 30 | ready | unreliable | 0,3 | null |
+| sRPE −10 | ready | unreliable | −0,1 | null |
+| Brak duration i minutes | ready | unreliable | 3 | null |
+| RPE `5abc` | ready | ready | 3 | null |
+| RPE 0, sRPE 0 | unreliable | unreliable | null | null |
+| `1:40:40`, RPE `7,5`, sRPE 755 | ready | ready | 7,55 | 7,55 |
+| `60,5` min, RPE `2,5`, sRPE `151,25` | ready | ready | 1,5125 | 1,5125 |
+| Czas `60abc`, zgodne po sanitizacji minutes=60 | ready | ready | 3 | null |
+| duration pusty, niezależne minutes=60 | ready | unreliable | 3 | 3 — proponowany fallback |
+| duration=60 i minutes=30 | ready | ready | 3 | null |
+| Typ run, wszystkie miary nowej sesji puste | ready — dzięki starej sesji | unreliable | 0 | null |
+| Dodatkowy wadliwy rekord 9.12 (RPE 11, sRPE 660) | ready | ready | 0,9375 | null |
+| Dodatkowy wadliwy rekord 19.11 (RPE 11, sRPE 660) | ready | ready | 0,9375 | null |
+| Data 16.12, timestamp wskazuje 18.11 | ready — dzięki starej sesji | missing | 3 | null |
+
+W ostatnim przypadku `metrics.js` używa `date`, a mapa i Snapshot preferują `timestamp`; prototyp wykrywa konflikt. Nie wykazano, że taki konflikt powstaje w normalnym mapperze, który tworzy timestamp z daty tego samego wiersza. Test ujawnia granicę kontraktu przy bezpośrednim wywołaniu agregatorów.
+
+**Macierz czasu/RPE/tolerancji:** 8 reprezentacji czasu × 5 RPE (1; 1,5; 2,5; 7,5; 10) × 7 odchyleń od iloczynu (−1; −0,999; 0; +0,999; +1; +1,0001; −1,0001) = **280 uruchomionych przypadków**. Wzorzec oczekiwania był zadany z odchylenia: sRPE ≥0 i |odchylenie|≤1; wartości czasu dla reprezentacji podano jawnie. Mapa oznaczyła ready 280/280; Snapshot i prototyp po 186/280, z **0 rozbieżności między nimi** i 94 różnicami względem mapy. Różnice wynikają z zakresu/tolerancji, nie z odrzucenia ułamków. Siatka nie dowodzi zgodności poza sprawdzonymi wartościami i nie ma interpretacji częstości błędów w danych sportowca.
+
+Dodatkowo wykonano testy: błędnych i pustych liczb; niepoprawnego kalendarza; granic D−28/D−27/D−7/D−6/D/D+1; braku źródła; częściowych danych; rozpiętości historii; obu zmian DST; duplikatów z zadanym ID i bez ID; zgodności dwóch mapperów dla Boks; kolizji aliasów; niemutowania danych; powtórzenia i odwrócenia ustalonego zbioru; przepełnienia iloczynu i sumy. W ramach testu powtórzenia porównano wyniki dla jednego ustalonego zestawu; nie deklaruje się wielokrotnego niezależnego uruchomienia całej macierzy.
+
+### 101.5. Ograniczenia wykryte, a nie zamknięte
+
+- **Ogólny parser jest stratny.** Oryginalny `parseNumber` daje `5abc→5`, `1e2→12`, `1/2→12`, `5/10→510`; parser czasu daje `1h30m→130` min. Prototyp odrzuca te stringi. To nie uzasadnia globalnej podmiany `parseNumber`, który obsługuje również inne pola z jednostkami. Potrzebny jest kontrakt specyficzny dla sRPE na granicy wejścia.
+- **Niejednoznaczne aliasy znikają przed walidacją.** Dla `Duration=60`, `Duration_text=30`, RPE 5 i sRPE 300 rzeczywisty mapper wybiera 60 lub 30 zależnie od kolejności kluczy obiektu. Prototyp po mapowaniu nie widzi odrzuconej kolumny i może zatwierdzić pierwszy wariant. Przed integracją trzeba wykrywać konflikt surowych aliasów; samo zaostrzenie parsera nie zamyka tej luki.
+- **Tożsamość nie jest rozwiązana.** Dwie kopie aktualnej sesji dają 600 AU zarówno bez ID, jak i z jednakowym ID zadanym w syntetycznym przypadku jako potwierdzony duplikat. Wszystkie badane agregatory oraz prototyp sumują je dwukrotnie; kandydacki iloraz wynosi 6 zamiast 3. Mapper Dashboard dodatkowo nie przenosi source/ID. Nie wolno scalać sesji wyłącznie po takich samych miarach ani uznawać braku ID za dowód duplikatu. Prototyp celowo nie obiecuje deduplikacji, wersjonowania, wycofań ani łączenia źródeł; potrzebny jest odrębny, potwierdzony kontrakt tożsamości przed automatycznym wykorzystaniem wyniku.
+- **Zgodność historyczna jest ograniczona do odczytanego kodu i testów.** Nie przeprowadzono inwentaryzacji prywatnej historii. Formaty z innymi sufiksami, notacją wykładniczą, offsetami, ułamkami zwykłymi lub formatami czasu arkusza mogą wymagać jawnych adapterów. Dopuszczenie ` min`, fallback pustego czasu, klasyfikacja nieznanego niepustego typu jako aktywnego i globalna blokada nieumieszczonego rekordu są decyzjami prototypu, nie zatwierdzoną migracją danych.
+- **Numeryka i zasoby pozostają ograniczeniem.** Sprawdzono nieskończony iloczyn i sumę, ale nie całą dziedzinę IEEE-754, precyzję bardzo dużych skończonych wartości, wszystkie permutacje sumowania, skrajne daty ani koszty dla ogromnych wejść. Stała tolerancja 1 AU i jej osłona numeryczna nie są walidacją znaczenia biologicznego ani regułą decyzji treningowej.
+- **Brak walidacji całego systemu.** Nie wykonano pełnego `npm test` repozytorium, builda, E2E, CI, integracji API/Sheets, autoryzacji, testu gałęzi Execution w mapperze, pełnego łańcucha decyzji Dashboard, porównania produkcyjnych rekomendacji ani testu na danych indywidualnych. Obecne testy kontraktu nie udowadniają, że wadliwe dane przechodzą wcześniejsze warstwy aplikacji.
+
+### 101.6. Decyzja i następny krok — propozycja, nie wykonane wdrożenie
+
+P0 jest częściowo zweryfikowany: istnieje odtwarzalna specyfikacja formatów, oryginalna regresja jest zielona, luki zakresu i spójności mają konkretne kontrprzykłady. Nie wdrażać prototypu jako gotowego zamiennika. Etap 102 powinien objąć izolowany adapter surowych pól z konfliktem aliasów, przenoszeniem pochodzenia/tożsamości i wyraźnym statusem źródła; następnie testy pełnego przepływu dla obu mapperów i wszystkich konsumentów sRPE, przy zachowaniu niezależnych osi obciążenia i dotychczasowej kalibracji. Deduplikacja wymaga potwierdzonego ID i polityki konfliktów, a nie podobieństwa wierszy. Dopiero osobno autoryzowana zmiana produkcji wymaga pełnego CI/E2E, oceny wpływu na decyzje oraz możliwości wycofania.
+
+W tym etapie zapis do `main` obejmuje wyłącznie `docs/baza-treningowa.md`: zmianę opisu stanu i dopisanie rozdziału 101. Warunek aktualizacji referencji: oczekiwany head równy odczytanemu SHA; bez force. Gdy SHA się zmieni, należy odczytać aktualny stan, sprawdzić istnienie etapu i przygotować aktualizację ponownie, bez nadpisywania cudzej pracy. Integralność po zapisie sprawdza się przez ponowny odczyt head/rodzica/tree/blobu, porównanie ścieżek i ponowny audyt indeksu. Wynik tej kontroli publikowany jest wraz z odnośnikiem do commitu; jego własnego SHA nie wpisuje się do treści tego samego commitu.
+
+### 101.7. Reprodukcja lokalna
+
+W pustym katalogu badawczym utworzyć `original/` z plikami wymienionymi w 101.1, pobranymi z przypiętego commitu (nie z przesuwającego się main). Zachować ich bajty i porównać SHA blobów. Cztery pliki poniżej zapisać obok `original/`, nie w `src/` aplikacji. Runner: osobny `package.json` z `type: module` i `vitest: 4.1.11`; instalacja w tym katalogu. Nie jest to instrukcja edycji kodu produkcyjnego.
+
+Polecenia użyte do uruchomienia zestawów, PowerShell z katalogu badawczego (Vitest generuje raporty JSON; nowy zestaw zapisuje także `regression-evidence.json`):
+
+```powershell
+$env:TZ = 'Europe/Warsaw'
+node node_modules/vitest/vitest.mjs run original/src/parse.test.js original/src/loadMap.test.js original/src/weeklySnapshot.test.js original/src/metrics.test.js --reporter=json --outputFile=existing-tests.json
+node node_modules/vitest/vitest.mjs run regression.test.js --reporter=json --outputFile=regression-tests.json
+node inventory.mjs original/docs/baza-treningowa.md
+```
+
+Pełny kod uruchomionego prototypu i nowych testów zamieszczono poniżej. Są to materiały dokumentacyjne; aplikacja ich nie importuje.
+
+
+#### srpe-contract.mjs
+
+```javascript
+// Isolated research contract v0.1. No production import, write, or training decision.
+import { isNullish, normalize, parseDate } from './original/src/parse.js';
+import { computeLoad } from './original/src/metrics.js';
+
+const ok = value => ({ state: 'valid', value });
+const bad = state => ({ state, value: null });
+const empty = value => value == null || (typeof value === 'string' && isNullish(value));
+const DECIMAL = /^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/;
+export const CONTRACT = Object.freeze({ version: 'srpe-p0-v0.1', toleranceAU: 1, numericalSlackAU: 1e-9 });
+
+export function numberField(value) {
+  if (empty(value)) return bad('missing');
+  if (typeof value === 'number') return Number.isFinite(value) ? ok(value) : bad('invalid-format');
+  if (typeof value !== 'string') return bad('invalid-format');
+  let raw = value.trim();
+  // Only correctly grouped thousands; do not turn "5 6" into 56.
+  if (/^[+-]?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:[.,]\d+)?$/.test(raw)) raw = raw.replace(/[ \u00a0\u202f]/g, '');
+  if (!DECIMAL.test(raw)) return bad('invalid-format');
+  const parsed = Number(raw.replace(',', '.'));
+  return Number.isFinite(parsed) ? ok(parsed) : bad('invalid-format');
+}
+
+export function minutesField(value) {
+  if (empty(value)) return bad('missing');
+  if (typeof value === 'string') {
+    const raw = value.trim();
+    const clock = raw.match(/^(\d{1,3}):([0-5]\d)(?::([0-5]\d))?$/);
+    if (clock) return ok(clock[3] === undefined
+      ? +clock[1] + +clock[2] / 60
+      : +clock[1] * 60 + +clock[2] + +clock[3] / 60);
+    if (/\s+min$/i.test(raw)) return numberField(raw.replace(/\s+min$/i, ''));
+  }
+  return numberField(value);
+}
+
+function dayField(value) {
+  if (empty(value)) return bad('missing');
+  if (value instanceof Date) return Number.isNaN(value.getTime()) ? bad('invalid-format')
+    : ok(Date.UTC(value.getFullYear(), value.getMonth(), value.getDate()) / 86400000);
+  if (typeof value !== 'string') return bad('invalid-format');
+  const raw = value.trim();
+  const iso = /^\d{4}-\d{2}-\d{2}(?:[ T]\d{1,2}:\d{2}(?::[0-5]\d)?)?$/;
+  const eu = /^\d{1,2}[./-]\d{1,2}[./-](?:\d{2}|\d{4})(?:[ T]+\d{1,2}:\d{2})?$/;
+  if (!iso.test(raw) && !eu.test(raw)) return bad('invalid-format');
+  const date = parseDate(raw);
+  return date ? ok(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000) : bad('invalid-range');
+}
+
+function bounded(field, predicate) {
+  return field.state === 'valid' && !predicate(field.value) ? bad('invalid-range') : field;
+}
+
+export function validateSession(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record) || record instanceof Date) {
+    return { active: true, day: null, valid: false, reasons: ['invalid-record'], raw: record };
+  }
+  const duration = minutesField(record.duration);
+  const fallback = minutesField(record.minutes);
+  let minutes = duration.state === 'missing' ? fallback : duration;
+  const durationConflict = duration.state === 'valid' && fallback.state === 'valid'
+    && Math.abs(duration.value - fallback.value) > 1e-9;
+  const rpe = bounded(numberField(record.rpe), x => x >= 1 && x <= 10);
+  const srpe = bounded(numberField(record.srpe), x => x >= 0);
+  const rawRpe = numberField(record.rpe), rawSrpe = numberField(record.srpe), km = numberField(record.km);
+  const kind = normalize(record.type);
+  const fields = [minutes, rawRpe, rawSrpe, km];
+  const evidence = fields.some(x => x.state !== 'missing' && (x.state !== 'valid' || x.value !== 0));
+  const rest = /^(?:off|recovery|off \/ recovery)$/.test(kind);
+  const active = (!rest && kind !== '') || evidence;
+  minutes = bounded(minutes, x => x > 0);
+  const date = dayField(record.date), timestamp = dayField(record.timestamp);
+  const chosen = timestamp.state === 'missing' ? date : timestamp;
+  const reasons = [];
+  if (chosen.state !== 'valid') reasons.push('date:' + chosen.state);
+  if (date.state !== 'missing' && date.state !== 'valid') reasons.push('date:' + date.state);
+  if (date.state === 'valid' && timestamp.state === 'valid' && date.value !== timestamp.value) reasons.push('date:conflict');
+  if (active) {
+    for (const [name, field] of [['duration', minutes], ['rpe', rpe], ['srpe', srpe]]) {
+      if (field.state !== 'valid') reasons.push(name + ':' + field.state);
+    }
+    if (durationConflict) reasons.push('duration:conflict');
+    if (minutes.state === 'valid' && rpe.state === 'valid' && srpe.state === 'valid') {
+      const expected = minutes.value * rpe.value;
+      if (!Number.isFinite(expected)) reasons.push('product:overflow');
+      else if (Math.abs(srpe.value - expected) > CONTRACT.toleranceAU + CONTRACT.numericalSlackAU) reasons.push('srpe:inconsistent');
+    }
+  }
+  return { active, day: chosen.value, valid: active && reasons.length === 0, reasons: [...new Set(reasons)],
+    minutes: minutes.value, rpe: rpe.value, srpe: srpe.value, raw: record };
+}
+
+function windowQuality(rows, end, days, globalReasons) {
+  const active = rows.filter(r => r.active && r.day !== null && r.day >= end - days + 1 && r.day <= end);
+  const usable = active.filter(r => r.valid);
+  const sum = usable.length ? usable.reduce((n, r) => n + r.srpe, 0) : null;
+  const overflow = sum !== null && !Number.isFinite(sum);
+  const reasons = [...globalReasons, ...(overflow ? ['sum:overflow'] : [])];
+  return { days, active: active.length, usable: usable.length,
+    observedSrpe: overflow ? null : sum,
+    state: reasons.length || active.length !== usable.length ? 'unreliable' : active.length ? 'ready-recorded' : 'missing',
+    reasons, invalidRows: active.filter(r => !r.valid).map(r => r.reasons) };
+}
+
+export function assessLoad(records, today, { sourceState = 'available' } = {}) {
+  const end = dayField(today), globalReasons = [];
+  if (!Array.isArray(records)) globalReasons.push('invalid-input');
+  if (end.state !== 'valid') globalReasons.push('today:' + end.state);
+  if (sourceState !== 'available') globalReasons.push('source:' + sourceState);
+  const rows = (Array.isArray(records) ? records : []).map(validateSession);
+  const unplaced = rows.filter(r => r.active && (r.day === null || r.reasons.some(x => x.startsWith('date:'))));
+  if (unplaced.length) globalReasons.push('unplaced-active-record');
+  const seven = windowQuality(rows, end.value, 7, globalReasons);
+  const full = windowQuality(rows, end.value, 28, globalReasons);
+  // Reuse existing calendar-span calibration and disjoint 7/21 windows.
+  const normalized = rows.filter(r => r.day !== null).map(r => ({
+    date: new Date(r.day * 86400000).toISOString().slice(0, 10),
+    minutes: r.minutes, srpe: r.valid ? r.srpe : null,
+  }));
+  const originalLoad = computeLoad(normalized, today);
+  const candidateRatio = full.state === 'ready-recorded' ? originalLoad.loadRatio : null;
+  return { contract: CONTRACT.version, seven, full, candidateRatio,
+    calibrationDays: originalLoad.calibrationDays,
+    ratioStatus: full.state === 'ready-recorded' ? originalLoad.ratioStatus : 'quality-blocked',
+    identity: 'unchecked', completeness: 'not-established', sourceState, unplaced: unplaced.length };
+}
+```
+
+#### main-adapters.mjs
+
+```javascript
+import fs from 'node:fs';
+import { exactValue, normalize, resolveLogSession } from './original/src/parse.js';
+import { parseSessionMinutes } from './original/src/loadMap.js';
+import { parseTrainingLogTimestamp } from './original/src/trainingLogTiming.js';
+import { A } from './original/src/schema.js';
+const source = fs.readFileSync(new URL('./original/src/main.jsx', import.meta.url), 'utf8');
+function extract(name) {
+  const start = source.indexOf(`function ${name}(`);
+  if (start < 0) throw Error(`Missing original function ${name}`);
+  const end = source.indexOf('\n}\n', start);
+  if (end < 0) throw Error(`Missing function boundary ${name}`);
+  return source.slice(start, end + 2);
+}
+const names = ['v','logTimestamp','isRunLogRow','verifierTrainingRecords','weeklySnapshotRecords'];
+const text = names.map(extract).join('\n');
+// Boxing fixtures never call the execution dependency. A call would fail explicitly.
+const executionForLogRow = () => { throw Error('Execution branch excluded from this isolated mapper test'); };
+export const mainAdapters = new Function('exactValue','normalize','resolveLogSession','parseSessionMinutes','parseTrainingLogTimestamp','A','executionForLogRow',
+  text + '\nreturn {verifierTrainingRecords,weeklySnapshotRecords};')(
+  exactValue, normalize, resolveLogSession, parseSessionMinutes, parseTrainingLogTimestamp, A, executionForLogRow);
+const gate = source.match(/const loadForDecision = useMemo\(\(\) => ([\s\S]*?), \[loadComputed, loadMap\.internal\.state28\]\);/);
+if (!gate) throw Error('Original Dashboard gate not found');
+export const originalGate = new Function('loadComputed','loadMap', 'return (' + gate[1] + ');');
+export const extractedSources = { names, functions: text, gate: gate[1] };
+```
+
+#### regression.test.js
+
+```javascript
+import { describe, it, expect, afterAll } from 'vitest';
+import fs from 'node:fs';
+import { parseClock, parseNumber } from './original/src/parse.js';
+import { parseSessionMinutes, computeLoadMap } from './original/src/loadMap.js';
+import { computeWeeklySnapshot } from './original/src/weeklySnapshot.js';
+import { computeLoad } from './original/src/metrics.js';
+import { assessLoad, validateSession, numberField, minutesField } from './srpe-contract.mjs';
+import { mainAdapters, originalGate } from './main-adapters.mjs';
+
+const now = '2026-12-16';
+const base = { date: now, type: 'run', km: 5, duration: 60, minutes: 60, rpe: 5, srpe: 300 };
+const old = { ...base, date: '2026-11-19' };
+const evidence = { scenarios: [], matrix: { cases: 0, mapReady: 0, weeklyReady: 0, prototypeReady: 0, weeklyVsPrototype: 0 }, limitations: {} };
+const inspect = rows => {
+  const load = computeLoad(rows, now), map = computeLoadMap(rows, now), weekly = computeWeeklySnapshot(rows, now);
+  const proto = assessLoad(rows, now);
+  return { rawRatio: load.loadRatio, map: map.internal.state28, weekly: weekly.internal.state,
+    gate: originalGate(load, map).loadRatio, prototype: proto.full.state, candidate: proto.candidateRatio };
+};
+
+describe('Stage 100 regression on original functions and isolated contract', () => {
+  const cases = [
+    ['valid', {}, 3, 'ready', 'ready', 'ready-recorded'],
+    ['missing-srpe', {srpe:null}, 0, 'unreliable', 'unreliable', 'unreliable'],
+    ['rpe-11', {rpe:11,srpe:660}, 6.6, 'ready', 'unreliable', 'unreliable'],
+    ['inconsistent-srpe', {srpe:30}, 0.3, 'ready', 'unreliable', 'unreliable'],
+    ['negative-srpe', {srpe:-10}, -0.1, 'ready', 'unreliable', 'unreliable'],
+    ['missing-duration', {duration:null,minutes:null}, 3, 'ready', 'unreliable', 'unreliable'],
+    ['rpe-suffix', {rpe:'5abc'}, 3, 'ready', 'ready', 'unreliable'],
+    ['rpe-zero', {rpe:0,srpe:0}, 0, 'unreliable', 'unreliable', 'unreliable'],
+    ['historic-fraction', {duration:'1:40:40',minutes:100+40/60,rpe:'7,5',srpe:'755'}, 7.55, 'ready', 'ready', 'ready-recorded'],
+    ['comma-minutes', {duration:'60,5',minutes:60.5,rpe:'2,5',srpe:'151,25'}, 1.5125, 'ready', 'ready', 'ready-recorded'],
+    ['duration-suffix', {duration:'60abc'}, 3, 'ready', 'ready', 'unreliable'],
+    ['explicit-minutes', {duration:'60 min'}, 3, 'ready', 'ready', 'ready-recorded'],
+    ['blank-duration-fallback', {duration:''}, 3, 'ready', 'unreliable', 'ready-recorded'],
+    ['null-duration-fallback', {duration:null}, 3, 'ready', 'ready', 'ready-recorded'],
+    ['duration-minutes-conflict', {minutes:30}, 3, 'ready', 'ready', 'unreliable'],
+    ['active-all-missing', {km:'',duration:'',minutes:null,rpe:'',srpe:''}, 0, 'ready', 'unreliable', 'unreliable'],
+  ];
+  it.each(cases)('%s', (name, delta, rawRatio, map, weekly, prototype) => {
+    const result = inspect([old,{...base,...delta}]);
+    expect(result).toMatchObject({rawRatio,map,weekly,prototype});
+    expect(result.gate).toBe(map === 'unreliable' ? null : rawRatio);
+    expect(result.candidate).toBe(prototype === 'ready-recorded' ? rawRatio : null);
+    evidence.scenarios.push({name,...result});
+  });
+});
+
+describe('Historical grammar, fractions and exact tolerance boundaries', () => {
+  const durations = [[60,60],['60,5',60.5],['51:39',51.65],['1:40:40',100+40/60],['1:30',1.5],['0:01',1/60],['60 min',60],['.5',0.5]];
+  it.each(durations)('parses duration %s in minutes', (raw, expected) => {
+    expect(minutesField(raw)).toMatchObject({state:'valid'});
+    expect(minutesField(raw).value).toBeCloseTo(expected,10);
+    expect(parseSessionMinutes(raw)).toBeCloseTo(expected,10);
+  });
+  it('keeps the mm:ss convention rather than guessing hours', () => {
+    expect(parseClock('1:30')).toBe(1.5);
+    expect(minutesField('1:30').value).toBe(1.5);
+  });
+  const matrix = durations.flatMap(([duration,minutes]) => [1,1.5,2.5,7.5,10].flatMap(rpe =>
+    [-1,-0.999,0,0.999,1,1.0001,-1.0001].map(delta => ({duration,minutes,rpe,delta,srpe:minutes*rpe+delta}))));
+  it.each(matrix)('duration=$duration rpe=$rpe delta=$delta', row => {
+    const record = {...base,...row};
+    const result = validateSession(record);
+    const expected = row.srpe >= 0 && Math.abs(row.delta) <= 1;
+    expect(result.valid).toBe(expected);
+    const m = computeLoadMap([record],now).internal.state === 'ready';
+    const w = computeWeeklySnapshot([record],now).internal.state === 'ready';
+    evidence.matrix.cases++; evidence.matrix.mapReady += +m; evidence.matrix.weeklyReady += +w;
+    evidence.matrix.prototypeReady += +result.valid; evidence.matrix.weeklyVsPrototype += +(w !== result.valid);
+  });
+  it.each(['5abc','1e2','1/2','5/10','5 6','NaN','Infinity',true,{},[]])('rejects malformed scalar %s', value => {
+    expect(numberField(value).state).toBe('invalid-format');
+  });
+  it.each([null,undefined,'','—','–','-','#N/A','#DIV/0!','N/A','null','undefined'])('distinguishes missing %s', value => {
+    expect(numberField(value).state).toBe('missing');
+  });
+  it('retains legal whitespace grouping, comma and fractional feedback', () => {
+    expect(numberField('1\u00a0234,5')).toEqual({state:'valid',value:1234.5});
+    expect(numberField(' 7,5 ')).toEqual({state:'valid',value:7.5});
+    expect(validateSession({...base,rpe:0.5,srpe:30}).reasons).toContain('rpe:invalid-range');
+    expect(validateSession({...base,duration:'0:00',minutes:0}).reasons).toContain('duration:invalid-range');
+  });
+  it('documents how permissive originals corrupt malformed text', () => {
+    const observations = ['5abc','1e2','1/2','5/10'].map(value => [value,parseNumber(value)]);
+    expect(observations).toEqual([['5abc',5],['1e2',12],['1/2',12],['5/10',510]]);
+    evidence.limitations.permissiveNumbers = observations;
+    expect(parseSessionMinutes('1h30m')).toBe(130);
+    expect(minutesField('1h30m').state).toBe('invalid-format');
+  });
+  it('preserves stored rounded zero for a tiny positive duration within 1 AU', () => {
+    const row={...base,duration:'0:01',minutes:1/60,rpe:1,srpe:0};
+    expect(validateSession(row).valid).toBe(true);
+    expect(computeWeeklySnapshot([row],now).internal.state).toBe('ready');
+  });
+});
+
+describe('28 calendar days, separate 7/21 windows and data quality', () => {
+  it.each(['2026-12-09','2026-11-19'])('blocks old invalid feedback on %s', date => {
+    const records=[old,{...base,date,rpe:11,srpe:660},base];
+    const result=inspect(records), proto=assessLoad(records,now);
+    expect(result.map).toBe('ready'); expect(result.weekly).toBe('ready'); expect(result.gate).not.toBeNull();
+    expect(proto.seven.state).toBe('ready-recorded'); expect(proto.full.state).toBe('unreliable'); expect(proto.candidateRatio).toBeNull();
+    evidence.scenarios.push({name:'older-invalid-'+date,...result});
+  });
+  it.each(['2026-11-18','2026-12-17'])('excludes validly dated out-of-window defects on %s', date => {
+    expect(assessLoad([old,base,{...base,date,rpe:11}],now).candidateRatio).toBe(3);
+  });
+  it('uses inclusive endpoints and a disjoint 21-day denominator', () => {
+    const records = ['2026-11-19','2026-12-09','2026-12-10',now].map(date=>({...base,date}));
+    const p=assessLoad(records,now), o=computeLoad(records,now);
+    expect(p.seven.observedSrpe).toBe(600);expect(p.full.observedSrpe).toBe(1200);expect(p.candidateRatio).toBe(3);
+    expect(o.chronic).toEqual({srpe:600,weeklyAverage:200});
+  });
+  it('preserves span calibration without inventing attendance completeness', () => {
+    expect(assessLoad([old,base],now)).toMatchObject({candidateRatio:3,calibrationDays:'28/28',completeness:'not-established'});
+    expect(assessLoad([base],now)).toMatchObject({candidateRatio:null,calibrationDays:'1/28',ratioStatus:'calibrating'});
+  });
+  it.each(['2026-03-29','2026-10-25'])('keeps boundaries across Warsaw DST at %s', end => {
+    const finish = new Date(end+'T12:00:00');
+    const day = Date.UTC(finish.getFullYear(),finish.getMonth(),finish.getDate())/86400000;
+    const dateAt = offset => new Date((day-offset)*86400000).toISOString().slice(0,10);
+    const rows=[27,7,6,0].map(offset=>({...base,date:dateAt(offset)}));
+    expect(assessLoad(rows,finish)).toMatchObject({candidateRatio:3,seven:{observedSrpe:600},full:{observedSrpe:1200}});
+    expect(computeLoad(rows,finish).loadRatio).toBe(3);
+  });
+  it.each(['2026-12-16garbage','2026-02-30','2026-12-16T12:00:00Z',''])('does not silently omit an unplaced active row %s', date => {
+    const result=assessLoad([old,base,{...base,date}],now);
+    expect(result.candidateRatio).toBeNull(); expect(result.unplaced).toBe(1);
+  });
+  it.each(['16.12.2026','16/12/2026','16-12-26','2026-12-16 23:00'])('keeps supported local date %s', date => {
+    expect(assessLoad([old,{...base,date}],now).candidateRatio).toBe(3);
+  });
+  it('flags disagreement between timestamp day and date day', () => {
+    const row={...base,timestamp:new Date(2026,10,18,12)};
+    const result=inspect([old,row]);
+    expect(result.gate).toBe(3);expect(result.candidate).toBeNull();
+    evidence.scenarios.push({name:'timestamp-date-conflict',...result});
+  });
+  it.each(['missing','error'])('blocks unavailable source %s', sourceState => {
+    const result=assessLoad([old,base],now,{sourceState});
+    expect(result.candidateRatio).toBeNull();expect(result.full.reasons).toContain('source:'+sourceState);
+  });
+  it('does not turn empty input into measured zero', () => {
+    expect(assessLoad([],now)).toMatchObject({candidateRatio:null,full:{state:'missing',observedSrpe:null}});
+    expect(assessLoad(null,now).full.reasons).toContain('invalid-input');
+    expect(assessLoad([null],now).candidateRatio).toBeNull();
+    expect(assessLoad([base],'invalid').candidateRatio).toBeNull();
+  });
+  it('ignores a recorded rest row but retains a known activity with missing metrics', () => {
+    const rest={date:now,type:'Recovery',duration:'',rpe:0,srpe:0};
+    expect(assessLoad([old,base,rest],now).candidateRatio).toBe(3);
+    expect(assessLoad([old,base,{date:now,type:'Boks'}],now).candidateRatio).toBeNull();
+  });
+  it('distinguishes a partial observed sum from a usable aggregate', () => {
+    expect(assessLoad([old,base,{...base,srpe:''}],now)).toMatchObject({candidateRatio:null,seven:{observedSrpe:300,active:2,usable:1,state:'unreliable'}});
+  });
+});
+
+describe('Real mapping and limitations', () => {
+  it('runs original main.jsx mappers on synthetic historical headers', () => {
+    const raw=[{Data:now,Czas:'09:45',Activity:'Boks',Name:'synthetic',Duration_text:'1:40:40',RPE:'7,5',sRPE:'755'}];
+    const a=mainAdapters.verifierTrainingRecords(raw), b=mainAdapters.weeklySnapshotRecords(raw,[]);
+    expect(a[0]).toMatchObject({date:now,type:'Boks',duration:'1:40:40',rpe:'7,5',srpe:'755'});
+    expect(a[0].minutes).toBeCloseTo(100+40/60);
+    expect(a[0].timestamp.getHours()).toBe(9);
+    expect(validateSession(a[0]).valid).toBe(true);expect(validateSession(b[0]).valid).toBe(true);
+    expect(computeWeeklySnapshot(b,now).internal).toMatchObject({state:'ready',srpeTotal:755});
+  });
+  it('exposes an alias collision instead of claiming mapper validation', () => {
+    const raw={Date:now,Type:'Boks',Duration:'60',Duration_text:'30',RPE:'5',sRPE:'300'};
+    const a=mainAdapters.verifierTrainingRecords([raw])[0];
+    const reverse=mainAdapters.verifierTrainingRecords([Object.fromEntries(Object.entries(raw).reverse())])[0];
+    expect(a.duration).toBe('60');expect(reverse.duration).toBe('30');
+    expect(validateSession(a).valid).toBe(true);expect(validateSession(reverse).valid).toBe(false);
+    evidence.limitations.aliasCollision={forward:a.duration,reverse:reverse.duration};
+  });
+  it.each([undefined,'same-confirmed-fixture-id'])('does not deduplicate identity %s', id => {
+    const row={...base,...(id?{id,source:'synthetic'}:{})};
+    const rows=[old,row,{...row}],result=assessLoad(rows,now);
+    expect(computeLoadMap(rows,now).internal.srpe7).toBe(600);
+    expect(computeWeeklySnapshot(rows,now).internal.srpeTotal).toBe(600);
+    expect(result).toMatchObject({candidateRatio:6,identity:'unchecked',seven:{observedSrpe:600}});
+    evidence.limitations[id?'sameId':'noId']=result.seven.observedSrpe;
+  });
+  it('does not mutate inputs and gives the same result after a repeated run and reversal', () => {
+    const records=[old,base,{...base,srpe:''}];
+    const before=JSON.stringify(records), first=assessLoad(records,now);
+    expect(assessLoad(records,now)).toEqual(first);
+    expect(assessLoad([...records].reverse(),now)).toEqual(first);
+    expect(JSON.stringify(records)).toBe(before);
+  });
+  it('detects multiplication and sum overflow on finite inputs', () => {
+    expect(validateSession({...base,duration:1e308,minutes:1e308,rpe:10,srpe:1e308}).reasons).toContain('product:overflow');
+    const huge={...base,duration:1e308,minutes:1e308,rpe:1,srpe:1e308};
+    expect(assessLoad([huge,huge],now).full).toMatchObject({state:'unreliable',observedSrpe:null,reasons:['sum:overflow']});
+  });
+});
+
+afterAll(() => fs.writeFileSync(new URL('./regression-evidence.json',import.meta.url),JSON.stringify(evidence,null,2)+'\n'));
+```
+
+#### inventory.mjs
+
+```javascript
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+export function inventory(s) {
+ const lines=s.split(/\r?\n/),records=lines.filter(x=>/^- QB-\d{3} —/.test(x));
+ const ids=records.map(x=>+x.match(/QB-(\d{3})/)[1]);
+ const a=lines.findIndex(x=>x.startsWith('### 18.1.')), b=lines.findIndex((x,i)=>i>a&&x.startsWith('### 18.2.'));
+ assert(a>=0&&b>a,'index boundaries');
+ const index=new Map();let topics=0;
+ for(const line of lines.slice(a,b)) {
+  if(!line.startsWith('|'))continue;
+  const matches=[...(line.split('|')[2]??'').matchAll(/(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?/g)];
+  if(matches.length)topics++;
+  for(const m of matches)for(let id=+m[1];id<=+(m[2]||m[1]);id++)index.set(id,(index.get(id)||0)+1);
+ }
+ const sections=lines.filter(x=>/^## \d+\./.test(x)).map(x=>+x.match(/^## (\d+)/)[1]);
+ return {records:records.length,unique:new Set(ids).size,
+  missing:Array.from({length:Math.max(...ids)},(_,i)=>i+1).filter(id=>!ids.includes(id)||!index.has(id)),
+  orphans:[...index.keys()].filter(id=>!ids.includes(id)),topics,indexMemberships:[...index.values()].reduce((a,b)=>a+b,0),
+  multiTopic:[...index.values()].filter(x=>x>1).length,noUrl:records.filter(x=>!/https?:\/\//.test(x)).length,
+  sections:sections.length,sectionUnique:new Set(sections).size,
+  sectionGaps:Array.from({length:Math.max(...sections)},(_,i)=>i+1).filter(i=>!sections.includes(i))};
+}
+if(process.argv[2])console.log(JSON.stringify(inventory(fs.readFileSync(process.argv[2],'utf8')),null,2));
+```
