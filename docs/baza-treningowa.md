@@ -595,7 +595,7 @@ Zakres: przegląd 75 istniejących rekordów według ich zapisanej treści, czte
 - QB-078 — CONSORT extension for reporting N-of-1 trials (CENT) 2015, explanation and elaboration, https://doi.org/10.1136/bmj.h1793; PMID 26272791. Dostęp: abstrakt i fragmenty HTML. Wielokrotne okresy porównawcze w jednej osobie; uwzględnić kolejność, efekty okresu, przeniesienie efektów i korelację pomiarów. Adaptacja do sportu: krótka odwracalna zmiana może nadawać się do porównań naprzemiennych; długotrwałe adaptacje treningowe utrzymują się, więc prosty ABAB nie jest automatycznie poprawny. Ustalić miernik, warunki i kryteria zakończenia przed próbą, zachować także wyniki negatywne. Bez eksperymentów obciążających przed półmaratonem, żadnego zwiększania kontaktu.
 - QB-079 — Dan Omcirk i wsp. (2021), rozpoznawanie typów ciosów przez czujniki, 10 osób wytrenowanych i 11 niewytrenowanych, standaryzowane sekwencje 54 ciosów w shadowboxingu, odniesienie do wideo. Czułość Corner/Hykso dla przedniego prostego 0,833/0,958, tylnego prostego 0,911/0,947, przedniego sierpa 0,648/0,521 i tylnego 0,538/0,497. Rozpoznawanie zależne od doświadczenia, typu i kolejności ciosu. StrikeTec nie dostarczył kompletnych danych żadnego uczestnika w tej próbie; przyczyna nierozstrzygnięta. Pełny tekst HTML https://pmc.ncbi.nlm.nih.gov/articles/PMC8123076/ ; DOI https://doi.org/10.3390/s21092968. Powiązać z QB-012: rozpoznawanie liczby/typu nie jest walidacją siły lub prędkości. Wyniki konkretnych wersji i zadań, nie aktualny ranking urządzeń. Decyzja: nie używać automatycznego zliczania do SRT bez kontroli zgodności z ręcznym zapisem, szczególnie w kombinacjach.
 
-### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–361
+### 18.1. Indeks problemów i dowodów — nawigacja po QB-001–364
 
 Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami konkretnego zawodnika. Numery w tabeli oznaczają rekordy QB. Wiele rekordów może należeć do kilku kategorii; indeks nie jest rankingiem skuteczności.
 
@@ -691,6 +691,7 @@ Poniższe problemy są kategoriami wyszukiwania, nie rozpoznanymi ograniczeniami
 | Cykl życia sesji, chronologia i reprezentacja danych | 285–287, 320–327, 350–355 | rozstrzygać wersje przed filtrem okresu, zachowywać surowe wartości oraz czas dostępności; odróżniać przestrzeń ID od rzeczywistej tożsamości sesji |
 | Tożsamość wieloźródłowa i uzgadnianie sesji | 320–327, 350–358 | oddzielać kandydaturę od potwierdzonego powiązania; zachować niepewność i semantykę pomiaru, nie wymuszać połączeń |
 | Granice obciążenia przy niepewnej tożsamości i brakach | 243, 350–361 | rozdzielać zakres warunkowy od CI, liczbę par od ich wagi; nie imputować nieznanych sesji i nie wydawać zgody na progresję |
+| Propagacja niepewności i porównania okien | 162, 243, 350–364 | zachować wspólne zmienne, rozróżniać definicje ilorazu i zerowy mianownik; pokrycie historii nie oznacza kompletności |
 
 ### 18.2. Evidence Engine i Knowledge Graph — minimalna architektura
 
@@ -5485,3 +5486,82 @@ console.log(audit());
 ```
 
 Kolejny priorytet: propagacja warunkowych granic do porównań okresów i ochrony decyzji, szczególnie wspólne sesje w nakładających się oknach, bez ustanawiania nowych progów obciążenia.
+
+## 98. CARLOS — Uncertainty Propagation i Robust Decision Intelligence (16.12.2026)
+
+Zakres: trzy nowe rekordy metodologiczne, audyt wybranych funkcji metrics.js i model porównań okresów ze wspólnymi zmiennymi. Nie odczytano prywatnego arkusza, nie zmieniono planu 3.0, SRT, kodu aplikacji ani widoczności.
+
+- QB-362 — Lorenzo Lolli, Alan M. Batterham i wsp. (online 3.11.2017, tom 2019), Mathematical coupling causes spurious correlation within the conventional acute-to-chronic workload ratio calculations, https://doi.org/10.1136/bjsports-2017-098110; PMID 29101104. Rekord PubMed i indeksowane fragmenty, komentarz metodologiczny, nie próba treningowa. Współdzielenie wartości między licznikiem i mianownikiem zmienia właściwości statystyczne ilorazu. Nie odtwarzano symulacji autorów. Powiązać QB-162. Decyzja: jawnie określić skład okien; nie interpretować korelacji jako przyczynowego ryzyka urazu.
+- QB-363 — Joseph O. C. Coyne, Sophia Nimphius, Robert U. Newton, G. Gregory Haff (listopad 2019), Does Mathematical Coupling Matter to the Acute to Chronic Workload Ratio? A Case Study From Elite Sport, https://doi.org/10.1123/ijspp.2018-0874; PMID 31672929. Abstrakt PubMed: dane zawodników koszykówki i podnoszenia ciężarów w przygotowaniach olimpijskich, porównanie średnich kroczących i EWMA, w tym sprzężonych i niesprzężonych wariantów. Autorzy raportują przeważnie małe różnice g=0,04–0,21 i korelacje r=0,88–0,99 między wariantami ilorazu. Nie odtworzono danych ani liczebności, nie badano w tym audycie przyczynowości urazu. To nie dowód równoważności wariantów we wszystkich populacjach, nie walidacja boksu. Zestawić z QB-362 i QB-162; nie wprowadzać progu ACWR dla CARLOS.
+- QB-364 — Ramon E. Moore, R. Baker Kearfott, Michael J. Cloud (2009), Introduction to Interval Analysis, SIAM, https://doi.org/10.1137/1.9780898717716. Rekord książki i opisy rozdziałów, nie pełny audyt monografii. Metodologiczna podstawa rachunku przedziałowego i zachowania zależności między wielokrotnymi wystąpieniami tej samej zmiennej. Nie stosowano biblioteki rachunku przedziałowego z zaokrągleniem skierowanym. Własne wzory i enumeracja poniżej; nie są wynikami badań sportowych.
+
+### 98.1. Audyt rzeczywistej funkcji computeLoad — wykonano
+
+Odczyt src/metrics.js (6a7c61bb1ec35279332d1bd4d35df1314c8d6845), src/parse.js (4ee274f2414b5dfe1a7aa50950954e185c612334). Funkcja computeLoad stosuje rozłączne okna: A=sRPE z dni endDay−6..endDay; B=sRPE z endDay−27..endDay−7. Iloraz 3A/B, o ile full.availabilityDays>=28 oraz B>0. To definicja niesprzężona, nie 4A/(A+B). Zachować ją. Samo availabilityDays określa rozpiętość historii do najstarszego dostępnego wiersza, nie pokrycie sesji. rollingWindow i chronicRows stosują parseNumber(srpe) ?? 0; brak wartości może zostać przekształcony w zero. Dashboard ma oddzielne bramki jakości (etap 93), zatem poniższy wynik samej funkcji nie dowodzi błędnej decyzji całej aplikacji.
+
+Uruchomiono oryginalny fragment metrics.js przed export function computeVerifierMetrics z usuniętymi deklaracjami import/export oraz oryginalnymi zależnościami normalize/parseDate/parseNumber z parse.js w izolowanym JS. Nie uruchomiono pozostałych funkcji, React ani pełnego zestawu testów. Syntetyczna data końcowa 16.12.2026, 12:00 czasu środowiska; wiersze z datami 19.11 i 16.12, obie wartości sRPE=300. Przypadek graniczny dodatkowo 09.12=300, 10.12=100.
+
+| Scenariusz | A | B | Iloraz | Status | Kalibracja |
+| --- | ---: | ---: | ---: | --- | --- |
+| Dwa rzadkie zapisy | 300 | 300 | 3 | ok | 28/28 |
+| Brak sRPE 16.12 | 0 | 300 | 0 | ok | 28/28 |
+| Brak sRPE 19.11 | 300 | 0 | null | no-chronic-load | 28/28 |
+| Granice 09.12 i 10.12 | 400 | 600 | 2 | ok | 28/28 |
+
+To wyniki izolowanej funkcji, nie dowód rzeczywistych braków w produkcji ani podstawa zmiany obciążeń. 28/28 nie oznacza 28 dni kompletnych danych. Brak zapisu aktywności nie oznacza odpoczynku.
+
+### 98.2. Dependency-aware comparison — model
+
+Dwa nakładające się okresy: późniejszy X+S, wcześniejszy Y+S, gdzie S jest sumą tych samych sesji w tych samych wersjach i definicjach, X/Y to rozłączne części. Przy twardych prostokątnych przedziałach X=[xL,xU], Y=[yL,yU], S=[sL,sU], różnica dokładnie w [xL−yU,xU−yL]. S znosi się algebraicznie. Niezależne odejmowanie sum daje dodatkowe rozszerzenie o ±(sU−sL), czyli nadmiar szerokości 2(sU−sL). Przykład umowny: X=300, Y=100, S=[400,1000], późniejszy okres [700,1300], wcześniejszy [500,1100]. Niezależnie: [−400,800]; z zachowaniem wspólnego S: [200,200]. Nie oznacza pewnej poprawy formy, tylko wzrost umownej sumy. Wspólne sesje muszą mieć identyczną wersję, jednostkę, semantykę i wkład; nie wolno anulować dwóch niezależnych nieznanych wartości ani różnych wersji. Nierozstrzygnięte dopasowanie między źródłami wymaga wspólnego zbioru wykonalnych konfiguracji, nie używania niezależnych skrajności z etapu 97 jako dokładnej granicy. Nie rozwiązano jeszcze tego ogólnego problemu.
+
+Dla niezależnych rozłącznych A=[aL,aU], B=[bL,bU], jeśli bL>0, dokładny zakres niesprzężonego 3A/B wynosi [3aL/bU,3aU/bL]. Gdy bL=0, możliwy niezdefiniowany iloraz: nie zastępować przez epsilon, zero ani środkową wartość; wstrzymać pewny wynik. Dla sprzężonego wariantu wyłącznie porównawczego 4A/(A+B), jeśli aL+bL>0, dokładne granice [4aL/(aL+bU),4aU/(aU+bL)], przy nieujemnych wartościach. Zależność licznika i mianownika ogranicza iloraz do 4. Przykład A=[300,600], B=[900,1200]: niesprzężony 0,75–2; sprzężony 0,8–1,6; niezależne dzielenie A przez (A+B) daje 0,6667–2,0. Definicje różne, nie porównywać progów ani nie interpretować jako ryzyka urazu.
+
+### 98.3. Uncertainty Propagation Lab — wykonano
+
+Sześć przedziałów całkowitych [0,0],[0,2],[1,1],[1,3],[2,3],[3,3]. Enumeracja trójek X,Y,S (216), par A,B (36) i wartości całkowitych wewnątrz każdego przedziału. Ekstrema przy końcach przedziałów dzięki liniowości/monotoniczności, poza przypadkiem możliwego zera w mianowniku, gdzie testowano istnienie niezdefiniowanych realizacji, nie pełny zakres na poddziedzinie dodatniej. Porównanie wzorów do enumeracji; tolerancja numeryczna 1e-10 dla ilorazów. Kierunek: up gdy dolna granica >0, down gdy górna <0, equal tylko [0,0], pozostałe unknown. To klasyfikacja znaku, nie progi treningowe.
+
+| Wynik | Liczba |
+| --- | ---: |
+| Konfiguracje różnicy | 216 |
+| Realizacje różnicy | 1331 |
+| Niepotrzebnie poszerzona różnica | 108 |
+| Utrata rozstrzygnięcia znaku lub równości | 41 |
+| Konfiguracje ilorazów | 36 |
+| Realizacje par ilorazu | 121 |
+| Sprzężone konfiguracje z dodatnim mianownikiem w całej dziedzinie | 32 |
+| Wśród nich nadmiarowy zakres przy niezależnym dzieleniu | 16 |
+| Możliwe zero mianownika niesprzężonego | 12 |
+| Możliwe zero mianownika sprzężonego | 4 |
+| Asercje | 536 |
+| Rozbieżności | 0 |
+
+Powtórne obliczenia identyczne: true. Siatka i tolerancja dobrane samodzielnie, nie empiryczna częstość błędów. Nie badano błędów reprezentacji dużych wartości, korelacji pomiędzy X,Y,S, nieznanych sesji, zmiennych wersji i niepewnego dopasowania w wielu oknach. Granice warunkowe dla dostępnych danych, nie przedział ufności.
+
+### 98.4. Robust Decision Gate — projekt
+
+Warunkowy znak wzrostu/spadku/równości może zostać rozstrzygnięty, gdy cały wykonalny zakres wspiera jedną kategorię, a dane i kontrakt są wiarygodne. Przy przedziale obejmującym zero i inne wartości, możliwym zerze mianownika, konflikcie tożsamości lub brakach poza uzasadnionymi granicami: status nierozstrzygnięty. Sam wzrost obciążenia nie jest rekomendacją zmiany treningu. Nie ustanawiać nowych progów ani automatyzować progresji. Utrzymać plan 3.0, bezpieczeństwo i priorytet półmaratonu. Brak dodatkowych obowiązków monitorowania i indywidualnej walidacji.
+
+### 98.5. Reprodukcja arytmetyki
+
+```javascript
+function audit(){
+const I=[[0,0],[0,2],[1,1],[1,3],[2,3],[3,3]],vals=([l,h])=>Array.from({length:h-l+1},(_,i)=>l+i),dir=([l,h])=>l>0?"up":h<0?"down":l===0&&h===0?"equal":"unknown";let checks=0,errors=0,deltaCases=0,deltaWorlds=0,wide=0,lostDirection=0,ratioCases=0,ratioWorlds=0,ratioWide=0,ratioComparable=0,zeroUncoupled=0,zeroCoupled=0;const ck=x=>{checks++;if(!x)errors++;};const eq=(a,b)=>Math.abs(a-b)<1e-10;
+for(const x of I)for(const y of I)for(const s of I){deltaCases++;const exact=[x[0]-y[1],x[1]-y[0]],naive=[exact[0]+s[0]-s[1],exact[1]+s[1]-s[0]],out=[];for(const a of vals(x))for(const b of vals(y))for(const c of vals(s)){out.push((a+c)-(b+c));deltaWorlds++;}ck(exact[0]===Math.min(...out)&&exact[1]===Math.max(...out));ck(naive[0]<=exact[0]&&naive[1]>=exact[1]);wide+=+(naive[1]-naive[0]>exact[1]-exact[0]);lostDirection+=+(dir(exact)!=="unknown"&&dir(naive)==="unknown");}
+for(const a of I)for(const b of I){ratioCases++;const c=[],u=[];for(const x of vals(a))for(const y of vals(b)){ratioWorlds++;if(x+y>0)c.push(4*x/(x+y));if(y>0)u.push(3*x/y);}
+const coupledZero=a[0]+b[0]===0,uncoupledZero=b[0]===0;zeroCoupled+=+coupledZero;zeroUncoupled+=+uncoupledZero;
+if(!coupledZero){const exact=[4*a[0]/(a[0]+b[1]),4*a[1]/(a[1]+b[0])],naive=[4*a[0]/(a[1]+b[1]),4*a[1]/(a[0]+b[0])];ck(eq(exact[0],Math.min(...c))&&eq(exact[1],Math.max(...c)));ck(exact[0]>=naive[0]-1e-10&&exact[1]<=naive[1]+1e-10&&exact[1]<=4);ratioComparable++;ratioWide+=+(naive[1]-naive[0]>exact[1]-exact[0]+1e-10);}else ck(c.length<vals(a).length*vals(b).length);
+if(!uncoupledZero){ck(eq(3*a[0]/b[1],Math.min(...u))&&eq(3*a[1]/b[0],Math.max(...u)));}else ck(u.length<vals(a).length*vals(b).length);}
+return {checks,errors,deltaCases,deltaWorlds,wide,lostDirection,ratioCases,ratioWorlds,ratioWide,ratioComparable,zeroUncoupled,zeroCoupled};}
+console.log(audit());
+```
+
+Reprodukcja audytu funkcji: po odczytaniu wskazanych blobów do parseSource i metricsSource:
+```javascript
+const strip=s=>s.replace(/^import .*;\s*$/gm,"").replace(/^export /gm,"");
+const p=new Function(strip(parseSource)+"\nreturn {normalize,parseDate,parseNumber};")();
+const f=new Function("normalize","parseDate","parseNumber",strip(metricsSource.split("export function computeVerifierMetrics")[0])+"\nreturn computeLoad;")(p.normalize,p.parseDate,p.parseNumber);
+const now=new Date(2026,11,16,12),rows=[{date:"2026-11-19",srpe:300},{date:"2026-12-16",srpe:300}];
+for(const v of [rows,[rows[0],{...rows[1],srpe:null}],[{...rows[0],srpe:null},rows[1]],[...rows,{date:"2026-12-09",srpe:300},{date:"2026-12-10",srpe:100}]])console.log(f(v,now));
+```
+
+Następny priorytet: wspólne zbiory wykonalnych dopasowań i wartości między oknami (zamiast niezależnej optymalizacji każdej sumy), audyt skutków korekt dla porównań historycznych. Bez zmian produkcji.
